@@ -1,0 +1,82 @@
+-- Generated Code Do Not Modify
+-- package org.allbinary.game.input.analog
+AnalogLocationInput = {}
+package.loaded['org.allbinary.game.input.analog.AnalogLocationInput'] = AnalogLocationInput
+require('java.lang.String')
+local java_lazy
+java_lazy = (name) ->
+  jm_fn_1 = (_, key) ->
+    return require(name)[key]
+  jm_fn_2 = (_, key, value) ->
+    require(name)[key] = value
+    return
+  return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
+local java_real
+java_real = (class_jm) ->
+  metatable = type(class_jm) == 'table' and getmetatable(class_jm)
+  if metatable and rawget(metatable, '__jmodule')
+    return require(metatable.__jmodule)
+  return class_jm
+CustomGPoint = java_lazy('org.allbinary.graphics.CustomGPoint')
+local java_idiv
+java_idiv = (a, b) ->
+  q = a / b
+  if q < 0
+    return math.ceil(q)
+  return math.floor(q)
+local java_int
+java_int = (value) ->
+  if type(value) == 'string'
+    ok, code = pcall(utf8.codepoint, value)
+    if ok and code != nil
+      return code
+    return string.byte(value) or 0
+  if value < 0
+    return math.tointeger(math.ceil(value))
+  return math.tointeger(math.floor(value))
+AnalogLocationInput.__index = AnalogLocationInput
+AnalogLocationInput.className = 'AnalogLocationInput'
+AnalogLocationInput.javaClassName = 'org.allbinary.game.input.analog.AnalogLocationInput'
+AnalogLocationInput._init_fields = =>
+  if self.playerId == nil
+    self.playerId = 0
+  if self.customGPoint == nil
+    self.customGPoint = nil
+  if self.rz == nil
+    self.rz = 0
+  if self.rightTrigger == nil
+    self.rightTrigger = 0
+  if self.leftTrigger == nil
+    self.leftTrigger = 0
+  return
+AnalogLocationInput._jinit = (self, playerId) ->
+  AnalogLocationInput._init_fields(self)
+  self.playerId = playerId
+  self.customGPoint = CustomGPoint.new(0, 0, 0)
+  return self
+AnalogLocationInput.new = (...) ->
+  self = setmetatable({}, AnalogLocationInput)
+  AnalogLocationInput._jinit(self, ...)
+  return self
+AnalogLocationInput.getPlayerId = =>
+  return self.playerId
+AnalogLocationInput.getCustomGPoint = =>
+  return self.customGPoint
+AnalogLocationInput.getRz = =>
+  return self.rz
+AnalogLocationInput.setRz = (rz) =>
+  self.rz = rz
+  return
+AnalogLocationInput.getRightTrigger = =>
+  return self.rightTrigger
+AnalogLocationInput.setRightTrigger = (rightTrigger) =>
+  self.rightTrigger = rightTrigger
+  return
+AnalogLocationInput.getLeftTrigger = =>
+  return self.leftTrigger
+AnalogLocationInput.setLeftTrigger = (leftTrigger) =>
+  self.leftTrigger = leftTrigger
+  return
+AnalogLocationInput.NULL_ANALOG_LOCATION_INPUT = AnalogLocationInput.new(-1)
+return AnalogLocationInput
+

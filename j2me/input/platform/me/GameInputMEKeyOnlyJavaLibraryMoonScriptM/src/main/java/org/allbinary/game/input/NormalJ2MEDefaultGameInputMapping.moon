@@ -1,0 +1,187 @@
+-- 
+-- AllBinary Open License Version 1
+-- Copyright (c) 2011 AllBinary
+-- 
+-- By agreeing to this license you and any business entity you represent are
+-- legally bound to the AllBinary Open License Version 1 legal agreement.
+-- 
+-- You may obtain the AllBinary Open License Version 1 legal agreement from
+-- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- 
+-- Created By: Travis Berthelot
+-- 
+-- Generated Code Do Not Modify
+-- package org.allbinary.game.input
+NormalJ2MEDefaultGameInputMapping = {}
+package.loaded['org.allbinary.game.input.NormalJ2MEDefaultGameInputMapping'] = NormalJ2MEDefaultGameInputMapping
+require('java.lang.String')
+local java_lazy
+java_lazy = (name) ->
+  jm_fn_1 = (_, key) ->
+    return require(name)[key]
+  jm_fn_2 = (_, key, value) ->
+    require(name)[key] = value
+    return
+  return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
+local java_real
+java_real = (class_jm) ->
+  metatable = type(class_jm) == 'table' and getmetatable(class_jm)
+  if metatable and rawget(metatable, '__jmodule')
+    return require(metatable.__jmodule)
+  return class_jm
+GamePersistanceStrings = java_lazy('org.allbinary.game.configuration.persistance.GamePersistanceStrings')
+InputToGameKeyMapping = java_lazy('org.allbinary.game.input.mapping.InputToGameKeyMapping')
+PersistentInputMapping = require('org.allbinary.game.input.mapping.PersistentInputMapping')
+GameKeyFactory = java_lazy('org.allbinary.game.input.GameKeyFactory')
+local java_is_interface
+java_is_interface = (interface, name, depth) ->
+  interface = java_real(interface)
+  if type(interface) != 'table' or depth > 32
+    return false
+  if rawget(interface, 'className') == name
+    return true
+  interfaces = rawget(interface, 'java_interfaces')
+  if interfaces != nil
+    for _, each in pairs(interfaces())
+      if java_is_interface(each, name, depth + 1)
+        return true
+  parent = getmetatable(interface)
+  return parent != nil and parent.__index != interface and java_is_interface(parent.__index, name, depth + 1)
+local java_class_matches
+java_class_matches = (class_jm, name) ->
+  while type(class_jm) == 'table'
+    class_jm = java_real(class_jm)
+    if rawget(class_jm, 'className') == name
+      return true
+    implements = rawget(class_jm, 'java_implements')
+    if implements != nil and string.find(implements, ' ' .. name .. ' ', 1, true)
+      return true
+    interfaces = rawget(class_jm, 'java_interfaces')
+    if interfaces != nil
+      for _, each in pairs(interfaces())
+        if java_is_interface(each, name, 0)
+          return true
+    parent = getmetatable(class_jm)
+    if parent != nil
+      class_jm = parent.__index
+    else
+      index = rawget(class_jm, '__index')
+      if index != class_jm
+        class_jm = index
+      else
+        class_jm = nil
+  return false
+java_type_matches = setmetatable({}, {__mode: 'k'})
+local java_is
+java_is = (object, name) ->
+  if type(object) != 'table'
+    return false
+  class_jm = getmetatable(object)
+  if type(class_jm) != 'table'
+    return false
+  matches = java_type_matches[class_jm]
+  if matches and matches[name]
+    return true
+  if not java_class_matches(class_jm, name)
+    return false
+  if not matches
+    matches = {}
+    java_type_matches[class_jm] = matches
+  matches[name] = true
+  return true
+local java_super_init
+java_super_init = (base, self, ...) ->
+  init = rawget(base, '_jinit')
+  if init != nil
+    return init(self, ...)
+  if base.new != nil
+    object = base.new(...)
+    if type(object) == 'table'
+      for key, value in pairs(object)
+        if rawget(self, key) == nil
+          self[key] = value
+  return
+local java_overload
+java_overload = (class_jm, name, count, test) ->
+  parent = getmetatable(class_jm)
+  base = parent and parent.__index
+  if type(base) != 'table' or base == class_jm
+    return
+  override = rawget(class_jm, name)
+  mangled = name .. '_j' .. count
+  typed = (self, ...) ->
+    if test == nil or test(...)
+      return override(self, ...)
+    inherited = base[mangled]
+    if inherited == nil
+      plain = base[name]
+      if plain != nil and plain != base[name .. '__jdispatcher']
+        inherited = plain
+    if inherited == nil or inherited == override
+      return override(self, ...)
+    return inherited(self, ...)
+  class_jm[mangled] = typed
+  dispatcher = (self, ...) ->
+    if select('#', ...) == count
+      return typed(self, ...)
+    inherited = base[name]
+    if inherited == nil
+      return override(self, ...)
+    return inherited(self, ...)
+  class_jm[name] = dispatcher
+  class_jm[name .. '__jdispatcher'] = dispatcher
+  return
+local java_idiv
+java_idiv = (a, b) ->
+  q = a / b
+  if q < 0
+    return math.ceil(q)
+  return math.floor(q)
+local java_int
+java_int = (value) ->
+  if type(value) == 'string'
+    ok, code = pcall(utf8.codepoint, value)
+    if ok and code != nil
+      return code
+    return string.byte(value) or 0
+  if value < 0
+    return math.tointeger(math.ceil(value))
+  return math.tointeger(math.floor(value))
+NormalJ2MEDefaultGameInputMapping.__index = NormalJ2MEDefaultGameInputMapping
+NormalJ2MEDefaultGameInputMapping.className = 'NormalJ2MEDefaultGameInputMapping'
+NormalJ2MEDefaultGameInputMapping.javaClassName = 'org.allbinary.game.input.NormalJ2MEDefaultGameInputMapping'
+setmetatable(NormalJ2MEDefaultGameInputMapping, {__index: PersistentInputMapping})
+NormalJ2MEDefaultGameInputMapping._jinit = (self) ->
+  java_super_init(PersistentInputMapping, self, GamePersistanceStrings.getInstance().DEFAULT_INPUT_MAPPING_RECORD_ID)
+  inputToGameKeyMapping = self\getInputMapping()
+  gameKeyFactory = GameKeyFactory.getInstance()
+  inputToGameKeyMapping\add(gameKeyFactory.UP, gameKeyFactory.KEY_NUM2)
+  inputToGameKeyMapping\add(gameKeyFactory.LEFT, gameKeyFactory.KEY_NUM4)
+  inputToGameKeyMapping\add(gameKeyFactory.RIGHT, gameKeyFactory.KEY_NUM6)
+  inputToGameKeyMapping\add(gameKeyFactory.DOWN, gameKeyFactory.KEY_NUM8)
+  inputToGameKeyMapping\add(gameKeyFactory.KEY_NUM1, gameKeyFactory.GAME_A)
+  inputToGameKeyMapping\add(gameKeyFactory.KEY_NUM3, gameKeyFactory.GAME_B)
+  inputToGameKeyMapping\add(gameKeyFactory.KEY_NUM7, gameKeyFactory.GAME_C)
+  inputToGameKeyMapping\add(gameKeyFactory.KEY_NUM9, gameKeyFactory.GAME_D)
+  inputToGameKeyMapping\add(gameKeyFactory.LEVEL_DOWN, gameKeyFactory.LEVEL_DOWN)
+  inputToGameKeyMapping\add(gameKeyFactory.LEVEL_UP, gameKeyFactory.LEVEL_UP)
+  inputToGameKeyMapping\add(gameKeyFactory.UP, gameKeyFactory.UP)
+  inputToGameKeyMapping\add(gameKeyFactory.DOWN, gameKeyFactory.DOWN)
+  inputToGameKeyMapping\add(gameKeyFactory.LEFT, gameKeyFactory.LEFT)
+  inputToGameKeyMapping\add(gameKeyFactory.RIGHT, gameKeyFactory.RIGHT)
+  inputToGameKeyMapping\add(gameKeyFactory.KEY_POUND, gameKeyFactory.KEY_POUND)
+  inputToGameKeyMapping\add(gameKeyFactory.KEY_STAR, gameKeyFactory.KEY_STAR)
+  inputToGameKeyMapping\add(gameKeyFactory.KEY_NUM1, gameKeyFactory.KEY_NUM1)
+  inputToGameKeyMapping\add(gameKeyFactory.KEY_NUM3, gameKeyFactory.KEY_NUM3)
+  inputToGameKeyMapping\add(gameKeyFactory.KEY_NUM5, gameKeyFactory.KEY_NUM5)
+  inputToGameKeyMapping\add(gameKeyFactory.KEY_NUM7, gameKeyFactory.KEY_NUM7)
+  inputToGameKeyMapping\add(gameKeyFactory.KEY_NUM9, gameKeyFactory.KEY_NUM9)
+  inputToGameKeyMapping\add(gameKeyFactory.KEY_NUM0, gameKeyFactory.KEY_NUM0)
+  inputToGameKeyMapping\add(gameKeyFactory.KEY_NUM1, gameKeyFactory.FIRE)
+  return self
+NormalJ2MEDefaultGameInputMapping.new = (...) ->
+  self = setmetatable({}, NormalJ2MEDefaultGameInputMapping)
+  NormalJ2MEDefaultGameInputMapping._jinit(self, ...)
+  return self
+return NormalJ2MEDefaultGameInputMapping
+

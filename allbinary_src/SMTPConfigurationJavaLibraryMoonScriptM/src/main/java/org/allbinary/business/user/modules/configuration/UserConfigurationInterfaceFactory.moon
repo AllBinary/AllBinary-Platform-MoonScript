@@ -1,0 +1,153 @@
+-- 
+-- AllBinary Open License Version 1
+-- Copyright (c) 2011 AllBinary
+-- 
+-- By agreeing to this license you and any business entity you represent are
+-- legally bound to the AllBinary Open License Version 1 legal agreement.
+-- 
+-- You may obtain the AllBinary Open License Version 1 legal agreement from
+-- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- 
+-- Created By: Travis Berthelot
+-- 
+-- Generated Code Do Not Modify
+-- package org.allbinary.business.user.modules.configuration
+UserConfigurationInterfaceFactory = {}
+package.loaded['org.allbinary.business.user.modules.configuration.UserConfigurationInterfaceFactory'] = UserConfigurationInterfaceFactory
+require('java.lang.String')
+local java_lazy
+java_lazy = (name) ->
+  jm_fn_1 = (_, key) ->
+    return require(name)[key]
+  jm_fn_2 = (_, key, value) ->
+    require(name)[key] = value
+    return
+  return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
+local java_real
+java_real = (class_jm) ->
+  metatable = type(class_jm) == 'table' and getmetatable(class_jm)
+  if metatable and rawget(metatable, '__jmodule')
+    return require(metatable.__jmodule)
+  return class_jm
+UserRole = java_lazy('org.allbinary.business.user.role.UserRole')
+DomSearchHelper = java_lazy('org.allbinary.data.tree.dom.DomSearchHelper')
+DomDocumentHelper = java_lazy('org.allbinary.data.tree.dom.document.DomDocumentHelper')
+FREEBLISKET_PATH_GLOBALS = java_lazy('org.allbinary.globals.FREEBLISKET_PATH_GLOBALS')
+URLGLOBALS = java_lazy('org.allbinary.globals.URLGLOBALS')
+CryptFileReader = java_lazy('org.allbinary.logic.control.crypt.file.CryptFileReader')
+AbPath = java_lazy('org.allbinary.logic.io.path.AbPath')
+AbPathData = java_lazy('org.allbinary.logic.io.path.AbPathData')
+Document = java_lazy('org.w3c.dom.Document')
+Node = java_lazy('org.w3c.dom.Node')
+UserConfiguration = java_lazy('org.allbinary.business.user.modules.configuration.UserConfiguration')
+UserConfigurationData = java_lazy('org.allbinary.business.user.modules.configuration.UserConfigurationData')
+UserConfigurationInterface = java_lazy('org.allbinary.business.user.modules.configuration.UserConfigurationInterface')
+UserConfigurationView = java_lazy('org.allbinary.business.user.modules.configuration.UserConfigurationView')
+local java_is_interface
+java_is_interface = (interface, name, depth) ->
+  interface = java_real(interface)
+  if type(interface) != 'table' or depth > 32
+    return false
+  if rawget(interface, 'className') == name
+    return true
+  interfaces = rawget(interface, 'java_interfaces')
+  if interfaces != nil
+    for _, each in pairs(interfaces())
+      if java_is_interface(each, name, depth + 1)
+        return true
+  parent = getmetatable(interface)
+  return parent != nil and parent.__index != interface and java_is_interface(parent.__index, name, depth + 1)
+local java_class_matches
+java_class_matches = (class_jm, name) ->
+  while type(class_jm) == 'table'
+    class_jm = java_real(class_jm)
+    if rawget(class_jm, 'className') == name
+      return true
+    implements = rawget(class_jm, 'java_implements')
+    if implements != nil and string.find(implements, ' ' .. name .. ' ', 1, true)
+      return true
+    interfaces = rawget(class_jm, 'java_interfaces')
+    if interfaces != nil
+      for _, each in pairs(interfaces())
+        if java_is_interface(each, name, 0)
+          return true
+    parent = getmetatable(class_jm)
+    if parent != nil
+      class_jm = parent.__index
+    else
+      index = rawget(class_jm, '__index')
+      if index != class_jm
+        class_jm = index
+      else
+        class_jm = nil
+  return false
+java_type_matches = setmetatable({}, {__mode: 'k'})
+local java_is
+java_is = (object, name) ->
+  if type(object) != 'table'
+    return false
+  class_jm = getmetatable(object)
+  if type(class_jm) != 'table'
+    return false
+  matches = java_type_matches[class_jm]
+  if matches and matches[name]
+    return true
+  if not java_class_matches(class_jm, name)
+    return false
+  if not matches
+    matches = {}
+    java_type_matches[class_jm] = matches
+  matches[name] = true
+  return true
+local java_idiv
+java_idiv = (a, b) ->
+  q = a / b
+  if q < 0
+    return math.ceil(q)
+  return math.floor(q)
+local java_int
+java_int = (value) ->
+  if type(value) == 'string'
+    ok, code = pcall(utf8.codepoint, value)
+    if ok and code != nil
+      return code
+    return string.byte(value) or 0
+  if value < 0
+    return math.tointeger(math.ceil(value))
+  return math.tointeger(math.floor(value))
+UserConfigurationInterfaceFactory.__index = UserConfigurationInterfaceFactory
+UserConfigurationInterfaceFactory.className = 'UserConfigurationInterfaceFactory'
+UserConfigurationInterfaceFactory.javaClassName = 'org.allbinary.business.user.modules.configuration.UserConfigurationInterfaceFactory'
+UserConfigurationInterfaceFactory._jinit = (self) ->
+  return self
+UserConfigurationInterfaceFactory.new = (...) ->
+  self = setmetatable({}, UserConfigurationInterfaceFactory)
+  UserConfigurationInterfaceFactory._jinit(self, ...)
+  return self
+UserConfigurationInterfaceFactory.getInstance_j1_1 = (document) ->
+  configurationNode = DomSearchHelper.getNode(UserConfigurationData.NAME, document\getChildNodes())
+  return UserConfigurationView.new(configurationNode)\getUserConfigurationInterface()
+UserConfigurationInterfaceFactory.getInstance_j1_2 = (userRole) ->
+  abPath = AbPath.new(URLGLOBALS.getMainPath() + FREEBLISKET_PATH_GLOBALS.getInstance().USERCONFIGURATIONPATH, require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(UserConfigurationInterfaceFactory.configurationName) .. require('allbinary_java').to_string(tostring(userRole))) .. require('allbinary_java').to_string(AbPathData.getInstance().EXTENSION_SEP)) .. require('allbinary_java').to_string(UserConfigurationData.UNCRYPTED_EXTENSION))
+  documentString = CryptFileReader.new(UserConfigurationData.UNCRYPTED_EXTENSION, UserConfigurationData.ENCRYPTED_EXTENSION)\get(abPath)
+  document = DomDocumentHelper.create(documentString)
+  return UserConfigurationInterfaceFactory.getInstance(document)
+UserConfigurationInterfaceFactory.getInstance_j0 = ->
+  return UserConfiguration.new()
+UserConfigurationInterfaceFactory.getInstance = (...) ->
+  count = select('#', ...)
+  if count == 1
+    return UserConfigurationInterfaceFactory.getInstance_j1(...)
+  if count == 0
+    return UserConfigurationInterfaceFactory.getInstance_j0(...)
+  error('No method getInstance takes ' .. count .. ' arguments')
+  return
+UserConfigurationInterfaceFactory.getInstance__jdispatcher = UserConfigurationInterfaceFactory.getInstance
+UserConfigurationInterfaceFactory.getInstance_j1 = (...) ->
+  java_a1 = ...
+  if true and (java_a1 == nil or java_is(java_a1, 'Document'))
+    return UserConfigurationInterfaceFactory.getInstance_j1_1(...)
+  return UserConfigurationInterfaceFactory.getInstance_j1_2(...)
+UserConfigurationInterfaceFactory.configurationName = 'DefaultUserConfiguration'
+return UserConfigurationInterfaceFactory
+

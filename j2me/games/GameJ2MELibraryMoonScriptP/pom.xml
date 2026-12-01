@@ -1,0 +1,192 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.allbinary</groupId>
+  <artifactId>GameJ2MELibraryPOMMoonScript</artifactId>
+  <packaging>pom</packaging>
+  <!-- AllBinary Platform Version Start -->
+  <version>1.0.0-SNAPSHOT</version>
+  <!-- AllBinary Platform Version End -->
+
+  <name>GameJ2MELibraryPOMMoonScript</name>
+  <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+
+    <modules>
+
+        <!--
+        NoGyroSensorLibrary
+
+        -->
+        <!--<module>../../android/AndroidUtilJavaLibraryMoonScriptM</module>-->
+
+        <module>../../../allbinary_src/security/SimpleCryptLibraryMoonScriptM</module>
+        <!--
+        <module>../../../../working_thirdpartymoonscript/security/BouncyCastleDESJavaLibraryMoonScriptM</module>
+        <module>../../../../working_thirdpartymoonscript/communication/XmlRpc/XmlRpcJavaLibraryMoonScriptM</module>
+        -->
+        <module>../../../allbinary_src/TokenizerJavaLibraryMoonScriptM</module>
+        <module>../../../allbinary_src/security/BasicSecurityJavaLibraryMoonScriptM</module>
+        <!--<module>../../../replace_these_stub_projects/security/YourCryptFileJavaLibraryMoonScriptM</module>-->
+        <module>../../../replace_these_stub_projects/security/YourSecurityJavaLibraryMoonScriptM</module>
+        <module>../../../replace_these_stub_projects/communication/YourXmlRpcJavaLibraryMoonScriptM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MEOnlyJavaLibraryMoonScriptM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MECompatibilityJavaLibraryMoonScriptM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MEJsInteropCompatibilityJavaLibraryMoonScriptM</module>
+
+        <module>../../DebugJavaLibraryMoonScriptM</module>             
+        <module>../../ResourceLibraryMoonScriptM</module>
+        <module>../../ResourceJ2MEJavaLibraryMoonScriptM</module>
+        <!--<module>../../AndroidResourceLibraryMoonScriptM</module>-->
+        <!--<module>../../../allbinary_src/hardware/AndroidSystemJavaLibraryMoonScriptM</module>-->
+
+        <module>../../../game/behavior/ArtificialIntelligenceLibraryMoonScriptM</module>
+
+        <module>../../media/graphics/PlatformNullImageJavaLibraryMoonScriptM</module>
+        <module>../../media/graphics/ImageCacheBaseJ2MEJavaLibraryMoonScriptM</module>
+        <module>../../media/graphics/ImageCacheJ2MEJavaLibraryMoonScriptM</module>
+        <module>../../../graphics/opengl/OpenGLJ2MENoneJavaLibraryMoonScriptM</module>
+        <module>../../../graphics/opengl/OpenGLNoneJavaLibraryMoonScriptM</module>
+        <module>../../../graphics/opengl/OpenGLNoneOtherJavaLibraryMoonScriptM</module>
+        <module>../../../graphics/opengl/OpenGLNoneOther2JavaLibraryMoonScriptM</module>
+        <module>../../../graphics/opengl/OpenGLESBaseJ2MEJavaLibraryMoonScriptM</module>
+
+        <module>../../media/graphics/animation/AnimationLibraryMoonScriptM</module>
+        <module>../../media/graphics/animation/RotationAnimationJavaLibraryMoonScriptM</module>
+
+        <module>../../games/GameInputLibraryMoonScriptM</module>
+
+        <module>../../games/GameScoresBaseJavaLibraryMoonScriptM</module>
+        <module>../../games/GameScoresBaseJ2MELibraryMoonScriptM</module>
+
+        <module>../../statistics/ApplicationStatisticsHTMLLibraryMoonScriptM</module>
+        <!--
+        <module>../../games/GameConfigurationHTMLJavaLibraryMoonScriptM</module>
+        -->
+        <module>../../games/GameConfigurationJ2MEJavaLibraryMoonScriptM</module>   
+        <module>../../games/GameConfigurationJavaLibraryMoonScriptM</module>
+
+        <module>../../games/GameIntermissionLibraryMoonScriptM</module>
+
+        <module>../../GroupLibraryMoonScriptM</module>
+
+        <module>../../input/NoSensorJavaLibraryMoonScriptM</module>
+
+        <module>../../input/AllBinarySensorJavaLibraryMoonScriptM</module>
+
+        <module>../../input/platform/me/GameInputMEJavaLibraryMoonScriptM</module>
+        <module>../../input/platform/me/GameInputMEKeyOnlyJavaLibraryMoonScriptM</module>
+        <module>../../input/platform/me/GameInputMEMotionJavaLibraryMoonScriptM</module>
+        <module>../../input/platform/pc/GameInputPCBaseJavaLibraryMoonScriptM</module>
+        <module>../../input/platform/pc/GameInputPCJavaLibraryMoonScriptM</module>
+        <module>../../input/platform/pc/GameInputPCKeyOnlyJavaLibraryMoonScriptM</module>
+        <module>../../input/platform/pc/GameInputPCMotionJavaLibraryMoonScriptM</module>
+        <module>../../input/platform/pc/GameInputSwtJavaLibraryMoonScriptM</module>
+
+        <module>../../input/AllBinaryGyroSensorJavaLibraryMoonScriptM</module>
+        <module>../../input/MotionGestureJavaLibraryMoonScriptM</module>
+        
+        <module>../../input/MotionGestureBaseJavaLibraryMoonScriptM</module>
+
+        <module>../../games/GameInputPersistanceLibraryMoonScriptM</module>
+        <module>../../games/GameInputNoPersistanceLibraryMoonScriptM</module>
+        
+        <module>../../lib/VectorThreeDimensionalLibraryMoonScriptM</module>
+        <module>../../input/AllBinaryAccelerometerSensorJavaLibraryMoonScriptM</module>
+        <module>../../input/NoGyroSensorJavaLibraryMoonScriptM</module>
+        <module>../../input/JSEGyroSensorJavaLibraryMoonScriptM</module>
+        <!--
+        <module>../../input/android/</module>
+        <module>../../input/platform/android/GameInputAndroidBaseJavaLibraryMoonScriptM</module>
+        -->
+
+        <module>../../media/sound/BasicPlayerJavaLibraryMoonScriptM</module>
+        <module>../../media/sound/BasicPlayerMIDP2JavaLibraryMoonScriptM</module>
+        <module>../../media/sound/NoPlayerJavaLibraryMoonScriptM</module>
+        <module>../../media/sound/SoundJ2MELibraryMoonScriptM</module>
+
+        <module>../../media/motion/AllBinaryVibrationJavaLibraryMoonScriptM</module>
+        <module>../../media/motion/NoVibrateJavaLibraryMoonScriptM</module>
+        <!--<module>../../media/motion/VibrateAndroidJavaLibraryMoonScriptM</module>-->
+
+        <module>../../media/graphics/NullCustomUIJavaLibraryMoonScriptM</module>
+        <module>../../media/graphics/NullCustomUIBaseJavaLibraryMoonScriptM</module>
+
+        <module>../../media/graphics/FormValidationJavaLibraryMoonScriptM</module>
+        
+        <module>../../media/graphics/FormJavaLibraryMoonScriptM</module>
+        <module>../../media/graphics/FormBaseJavaLibraryMoonScriptM</module>
+        <!--
+        <module>../../media/graphics/FormJMEJavaLibraryMoonScriptM</module>
+        -->
+        <module>../../../j2me/media/graphics/FormJMEJavaLibraryMoonScriptM</module>
+
+        <module>../../media/graphics/animation/AnimationResourceJavaLibraryMoonScriptM</module>
+        <module>../../media/graphics/animation/TransitionAnimationJavaLibraryMoonScriptM</module>
+        <module>../../media/graphics/animation/NoTransitionAnimationJavaLibraryMoonScriptM</module>
+        <!--
+        AndroidTransitionAnimationJavaLibraryM
+        -->
+        <module>../../media/graphics/animation/GameAnimationJavaLibraryMoonScriptM</module>
+        <module>../../games/GameResourceJavaLibraryMoonScriptM</module>
+        <module>../../games/GameSoundsJavaLibraryMoonScriptM</module>
+
+        <module>../../input/TouchInputLibraryMoonScriptP</module>
+
+        <module>../../media/MediaDataMoonScriptM</module>
+        <module>../../media/sound/NotDeviceSpecificNoMediaMIDP1LibraryMoonScriptM</module>
+
+        <module>../../../allbinary_src/content/ContentNoneJavaLibraryMoonScriptM</module>
+        <!--<module>../../../allbinary_src/content/ContentAndroidJavaLibraryMoonScriptM</module>-->
+
+        <module>../../games/GameConfigurationFormJavaLibraryMoonScriptM</module>
+
+        <module>../../FullScreenNoneJavaLibraryMoonScriptM</module>
+        <!--
+        <module>../../FullScreenJavaLibraryMoonScriptM</module>
+        -->
+
+        <module>../../../physics/VelocityLibraryMoonScriptM</module>
+
+        <module>../../games/weapon/SoundsBasicWeaponsJavaLibraryMoonScriptM</module>
+
+        <module>../../lib/TrigJ2MELibraryMoonScriptM</module>
+
+        <module>../../media/graphics/geography/map/LayerPlacementLibraryMoonScriptM</module>
+        <module>../../media/graphics/layer/AllBinaryLayerJavaLibraryMoonScriptM</module>
+
+        <module>../../ScreenCaptureNoneJavaLibraryMoonScriptM</module>
+        
+        <module>../licensing/GameLicensingNullJavaLibraryMoonScriptM</module>
+        
+        <module>../../business/advertisement/AllBinaryAdvertisementClientJavaLibraryMoonScriptM</module>
+        <module>../../business/advertisement/AdvertisementClientNoneJavaLibraryMoonScriptM</module>
+
+        <module>../GameNotificationJavaLibraryMoonScriptM</module>
+
+        <module>../../../graphics/opengl/NoSWTJavaLibraryMoonScriptM</module>
+        <module>../../../graphics/opengl/SWTWithoutJOGLJavaLibraryMoonScriptM</module>
+        <module>../SWTJavaLibraryMoonScriptM</module>
+        <module>../GameJ2MELibraryMoonScriptM</module>
+        
+        <!--
+        <module>../GameJ2MEOptionalLibraryPOMoonScriptM</module>
+        -->
+    
+    </modules>
+
+</project>
+

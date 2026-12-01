@@ -1,0 +1,67 @@
+-- 
+-- AllBinary Open License Version 1
+-- Copyright (c) 2011 AllBinary
+-- 
+-- By agreeing to this license you and any business entity you represent are
+-- legally bound to the AllBinary Open License Version 1 legal agreement.
+-- 
+-- You may obtain the AllBinary Open License Version 1 legal agreement from
+-- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- 
+-- Created By: Travis Berthelot
+-- 
+-- Generated Code Do Not Modify
+-- package org.allbinary.input
+KeyUtil = {}
+package.loaded['org.allbinary.input.KeyUtil'] = KeyUtil
+require('java.lang.String')
+local java_lazy
+java_lazy = (name) ->
+  jm_fn_1 = (_, key) ->
+    return require(name)[key]
+  jm_fn_2 = (_, key, value) ->
+    require(name)[key] = value
+    return
+  return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
+local java_real
+java_real = (class_jm) ->
+  metatable = type(class_jm) == 'table' and getmetatable(class_jm)
+  if metatable and rawget(metatable, '__jmodule')
+    return require(metatable.__jmodule)
+  return class_jm
+KeyEvent = java_lazy('java.awt.event.KeyEvent')
+local java_idiv
+java_idiv = (a, b) ->
+  q = a / b
+  if q < 0
+    return math.ceil(q)
+  return math.floor(q)
+local java_int
+java_int = (value) ->
+  if type(value) == 'string'
+    ok, code = pcall(utf8.codepoint, value)
+    if ok and code != nil
+      return code
+    return string.byte(value) or 0
+  if value < 0
+    return math.tointeger(math.ceil(value))
+  return math.tointeger(math.floor(value))
+KeyUtil.__index = KeyUtil
+KeyUtil.className = 'KeyUtil'
+KeyUtil.javaClassName = 'org.allbinary.input.KeyUtil'
+KeyUtil._jinit = (self) ->
+  return self
+KeyUtil.new = (...) ->
+  self = setmetatable({}, KeyUtil)
+  KeyUtil._jinit(self, ...)
+  return self
+KeyUtil.isNormallyDisplayed = (keyCode) ->
+  do
+    switch_value = keyCode
+    if switch_value == 32 or switch_value == 44 or switch_value == 45 or switch_value == 46 or switch_value == 47 or switch_value == 48 or switch_value == 49 or switch_value == 50 or switch_value == 51 or switch_value == 52 or switch_value == 53 or switch_value == 54 or switch_value == 55 or switch_value == 56 or switch_value == 57 or switch_value == 59 or switch_value == 61 or switch_value == 65 or switch_value == 66 or switch_value == 67 or switch_value == 68 or switch_value == 69 or switch_value == 70 or switch_value == 71 or switch_value == 72 or switch_value == 73 or switch_value == 74 or switch_value == 75 or switch_value == 76 or switch_value == 77 or switch_value == 78 or switch_value == 79 or switch_value == 80 or switch_value == 81 or switch_value == 82 or switch_value == 83 or switch_value == 84 or switch_value == 85 or switch_value == 86 or switch_value == 87 or switch_value == 88 or switch_value == 89 or switch_value == 90 or switch_value == 91 or switch_value == 92 or switch_value == 93 or switch_value == 96 or switch_value == 97 or switch_value == 98 or switch_value == 99 or switch_value == 100 or switch_value == 101 or switch_value == 102 or switch_value == 103 or switch_value == 104 or switch_value == 105 or switch_value == 106 or switch_value == 107 or switch_value == 108 or switch_value == 109 or switch_value == 110 or switch_value == 111
+      return true
+    else
+      return false
+  return
+return KeyUtil
+

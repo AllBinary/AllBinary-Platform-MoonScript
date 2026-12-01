@@ -1,0 +1,147 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary.business</groupId>
+    <artifactId>BlisketJavaLibraryPMoonScript</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>BlisketJavaLibraryPMoonScript</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    
+    <modules>
+
+        <!--
+        <module>../../j2me/AllBinaryJ2MELibraryMoonScriptP</module>
+        -->
+        <!--
+        <module>../data/DataJavaLibraryMoonScriptM</module>
+        -->
+
+        <module>../licensing/TestServiceClientInfoJavaLibraryMoonScriptM</module>        
+
+        <module>../data/DataTableInterfacesMoonScriptM</module>
+        
+        <module>../QueueJavaLibraryMoonScriptM</module>
+        
+        <!--
+        <module>../TokenizerJavaLibraryMoonScriptM</module>
+        -->
+
+        <module>../logging/LogConfigTypeFreeblisketJavaLibraryMoonScriptM</module>
+
+        <module>../JavaUtilLibraryMoonScriptM</module>
+        <module>../NullInitInfoJavaLibraryMoonScriptM</module>        
+        <module>../InitInfoJavaLibraryMoonScriptM</module>
+        <module>../PreLoaderHttpJavaLibraryMoonScriptM</module>
+        
+        <module>../TagsBaseJavaLibraryMoonScriptM</module>
+        <module>../CustomLoaderJavaLibraryMoonScriptM</module>
+        
+        <!--
+        <module>../logic/data/file/FileJ2SEJavaLibraryMoonScriptM</module>
+        <module>../logic/data/file/FileJavaLibraryMoonScriptM</module>
+        -->
+
+        <module>../data/SQLAllBinaryJavaLibraryMoonScriptM</module>
+
+        <!--
+        <module>../licensing/FileLicenseInitInfoJavaLibraryMoonScriptM</module>
+        -->
+
+        <module>../DocumentObjectModelJavaLibraryMoonScriptM</module>
+
+        <module>../VisualStyleJavaLibraryMoonScriptM</module>
+
+        <module>../ConfigurationJavaLibraryMoonScriptM</module>
+
+        <module>../VisualTransformBaseJavaLibraryMoonScriptM</module>
+
+        <module>../CategoryBaseJavaLibraryMoonScriptM</module>
+        <module>../CategoryJavaLibraryMoonScriptM</module>
+
+        <module>../UserJavaLibraryMoonScriptM</module>
+
+        <module>../PaymentGatewayBaseJavaLibraryMoonScriptM</module>
+
+        <module>../data/vo/EntitiesBlisketVOJavaLibraryMoonScriptM</module>
+        <module>../PaymentGatewayJavaLibraryMoonScriptM</module>
+        <module>../data/vo/EntitiesOrderHistoryVOJavaLibraryMoonScriptM</module>
+        <module>../data/vo/EntityPaymentGatewayVOJavaLibraryMoonScriptM</module>
+        <module>../data/vo/EntityStoreFrontVOJavaLibraryMoonScriptM</module>
+
+        <module>../data/EntitiesBlisketBaseInterfacesJavaLibraryMoonScriptM</module>
+        <module>../data/EntitiesBlisketBaseJavaLibraryMoonScriptM</module>
+        
+        <module>../data/EntitiesAdvertisementBaseJavaLibraryMoonScriptM</module>
+        <module>../data/EntityOrderHistoryJavaLibraryMoonScriptM</module>
+        <module>../data/EntityPaymentGatewayJavaLibraryMoonScriptM</module>
+        <module>../data/EntityVisualTransformJavaLibraryMoonScriptM</module>
+        <module>../data/EntityUserJavaLibraryMoonScriptM</module>
+        <module>../data/EntityWorkflowJavaLibraryMoonScriptM</module>
+
+        <module>../SMTPConfigurationJavaLibraryMoonScriptM</module>
+        <module>../SMTPBaseJavaLibraryMoonScriptM</module>
+
+        <module>../VisualTransformJavaLibraryMoonScriptM</module>
+
+        <module>../../replace_these_stub_projects/allbinary_src/YourRuntimeEnvironmentJavaLibraryMoonScriptM</module>
+        <module>../GatewayJavaLibraryMoonScriptM</module>
+        
+        <module>../WorkflowBaseJavaLibraryMoonScriptM</module>
+        <module>../WorkflowJavaLibraryMoonScriptM</module>
+
+        <module>../IdGeneratorUsingFilesJavaLibraryMoonScriptM</module>
+        <module>../BlisketPreVOJavaLibraryMoonScriptM</module>
+
+        <!-- 
+        EntitiesOrderHistoryVOJavaLibrary
+        UserJavaLibrary
+        -->
+        
+        <module>../BlisketVOJavaLibraryMoonScriptM</module>
+
+        <module>../UserCommerceJavaLibraryMoonScriptM</module>
+
+        <module>../CustomizerValidatorsJavaLibraryMoonScriptM</module>
+
+        <!-- 
+        AllBinaryCacheForShiftOneJavaLibrary
+        AllBinaryJSECacheJavaLibrary
+        ColorJavaLibrary
+        ImageJavaLibrary
+        -->
+        
+        <module>../logic/data/file/FileMediaJ2SEJavaLibraryMoonScriptM</module>
+        <module>../BlisketBaseJavaLibraryMoonScriptM</module>
+
+        <module>../logging/LoggingGAEAllMoonScriptM</module>
+        <module>../BlisketJavaLibraryMoonScriptM</module>
+        
+    </modules>
+
+</project>
+

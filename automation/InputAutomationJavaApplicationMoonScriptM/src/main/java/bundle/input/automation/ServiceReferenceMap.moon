@@ -1,0 +1,100 @@
+-- 
+-- AllBinary Open License Version 1
+-- Copyright (c) 2011 AllBinary
+-- 
+-- By agreeing to this license you and any business entity you represent are
+-- legally bound to the AllBinary Open License Version 1 legal agreement.
+-- 
+-- You may obtain the AllBinary Open License Version 1 legal agreement from
+-- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- 
+-- Created By: Travis Berthelot
+-- 
+-- Generated Code Do Not Modify
+-- package bundle.input.automation
+ServiceReferenceMap = {}
+package.loaded['bundle.input.automation.ServiceReferenceMap'] = ServiceReferenceMap
+require('java.lang.String')
+local java_lazy
+java_lazy = (name) ->
+  jm_fn_1 = (_, key) ->
+    return require(name)[key]
+  jm_fn_2 = (_, key, value) ->
+    require(name)[key] = value
+    return
+  return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
+local java_real
+java_real = (class_jm) ->
+  metatable = type(class_jm) == 'table' and getmetatable(class_jm)
+  if metatable and rawget(metatable, '__jmodule')
+    return require(metatable.__jmodule)
+  return class_jm
+Collection = java_lazy('java.util.Collection')
+Map = java_lazy('java.util.Map')
+Set = java_lazy('java.util.Set')
+ServiceReference = java_lazy('org.osgi.framework.ServiceReference')
+StringMaker = java_lazy('org.allbinary.logic.string.StringMaker')
+local java_idiv
+java_idiv = (a, b) ->
+  q = a / b
+  if q < 0
+    return math.ceil(q)
+  return math.floor(q)
+local java_int
+java_int = (value) ->
+  if type(value) == 'string'
+    ok, code = pcall(utf8.codepoint, value)
+    if ok and code != nil
+      return code
+    return string.byte(value) or 0
+  if value < 0
+    return math.tointeger(math.ceil(value))
+  return math.tointeger(math.floor(value))
+ServiceReferenceMap.__index = ServiceReferenceMap
+ServiceReferenceMap.className = 'ServiceReferenceMap'
+ServiceReferenceMap.javaClassName = 'bundle.input.automation.ServiceReferenceMap'
+ServiceReferenceMap.java_implements = ' Map '
+ServiceReferenceMap.java_interfaces = ->
+  return {Map}
+ServiceReferenceMap._init_fields = =>
+  if self.serviceReference == nil
+    self.serviceReference = nil
+  return
+ServiceReferenceMap._jinit = (self, serviceReference) ->
+  ServiceReferenceMap._init_fields(self)
+  self.serviceReference = serviceReference
+  return self
+ServiceReferenceMap.new = (...) ->
+  self = setmetatable({}, ServiceReferenceMap)
+  ServiceReferenceMap._jinit(self, ...)
+  return self
+ServiceReferenceMap.size = =>
+  return -1
+ServiceReferenceMap.isEmpty = =>
+  return false
+ServiceReferenceMap.containsKey = (key) =>
+  return false
+ServiceReferenceMap.containsValue = (value) =>
+  return false
+ServiceReferenceMap.get = (key) =>
+  return self.serviceReference\getProperty(key)
+ServiceReferenceMap.put = (key, value) =>
+  return nil
+ServiceReferenceMap.remove = (key) =>
+  return nil
+ServiceReferenceMap.putAll = (m) =>
+  return
+ServiceReferenceMap.clear = =>
+  return
+ServiceReferenceMap.keySet = =>
+  keyStringArray = self.serviceReference\getPropertyKeys()
+  return nil
+ServiceReferenceMap.values = =>
+  return nil
+ServiceReferenceMap.entrySet = =>
+  return nil
+ServiceReferenceMap.toString = (map) ->
+  stringBuffer = StringMaker.new()
+  return tostring(stringBuffer)
+return ServiceReferenceMap
+

@@ -1,0 +1,76 @@
+-- Generated Code Do Not Modify
+-- package org.allbinary.game.input
+PlatformKeyFactory = {}
+package.loaded['org.allbinary.game.input.PlatformKeyFactory'] = PlatformKeyFactory
+require('java.lang.String')
+local java_lazy
+java_lazy = (name) ->
+  jm_fn_1 = (_, key) ->
+    return require(name)[key]
+  jm_fn_2 = (_, key, value) ->
+    require(name)[key] = value
+    return
+  return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
+local java_real
+java_real = (class_jm) ->
+  metatable = type(class_jm) == 'table' and getmetatable(class_jm)
+  if metatable and rawget(metatable, '__jmodule')
+    return require(metatable.__jmodule)
+  return class_jm
+NullUtil = java_lazy('org.allbinary.logic.NullUtil')
+ActivityFractureControllerUtilFactory = java_lazy('org.allbinary.game.input.ActivityFractureControllerUtilFactory')
+AndroidGameKey = java_lazy('org.allbinary.game.input.AndroidGameKey')
+AndroidKeyFactory = java_lazy('org.allbinary.game.input.AndroidKeyFactory')
+Input = java_lazy('org.allbinary.game.input.Input')
+local java_idiv
+java_idiv = (a, b) ->
+  q = a / b
+  if q < 0
+    return math.ceil(q)
+  return math.floor(q)
+local java_int
+java_int = (value) ->
+  if type(value) == 'string'
+    ok, code = pcall(utf8.codepoint, value)
+    if ok and code != nil
+      return code
+    return string.byte(value) or 0
+  if value < 0
+    return math.tointeger(math.ceil(value))
+  return math.tointeger(math.floor(value))
+PlatformKeyFactory.__index = PlatformKeyFactory
+PlatformKeyFactory.className = 'PlatformKeyFactory'
+PlatformKeyFactory.javaClassName = 'org.allbinary.game.input.PlatformKeyFactory'
+PlatformKeyFactory._init_fields = =>
+  self.androidKeyFactory = ActivityFractureControllerUtilFactory.getInstance()
+  return
+PlatformKeyFactory._jinit = (self) ->
+  PlatformKeyFactory._init_fields(self)
+  return self
+PlatformKeyFactory.new = ->
+  return PlatformKeyFactory._jinit(setmetatable({}, PlatformKeyFactory))
+PlatformKeyFactory.getInstance = ->
+  if rawequal(PlatformKeyFactory.instance_f, NullUtil.getInstance().NULL_OBJECT)
+    PlatformKeyFactory.instance_f = PlatformKeyFactory.new()
+  return PlatformKeyFactory.instance_f
+PlatformKeyFactory.getString = (keyCode) =>
+  return AndroidGameKey.getString(keyCode)
+PlatformKeyFactory.isSubmission = (input) =>
+  return self.androidKeyFactory\isSubmission(input)
+PlatformKeyFactory.isDelete = (input) =>
+  return self.androidKeyFactory\isDelete(input)
+PlatformKeyFactory.isBackSpace = (input) =>
+  return self.androidKeyFactory\isBackSpace(input)
+PlatformKeyFactory.isLeft = (input) =>
+  return self.androidKeyFactory\isLeft(input)
+PlatformKeyFactory.isRight = (input) =>
+  return self.androidKeyFactory\isRight(input)
+PlatformKeyFactory.isUp = (input) =>
+  return self.androidKeyFactory\isUp(input)
+PlatformKeyFactory.isDown = (input) =>
+  return self.androidKeyFactory\isDown(input)
+PlatformKeyFactory.isEnter = (input) =>
+  return self.androidKeyFactory\isEnter(input)
+PlatformKeyFactory.instance_f = NullUtil.getInstance().NULL_OBJECT
+return PlatformKeyFactory
+

@@ -1,0 +1,67 @@
+-- 
+-- AllBinary Open License Version 1
+-- Copyright (c) 2009 AllBinary
+-- 
+-- By agreeing to this license you and any business entity you represent are
+-- legally bound to the AllBinary Open License Version 1 legal agreement.
+-- 
+-- You may obtain the AllBinary Open License Version 1 legal agreement from
+-- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- 
+-- Created By: Travis Berthelot
+-- 
+-- Generated Code Do Not Modify
+-- package org.allbinary.android.input.motion
+GameInputMotionInfoFactory = {}
+package.loaded['org.allbinary.android.input.motion.GameInputMotionInfoFactory'] = GameInputMotionInfoFactory
+require('java.lang.String')
+local java_lazy
+java_lazy = (name) ->
+  jm_fn_1 = (_, key) ->
+    return require(name)[key]
+  jm_fn_2 = (_, key, value) ->
+    require(name)[key] = value
+    return
+  return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
+local java_real
+java_real = (class_jm) ->
+  metatable = type(class_jm) == 'table' and getmetatable(class_jm)
+  if metatable and rawget(metatable, '__jmodule')
+    return require(metatable.__jmodule)
+  return class_jm
+AndroidInfoFactory = java_lazy('org.allbinary.android.AndroidInfoFactory')
+GameInputMotionInfoAPI1 = java_lazy('org.allbinary.android.input.motion.api1.GameInputMotionInfoAPI1')
+GameInputMotionInfoAPI5 = java_lazy('org.allbinary.android.input.motion.api5.GameInputMotionInfoAPI5')
+GameInputMotionInfo = java_lazy('org.allbinary.android.input.motion.GameInputMotionInfo')
+local java_idiv
+java_idiv = (a, b) ->
+  q = a / b
+  if q < 0
+    return math.ceil(q)
+  return math.floor(q)
+local java_int
+java_int = (value) ->
+  if type(value) == 'string'
+    ok, code = pcall(utf8.codepoint, value)
+    if ok and code != nil
+      return code
+    return string.byte(value) or 0
+  if value < 0
+    return math.tointeger(math.ceil(value))
+  return math.tointeger(math.floor(value))
+GameInputMotionInfoFactory.__index = GameInputMotionInfoFactory
+GameInputMotionInfoFactory.className = 'GameInputMotionInfoFactory'
+GameInputMotionInfoFactory.javaClassName = 'org.allbinary.android.input.motion.GameInputMotionInfoFactory'
+GameInputMotionInfoFactory._jinit = (self) ->
+  return self
+GameInputMotionInfoFactory.new = ->
+  return GameInputMotionInfoFactory._jinit(setmetatable({}, GameInputMotionInfoFactory))
+GameInputMotionInfoFactory.getInstance = ->
+  SDK_VERSION = AndroidInfoFactory.getInstance()\getVersion()
+  if SDK_VERSION <= 4
+    return GameInputMotionInfoAPI1.getInstance()
+  else
+    return GameInputMotionInfoAPI5.getInstance()
+  return
+return GameInputMotionInfoFactory
+
