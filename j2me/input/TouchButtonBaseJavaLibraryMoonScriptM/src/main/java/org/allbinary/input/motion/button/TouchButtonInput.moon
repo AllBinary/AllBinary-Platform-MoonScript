@@ -188,9 +188,10 @@ TouchButtonInput.update = (inputToGameKeyMapping) =>
     commonStrings = CommonStrings.getInstance()
     self.logUtil\put(commonStrings.EXCEPTION, self, commonStrings.UPDATE, e)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'InputToGameKeyMapping'))
-java_overload(TouchButtonInput, 'update', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'InputToGameKeyMapping'))
+  java_overload(TouchButtonInput, 'update', 1, jm_fn_4)
 TouchButtonInput.getSourceId = =>
   return self.TOUCH_BUTTON_SOURCE_ID
 java_overload(TouchButtonInput, 'getSourceId', 0)

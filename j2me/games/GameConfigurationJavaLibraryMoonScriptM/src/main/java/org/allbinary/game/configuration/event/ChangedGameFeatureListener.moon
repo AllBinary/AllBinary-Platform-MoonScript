@@ -158,9 +158,10 @@ ChangedGameFeatureListener.getInstance = ->
   return ChangedGameFeatureListener.gameFeatureListener
 ChangedGameFeatureListener.isChangedGameConfiguration = (gameConfiguration) =>
   return self.list\contains(gameConfiguration)
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameConfiguration'))
-java_overload(ChangedGameFeatureListener, 'isChangedGameConfiguration', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameConfiguration'))
+  java_overload(ChangedGameFeatureListener, 'isChangedGameConfiguration', 1, jm_fn_3)
 ChangedGameFeatureListener.gameFeatureListener = ChangedGameFeatureListener.new()
 return ChangedGameFeatureListener
 

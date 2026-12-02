@@ -188,9 +188,10 @@ CollidableRTSBehavior.isCollision = (ownerLayer, collidableInterfaceCompositeInt
     else
       return true
   return false
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
-java_overload(CollidableRTSBehavior, 'isCollision', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
+  java_overload(CollidableRTSBehavior, 'isCollision', 2, jm_fn_3)
 CollidableRTSBehavior.collide = (ownerLayer, collidableInterfaceCompositeInterface) =>
   collisionTypeFactory = CollisionTypeFactory.getInstance()
   collisionType = collidableInterfaceCompositeInterface\getCollidableInferface()\getCollisionTypeWith(ownerLayer)
@@ -201,13 +202,15 @@ CollidableRTSBehavior.collide = (ownerLayer, collidableInterfaceCompositeInterfa
   else
     self\collideNone(ownerLayer, collidableInterfaceCompositeInterface)
   return
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
-java_overload(CollidableRTSBehavior, 'collide', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
+  java_overload(CollidableRTSBehavior, 'collide', 2, jm_fn_4)
 CollidableRTSBehavior.collideNone = (ownerLayer, collidableInterface) =>
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
-java_overload(CollidableRTSBehavior, 'collideNone', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
+  java_overload(CollidableRTSBehavior, 'collideNone', 2, jm_fn_5)
 return CollidableRTSBehavior
 

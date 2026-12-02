@@ -209,9 +209,10 @@ OrderHistoryTag.new = (...) ->
 OrderHistoryTag.setStatus = (value) =>
   self.status = value
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(OrderHistoryTag, 'setStatus', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(OrderHistoryTag, 'setStatus', 1, jm_fn_4)
 OrderHistoryTag.setOrderStatus = =>
   jm_fn_5 = ->
     anyType = OrderHistoryHelperFactory.new()\getInstance(self\getPropertiesHashMap(), self.pageContext)

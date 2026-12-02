@@ -180,8 +180,9 @@ AbFileUpload.new = (...) ->
   return self
 AbFileUpload.getItemIterator = (request) =>
   return java_super(FileUpload, 'getItemIterator', 1)(self, ServletRequestContext.new(request))
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest'))
-java_overload(AbFileUpload, 'getItemIterator', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest'))
+  java_overload(AbFileUpload, 'getItemIterator', 1, jm_fn_3)
 return AbFileUpload
 

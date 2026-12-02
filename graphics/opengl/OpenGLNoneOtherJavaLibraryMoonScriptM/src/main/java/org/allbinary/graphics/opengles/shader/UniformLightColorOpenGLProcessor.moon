@@ -159,8 +159,9 @@ UniformLightColorOpenGLProcessor.new = (...) ->
   return self
 UniformLightColorOpenGLProcessor.process = (gl, unused) =>
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL10'))
-java_overload(UniformLightColorOpenGLProcessor, 'process', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL10'))
+  java_overload(UniformLightColorOpenGLProcessor, 'process', 2, jm_fn_3)
 return UniformLightColorOpenGLProcessor
 

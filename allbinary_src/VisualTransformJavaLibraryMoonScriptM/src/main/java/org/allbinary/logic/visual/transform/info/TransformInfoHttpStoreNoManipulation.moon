@@ -180,14 +180,16 @@ TransformInfoHttpStoreNoManipulation.setObjectConfigFile = (value) =>
   self\setObjectConfigFileName(value)
   self\setObjectConfigInterface(TransformInfoObjectConfigNoManipulationFactory.getInstance()\getInstance(self, self\getObjectConfigFilePath()))
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TransformInfoHttpStoreNoManipulation, 'setObjectConfigFile', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TransformInfoHttpStoreNoManipulation, 'setObjectConfigFile', 1, jm_fn_4)
 TransformInfoHttpStoreNoManipulation.setObjectConfig = (value) =>
   error(require('java.lang.Exception').new('Should not set from config'), 0)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TransformInfoHttpStoreNoManipulation, 'setObjectConfig', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TransformInfoHttpStoreNoManipulation, 'setObjectConfig', 1, jm_fn_5)
 return TransformInfoHttpStoreNoManipulation
 

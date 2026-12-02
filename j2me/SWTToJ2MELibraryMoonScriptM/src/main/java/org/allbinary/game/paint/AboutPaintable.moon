@@ -217,9 +217,10 @@ AboutPaintable.updateMeasurement = (graphics) =>
     self.developersBeginWidth[index + 1] = (((font\stringWidth(self.developers[index + 1])) // (1 << (1))))
   self.myFontProcessor = MyFontProcessor.getInstance()
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(AboutPaintable, 'updateMeasurement', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(AboutPaintable, 'updateMeasurement', 1, jm_fn_3)
 AboutPaintable.getPaintableArrayInstance = =>
   return self.paintableArray
 java_overload(AboutPaintable, 'getPaintableArrayInstance', 0)
@@ -234,8 +235,9 @@ AboutPaintable.paint = (graphics) =>
   for index = 0, size - 1
     graphics\drawString(self.developers[index + 1], halfWidth - self.developersBeginWidth[index + 1], (5 + infoSize + index) * self.charHeight, self.anchor)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(AboutPaintable, 'paint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(AboutPaintable, 'paint', 1, jm_fn_4)
 return AboutPaintable
 

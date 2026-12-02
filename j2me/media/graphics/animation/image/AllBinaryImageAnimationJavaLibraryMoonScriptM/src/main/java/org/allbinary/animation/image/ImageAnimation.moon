@@ -179,9 +179,10 @@ ImageAnimation.previousFrame = =>
 java_overload(ImageAnimation, 'previousFrame', 0)
 ImageAnimation.setFrame = (index) =>
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ImageAnimation, 'setFrame', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ImageAnimation, 'setFrame', 1, jm_fn_3)
 ImageAnimation.getFrame = =>
   return 0
 java_overload(ImageAnimation, 'getFrame', 0)
@@ -190,18 +191,20 @@ ImageAnimation.getSize = =>
 java_overload(ImageAnimation, 'getSize', 0)
 ImageAnimation.setSequence = (sequence) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
-java_overload(ImageAnimation, 'setSequence', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
+  java_overload(ImageAnimation, 'setSequence', 1, jm_fn_4)
 ImageAnimation.getSequence = =>
   return PrimitiveIntUtil.getArrayInstance()
 java_overload(ImageAnimation, 'getSequence', 0)
 ImageAnimation.paintXY = (graphics, x, y) =>
   graphics\drawImage(self.image, x, y, self.anchor)
   return
-jm_fn_5 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(ImageAnimation, 'paintXY', 3, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(ImageAnimation, 'paintXY', 3, jm_fn_5)
 ImageAnimation.getImage = =>
   return self.image
 java_overload(ImageAnimation, 'getImage', 0)

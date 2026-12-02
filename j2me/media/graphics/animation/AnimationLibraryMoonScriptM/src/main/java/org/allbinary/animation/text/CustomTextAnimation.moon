@@ -221,33 +221,37 @@ CustomTextAnimation.paintXY = (graphics, x, y) =>
   java_super(TextAnimation, 'paintXYNoUpdate', 3)(self, graphics, x, y)
   self.fontDebugFactory\setFont(existingFont, graphics)
   return
-jm_fn_4 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(CustomTextAnimation, 'paintXY', 3, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(CustomTextAnimation, 'paintXY', 3, jm_fn_4)
 CustomTextAnimation.setScale = (scaleX, scaleY) =>
   if not rawequal(scaleX, scaleY)
     error(require('java.lang.RuntimeException').new(), 0)
   self.hasChanged = true
   self.font = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, java_int(((self.fontSize + 0.0) * scaleX)))
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(CustomTextAnimation, 'setScale', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(CustomTextAnimation, 'setScale', 2, jm_fn_5)
 CustomTextAnimation.setTextWithOnMeasure = (text, textChangeListener) =>
   java_super(TextAnimation, 'setTextWithOnMeasure', 2)(self, text, textChangeListener)
   return
-jm_fn_6 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or java_is(java_a2, 'TextChangeListener'))
-java_overload(CustomTextAnimation, 'setTextWithOnMeasure', 2, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or java_is(java_a2, 'TextChangeListener'))
+  java_overload(CustomTextAnimation, 'setTextWithOnMeasure', 2, jm_fn_6)
 CustomTextAnimation.setText = (text) =>
   if not rawequal(self.lastText, text)
     self.hasChanged = true
     self.lastText = text
     java_super(TextAnimation, 'setText', 1)(self, text)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(CustomTextAnimation, 'setText', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(CustomTextAnimation, 'setText', 1, jm_fn_7)
 CustomTextAnimation.getText = =>
   return self.lastText
 java_overload(CustomTextAnimation, 'getText', 0)

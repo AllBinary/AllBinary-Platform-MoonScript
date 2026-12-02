@@ -193,9 +193,10 @@ ABCustomForm.size = =>
 java_overload(ABCustomForm, 'size', 0)
 ABCustomForm.setSelectedIndex = (index) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ABCustomForm, 'setSelectedIndex', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ABCustomForm, 'setSelectedIndex', 1, jm_fn_4)
 ABCustomForm.getSelectedIndex = =>
   return 0
 java_overload(ABCustomForm, 'getSelectedIndex', 0)
@@ -204,38 +205,44 @@ ABCustomForm.deleteAll = =>
 java_overload(ABCustomForm, 'deleteAll', 0)
 ABCustomForm.delete = (itemNum) =>
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ABCustomForm, 'delete', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ABCustomForm, 'delete', 1, jm_fn_5)
 ABCustomForm.append = (item) =>
   return -1
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ABCustomItem'))
-java_overload(ABCustomForm, 'append', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ABCustomItem'))
+  java_overload(ABCustomForm, 'append', 1, jm_fn_6)
 ABCustomForm.insert = (itemNum, item) =>
   return
-jm_fn_7 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'ABCustomItem'))
-java_overload(ABCustomForm, 'insert', 2, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'ABCustomItem'))
+  java_overload(ABCustomForm, 'insert', 2, jm_fn_7)
 ABCustomForm.set = (itemNum, item) =>
   return
-jm_fn_8 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'ABCustomItem'))
-java_overload(ABCustomForm, 'set', 2, jm_fn_8)
+do
+  jm_fn_8 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'ABCustomItem'))
+  java_overload(ABCustomForm, 'set', 2, jm_fn_8)
 ABCustomForm.get = (itemNum) =>
   return ABCustomItem.getNullInstance()
-jm_fn_9 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ABCustomForm, 'get', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ABCustomForm, 'get', 1, jm_fn_9)
 ABCustomForm.getWidth = =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
 java_overload(ABCustomForm, 'getWidth', 0)
 ABCustomForm.paint = (graphics) =>
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(ABCustomForm, 'paint', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(ABCustomForm, 'paint', 1, jm_fn_10)
 ABCustomForm.getTitle = =>
   return StringUtil.getInstance().EMPTY_STRING
 java_overload(ABCustomForm, 'getTitle', 0)

@@ -212,9 +212,10 @@ CommandCurrentSelectionForm.updateMeasurement = (graphics) =>
   self\updateAll(graphics, self\getAllitems())
   java_super(ScrollCurrentSelectionForm, 'updateMeasurement', 1)(self, graphics)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(CommandCurrentSelectionForm, 'updateMeasurement', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(CommandCurrentSelectionForm, 'updateMeasurement', 1, jm_fn_3)
 CommandCurrentSelectionForm.initAnimations = =>
   nullAnimation = NullAnimationFactory.getFactoryInstance()\getInstance(0)
   do
@@ -242,9 +243,10 @@ CommandCurrentSelectionForm.addAll = (items) =>
     while (jm_fn_6)() >= 0
       self\addAt(index, items[index + 1])
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
-java_overload(CommandCurrentSelectionForm, 'addAll', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
+  java_overload(CommandCurrentSelectionForm, 'addAll', 1, jm_fn_7)
 CommandCurrentSelectionForm.addAt = (index, item) =>
   basicColorFactory = BasicColorFactory.getInstance()
   buttonColor = basicColorFactory.TRANSPARENT_GREY
@@ -265,9 +267,10 @@ CommandCurrentSelectionForm.addAt = (index, item) =>
   else
     self.unSelectedAnimationArray[index + 1] = RectangleFilledAdjustedAnimation.new(rectWidth, rectHeight, offset, offset, buttonColor)
   return
-jm_fn_8 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'ABCustomItem'))
-java_overload(CommandCurrentSelectionForm, 'addAt', 2, jm_fn_8)
+do
+  jm_fn_8 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'ABCustomItem'))
+  java_overload(CommandCurrentSelectionForm, 'addAt', 2, jm_fn_8)
 CommandCurrentSelectionForm.updateAll = (graphics, items) =>
   do
     index = (items.n or (#items))
@@ -278,9 +281,10 @@ CommandCurrentSelectionForm.updateAll = (graphics, items) =>
       items[index + 1]\preMeasurement(graphics)
       self\updateAt(index, items[index + 1])
   return
-jm_fn_10 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == 'table')))
-java_overload(CommandCurrentSelectionForm, 'updateAll', 2, jm_fn_10)
+do
+  jm_fn_10 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == 'table')))
+  java_overload(CommandCurrentSelectionForm, 'updateAll', 2, jm_fn_10)
 CommandCurrentSelectionForm.updateAt = (index, item) =>
   basicColorFactory = BasicColorFactory.getInstance()
   buttonColor = basicColorFactory.TRANSPARENT_GREY
@@ -321,9 +325,10 @@ CommandCurrentSelectionForm.updateAt = (index, item) =>
     rectangleAdjustedAnimation\setOffsetY(offset)
     rectangleAdjustedAnimation\setBasicColorP(buttonColor)
   return
-jm_fn_11 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'ABCustomItem'))
-java_overload(CommandCurrentSelectionForm, 'updateAt', 2, jm_fn_11)
+do
+  jm_fn_11 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'ABCustomItem'))
+  java_overload(CommandCurrentSelectionForm, 'updateAt', 2, jm_fn_11)
 CommandCurrentSelectionForm.getSelectedCommand = =>
   index = java_super(ScrollCurrentSelectionForm, 'getSelectedIndex', 0)(self)
   commandTextItem = self\get(index)
@@ -333,15 +338,17 @@ CommandCurrentSelectionForm.append = (item) =>
   result = java_super(ScrollCurrentSelectionForm, 'append', 1)(self, item)
   self\addAt(result, item)
   return result
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ABCustomItem'))
-java_overload(CommandCurrentSelectionForm, 'append', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ABCustomItem'))
+  java_overload(CommandCurrentSelectionForm, 'append', 1, jm_fn_12)
 CommandCurrentSelectionForm.delete = (itemNum) =>
   java_super(ScrollCurrentSelectionForm, 'delete', 1)(self, itemNum)
   return
-jm_fn_13 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(CommandCurrentSelectionForm, 'delete', 1, jm_fn_13)
+do
+  jm_fn_13 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(CommandCurrentSelectionForm, 'delete', 1, jm_fn_13)
 CommandCurrentSelectionForm.deleteAll = =>
   self\initAnimations()
   java_super(ScrollCurrentSelectionForm, 'deleteAll', 0)(self)
@@ -350,33 +357,38 @@ java_overload(CommandCurrentSelectionForm, 'deleteAll', 0)
 CommandCurrentSelectionForm.insert = (itemNum, item) =>
   java_super(ScrollCurrentSelectionForm, 'insert', 2)(self, itemNum, item)
   return
-jm_fn_14 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'ABCustomItem'))
-java_overload(CommandCurrentSelectionForm, 'insert', 2, jm_fn_14)
+do
+  jm_fn_14 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'ABCustomItem'))
+  java_overload(CommandCurrentSelectionForm, 'insert', 2, jm_fn_14)
 CommandCurrentSelectionForm.set = (itemNum, item) =>
   java_super(ScrollCurrentSelectionForm, 'set', 2)(self, itemNum, item)
   return
-jm_fn_15 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'ABCustomItem'))
-java_overload(CommandCurrentSelectionForm, 'set', 2, jm_fn_15)
+do
+  jm_fn_15 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'ABCustomItem'))
+  java_overload(CommandCurrentSelectionForm, 'set', 2, jm_fn_15)
 CommandCurrentSelectionForm.paint = (graphics) =>
   self.myFontProcessor\process(graphics)
   java_super(ScrollCurrentSelectionForm, 'paint', 1)(self, graphics)
   return
-jm_fn_16 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(CommandCurrentSelectionForm, 'paint', 1, jm_fn_16)
+do
+  jm_fn_16 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(CommandCurrentSelectionForm, 'paint', 1, jm_fn_16)
 CommandCurrentSelectionForm.paintItem = (graphics, index, item, x, y) =>
   self.selectedAnimationArray[index + 1]\paintXY(graphics, x, y)
   return java_super(ScrollCurrentSelectionForm, 'paintItem', 5)(self, graphics, index, item, x, y)
-jm_fn_17 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and (java_a3 == nil or java_is(java_a3, 'ABCustomItem')) and type(java_a4) == 'number' and type(java_a5) == 'number'
-java_overload(CommandCurrentSelectionForm, 'paintItem', 5, jm_fn_17)
+do
+  jm_fn_17 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and (java_a3 == nil or java_is(java_a3, 'ABCustomItem')) and type(java_a4) == 'number' and type(java_a5) == 'number'
+  java_overload(CommandCurrentSelectionForm, 'paintItem', 5, jm_fn_17)
 CommandCurrentSelectionForm.paintUnselectedItem = (graphics, index, item, x, y) =>
   self.unSelectedAnimationArray[index + 1]\paintXY(graphics, x, y)
   return java_super(ScrollCurrentSelectionForm, 'paintUnselectedItem', 5)(self, graphics, index, item, x, y)
-jm_fn_18 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and (java_a3 == nil or java_is(java_a3, 'ABCustomItem')) and type(java_a4) == 'number' and type(java_a5) == 'number'
-java_overload(CommandCurrentSelectionForm, 'paintUnselectedItem', 5, jm_fn_18)
+do
+  jm_fn_18 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and (java_a3 == nil or java_is(java_a3, 'ABCustomItem')) and type(java_a4) == 'number' and type(java_a5) == 'number'
+  java_overload(CommandCurrentSelectionForm, 'paintUnselectedItem', 5, jm_fn_18)
 return CommandCurrentSelectionForm
 

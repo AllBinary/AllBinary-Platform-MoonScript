@@ -299,46 +299,54 @@ ScrollSelectionForm.init = (rectangle, formType) =>
   else
     error(require('java.lang.Exception').new(formTypeFactory.UNK), 0)
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Rectangle')) and (java_a2 == nil or java_is(java_a2, 'FormType'))
-java_overload(ScrollSelectionForm, 'init', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Rectangle')) and (java_a2 == nil or java_is(java_a2, 'FormType'))
+  java_overload(ScrollSelectionForm, 'init', 2, jm_fn_5)
 ScrollSelectionForm.paintItemHorizontal = (graphics, index, item, x, y) =>
   width = item\getMinimumWidth()
   return x + width + self.border
-jm_fn_6 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and (java_a3 == nil or java_is(java_a3, 'ABCustomItem')) and type(java_a4) == 'number' and type(java_a5) == 'number'
-java_overload(ScrollSelectionForm, 'paintItemHorizontal', 5, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and (java_a3 == nil or java_is(java_a3, 'ABCustomItem')) and type(java_a4) == 'number' and type(java_a5) == 'number'
+  java_overload(ScrollSelectionForm, 'paintItemHorizontal', 5, jm_fn_6)
 ScrollSelectionForm.paintItemVertical = (graphics, index, item, x, y) =>
   height = item\getMinimumHeight()
   return y + height + self.border
-jm_fn_7 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and (java_a3 == nil or java_is(java_a3, 'ABCustomItem')) and type(java_a4) == 'number' and type(java_a5) == 'number'
-java_overload(ScrollSelectionForm, 'paintItemVertical', 5, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and (java_a3 == nil or java_is(java_a3, 'ABCustomItem')) and type(java_a4) == 'number' and type(java_a5) == 'number'
+  java_overload(ScrollSelectionForm, 'paintItemVertical', 5, jm_fn_7)
 ScrollSelectionForm.paintItemTempHorizontal = (graphics, index, item, x, y) =>
   return 0
-jm_fn_8 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and (java_a3 == nil or java_is(java_a3, 'ABCustomItem')) and type(java_a4) == 'number' and type(java_a5) == 'number'
-java_overload(ScrollSelectionForm, 'paintItemTempHorizontal', 5, jm_fn_8)
+do
+  jm_fn_8 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and (java_a3 == nil or java_is(java_a3, 'ABCustomItem')) and type(java_a4) == 'number' and type(java_a5) == 'number'
+  java_overload(ScrollSelectionForm, 'paintItemTempHorizontal', 5, jm_fn_8)
 ScrollSelectionForm.getSelectedIndexForPointHorizontalDx = (index, item, dx, dy) =>
   return dx - self.halfBorder
-jm_fn_9 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'ABCustomItem')) and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(ScrollSelectionForm, 'getSelectedIndexForPointHorizontalDx', 4, jm_fn_9)
+do
+  jm_fn_9 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'ABCustomItem')) and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(ScrollSelectionForm, 'getSelectedIndexForPointHorizontalDx', 4, jm_fn_9)
 ScrollSelectionForm.getSelectedIndexForPointVerticalDx = (index, item, dx, dy) =>
   return dx + self\getDiffX(item)
-jm_fn_10 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'ABCustomItem')) and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(ScrollSelectionForm, 'getSelectedIndexForPointVerticalDx', 4, jm_fn_10)
+do
+  jm_fn_10 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'ABCustomItem')) and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(ScrollSelectionForm, 'getSelectedIndexForPointVerticalDx', 4, jm_fn_10)
 ScrollSelectionForm.getSelectedIndexForPointTempHorizontalDx = (index, item, dx, dy) =>
   return dx + self\getDiffX(item)
-jm_fn_11 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'ABCustomItem')) and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(ScrollSelectionForm, 'getSelectedIndexForPointTempHorizontalDx', 4, jm_fn_11)
+do
+  jm_fn_11 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'ABCustomItem')) and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(ScrollSelectionForm, 'getSelectedIndexForPointTempHorizontalDx', 4, jm_fn_11)
 ScrollSelectionForm.append = (item) =>
   return java_super(PaintableForm, 'append', 1)(self, item)
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ABCustomItem'))
-java_overload(ScrollSelectionForm, 'append', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ABCustomItem'))
+  java_overload(ScrollSelectionForm, 'append', 1, jm_fn_12)
 ScrollSelectionForm.getSelectedItem = (point) =>
   index = self\getSelectedIndexForPoint(point)
   if not rawequal(index, -1)
@@ -346,9 +354,10 @@ ScrollSelectionForm.getSelectedItem = (point) =>
   else
     return ABCustomItem.getNullInstance()
   return
-jm_fn_13 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GPoint'))
-java_overload(ScrollSelectionForm, 'getSelectedItem', 1, jm_fn_13)
+do
+  jm_fn_13 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GPoint'))
+  java_overload(ScrollSelectionForm, 'getSelectedItem', 1, jm_fn_13)
 ScrollSelectionForm.getItemIndex = (item) =>
   nextItem = nil
   size = self\size()
@@ -357,9 +366,10 @@ ScrollSelectionForm.getItemIndex = (item) =>
     if rawequal(nextItem, item)
       return index
   return -1
-jm_fn_14 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ABCustomItem'))
-java_overload(ScrollSelectionForm, 'getItemIndex', 1, jm_fn_14)
+do
+  jm_fn_14 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ABCustomItem'))
+  java_overload(ScrollSelectionForm, 'getItemIndex', 1, jm_fn_14)
 ScrollSelectionForm.getStartIndex = =>
   return 0
 java_overload(ScrollSelectionForm, 'getStartIndex', 0)
@@ -408,9 +418,10 @@ ScrollSelectionForm.getSelectedIndexForPoint = (point) =>
     else
       error(require('java.lang.Exception').new(formTypeFactory.UNK), 0)
   return -1
-jm_fn_15 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GPoint'))
-java_overload(ScrollSelectionForm, 'getSelectedIndexForPoint', 1, jm_fn_15)
+do
+  jm_fn_15 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GPoint'))
+  java_overload(ScrollSelectionForm, 'getSelectedIndexForPoint', 1, jm_fn_15)
 ScrollSelectionForm.processInputKey = (gameKeyCode) =>
   formTypeFactory = FormTypeFactory.getInstance()
   if rawequal(self\size(), 0)
@@ -438,17 +449,19 @@ ScrollSelectionForm.processInputKey = (gameKeyCode) =>
   else
     self\setSelectedIndex(index)
   return -1
-jm_fn_16 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ScrollSelectionForm, 'processInputKey', 1, jm_fn_16)
+do
+  jm_fn_16 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ScrollSelectionForm, 'processInputKey', 1, jm_fn_16)
 ScrollSelectionForm.isInForm = (point) =>
   if self.rectangleCollisionUtil\isInside(self.x, self.y - self.halfBorder, self.rectangle\getMaxX() + self.border, self.rectangle\getMaxY() + self.border, point\getX(), point\getY())
     self.logUtil\putF(tostring(StringMaker.new()\append(StringUtil.getInstance()\toString(point))\append(ScrollSelectionForm.INSIDE_FORM)), self, ScrollSelectionForm.IS_IN_FORM)
     return true
   return false
-jm_fn_17 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GPoint'))
-java_overload(ScrollSelectionForm, 'isInForm', 1, jm_fn_17)
+do
+  jm_fn_17 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GPoint'))
+  java_overload(ScrollSelectionForm, 'isInForm', 1, jm_fn_17)
 ScrollSelectionForm.paintItem = (graphics, index, item, x, y) =>
   item\paintXY(graphics, x, y)
   width = item\getMinimumWidth()
@@ -457,21 +470,24 @@ ScrollSelectionForm.paintItem = (graphics, index, item, x, y) =>
   adjustedBorder = 3
   graphics\drawRect(x - self.halfBorder - adjustedBorder, y - self.halfBorder - adjustedBorder, width + self.border + self.adjustedExtraBorder, height + self.border + self.adjustedExtraBorder)
   return self.scrollSelectionFormFormTypeItemIndexPaintable\paint(graphics, index, item, x, y)
-jm_fn_18 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and (java_a3 == nil or java_is(java_a3, 'ABCustomItem')) and type(java_a4) == 'number' and type(java_a5) == 'number'
-java_overload(ScrollSelectionForm, 'paintItem', 5, jm_fn_18)
+do
+  jm_fn_18 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and (java_a3 == nil or java_is(java_a3, 'ABCustomItem')) and type(java_a4) == 'number' and type(java_a5) == 'number'
+  java_overload(ScrollSelectionForm, 'paintItem', 5, jm_fn_18)
 ScrollSelectionForm.paintUnselectedItem = (graphics, index, item, x, y) =>
   graphics\setColor(require('allbinary_java').number_value(self\getButtonBasicColor(), 'intValue'))
   item\paintUnselected(graphics, x, y)
   return self.scrollSelectionFormFormTypeItemIndexPaintable\paint(graphics, index, item, x, y)
-jm_fn_19 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and (java_a3 == nil or java_is(java_a3, 'ABCustomItem')) and type(java_a4) == 'number' and type(java_a5) == 'number'
-java_overload(ScrollSelectionForm, 'paintUnselectedItem', 5, jm_fn_19)
+do
+  jm_fn_19 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and (java_a3 == nil or java_is(java_a3, 'ABCustomItem')) and type(java_a4) == 'number' and type(java_a5) == 'number'
+  java_overload(ScrollSelectionForm, 'paintUnselectedItem', 5, jm_fn_19)
 ScrollSelectionForm.getDiffX = (item) =>
   return 0
-jm_fn_20 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ABCustomItem'))
-java_overload(ScrollSelectionForm, 'getDiffX', 1, jm_fn_20)
+do
+  jm_fn_20 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ABCustomItem'))
+  java_overload(ScrollSelectionForm, 'getDiffX', 1, jm_fn_20)
 ScrollSelectionForm.getDx = =>
   return self.x
 java_overload(ScrollSelectionForm, 'getDx', 0)
@@ -481,9 +497,10 @@ java_overload(ScrollSelectionForm, 'getDy', 0)
 ScrollSelectionForm.setButtonBasicColor = (buttonBasicColor) =>
   self.buttonBasicColor = buttonBasicColor
   return
-jm_fn_21 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(ScrollSelectionForm, 'setButtonBasicColor', 1, jm_fn_21)
+do
+  jm_fn_21 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(ScrollSelectionForm, 'setButtonBasicColor', 1, jm_fn_21)
 ScrollSelectionForm.getButtonBasicColor = =>
   return self.buttonBasicColor
 java_overload(ScrollSelectionForm, 'getButtonBasicColor', 0)

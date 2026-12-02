@@ -199,9 +199,10 @@ FeaturedResourceRelativeRelationshipFactory.getRelativeRelationshipList = (resou
         return self\duplicate(list, layer)
   error(require('java.lang.Exception').new(tostring(StringMaker.new()\append('Not available for current feature selection or Resource: ')\append(resource))), 0)
   return
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayer'))
-java_overload(FeaturedResourceRelativeRelationshipFactory, 'getRelativeRelationshipList', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayer'))
+  java_overload(FeaturedResourceRelativeRelationshipFactory, 'getRelativeRelationshipList', 2, jm_fn_4)
 FeaturedResourceRelativeRelationshipFactory.duplicate = (list, layer) =>
   pointFactory = PointFactory.getInstance()
   newList = BasicArrayListD.new()
@@ -210,9 +211,10 @@ FeaturedResourceRelativeRelationshipFactory.duplicate = (list, layer) =>
     relativeRelationship = list.objectArray[index + 1]
     newList\add(RelativeLayerRelationship.new(layer, pointFactory\createXY(relativeRelationship\getX(), relativeRelationship\getY()), BasicArrayListUtil.getInstance()\getImmutableInstance()))
   return newList
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList')) and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayer'))
-java_overload(FeaturedResourceRelativeRelationshipFactory, 'duplicate', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList')) and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayer'))
+  java_overload(FeaturedResourceRelativeRelationshipFactory, 'duplicate', 2, jm_fn_5)
 FeaturedResourceRelativeRelationshipFactory.INSTANCE = FeaturedResourceRelativeRelationshipFactory.new()
 return FeaturedResourceRelativeRelationshipFactory
 

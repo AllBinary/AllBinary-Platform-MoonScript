@@ -189,16 +189,18 @@ VectorToImageArrayRotationAnimationFactory.getInstance = (instanceId) =>
   else
     return AdjustedImageArrayRotationAnimation.createAnimation(self.imageArray, AngleInfo.getInstance(self.angleIncrement), java_int(AngleFactory.getInstance().TOTAL_ANGLE), self.animationBehaviorFactory\getOrCreateInstance())
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(VectorToImageArrayRotationAnimationFactory, 'getInstance', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(VectorToImageArrayRotationAnimationFactory, 'getInstance', 1, jm_fn_3)
 VectorToImageArrayRotationAnimationFactory.getAngleIncrement = =>
   return self.angleIncrement
 java_overload(VectorToImageArrayRotationAnimationFactory, 'getAngleIncrement', 0)
 VectorToImageArrayRotationAnimationFactory.setInitialScale = (scaleProperties) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ScaleProperties'))
-java_overload(VectorToImageArrayRotationAnimationFactory, 'setInitialScale', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ScaleProperties'))
+  java_overload(VectorToImageArrayRotationAnimationFactory, 'setInitialScale', 1, jm_fn_4)
 return VectorToImageArrayRotationAnimationFactory
 

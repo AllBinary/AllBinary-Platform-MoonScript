@@ -188,32 +188,36 @@ AllBinaryAdjustedJ2SEImageRotationAnimation.init = (dx, dy) =>
   self.dx = dx
   self.dy = dy
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(AllBinaryAdjustedJ2SEImageRotationAnimation, 'init', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(AllBinaryAdjustedJ2SEImageRotationAnimation, 'init', 2, jm_fn_3)
 AllBinaryAdjustedJ2SEImageRotationAnimation.setDx = (dx) =>
   self.dx = dx
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AllBinaryAdjustedJ2SEImageRotationAnimation, 'setDx', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AllBinaryAdjustedJ2SEImageRotationAnimation, 'setDx', 1, jm_fn_4)
 AllBinaryAdjustedJ2SEImageRotationAnimation.getDx = =>
   return self.dx
 java_overload(AllBinaryAdjustedJ2SEImageRotationAnimation, 'getDx', 0)
 AllBinaryAdjustedJ2SEImageRotationAnimation.setDy = (dy) =>
   self.dy = dy
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AllBinaryAdjustedJ2SEImageRotationAnimation, 'setDy', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AllBinaryAdjustedJ2SEImageRotationAnimation, 'setDy', 1, jm_fn_5)
 AllBinaryAdjustedJ2SEImageRotationAnimation.getDy = =>
   return self.dy
 java_overload(AllBinaryAdjustedJ2SEImageRotationAnimation, 'getDy', 0)
 AllBinaryAdjustedJ2SEImageRotationAnimation.paintXY = (graphics, x, y) =>
   java_super(AllBinaryJ2SEImageRotationAnimation, 'paintXY', 3)(self, graphics, x + self.dx, y + self.dy)
   return
-jm_fn_6 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(AllBinaryAdjustedJ2SEImageRotationAnimation, 'paintXY', 3, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(AllBinaryAdjustedJ2SEImageRotationAnimation, 'paintXY', 3, jm_fn_6)
 return AllBinaryAdjustedJ2SEImageRotationAnimation
 

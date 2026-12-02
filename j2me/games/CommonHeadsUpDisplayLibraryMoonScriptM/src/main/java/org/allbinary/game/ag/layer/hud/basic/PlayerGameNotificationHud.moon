@@ -238,17 +238,19 @@ PlayerGameNotificationHud.updateMeasurement = (graphics) =>
     commonStrings = CommonStrings.getInstance()
     logUtil\put(commonStrings.EXCEPTION, self, commonStrings.UPDATE, e)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(PlayerGameNotificationHud, 'updateMeasurement', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(PlayerGameNotificationHud, 'updateMeasurement', 1, jm_fn_4)
 PlayerGameNotificationHud.getPoint = (x, y) =>
   self.point = CustomGPoint.getInstance3(0, 0)
   self.point\setX(x)
   self.point\setY(y)
   return self.point
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(PlayerGameNotificationHud, 'getPoint', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(PlayerGameNotificationHud, 'getPoint', 2, jm_fn_5)
 PlayerGameNotificationHud.add = (string_, seconds, basicColor, permanent) =>
   if permanent
     if not rawequal(self.lastString, string_)
@@ -259,9 +261,10 @@ PlayerGameNotificationHud.add = (string_, seconds, basicColor, permanent) =>
   else
     self.gameNotification\add(string_, seconds, basicColor)
   return
-jm_fn_6 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or math.type(java_a2) == 'integer') and (java_a3 == nil or java_is(java_a3, 'BasicColor')) and (java_a4 == nil or type(java_a4) == 'boolean')
-java_overload(PlayerGameNotificationHud, 'add', 4, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or math.type(java_a2) == 'integer') and (java_a3 == nil or java_is(java_a3, 'BasicColor')) and (java_a4 == nil or type(java_a4) == 'boolean')
+  java_overload(PlayerGameNotificationHud, 'add', 4, jm_fn_6)
 PlayerGameNotificationHud.processTick = =>
   if self.timeDelayHelper\isTime(self.gameTickTimeDelayHelper.startTime)
     gameAdState = GameAdStateFactory.getInstance()\getCurrentInstance()
@@ -320,8 +323,9 @@ PlayerGameNotificationHud.paint = (graphics) =>
   self.myFontProcessor\process(graphics)
   java_super(GameNotificationHud, 'paintString', 2)(self, graphics, self.string_)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(PlayerGameNotificationHud, 'paint', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(PlayerGameNotificationHud, 'paint', 1, jm_fn_7)
 return PlayerGameNotificationHud
 

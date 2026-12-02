@@ -175,9 +175,10 @@ GameStatisticsFactory.getInstance = ->
   return GameStatisticsFactory.instance_f
 GameStatisticsFactory.add = (string_) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(GameStatisticsFactory, 'add', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(GameStatisticsFactory, 'add', 1, jm_fn_4)
 GameStatisticsFactory.toString = =>
   error(require('java.lang.RuntimeException').new(), 0)
   return

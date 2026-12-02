@@ -169,14 +169,16 @@ MultiPlayerGameLayer.getMultiplayerBehavior = =>
 java_overload(MultiPlayerGameLayer, 'getMultiplayerBehavior', 0)
 MultiPlayerGameLayer.setPingInfo = (show) =>
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(MultiPlayerGameLayer, 'setPingInfo', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(MultiPlayerGameLayer, 'setPingInfo', 1, jm_fn_3)
 MultiPlayerGameLayer.setFiring = (firing) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(MultiPlayerGameLayer, 'setFiring', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(MultiPlayerGameLayer, 'setFiring', 1, jm_fn_4)
 MultiPlayerGameLayer.getFiring = =>
   return 0
 java_overload(MultiPlayerGameLayer, 'getFiring', 0)

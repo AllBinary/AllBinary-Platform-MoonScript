@@ -168,15 +168,17 @@ HtmlLengthInput.setMaxLength = (length) =>
   self.length = tostring(length)
   self\addAttribute(self.MAXLENGTH, self.length)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or math.type(java_a1) == 'integer')
-java_overload(HtmlLengthInput, 'setMaxLength', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or math.type(java_a1) == 'integer')
+  java_overload(HtmlLengthInput, 'setMaxLength', 1, jm_fn_3)
 HtmlLengthInput.setSize = (size) =>
   self.size_f = tostring(size)
   self\addAttribute(self.MAXLENGTH, self.size_f)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or math.type(java_a1) == 'integer')
-java_overload(HtmlLengthInput, 'setSize', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or math.type(java_a1) == 'integer')
+  java_overload(HtmlLengthInput, 'setSize', 1, jm_fn_4)
 return HtmlLengthInput
 

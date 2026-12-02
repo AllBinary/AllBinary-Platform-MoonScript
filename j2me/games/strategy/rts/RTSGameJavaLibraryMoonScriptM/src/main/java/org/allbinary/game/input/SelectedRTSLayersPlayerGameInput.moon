@@ -238,18 +238,20 @@ SelectedRTSLayersPlayerGameInput.setAllBinaryGameLayerManager = (allBinaryGameLa
   self.noMoneyGameNotificationEvent\setBasicColorP(geographicMapInterface\getForegroundBasicColor())
   self.downgradeGameNotificationEvent\setBasicColorP(geographicMapInterface\getForegroundBasicColor())
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager'))
-java_overload(SelectedRTSLayersPlayerGameInput, 'setAllBinaryGameLayerManager', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager'))
+  java_overload(SelectedRTSLayersPlayerGameInput, 'setAllBinaryGameLayerManager', 1, jm_fn_3)
 SelectedRTSLayersPlayerGameInput.isSelected = (rtsLayer) =>
   if self.selectedRTSLayersList\contains(rtsLayer)
     return true
   else
     return false
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
-java_overload(SelectedRTSLayersPlayerGameInput, 'isSelected', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
+  java_overload(SelectedRTSLayersPlayerGameInput, 'isSelected', 1, jm_fn_4)
 SelectedRTSLayersPlayerGameInput.upgrade = =>
   anyChanged = false
   for index = self.selectedRTSLayersList\size() - 1, 0, -1
@@ -306,9 +308,10 @@ SelectedRTSLayersPlayerGameInput.processInputKey = (key) =>
   if not rawequal(self.selectedRTSLayersList, nil)
     self.inputProcessorArray[key + 1]\processEvent(AllBinaryGameLayerManager.getNullInstance(), GameKeyEvent.NONE)
   return
-jm_fn_6 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(SelectedRTSLayersPlayerGameInput, 'processInputKey', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(SelectedRTSLayersPlayerGameInput, 'processInputKey', 1, jm_fn_6)
 SelectedRTSLayersPlayerGameInput.processInput = (layerManager) =>
   jm_fn_7 = ->
     size = self.list\size()
@@ -329,9 +332,10 @@ SelectedRTSLayersPlayerGameInput.processInput = (layerManager) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.PROCESS_INPUT, e)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(SelectedRTSLayersPlayerGameInput, 'processInput', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(SelectedRTSLayersPlayerGameInput, 'processInput', 1, jm_fn_8)
 SelectedRTSLayersPlayerGameInput.getSelectedBasicArrayList = =>
   return self.selectedRTSLayersList
 java_overload(SelectedRTSLayersPlayerGameInput, 'getSelectedBasicArrayList', 0)
@@ -345,9 +349,10 @@ SelectedRTSLayersPlayerGameInput.addSelectedRTSLayer = (selectedLayer) =>
       self.selectedRTSLayersList\add(selectedLayer)
   self.paintSelectedRTSLayersList = self.selectedRTSLayersList
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
-java_overload(SelectedRTSLayersPlayerGameInput, 'addSelectedRTSLayer', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
+  java_overload(SelectedRTSLayersPlayerGameInput, 'addSelectedRTSLayer', 1, jm_fn_9)
 SelectedRTSLayersPlayerGameInput.setSelectedRTSLayer = (selectedLayer) =>
   stringBuffer = StringMaker.new()
   stringBuffer\append('Selected Layer: ')
@@ -367,9 +372,10 @@ SelectedRTSLayersPlayerGameInput.setSelectedRTSLayer = (selectedLayer) =>
     self.selectedRTSLayersList\add(selectedLayer)
   self.paintSelectedRTSLayersList = self.selectedRTSLayersList
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableDestroyableDamageableLayer'))
-java_overload(SelectedRTSLayersPlayerGameInput, 'setSelectedRTSLayer', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableDestroyableDamageableLayer'))
+  java_overload(SelectedRTSLayersPlayerGameInput, 'setSelectedRTSLayer', 1, jm_fn_10)
 SelectedRTSLayersPlayerGameInput.getLastSelectedRtsLayer = =>
   if self\isAnyRTSLayerSelected()
     return self.selectedRTSLayersList\get(self.selectedRTSLayersList\size() - 1)

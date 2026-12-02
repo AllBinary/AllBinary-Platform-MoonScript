@@ -231,9 +231,10 @@ LogoValidation.getFormData = (hashMap) =>
     stringBuffer\append(self.logoFile)
     self.logUtil\putF(tostring(stringBuffer), self, 'getFormData()')
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
-java_overload(LogoValidation, 'getFormData', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
+  java_overload(LogoValidation, 'getFormData', 1, jm_fn_3)
 LogoValidation.isValid = =>
   jm_fn_4 = ->
     valid = true
@@ -300,9 +301,10 @@ LogoValidation.toValidationInfoDoc = =>
 java_overload(LogoValidation, 'toValidationInfoDoc', 0)
 LogoValidation.toValidationInfoNode = (document) =>
   return nil
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(LogoValidation, 'toValidationInfoNode', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(LogoValidation, 'toValidationInfoNode', 1, jm_fn_6)
 LogoValidation.toHashMap = =>
   stringUtil = StringUtil.getInstance()
   hashMap = StdUtil.getInstance()\createHashMap()
@@ -318,9 +320,10 @@ java_overload(LogoValidation, 'toHashMap', 0)
 LogoValidation.toXmlNode = (document) =>
   hashMap = self\toHashMap()
   return ModDomHelper.createNameValueNodes(document, LogoData.getInstance().NAME, hashMap)
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(LogoValidation, 'toXmlNode', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(LogoValidation, 'toXmlNode', 1, jm_fn_7)
 LogoValidation.processLogoFile = =>
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
     stringBuffer = StringMaker.new()

@@ -187,9 +187,10 @@ DestroyedLayerProcessor.process = (allBinaryLayerManager) =>
       commonStrings = CommonStrings.getInstance()
   list\clear()
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(DestroyedLayerProcessor, 'process', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(DestroyedLayerProcessor, 'process', 1, jm_fn_3)
 DestroyedLayerProcessor.DESTROYED_LAYER_PROCESSOR = BasicLayerProcessor.NULL_LAYER_PROCESSOR
 return DestroyedLayerProcessor
 

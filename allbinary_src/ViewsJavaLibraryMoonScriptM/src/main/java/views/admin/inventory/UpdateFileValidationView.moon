@@ -260,9 +260,10 @@ UpdateFileValidationView.toValidationInfoDoc = =>
 java_overload(UpdateFileValidationView, 'toValidationInfoDoc', 0)
 UpdateFileValidationView.toValidationInfoNode = (document) =>
   return nil
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(UpdateFileValidationView, 'toValidationInfoNode', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(UpdateFileValidationView, 'toValidationInfoNode', 1, jm_fn_4)
 UpdateFileValidationView.validationInfo_j0 = =>
   stringBuffer = StringMaker.new()
   command = self\getRequestHashMap()\get(GLOBALS2.ADMINCOMMAND)

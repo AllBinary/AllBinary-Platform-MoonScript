@@ -163,9 +163,10 @@ InputMappingEvent.new = (...) ->
 InputMappingEvent.setInputToGameKeyMapping = (inputToGameKeyMapping) =>
   self.inputToGameKeyMapping = inputToGameKeyMapping
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'InputToGameKeyMapping'))
-java_overload(InputMappingEvent, 'setInputToGameKeyMapping', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'InputToGameKeyMapping'))
+  java_overload(InputMappingEvent, 'setInputToGameKeyMapping', 1, jm_fn_3)
 InputMappingEvent.getInputToGameKeyMapping = =>
   return self.inputToGameKeyMapping
 java_overload(InputMappingEvent, 'getInputToGameKeyMapping', 0)

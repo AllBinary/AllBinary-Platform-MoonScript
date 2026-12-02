@@ -237,17 +237,19 @@ java_overload(GenericInputAutomationWorker, 'getGenericProfile', 0)
 GenericInputAutomationWorker.setGenericProfile = (genericProfile) =>
   self.genericProfile = genericProfile
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GenericProfile'))
-java_overload(GenericInputAutomationWorker, 'setGenericProfile', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GenericProfile'))
+  java_overload(GenericInputAutomationWorker, 'setGenericProfile', 1, jm_fn_3)
 GenericInputAutomationWorker.getFrame = =>
   return self.frame
 java_overload(GenericInputAutomationWorker, 'getFrame', 0)
 GenericInputAutomationWorker.setFrame = (frame) =>
   self.frame = frame
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or math.type(java_a1) == 'integer')
-java_overload(GenericInputAutomationWorker, 'setFrame', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or math.type(java_a1) == 'integer')
+  java_overload(GenericInputAutomationWorker, 'setFrame', 1, jm_fn_4)
 return GenericInputAutomationWorker
 

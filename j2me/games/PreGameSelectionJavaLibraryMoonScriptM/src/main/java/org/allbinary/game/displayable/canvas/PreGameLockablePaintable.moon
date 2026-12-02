@@ -173,9 +173,10 @@ PreGameLockablePaintable.paint = (graphics, currentIndex, x, y) =>
   if LockedUtil.getInstance()\isLocked() and self\getPaintableForm()\getSelectedIndex() >= self\getLockedIndex()
     self\getAnimation()\paintXY(graphics, self\getPaintableForm()\getDx() - self.halfWidth, self\getPaintableForm()\getDy() + 34)
   return
-jm_fn_3 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(PreGameLockablePaintable, 'paint', 4, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(PreGameLockablePaintable, 'paint', 4, jm_fn_3)
 PreGameLockablePaintable.getPaintableForm = =>
   return self.paintableForm
 java_overload(PreGameLockablePaintable, 'getPaintableForm', 0)

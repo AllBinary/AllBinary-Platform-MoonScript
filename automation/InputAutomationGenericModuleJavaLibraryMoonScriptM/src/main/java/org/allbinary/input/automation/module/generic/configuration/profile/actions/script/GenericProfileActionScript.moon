@@ -230,17 +230,19 @@ GenericProfileActionScript.addCondition = (profileActionScriptNodeInterface) =>
   self\getProfileActionConditionInterfaceVector()\add(profileActionScriptNodeInterface)
   self\add(profileActionScriptNodeInterface)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ProfileActionScriptNodeInterface'))
-java_overload(GenericProfileActionScript, 'addCondition', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ProfileActionScriptNodeInterface'))
+  java_overload(GenericProfileActionScript, 'addCondition', 1, jm_fn_4)
 GenericProfileActionScript.removeCondition = (profileActionScriptNodeInterface) =>
   self.logUtil\putF(self.commonStrings.START, self, 'removeCondition')
   self\getProfileActionConditionInterfaceVector()\remove(profileActionScriptNodeInterface)
   self\remove(profileActionScriptNodeInterface)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ProfileActionScriptNodeInterface'))
-java_overload(GenericProfileActionScript, 'removeCondition', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ProfileActionScriptNodeInterface'))
+  java_overload(GenericProfileActionScript, 'removeCondition', 1, jm_fn_5)
 GenericProfileActionScript.toHashMap = =>
   hashMap = StdUtil.getInstance()\createHashMap()
   self.logUtil\putF(require('allbinary_java').to_string('HashMap: ') .. require('allbinary_java').to_string(tostring(hashMap)), self, 'toHashMap()')
@@ -252,9 +254,10 @@ java_overload(GenericProfileActionScript, 'getProfileActionConditionInterfaceVec
 GenericProfileActionScript.setProfileActionConditionInterfaceVector = (profileActionConditionInterfaceVector) =>
   self.profileActionConditionInterfaceVector = profileActionConditionInterfaceVector
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(GenericProfileActionScript, 'setProfileActionConditionInterfaceVector', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(GenericProfileActionScript, 'setProfileActionConditionInterfaceVector', 1, jm_fn_6)
 GenericProfileActionScript.toXmlNode = (document) =>
   node = document\createElement(GenericProfileActionData.SCRIPT)
   vector = self\getProfileActionConditionInterfaceVector()
@@ -263,9 +266,10 @@ GenericProfileActionScript.toXmlNode = (document) =>
     profileActionConditionInterface = vector\get(index)
     node\appendChild(profileActionConditionInterface\toXmlNode(document))
   return node
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(GenericProfileActionScript, 'toXmlNode', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(GenericProfileActionScript, 'toXmlNode', 1, jm_fn_7)
 GenericProfileActionScript.NAME = 'Root'
 return GenericProfileActionScript
 

@@ -176,9 +176,10 @@ SimultaneousCompoundIndexedAnimation.setFrame = (frameIndex) =>
       indexedAnimation = self.animationInterfaceArray[index + 1]
       indexedAnimation\setFrame(frameIndex)
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(SimultaneousCompoundIndexedAnimation, 'setFrame', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(SimultaneousCompoundIndexedAnimation, 'setFrame', 1, jm_fn_4)
 SimultaneousCompoundIndexedAnimation.getFrame = =>
   indexedAnimation = self.animationInterfaceArray[1]
   return indexedAnimation\getFrame()
@@ -201,9 +202,10 @@ SimultaneousCompoundIndexedAnimation.previousFrame = =>
 java_overload(SimultaneousCompoundIndexedAnimation, 'previousFrame', 0)
 SimultaneousCompoundIndexedAnimation.setSequence = (sequence) =>
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
-java_overload(SimultaneousCompoundIndexedAnimation, 'setSequence', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
+  java_overload(SimultaneousCompoundIndexedAnimation, 'setSequence', 1, jm_fn_6)
 SimultaneousCompoundIndexedAnimation.getSequence = =>
   return PrimitiveIntUtil.getArrayInstance()
 java_overload(SimultaneousCompoundIndexedAnimation, 'getSequence', 0)
@@ -222,25 +224,28 @@ SimultaneousCompoundIndexedAnimation.paintXY = (graphics, x, y) =>
   for index = 0, size - 1
     self.animationInterfaceArray[index + 1]\paintXY(graphics, x, y)
   return
-jm_fn_8 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(SimultaneousCompoundIndexedAnimation, 'paintXY', 3, jm_fn_8)
+do
+  jm_fn_8 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(SimultaneousCompoundIndexedAnimation, 'paintXY', 3, jm_fn_8)
 SimultaneousCompoundIndexedAnimation.paintThreedXYZ = (graphics, x, y, z) =>
   size = (self.animationInterfaceArray.n or (#self.animationInterfaceArray))
   for index = 0, size - 1
     self.animationInterfaceArray[index + 1]\paintThreedXYZ(graphics, x, y, z)
   return
-jm_fn_9 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(SimultaneousCompoundIndexedAnimation, 'paintThreedXYZ', 4, jm_fn_9)
+do
+  jm_fn_9 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(SimultaneousCompoundIndexedAnimation, 'paintThreedXYZ', 4, jm_fn_9)
 SimultaneousCompoundIndexedAnimation.getAnimationInterfaceArray = =>
   return self.animationInterfaceArray
 java_overload(SimultaneousCompoundIndexedAnimation, 'getAnimationInterfaceArray', 0)
 SimultaneousCompoundIndexedAnimation.setAnimationInterfaceArray = (animationInterfaceArray) =>
   self.animationInterfaceArray = animationInterfaceArray
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
-java_overload(SimultaneousCompoundIndexedAnimation, 'setAnimationInterfaceArray', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
+  java_overload(SimultaneousCompoundIndexedAnimation, 'setAnimationInterfaceArray', 1, jm_fn_10)
 return SimultaneousCompoundIndexedAnimation
 

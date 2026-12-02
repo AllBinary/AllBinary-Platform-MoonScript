@@ -171,9 +171,10 @@ GameKeyFromMotionGestureEventListener.new = ->
 GameKeyFromMotionGestureEventListener.onEvent = (eventObject) =>
   ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(GameKeyFromMotionGestureEventListener, 'onEvent', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(GameKeyFromMotionGestureEventListener, 'onEvent', 1, jm_fn_3)
 GameKeyFromMotionGestureEventListener.onCompleteMotionGestureInputEvent = (completeMotionGestureInputEvent) =>
   jm_fn_4 = ->
     gameKeyCompleteMotionGestureInputEvent = completeMotionGestureInputEvent
@@ -193,8 +194,9 @@ GameKeyFromMotionGestureEventListener.onCompleteMotionGestureInputEvent = (compl
     commonStrings = CommonStrings.getInstance()
     self.logUtil\put(commonStrings.EXCEPTION, self, 'onCompleteMotionGestureInputEvent', e)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CompleteMotionGestureInputEvent'))
-java_overload(GameKeyFromMotionGestureEventListener, 'onCompleteMotionGestureInputEvent', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CompleteMotionGestureInputEvent'))
+  java_overload(GameKeyFromMotionGestureEventListener, 'onCompleteMotionGestureInputEvent', 1, jm_fn_5)
 return GameKeyFromMotionGestureEventListener
 

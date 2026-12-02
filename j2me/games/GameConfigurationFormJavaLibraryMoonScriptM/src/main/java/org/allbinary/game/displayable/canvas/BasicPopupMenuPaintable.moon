@@ -236,9 +236,10 @@ BasicPopupMenuPaintable.updateMeasurement = (graphics) =>
   self.offset = (((self.heightOffset) // (1 << (1)))) + ((jm_fn_3)())
   self.myFontProcessor = MyFontProcessor.getInstance()
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(BasicPopupMenuPaintable, 'updateMeasurement', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(BasicPopupMenuPaintable, 'updateMeasurement', 1, jm_fn_4)
 BasicPopupMenuPaintable.init = (rectangle) =>
   self.rectangle = rectangle
   width = self.rectangle\getWidth()
@@ -250,9 +251,10 @@ BasicPopupMenuPaintable.init = (rectangle) =>
     rectangleFilledAnimation\setWidth(width)
     rectangleFilledAnimation\setHeight(height)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Rectangle'))
-java_overload(BasicPopupMenuPaintable, 'init', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Rectangle'))
+  java_overload(BasicPopupMenuPaintable, 'init', 1, jm_fn_5)
 BasicPopupMenuPaintable.paint = (graphics) =>
   self.myFontProcessor\process(graphics)
   point = self.rectangle\getPoint()
@@ -265,9 +267,10 @@ BasicPopupMenuPaintable.paint = (graphics) =>
   self.drawStringUtil\paintVerticle(graphics, self.label, x + self.BORDER, y + self.offset, 0)
   graphics\drawRect(x, y, width, height)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(BasicPopupMenuPaintable, 'paint', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(BasicPopupMenuPaintable, 'paint', 1, jm_fn_6)
 BasicPopupMenuPaintable.NAME = 'MENU'
 return BasicPopupMenuPaintable
 

@@ -187,24 +187,27 @@ SimpleTextPaintable.updateMeasurement = (graphics) =>
   self.fontHeight = font\getHeight()
   self.myFontProcessor = MyFontProcessor.getInstance()
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(SimpleTextPaintable, 'updateMeasurement', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(SimpleTextPaintable, 'updateMeasurement', 1, jm_fn_3)
 SimpleTextPaintable.paint = (graphics) =>
   self.myFontProcessor\process(graphics)
   width = self.displayInfoSingleton\getLast()[self.displayInfoSingleton.WIDTH + 1]
   graphics\setColor(require('allbinary_java').number_value(self\getBasicColorP(), 'intValue'))
   graphics\drawString(self.text, (((width) // (1 << (1)))) - self.topScoresWidth, self.fontHeight, self.anchor)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(SimpleTextPaintable, 'paint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(SimpleTextPaintable, 'paint', 1, jm_fn_4)
 SimpleTextPaintable.setBasicColorP = (basicColor) =>
   self.basicColor = basicColor
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(SimpleTextPaintable, 'setBasicColorP', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(SimpleTextPaintable, 'setBasicColorP', 1, jm_fn_5)
 SimpleTextPaintable.getBasicColorP = =>
   return self.basicColor
 java_overload(SimpleTextPaintable, 'getBasicColorP', 0)
@@ -212,9 +215,10 @@ SimpleTextPaintable.setText = (text) =>
   self.text = text
   self.myFontProcessor = self.updateMyFontProcessor
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(SimpleTextPaintable, 'setText', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(SimpleTextPaintable, 'setText', 1, jm_fn_6)
 SimpleTextPaintable.getText = =>
   return self.text
 java_overload(SimpleTextPaintable, 'getText', 0)

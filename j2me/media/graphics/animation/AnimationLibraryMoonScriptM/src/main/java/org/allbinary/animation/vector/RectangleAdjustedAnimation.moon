@@ -201,41 +201,47 @@ RectangleAdjustedAnimation.paintXY = (graphics, x, y) =>
   self.basicSetColorUtil\setBasicColorP3(graphics, self\getBasicColorP(), self\getColor())
   graphics\drawRect(x + self.offsetX, y + self.offsetY, self.width, self.height)
   return
-jm_fn_3 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(RectangleAdjustedAnimation, 'paintXY', 3, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(RectangleAdjustedAnimation, 'paintXY', 3, jm_fn_3)
 RectangleAdjustedAnimation.setWidth = (width) =>
   self.width = width
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(RectangleAdjustedAnimation, 'setWidth', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(RectangleAdjustedAnimation, 'setWidth', 1, jm_fn_4)
 RectangleAdjustedAnimation.setHeight = (height) =>
   self.height = height
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(RectangleAdjustedAnimation, 'setHeight', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(RectangleAdjustedAnimation, 'setHeight', 1, jm_fn_5)
 RectangleAdjustedAnimation.setOffsetX = (offsetX) =>
   self.offsetX = offsetX
   return
-jm_fn_6 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(RectangleAdjustedAnimation, 'setOffsetX', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(RectangleAdjustedAnimation, 'setOffsetX', 1, jm_fn_6)
 RectangleAdjustedAnimation.setOffsetY = (offsetY) =>
   self.offsetY = offsetY
   return
-jm_fn_7 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(RectangleAdjustedAnimation, 'setOffsetY', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(RectangleAdjustedAnimation, 'setOffsetY', 1, jm_fn_7)
 RectangleAdjustedAnimation.getBasicColorP = =>
   return java_super(Animation, 'getBasicColorP', 0)(self)
 java_overload(RectangleAdjustedAnimation, 'getBasicColorP', 0)
 RectangleAdjustedAnimation.setBasicColorP = (basicColor) =>
   java_super(Animation, 'setBasicColorP', 1)(self, basicColor)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(RectangleAdjustedAnimation, 'setBasicColorP', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(RectangleAdjustedAnimation, 'setBasicColorP', 1, jm_fn_8)
 return RectangleAdjustedAnimation
 

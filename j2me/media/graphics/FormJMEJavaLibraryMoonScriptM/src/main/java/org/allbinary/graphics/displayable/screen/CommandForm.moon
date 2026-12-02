@@ -214,9 +214,10 @@ CommandForm.new = (...) ->
   return self
 CommandForm.initCommands = (cmdListener) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
-java_overload(CommandForm, 'initCommands', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
+  java_overload(CommandForm, 'initCommands', 1, jm_fn_4)
 CommandForm.open = =>
   self.logUtil\putF(self.commonStrings.START, self, 'open')
   return
@@ -236,9 +237,10 @@ CommandForm.addCommand = (command) =>
   self.commandStack\push(command)
   java_super(Form, 'addCommand', 1)(self, command)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Command'))
-java_overload(CommandForm, 'addCommand', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Command'))
+  java_overload(CommandForm, 'addCommand', 1, jm_fn_5)
 CommandForm.removeAllCommands = =>
   size = self.commandStack\size()
   for index = 0, size - 1

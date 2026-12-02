@@ -252,15 +252,17 @@ GlobalsValidation.toValidationInfoDoc = =>
 java_overload(GlobalsValidation, 'toValidationInfoDoc', 0)
 GlobalsValidation.toValidationInfoNode = (document) =>
   return nil
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(GlobalsValidation, 'toValidationInfoNode', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(GlobalsValidation, 'toValidationInfoNode', 1, jm_fn_6)
 GlobalsValidation.toXmlNode = (document) =>
   node = document\createElement(GlobalsData.NAME)
   node\appendChild(StoreFrontView.new(self.storeFrontInterface)\toXmlNode(document))
   return node
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(GlobalsValidation, 'toXmlNode', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(GlobalsValidation, 'toXmlNode', 1, jm_fn_7)
 return GlobalsValidation
 

@@ -146,28 +146,33 @@ ShaderOpenGLProcessor.new = (...) ->
   return self
 ShaderOpenGLProcessor.process0 = (gl) =>
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL10'))
-java_overload(ShaderOpenGLProcessor, 'process0', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL10'))
+  java_overload(ShaderOpenGLProcessor, 'process0', 1, jm_fn_3)
 ShaderOpenGLProcessor.process1 = (gl) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL10'))
-java_overload(ShaderOpenGLProcessor, 'process1', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL10'))
+  java_overload(ShaderOpenGLProcessor, 'process1', 1, jm_fn_4)
 ShaderOpenGLProcessor.process = (gl) =>
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL10'))
-java_overload(ShaderOpenGLProcessor, 'process', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL10'))
+  java_overload(ShaderOpenGLProcessor, 'process', 1, jm_fn_5)
 ShaderOpenGLProcessor.process2 = (gl) =>
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL10'))
-java_overload(ShaderOpenGLProcessor, 'process2', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL10'))
+  java_overload(ShaderOpenGLProcessor, 'process2', 1, jm_fn_6)
 ShaderOpenGLProcessor.process3 = (gl) =>
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL10'))
-java_overload(ShaderOpenGLProcessor, 'process3', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL10'))
+  java_overload(ShaderOpenGLProcessor, 'process3', 1, jm_fn_7)
 return ShaderOpenGLProcessor
 

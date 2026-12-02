@@ -8,8 +8,12 @@
 # 2. compile: moonc compiles the project, the dependencies (the unpacked META-INF/moonscript of the dependency jars) and
 #    the hand written runtime (J2SEForMoonScriptLibraryMoonScriptM) to Lua: a compile error of the project fails it;
 # 3. load: planned_language_build/moonscript/jcheck.moon (compiled with moonc) runs on Cygwin's Lua 5.3 (the Lua the
-#    converted code is written for; moonc's moon.exe is Lua 5.1) and requires every module of the project, which runs its
-#    top level: the class tables, the base class requires and the static initializers. A Lua error fails the module.
+#    converted code is written for; moonc's moon.exe is Lua 5.1): first Lua's own load() of every compiled module (Lua's
+#    limits, 200 locals / 255 upvalues / nesting, are compile errors), then it requires every module of the project, which
+#    runs its top level: the class tables, the base class requires and the static initializers. A module that is not
+#    found fails the module; a static initializer that leaves an exception is reported ("MoonScript static initializer
+#    <module> left exception <class>: ... (reset)") and reset, not a failure (Fennel Tier 3 precedent); the check ends
+#    with "MoonScript static initializers run: N (K left an exception)" and the module fails without that line.
 # Then every require('a.b.C') of the project must be a module of the project, its dependencies or the runtime (the Lua
 # check), so a missing Maven dependency fails the build.
 # The sources are copied to the output folder (META-INF/moonscript of the jar), keeping the package folders.
@@ -106,10 +110,16 @@ echo "MoonScript modules compiled: $compiled of ${#sources[@]}"
 
 if [ "$status" -eq 0 ]; then
     (cd "$check_root" && "$compiler" -o jcheck.lua "$(cygpath -m "$checker")" < /dev/null > /dev/null 2>&1) || { echo "MoonScript check script did not compile: $checker" >&2; exit 1; }
-    (cd "$check_root" && "$lua" jcheck.lua "$object_dir/modules.txt" "$check_root/ls;$check_root/ld;$check_root/lr" "$fail_on_error" < /dev/null)
-    load_status=$?
+    # The whole checker output goes to the Maven log (every static initializer reset line) and to check.out for the count line
+    (cd "$check_root" && "$lua" jcheck.lua "$object_dir/modules.txt" "$check_root/ls;$check_root/ld;$check_root/lr" "$fail_on_error" < /dev/null) | tee "$object_dir/check.out"
+    load_status=${PIPESTATUS[0]}
     if [ "$load_status" -ne 0 ]; then
         echo "MoonScript load check failed (exit $load_status)" >&2
+        status=1
+    fi
+    # A crash or an early exit of the checker leaves no count line: that fails the module
+    if ! grep -q '^MoonScript static initializers run: [0-9]* ([0-9]* left an exception)' "$object_dir/check.out"; then
+        echo "MoonScript check failed: no \"MoonScript static initializers run\" count line" >&2
         status=1
     fi
 fi

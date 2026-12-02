@@ -184,22 +184,25 @@ java_overload(SaveCapturedImageWorker, 'isRunning', 0)
 SaveCapturedImageWorker.setRunning = (running) =>
   self.running = running
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(SaveCapturedImageWorker, 'setRunning', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(SaveCapturedImageWorker, 'setRunning', 1, jm_fn_3)
 SaveCapturedImageWorker.onCaptureEvent = (capturedImageEvent) =>
   self.capturedImageWorkerResultsEventVector\add(capturedImageEvent)
   self\run()
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CapturedImageWorkerResultsEvent'))
-java_overload(SaveCapturedImageWorker, 'onCaptureEvent', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CapturedImageWorkerResultsEvent'))
+  java_overload(SaveCapturedImageWorker, 'onCaptureEvent', 1, jm_fn_4)
 SaveCapturedImageWorker.onEvent = (allBinaryEventObject) =>
   self\onCaptureEvent(allBinaryEventObject)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(SaveCapturedImageWorker, 'onEvent', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(SaveCapturedImageWorker, 'onEvent', 1, jm_fn_5)
 SaveCapturedImageWorker.run = =>
   jm_fn_6 = ->
     self.logUtil\putF(self.commonStrings.START, self, self.commonStrings.RUN)

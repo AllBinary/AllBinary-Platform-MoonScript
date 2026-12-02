@@ -248,9 +248,10 @@ NameSpaceRequestParams.createPackageNode = (document, packageName, packageProper
     propertyNode = ModDomHelper.createTextNode(document, propertyName, propertyValue)
     node\appendChild(propertyNode)
   return node
-jm_fn_4 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document')) and (java_a2 == nil or type(java_a2) == 'string') and (java_a3 == nil or java_is(java_a3, 'HashMap'))
-java_overload(NameSpaceRequestParams, 'createPackageNode', 3, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document')) and (java_a2 == nil or type(java_a2) == 'string') and (java_a3 == nil or java_is(java_a3, 'HashMap'))
+  java_overload(NameSpaceRequestParams, 'createPackageNode', 3, jm_fn_4)
 NameSpaceRequestParams.createPackageMultiNode = (document, nameSpaceRequestParam, packageName, packagePropertiesHashMap) =>
   beginIndex = ((string.find(packageName, '[', 1, true) or 0) - 1)
   indexValue = string.sub(packageName, (beginIndex + 1) + 1, (#packageName) - 1)
@@ -265,9 +266,10 @@ NameSpaceRequestParams.createPackageMultiNode = (document, nameSpaceRequestParam
   indexNode = ModDomHelper.createTextNode(document, DomData.INDEX, indexValue)
   nextNode\appendChild(indexNode)
   return nextNode
-jm_fn_5 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document')) and (java_a2 == nil or java_is(java_a2, 'NameSpaceRequestParam')) and (java_a3 == nil or type(java_a3) == 'string') and (java_a4 == nil or java_is(java_a4, 'HashMap'))
-java_overload(NameSpaceRequestParams, 'createPackageMultiNode', 4, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document')) and (java_a2 == nil or java_is(java_a2, 'NameSpaceRequestParam')) and (java_a3 == nil or type(java_a3) == 'string') and (java_a4 == nil or java_is(java_a4, 'HashMap'))
+  java_overload(NameSpaceRequestParams, 'createPackageMultiNode', 4, jm_fn_5)
 NameSpaceRequestParams.getRootNode = (rootElementPackage, packagePropertiesHashMap, document) =>
   rootNode = DomSearchHelper.getNodeNoThrow(rootElementPackage, document\getChildNodes())
   if rawequal(rootNode, nil)
@@ -283,9 +285,10 @@ NameSpaceRequestParams.getRootNode = (rootElementPackage, packagePropertiesHashM
       self.logUtil\putF('\nUsing Existing Root Node', self, 'getRootNode')
     return rootNode
   return
-jm_fn_6 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or java_is(java_a2, 'HashMap')) and (java_a3 == nil or java_is(java_a3, 'Document'))
-java_overload(NameSpaceRequestParams, 'getRootNode', 3, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or java_is(java_a2, 'HashMap')) and (java_a3 == nil or java_is(java_a3, 'Document'))
+  java_overload(NameSpaceRequestParams, 'getRootNode', 3, jm_fn_6)
 NameSpaceRequestParams.addNewProperties = (document, node, nextPackagePropertiesHashMap) =>
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
     self.logUtil\putF(tostring(StringMaker.new()\append('\nAdding Any New Properties: ')\append(tostring(nextPackagePropertiesHashMap))\append('\nto node: ')\append(node\getNodeName())), self, 'addNewProperties')
@@ -310,9 +313,10 @@ NameSpaceRequestParams.addNewProperties = (document, node, nextPackageProperties
       newPropertyNode = ModDomHelper.createTextNode(document, nextPropertyName, propertyValue)
       node\appendChild(newPropertyNode)
   return node
-jm_fn_7 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document')) and (java_a2 == nil or java_is(java_a2, 'Node')) and (java_a3 == nil or java_is(java_a3, 'HashMap'))
-java_overload(NameSpaceRequestParams, 'addNewProperties', 3, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document')) and (java_a2 == nil or java_is(java_a2, 'Node')) and (java_a3 == nil or java_is(java_a3, 'HashMap'))
+  java_overload(NameSpaceRequestParams, 'addNewProperties', 3, jm_fn_7)
 NameSpaceRequestParams.isElementValueTextNodeEqual = (nextPackagePropertiesHashMap, node) =>
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
     self.logUtil\putF(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('\nComparing the value property in: ') .. require('allbinary_java').to_string(tostring(nextPackagePropertiesHashMap))) .. require('allbinary_java').to_string('\nto node child leaves of node: ')) .. require('allbinary_java').to_string(node\getNodeName()), self, 'isElementValueTextNodeEqual')
@@ -327,9 +331,10 @@ NameSpaceRequestParams.isElementValueTextNodeEqual = (nextPackagePropertiesHashM
   else
     return true
   return false
-jm_fn_8 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HashMap')) and (java_a2 == nil or java_is(java_a2, 'Node'))
-java_overload(NameSpaceRequestParams, 'isElementValueTextNodeEqual', 2, jm_fn_8)
+do
+  jm_fn_8 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HashMap')) and (java_a2 == nil or java_is(java_a2, 'Node'))
+  java_overload(NameSpaceRequestParams, 'isElementValueTextNodeEqual', 2, jm_fn_8)
 NameSpaceRequestParams.isElementValueTextNodeUnique = (nextPackagePropertiesHashMap, elementNodeVector) =>
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
     self.logUtil\putF(require('allbinary_java').to_string(require('allbinary_java').to_string('\nComparing Properties of: ') .. require('allbinary_java').to_string(elementNodeVector\size())) .. require('allbinary_java').to_string(' Nodes'), self, 'isElementValueTextNodeUnique')
@@ -339,9 +344,10 @@ NameSpaceRequestParams.isElementValueTextNodeUnique = (nextPackagePropertiesHash
     if self\isElementValueTextNodeEqual(nextPackagePropertiesHashMap, existingElementNode)
       return index
   return -1
-jm_fn_9 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HashMap')) and (java_a2 == nil or java_is(java_a2, 'BasicArrayList'))
-java_overload(NameSpaceRequestParams, 'isElementValueTextNodeUnique', 2, jm_fn_9)
+do
+  jm_fn_9 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HashMap')) and (java_a2 == nil or java_is(java_a2, 'BasicArrayList'))
+  java_overload(NameSpaceRequestParams, 'isElementValueTextNodeUnique', 2, jm_fn_9)
 NameSpaceRequestParams.addChildren = (document, rootNode, nameSpaceRequestParam) =>
   node = rootNode
   packageVector = nameSpaceRequestParam\getPackages()
@@ -378,9 +384,10 @@ NameSpaceRequestParams.addChildren = (document, rootNode, nameSpaceRequestParam)
       if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
         self.logUtil\putF('\nDuplicate Node Found: Moving to next child ^', self, 'addChildre')
   return document
-jm_fn_10 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document')) and (java_a2 == nil or java_is(java_a2, 'Node')) and (java_a3 == nil or java_is(java_a3, 'NameSpaceRequestParam'))
-java_overload(NameSpaceRequestParams, 'addChildren', 3, jm_fn_10)
+do
+  jm_fn_10 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document')) and (java_a2 == nil or java_is(java_a2, 'Node')) and (java_a3 == nil or java_is(java_a3, 'NameSpaceRequestParam'))
+  java_overload(NameSpaceRequestParams, 'addChildren', 3, jm_fn_10)
 NameSpaceRequestParams.addNameSpace = (key, value, document) =>
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
     self.logUtil\putF(tostring(StringMaker.new()\append('NameSpace key: ')\append(key)\append(' Value: ')\append(value)), self, 'addNameSpace')
@@ -394,9 +401,10 @@ NameSpaceRequestParams.addNameSpace = (key, value, document) =>
     if index < size - 1
       return self\addChildren(document, rootNode, nameSpaceRequestParam)
   return document
-jm_fn_11 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string') and (java_a3 == nil or java_is(java_a3, 'Document'))
-java_overload(NameSpaceRequestParams, 'addNameSpace', 3, jm_fn_11)
+do
+  jm_fn_11 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string') and (java_a3 == nil or java_is(java_a3, 'Document'))
+  java_overload(NameSpaceRequestParams, 'addNameSpace', 3, jm_fn_11)
 NameSpaceRequestParams.toHashMap = =>
   document = DomDocumentHelper.create()
   hashMap = StdUtil.getInstance()\createHashMap()

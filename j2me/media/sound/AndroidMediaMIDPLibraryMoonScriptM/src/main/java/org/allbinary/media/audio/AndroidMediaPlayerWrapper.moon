@@ -245,21 +245,24 @@ AndroidMediaPlayerWrapper.setLoopCount = (count) =>
     else
       nil
   return
-jm_fn_6 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AndroidMediaPlayerWrapper, 'setLoopCount', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AndroidMediaPlayerWrapper, 'setLoopCount', 1, jm_fn_6)
 AndroidMediaPlayerWrapper.addPlayerListener = (playerListener) =>
   java_super(BasicPlayer, 'addPlayerListener', 1)(self, playerListener)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PlayerListener'))
-java_overload(AndroidMediaPlayerWrapper, 'addPlayerListener', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PlayerListener'))
+  java_overload(AndroidMediaPlayerWrapper, 'addPlayerListener', 1, jm_fn_7)
 AndroidMediaPlayerWrapper.removePlayerListener = (playerListener) =>
   java_super(BasicPlayer, 'removePlayerListener', 1)(self, playerListener)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PlayerListener'))
-java_overload(AndroidMediaPlayerWrapper, 'removePlayerListener', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PlayerListener'))
+  java_overload(AndroidMediaPlayerWrapper, 'removePlayerListener', 1, jm_fn_8)
 AndroidMediaPlayerWrapper.getState = =>
   if self.mediaPlayer\isPlaying()
     return Player.STARTED
@@ -317,24 +320,27 @@ AndroidMediaPlayerWrapper.update = (event) =>
     listener = self.listenersList.objectArray[index + 1]
     listener\playerUpdate(self, event, NullUtil.getInstance().NULL_OBJECT)
   return
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(AndroidMediaPlayerWrapper, 'update', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(AndroidMediaPlayerWrapper, 'update', 1, jm_fn_12)
 AndroidMediaPlayerWrapper.setVolume = (leftVolume, rightVolume) =>
   self.mediaPlayer\setVolume(((leftVolume + 0.0)) / 100.0, ((rightVolume + 0.0)) / 100.0)
   return
-jm_fn_13 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(AndroidMediaPlayerWrapper, 'setVolume', 2, jm_fn_13)
+do
+  jm_fn_13 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(AndroidMediaPlayerWrapper, 'setVolume', 2, jm_fn_13)
 AndroidMediaPlayerWrapper.getDuration = =>
   return java_int(self.mediaPlayer\getDuration())
 java_overload(AndroidMediaPlayerWrapper, 'getDuration', 0)
 AndroidMediaPlayerWrapper.setMediaPlayer = (mediaPlayer) =>
   self.mediaPlayer = mediaPlayer
   return
-jm_fn_14 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MediaPlayer'))
-java_overload(AndroidMediaPlayerWrapper, 'setMediaPlayer', 1, jm_fn_14)
+do
+  jm_fn_14 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MediaPlayer'))
+  java_overload(AndroidMediaPlayerWrapper, 'setMediaPlayer', 1, jm_fn_14)
 AndroidMediaPlayerWrapper.getMediaPlayer = =>
   return self.mediaPlayer
 java_overload(AndroidMediaPlayerWrapper, 'getMediaPlayer', 0)

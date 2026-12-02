@@ -215,23 +215,26 @@ LivesHudWidget.updateMeasurement = (graphics) =>
   for index = 0, maxLives - 1
     self.xArray[index + 1] = self\getX() + (index * 16)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(LivesHudWidget, 'updateMeasurement', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(LivesHudWidget, 'updateMeasurement', 1, jm_fn_3)
 LivesHudWidget.onDisplayChangeEvent = (displayChangeEvent) =>
   java_super(BasicHud, 'onDisplayChangeEvent', 1)(self, displayChangeEvent)
   self.myFontProcessor = self.updateMyFontProcessor
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'DisplayChangeEvent'))
-java_overload(LivesHudWidget, 'onDisplayChangeEvent', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'DisplayChangeEvent'))
+  java_overload(LivesHudWidget, 'onDisplayChangeEvent', 1, jm_fn_4)
 LivesHudWidget.setX = (x) =>
   java_super(BasicHud, 'setX', 1)(self, x)
   self.myFontProcessor = self.updateMyFontProcessor
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(LivesHudWidget, 'setX', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(LivesHudWidget, 'setX', 1, jm_fn_5)
 LivesHudWidget.paint = (graphics) =>
   self.myFontProcessor\process(graphics)
   do
@@ -242,14 +245,16 @@ LivesHudWidget.paint = (graphics) =>
     while (jm_fn_6)() >= 0
       self.animationInterface\paintXY(graphics, self.xArray[index + 1], self\getY())
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(LivesHudWidget, 'paint', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(LivesHudWidget, 'paint', 1, jm_fn_7)
 LivesHudWidget.paintThreed = (graphics) =>
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(LivesHudWidget, 'paintThreed', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(LivesHudWidget, 'paintThreed', 1, jm_fn_8)
 LivesHudWidget.getLifeInterface = =>
   return self.lifeInterface
 java_overload(LivesHudWidget, 'getLifeInterface', 0)

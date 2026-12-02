@@ -180,27 +180,30 @@ java_overload(MotionGestureEvent, 'getMotionGesture', 0)
 MotionGestureEvent.setMotionGesture = (motionGesture) =>
   self.motionGesture = motionGesture
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MotionGestureInput'))
-java_overload(MotionGestureEvent, 'setMotionGesture', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MotionGestureInput'))
+  java_overload(MotionGestureEvent, 'setMotionGesture', 1, jm_fn_3)
 MotionGestureEvent.getPreviousPoint = =>
   return self.previousPoint
 java_overload(MotionGestureEvent, 'getPreviousPoint', 0)
 MotionGestureEvent.setPreviousPoint = (previousPoint) =>
   self.previousPoint = previousPoint
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GPoint'))
-java_overload(MotionGestureEvent, 'setPreviousPoint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GPoint'))
+  java_overload(MotionGestureEvent, 'setPreviousPoint', 1, jm_fn_4)
 MotionGestureEvent.getCurrentPoint = =>
   return self.currentPoint
 java_overload(MotionGestureEvent, 'getCurrentPoint', 0)
 MotionGestureEvent.setCurrentPoint = (currentPoint) =>
   self.currentPoint = currentPoint
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GPoint'))
-java_overload(MotionGestureEvent, 'setCurrentPoint', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GPoint'))
+  java_overload(MotionGestureEvent, 'setCurrentPoint', 1, jm_fn_5)
 MotionGestureEvent.toString = =>
   stringBuffer = StringMaker.new()
   stringUtil = StringUtil.getInstance()

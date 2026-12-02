@@ -180,9 +180,10 @@ KeyValuePersistance.new = (...) ->
 KeyValuePersistance.loadAll = (abeClientInformation) =>
   self\loadAllSize(abeClientInformation, 1)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface'))
-java_overload(KeyValuePersistance, 'loadAll', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface'))
+  java_overload(KeyValuePersistance, 'loadAll', 1, jm_fn_3)
 KeyValuePersistance.loadAllSize = (abeClientInformation, size) =>
   recordStore = NullRecordStore.NULL_RECORD_STORE
   jm_fn_4 = ->
@@ -224,9 +225,10 @@ KeyValuePersistance.loadAllSize = (abeClientInformation, size) =>
       PreLogUtil.put(self.persistanceStrings.CLOSING_RECORDSTORE, self, self.persistanceStrings.LOAD_ALL)
       recordStore\closeRecordStore()
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface')) and type(java_a2) == 'number'
-java_overload(KeyValuePersistance, 'loadAllSize', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface')) and type(java_a2) == 'number'
+  java_overload(KeyValuePersistance, 'loadAllSize', 2, jm_fn_5)
 KeyValuePersistance.save = (abeClientInformation, hashtable) =>
   recordStore = NullRecordStore.NULL_RECORD_STORE
   jm_fn_6 = ->
@@ -260,14 +262,16 @@ KeyValuePersistance.save = (abeClientInformation, hashtable) =>
       PreLogUtil.put(self.persistanceStrings.CLOSING_RECORDSTORE, self, self.commonStrings.SAVE)
       recordStore\closeRecordStore()
   return
-jm_fn_7 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface')) and (java_a2 == nil or java_is(java_a2, 'ABHashtable'))
-java_overload(KeyValuePersistance, 'save', 2, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface')) and (java_a2 == nil or java_is(java_a2, 'ABHashtable'))
+  java_overload(KeyValuePersistance, 'save', 2, jm_fn_7)
 KeyValuePersistance.get = (index) =>
   hashtable = self.valueList.objectArray[index + 1]
   return hashtable
-jm_fn_8 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(KeyValuePersistance, 'get', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(KeyValuePersistance, 'get', 1, jm_fn_8)
 return KeyValuePersistance
 

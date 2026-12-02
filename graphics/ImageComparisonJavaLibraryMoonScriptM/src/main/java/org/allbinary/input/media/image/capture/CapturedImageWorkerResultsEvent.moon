@@ -171,9 +171,10 @@ java_overload(CapturedImageWorkerResultsEvent, 'getBufferedImage', 0)
 CapturedImageWorkerResultsEvent.setBufferedImage = (bufferedImage) =>
   self.bufferedImage = bufferedImage
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BufferedImage'))
-java_overload(CapturedImageWorkerResultsEvent, 'setBufferedImage', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BufferedImage'))
+  java_overload(CapturedImageWorkerResultsEvent, 'setBufferedImage', 1, jm_fn_3)
 CapturedImageWorkerResultsEvent.getFrame = =>
   return self.frame
 java_overload(CapturedImageWorkerResultsEvent, 'getFrame', 0)

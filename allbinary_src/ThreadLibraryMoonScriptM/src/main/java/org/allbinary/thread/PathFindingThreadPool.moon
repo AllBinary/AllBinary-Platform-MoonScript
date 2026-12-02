@@ -178,25 +178,29 @@ PathFindingThreadPool.new = (...) ->
 PathFindingThreadPool.runTaskWithPriority = (task) =>
   java_super(ThreadPool, 'runTaskWithPriority', 1)(self, task)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PriorityRunnable'))
-java_overload(PathFindingThreadPool, 'runTaskWithPriority', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PriorityRunnable'))
+  java_overload(PathFindingThreadPool, 'runTaskWithPriority', 1, jm_fn_3)
 PathFindingThreadPool.runTask = (task) =>
   java_super(ThreadPool, 'runTask', 1)(self, task)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Runnable'))
-java_overload(PathFindingThreadPool, 'runTask', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Runnable'))
+  java_overload(PathFindingThreadPool, 'runTask', 1, jm_fn_4)
 PathFindingThreadPool.startTask = (task) =>
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Runnable'))
-java_overload(PathFindingThreadPool, 'startTask', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Runnable'))
+  java_overload(PathFindingThreadPool, 'startTask', 1, jm_fn_5)
 PathFindingThreadPool.completedTask = (task) =>
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Runnable'))
-java_overload(PathFindingThreadPool, 'completedTask', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Runnable'))
+  java_overload(PathFindingThreadPool, 'completedTask', 1, jm_fn_6)
 PathFindingThreadPool.instance_f = PathFindingThreadPool.new('PathFinding', 1, 1)
 return PathFindingThreadPool
 

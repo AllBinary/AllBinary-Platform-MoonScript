@@ -312,9 +312,10 @@ PCClipWavPlayer.create = (audioInputStream) =>
   clip\addLineListener(self)
   clip\open(audioInputStream)
   return clip
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AudioInputStream'))
-java_overload(PCClipWavPlayer, 'create', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AudioInputStream'))
+  java_overload(PCClipWavPlayer, 'create', 1, jm_fn_9)
 PCClipWavPlayer.stop = =>
   jm_fn_10 = ->
     java_outer_self = self
@@ -342,18 +343,20 @@ PCClipWavPlayer.stop2 = =>
 java_overload(PCClipWavPlayer, 'stop2', 0)
 PCClipWavPlayer.getControl = (controlType) =>
   return NullControl.new()
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(PCClipWavPlayer, 'getControl', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(PCClipWavPlayer, 'getControl', 1, jm_fn_12)
 PCClipWavPlayer.getControls = =>
   return java_new_array(nil, 0)
 java_overload(PCClipWavPlayer, 'getControls', 0)
 PCClipWavPlayer.setVolume = (leftVolume, rightVolume) =>
   self\setVolumeF(((leftVolume + 0.0)) / 100.0)
   return
-jm_fn_13 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(PCClipWavPlayer, 'setVolume', 2, jm_fn_13)
+do
+  jm_fn_13 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(PCClipWavPlayer, 'setVolume', 2, jm_fn_13)
 PCClipWavPlayer.getVolume = =>
   masterGainFloatControl = self.clip\getControl(FloatControl.Type.MASTER_GAIN)
   return (((10.0) ^ (masterGainFloatControl\getValue() / 20.0)) + 0.0)
@@ -364,9 +367,10 @@ PCClipWavPlayer.setVolumeF = (volume) =>
   masterGainFloatControl = self.clip\getControl(FloatControl.Type.MASTER_GAIN)
   masterGainFloatControl\setValue(20.0 * (require('java.lang.Math').log10(volume) + 0.0))
   return
-jm_fn_14 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(PCClipWavPlayer, 'setVolumeF', 1, jm_fn_14)
+do
+  jm_fn_14 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(PCClipWavPlayer, 'setVolumeF', 1, jm_fn_14)
 PCClipWavPlayer.getDuration = =>
   return self.clip\getMicrosecondLength() / 1000
 java_overload(PCClipWavPlayer, 'getDuration', 0)
@@ -377,8 +381,9 @@ PCClipWavPlayer.update = (event) =>
       listener = self.listenersList\get(size)
       listener\playerUpdate(self, PlayerListener.END_OF_MEDIA, nil)
   return
-jm_fn_15 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'LineEvent'))
-java_overload(PCClipWavPlayer, 'update', 1, jm_fn_15)
+do
+  jm_fn_15 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'LineEvent'))
+  java_overload(PCClipWavPlayer, 'update', 1, jm_fn_15)
 return PCClipWavPlayer
 

@@ -176,9 +176,10 @@ ConstantVelocityNotifyViewChangeMovement.init = (speedBasicDecimal, angle, other
   angleFactory = AngleFactory.getInstance()
   self.basicVelocityProperties\setVelocityWithBigDecimal(speedBasicDecimal, angleFactory\getAt(angle), angleFactory\getAt(otherAngle))
   return
-jm_fn_3 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicDecimal')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(ConstantVelocityNotifyViewChangeMovement, 'init', 3, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicDecimal')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(ConstantVelocityNotifyViewChangeMovement, 'init', 3, jm_fn_3)
 ConstantVelocityNotifyViewChangeMovement.moveOutsideRadius = (layer, radius, angle, otherAngle) =>
   scaleFactorValue = self.speedBasicDecimal\getScaledFactorValue()
   xVector = java_int((self.axisMathVectorUtil\calculateX(radius, angle) / scaleFactorValue))
@@ -186,9 +187,10 @@ ConstantVelocityNotifyViewChangeMovement.moveOutsideRadius = (layer, radius, ang
   zVector = java_int((self.axisMathVectorUtil\calculateZ(radius, otherAngle) / scaleFactorValue))
   layer\moveDXYZ(xVector, yVector, zVector)
   return
-jm_fn_4 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(ConstantVelocityNotifyViewChangeMovement, 'moveOutsideRadius', 4, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(ConstantVelocityNotifyViewChangeMovement, 'moveOutsideRadius', 4, jm_fn_4)
 ConstantVelocityNotifyViewChangeMovement.process = (layer) =>
   x = self.basicVelocityProperties\getVelocityXBasicDecimalP()\getScaled()
   y = self.basicVelocityProperties\getVelocityYBasicDecimalP()\getScaled()
@@ -197,9 +199,10 @@ ConstantVelocityNotifyViewChangeMovement.process = (layer) =>
   if (not rawequal(x, 0)) or (not rawequal(y, 0)) or (not rawequal(z, 0))
     layer\onViewPositionChangeEvent()
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayer'))
-java_overload(ConstantVelocityNotifyViewChangeMovement, 'process', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayer'))
+  java_overload(ConstantVelocityNotifyViewChangeMovement, 'process', 1, jm_fn_5)
 ConstantVelocityNotifyViewChangeMovement.stop = =>
   self.basicVelocityProperties\zero()
   return

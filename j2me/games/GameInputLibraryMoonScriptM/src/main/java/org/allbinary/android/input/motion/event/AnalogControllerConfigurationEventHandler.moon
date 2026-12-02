@@ -189,9 +189,10 @@ AnalogControllerConfigurationEventHandler.addListener = (analogControllerConfigu
   if not (self.list\contains(analogControllerConfigurationEventListenerInterface))
     self.list\add(analogControllerConfigurationEventListenerInterface)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AnalogControllerConfigurationEventListenerInterface'))
-java_overload(AnalogControllerConfigurationEventHandler, 'addListener', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AnalogControllerConfigurationEventListenerInterface'))
+  java_overload(AnalogControllerConfigurationEventHandler, 'addListener', 1, jm_fn_3)
 AnalogControllerConfigurationEventHandler.removeAllListeners = =>
   self.list\clear()
   java_super(BasicEventHandler, 'removeAllListeners', 0)(self)
@@ -201,9 +202,10 @@ AnalogControllerConfigurationEventHandler.removeListener = (eventListenerInterfa
   self.list\remove(eventListenerInterface)
   java_super(BasicEventHandler, 'removeListener', 1)(self, eventListenerInterface)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'EventListenerInterface'))
-java_overload(AnalogControllerConfigurationEventHandler, 'removeListener', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'EventListenerInterface'))
+  java_overload(AnalogControllerConfigurationEventHandler, 'removeListener', 1, jm_fn_4)
 AnalogControllerConfigurationEventHandler.fireEvent = (eventObject) =>
   do
     index = self.list\size()
@@ -223,16 +225,18 @@ AnalogControllerConfigurationEventHandler.fireEvent = (eventObject) =>
         self.logUtil\put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
   java_super(BasicEventHandler, 'fireEvent', 1)(self, eventObject)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(AnalogControllerConfigurationEventHandler, 'fireEvent', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(AnalogControllerConfigurationEventHandler, 'fireEvent', 1, jm_fn_7)
 AnalogControllerConfigurationEventHandler.process = (eventObject, eventListenerInterface) =>
   analogControllerConfigurationEventListenerInterface = (eventListenerInterface)
   analogControllerConfigurationEventListenerInterface\onAnalogControllerConfigurationEvent(eventObject)
   return
-jm_fn_8 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject')) and (java_a2 == nil or java_is(java_a2, 'EventListenerInterface'))
-java_overload(AnalogControllerConfigurationEventHandler, 'process', 2, jm_fn_8)
+do
+  jm_fn_8 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject')) and (java_a2 == nil or java_is(java_a2, 'EventListenerInterface'))
+  java_overload(AnalogControllerConfigurationEventHandler, 'process', 2, jm_fn_8)
 AnalogControllerConfigurationEventHandler.instance_f = AnalogControllerConfigurationEventHandler.new()
 return AnalogControllerConfigurationEventHandler
 

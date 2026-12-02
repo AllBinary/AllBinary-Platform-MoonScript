@@ -190,9 +190,10 @@ AnimationDamageFloaters.add = (damage) =>
   self.animationInterfaceArray[i + 1]\setFrame(0)
   self.circularIndexUtil\next()
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AnimationDamageFloaters, 'add', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AnimationDamageFloaters, 'add', 1, jm_fn_3)
 AnimationDamageFloaters.paint = (graphics) =>
   jm_fn_4 = ->
     viewPosition = self.layerInterface\getViewPosition()
@@ -214,8 +215,9 @@ AnimationDamageFloaters.paint = (graphics) =>
     canvasStrings = CanvasStrings.getInstance()
     self.logUtil\put(commonStrings.EXCEPTION, self, canvasStrings.PAINT, e)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(AnimationDamageFloaters, 'paint', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(AnimationDamageFloaters, 'paint', 1, jm_fn_5)
 return AnimationDamageFloaters
 

@@ -167,8 +167,9 @@ SecuredNativeLibraryHelperWrapper.new = (...) ->
   return self
 SecuredNativeLibraryHelperWrapper.unlock = (abeClientInformation) =>
   return self.securedNativeLibraryInterface\unlock(AbKeys.getInstance()\getKey(abeClientInformation, self.securedNativeLibraryInterface\getName()))
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface'))
-java_overload(SecuredNativeLibraryHelperWrapper, 'unlock', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface'))
+  java_overload(SecuredNativeLibraryHelperWrapper, 'unlock', 1, jm_fn_3)
 return SecuredNativeLibraryHelperWrapper
 

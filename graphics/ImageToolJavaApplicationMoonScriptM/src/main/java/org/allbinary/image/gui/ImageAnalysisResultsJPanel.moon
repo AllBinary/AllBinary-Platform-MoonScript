@@ -312,8 +312,9 @@ ImageAnalysisResultsJPanel.updateImageColorRangeResults = (imageAnalysisResults)
   self.maxGreenJTextField\setText(tostring(imageColorResults\getColorRange()\getMaxGreen()))
   self.maxBlueJTextField\setText(tostring(imageColorResults\getColorRange()\getMaxBlue()))
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ImageAnalysisResults'))
-java_overload(ImageAnalysisResultsJPanel, 'updateImageColorRangeResults', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ImageAnalysisResults'))
+  java_overload(ImageAnalysisResultsJPanel, 'updateImageColorRangeResults', 1, jm_fn_3)
 return ImageAnalysisResultsJPanel
 

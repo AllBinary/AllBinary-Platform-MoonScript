@@ -165,9 +165,10 @@ DemoGameMidletEventHandler.process = (eventObject, eventListenerInterface) =>
   demoGameMidletEventListener = eventListenerInterface
   demoGameMidletEventListener\onDemoGameMidletEvent(eventObject)
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject')) and (java_a2 == nil or java_is(java_a2, 'EventListenerInterface'))
-java_overload(DemoGameMidletEventHandler, 'process', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject')) and (java_a2 == nil or java_is(java_a2, 'EventListenerInterface'))
+  java_overload(DemoGameMidletEventHandler, 'process', 2, jm_fn_3)
 DemoGameMidletEventHandler.gameKeyEventHandler = DemoGameMidletEventHandler.new()
 return DemoGameMidletEventHandler
 

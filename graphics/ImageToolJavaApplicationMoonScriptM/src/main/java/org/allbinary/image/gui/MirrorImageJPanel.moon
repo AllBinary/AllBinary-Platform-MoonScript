@@ -323,22 +323,25 @@ java_overload(MirrorImageJPanel, 'initComponents', 0)
 MirrorImageJPanel.generateJButtonActionPerformed = (evt) =>
   self\process()
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(MirrorImageJPanel, 'generateJButtonActionPerformed', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(MirrorImageJPanel, 'generateJButtonActionPerformed', 1, jm_fn_11)
 MirrorImageJPanel.renameJRadioButtonActionPerformed = (evt) =>
   return
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(MirrorImageJPanel, 'renameJRadioButtonActionPerformed', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(MirrorImageJPanel, 'renameJRadioButtonActionPerformed', 1, jm_fn_12)
 MirrorImageJPanel.getImageProcessorInput = =>
   return self.imageProcessorInput
 java_overload(MirrorImageJPanel, 'getImageProcessorInput', 0)
 MirrorImageJPanel.setImageProcessorInput = (imageProcessorInput) =>
   self.imageProcessorInput = imageProcessorInput
   return
-jm_fn_13 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ImageProcessorInput'))
-java_overload(MirrorImageJPanel, 'setImageProcessorInput', 1, jm_fn_13)
+do
+  jm_fn_13 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ImageProcessorInput'))
+  java_overload(MirrorImageJPanel, 'setImageProcessorInput', 1, jm_fn_13)
 return MirrorImageJPanel
 

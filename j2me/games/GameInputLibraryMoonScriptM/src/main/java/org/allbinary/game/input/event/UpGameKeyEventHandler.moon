@@ -175,14 +175,16 @@ UpGameKeyEventHandler.getInstance = ->
 UpGameKeyEventHandler.getInstanceForDevice = (deviceId) =>
   playerInputId = self.playerInputIdFactory\getPlayerForDevice(deviceId)
   return UpGameKeyEventHandler.instanceArray[playerInputId + 1]
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(UpGameKeyEventHandler, 'getInstanceForDevice', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(UpGameKeyEventHandler, 'getInstanceForDevice', 1, jm_fn_3)
 UpGameKeyEventHandler.getInstanceForPlayer = (playerInputId) =>
   return UpGameKeyEventHandler.instanceArray[playerInputId + 1]
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(UpGameKeyEventHandler, 'getInstanceForPlayer', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(UpGameKeyEventHandler, 'getInstanceForPlayer', 1, jm_fn_4)
 UpGameKeyEventHandler._jinit = (self) ->
   java_super_init(UpGameKeyEventHandlerBase, self)
   UpGameKeyEventHandler._init_fields(self)
@@ -202,17 +204,19 @@ UpGameKeyEventHandler.removeListenerSingleThreaded = (eventListenerInterface) =>
   for index = (UpGameKeyEventHandler.instanceArray.n or (#UpGameKeyEventHandler.instanceArray)) - 1, 0, -1
     UpGameKeyEventHandler.instanceArray[index + 1]\removeListenerSingleThreaded(eventListenerInterface)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'EventListenerInterface'))
-java_overload(UpGameKeyEventHandler, 'removeListenerSingleThreaded', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'EventListenerInterface'))
+  java_overload(UpGameKeyEventHandler, 'removeListenerSingleThreaded', 1, jm_fn_5)
 UpGameKeyEventHandler.removeListener = (eventListenerInterface) =>
   java_super(UpGameKeyEventHandlerBase, 'removeListener', 1)(self, eventListenerInterface)
   for index = (UpGameKeyEventHandler.instanceArray.n or (#UpGameKeyEventHandler.instanceArray)) - 1, 0, -1
     UpGameKeyEventHandler.instanceArray[index + 1]\removeListener(eventListenerInterface)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'EventListenerInterface'))
-java_overload(UpGameKeyEventHandler, 'removeListener', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'EventListenerInterface'))
+  java_overload(UpGameKeyEventHandler, 'removeListener', 1, jm_fn_6)
 UpGameKeyEventHandler.instance_f = UpGameKeyEventHandler.new()
 UpGameKeyEventHandler.instanceArray = {UpGameKeyEventHandlerBase.new(), UpGameKeyEventHandlerBase.new(), UpGameKeyEventHandlerBase.new(), UpGameKeyEventHandlerBase.new(), UpGameKeyEventHandlerBase.new(), UpGameKeyEventHandlerBase.new()}
 return UpGameKeyEventHandler

@@ -185,19 +185,22 @@ ImageThreadPool.new = (...) ->
 ImageThreadPool.runTask = (task) =>
   java_super(ThreadPool, 'runTask', 1)(self, task)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Runnable'))
-java_overload(ImageThreadPool, 'runTask', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Runnable'))
+  java_overload(ImageThreadPool, 'runTask', 1, jm_fn_3)
 ImageThreadPool.startTask = (task) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Runnable'))
-java_overload(ImageThreadPool, 'startTask', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Runnable'))
+  java_overload(ImageThreadPool, 'startTask', 1, jm_fn_4)
 ImageThreadPool.completedTask = (task) =>
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Runnable'))
-java_overload(ImageThreadPool, 'completedTask', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Runnable'))
+  java_overload(ImageThreadPool, 'completedTask', 1, jm_fn_5)
 ImageThreadPool.instance_f = ImageThreadPool.new('ImageLoader', 1, ThreadPool.NORMAL_PRIORITY)
 return ImageThreadPool
 

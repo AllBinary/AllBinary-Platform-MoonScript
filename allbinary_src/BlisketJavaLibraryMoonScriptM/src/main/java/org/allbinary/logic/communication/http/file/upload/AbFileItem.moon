@@ -175,13 +175,18 @@ AbFileItem.getSize = =>
 AbFileItem.get = =>
   return self.byteArray
 AbFileItem.getString_j1 = (encoding) =>
-  return string.char(table.unpack(self.byteArray, encoding))
+  jm_fn_4 = (value) ->
+    parts = {}
+    for index = 1, value.n or (#value)
+      parts[index] = string.char(value[index] & 0xFF)
+    return table.concat(parts)
+  return (jm_fn_4)(self.byteArray, encoding)
 AbFileItem.getString_j0 = =>
-  jm_fn_4 = ->
+  jm_fn_5 = ->
     do
       return '__jreturn', FileItemUtil.getInstance()\getString(self.byteArray)
     return
-  try_ok, try_error, try_value = pcall(jm_fn_4)
+  try_ok, try_error, try_value = pcall(jm_fn_5)
   if not try_ok
     e = try_error
     if type(e) != 'table'

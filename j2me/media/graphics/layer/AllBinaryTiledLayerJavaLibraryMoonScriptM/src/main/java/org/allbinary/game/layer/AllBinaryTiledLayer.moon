@@ -225,9 +225,10 @@ AllBinaryTiledLayer.setCells = (mapTwoDArray) =>
     for row = 0, rows - 1
       self\setCell(col, row, mapTwoDArray[row + 1][col + 1])
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
-java_overload(AllBinaryTiledLayer, 'setCells', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
+  java_overload(AllBinaryTiledLayer, 'setCells', 1, jm_fn_3)
 AllBinaryTiledLayer.updateCells = (mapTwoDArray, fromTileId, toTileId) =>
   rows = self\getRows()
   columns = self\getColumns()
@@ -237,22 +238,25 @@ AllBinaryTiledLayer.updateCells = (mapTwoDArray, fromTileId, toTileId) =>
         mapTwoDArray[row + 1][col + 1] = toTileId
         self\setCell(col, row, mapTwoDArray[row + 1][col + 1])
   return
-jm_fn_4 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(AllBinaryTiledLayer, 'updateCells', 3, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(AllBinaryTiledLayer, 'updateCells', 3, jm_fn_4)
 AllBinaryTiledLayer.getName = =>
   return (getmetatable(self).javaClassName or getmetatable(self).className)
 java_overload(AllBinaryTiledLayer, 'getName', 0)
 AllBinaryTiledLayer.paint = (graphics) =>
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(AllBinaryTiledLayer, 'paint', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(AllBinaryTiledLayer, 'paint', 1, jm_fn_5)
 AllBinaryTiledLayer.paintThreed = (graphics) =>
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(AllBinaryTiledLayer, 'paintThreed', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(AllBinaryTiledLayer, 'paintThreed', 1, jm_fn_6)
 AllBinaryTiledLayer.getX2 = =>
   return self.x + self\getWidth()
 java_overload(AllBinaryTiledLayer, 'getX2', 0)
@@ -270,9 +274,10 @@ AllBinaryTiledLayer.getCellHeight = =>
 java_overload(AllBinaryTiledLayer, 'getCellHeight', 0)
 AllBinaryTiledLayer.getCell = (col, row) =>
   return -1
-jm_fn_7 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(AllBinaryTiledLayer, 'getCell', 2, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(AllBinaryTiledLayer, 'getCell', 2, jm_fn_7)
 AllBinaryTiledLayer.getColumns = =>
   return -1
 java_overload(AllBinaryTiledLayer, 'getColumns', 0)
@@ -281,9 +286,10 @@ AllBinaryTiledLayer.getRows = =>
 java_overload(AllBinaryTiledLayer, 'getRows', 0)
 AllBinaryTiledLayer.setCell = (col, row, tileIndex) =>
   return
-jm_fn_8 = (java_a1, java_a2, java_a3) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(AllBinaryTiledLayer, 'setCell', 3, jm_fn_8)
+do
+  jm_fn_8 = (java_a1, java_a2, java_a3) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(AllBinaryTiledLayer, 'setCell', 3, jm_fn_8)
 AllBinaryTiledLayer.getHalfWidth = =>
   return self.halfWidth
 java_overload(AllBinaryTiledLayer, 'getHalfWidth', 0)
@@ -305,13 +311,15 @@ AllBinaryTiledLayer.isOnTileLayer = (column, row) =>
   else
     return false
   return
-jm_fn_9 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(AllBinaryTiledLayer, 'isOnTileLayer', 2, jm_fn_9)
+do
+  jm_fn_9 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(AllBinaryTiledLayer, 'isOnTileLayer', 2, jm_fn_9)
 AllBinaryTiledLayer.getAnimatedTile = (animationTileIndex) =>
   return animationTileIndex
-jm_fn_10 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AllBinaryTiledLayer, 'getAnimatedTile', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AllBinaryTiledLayer, 'getAnimatedTile', 1, jm_fn_10)
 return AllBinaryTiledLayer
 

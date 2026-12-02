@@ -367,9 +367,10 @@ AuthenticationHelper.isAuthenticationSessionValid = (roles) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(AuthenticationHelper, 'isAuthenticationSessionValid', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(AuthenticationHelper, 'isAuthenticationSessionValid', 1, jm_fn_7)
 AuthenticationHelper.nextAttempt = =>
   if (not rawequal(self.attemptsInteger, nil)) and require('allbinary_java').number_value(self.attemptsInteger, 'intValue') > 0
     self.weblisketSession\setAttempts(require('allbinary_java').number_value(self.attemptsInteger, 'intValue') + 1)
@@ -409,9 +410,10 @@ AuthenticationHelper.processIfNewLogin = (userName, password) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_9 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string')
-java_overload(AuthenticationHelper, 'processIfNewLogin', 2, jm_fn_9)
+do
+  jm_fn_9 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string')
+  java_overload(AuthenticationHelper, 'processIfNewLogin', 2, jm_fn_9)
 AuthenticationHelper.processInvalidation = =>
   jm_fn_10 = ->
     if BooleanUtil.getInstance()\getFromString(self.timeout)

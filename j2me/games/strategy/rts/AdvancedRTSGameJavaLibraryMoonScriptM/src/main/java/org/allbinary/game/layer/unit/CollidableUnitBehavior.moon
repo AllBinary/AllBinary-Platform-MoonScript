@@ -243,9 +243,10 @@ CollidableUnitBehavior.collideNone = (ownerLayer, collidableInterfaceCompositeIn
   if rawequal(rtsLayer\getType(), UnitLayer.getStaticType())
     self\collideUnit(ownerLayer, rtsLayer)
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
-java_overload(CollidableUnitBehavior, 'collideNone', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
+  java_overload(CollidableUnitBehavior, 'collideNone', 2, jm_fn_5)
 CollidableUnitBehavior.steer = (ownerLayer, collidableInterfaceCompositeInterface) =>
   ownerUnitLayer = ownerLayer
   unitLayer = collidableInterfaceCompositeInterface
@@ -259,9 +260,10 @@ CollidableUnitBehavior.steer = (ownerLayer, collidableInterfaceCompositeInterfac
     return false
   error(require('java.lang.Exception').new('Error'), 0)
   return
-jm_fn_6 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
-java_overload(CollidableUnitBehavior, 'steer', 2, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
+  java_overload(CollidableUnitBehavior, 'steer', 2, jm_fn_6)
 CollidableUnitBehavior.chase = (ownerLayer, collidableInterfaceCompositeInterface) =>
   rtsLayer = collidableInterfaceCompositeInterface
   if rawequal(rtsLayer\getType(), UnitLayer.getStaticType())
@@ -272,9 +274,10 @@ CollidableUnitBehavior.chase = (ownerLayer, collidableInterfaceCompositeInterfac
     if not (list\contains(self.simpleSteeringVisitor))
       list\add(self.simpleSteeringVisitor)
   return
-jm_fn_7 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
-java_overload(CollidableUnitBehavior, 'chase', 2, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
+  java_overload(CollidableUnitBehavior, 'chase', 2, jm_fn_7)
 CollidableUnitBehavior.collideUnit = (ownerLayer, unitLayer) =>
   ownerUnitLayer = ownerLayer
   partialPositionList = UnitLayer.getPartialpositionlist()
@@ -317,8 +320,9 @@ CollidableUnitBehavior.collideUnit = (ownerLayer, unitLayer) =>
       y = tiledLayerUtil\keepOnMapY(tiledLayer, y, unitLayer\getHeight())
       unitLayer\setPosition(x, y, unitLayer\getZP())
   return
-jm_fn_8 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'UnitLayer'))
-java_overload(CollidableUnitBehavior, 'collideUnit', 2, jm_fn_8)
+do
+  jm_fn_8 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'UnitLayer'))
+  java_overload(CollidableUnitBehavior, 'collideUnit', 2, jm_fn_8)
 return CollidableUnitBehavior
 

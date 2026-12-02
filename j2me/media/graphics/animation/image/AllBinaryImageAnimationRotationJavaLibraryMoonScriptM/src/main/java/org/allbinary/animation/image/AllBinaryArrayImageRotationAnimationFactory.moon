@@ -205,9 +205,10 @@ AllBinaryArrayImageRotationAnimationFactory.initDXY = (dx, dy) =>
   self.animationFactoryInitializationVisitor.originalDx = dx
   self.animationFactoryInitializationVisitor.originalDy = dy
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(AllBinaryArrayImageRotationAnimationFactory, 'initDXY', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(AllBinaryArrayImageRotationAnimationFactory, 'initDXY', 2, jm_fn_3)
 AllBinaryArrayImageRotationAnimationFactory.getInstance = (instanceId) =>
   scaledImageArray = java_new_array(nil, (self.imageArray.n or (#self.imageArray)))
   size = (scaledImageArray.n or (#scaledImageArray))
@@ -220,15 +221,17 @@ AllBinaryArrayImageRotationAnimationFactory.getInstance = (instanceId) =>
   else
     return ImageArrayRotationAnimation.new(scaledImageArray, AngleInfo.getInstance(self\getAngleIncrement()), java_int(AngleFactory.getInstance().TOTAL_ANGLE), self.animationBehaviorFactory\getOrCreateInstance())
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AllBinaryArrayImageRotationAnimationFactory, 'getInstance', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AllBinaryArrayImageRotationAnimationFactory, 'getInstance', 1, jm_fn_4)
 AllBinaryArrayImageRotationAnimationFactory.setImageArray = (imageArray) =>
   self.imageArray = imageArray
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
-java_overload(AllBinaryArrayImageRotationAnimationFactory, 'setImageArray', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
+  java_overload(AllBinaryArrayImageRotationAnimationFactory, 'setImageArray', 1, jm_fn_5)
 AllBinaryArrayImageRotationAnimationFactory.getAngleIncrement = =>
   return self.angleIncrement
 java_overload(AllBinaryArrayImageRotationAnimationFactory, 'getAngleIncrement', 0)

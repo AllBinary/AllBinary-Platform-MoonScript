@@ -210,8 +210,9 @@ InsertTemplateCustomizerTransformInfoObjectConfig.set = (aParentViewName) =>
     transformInfoDomNodeView = TransformInfoDomNodeView.new(aParentViewName)
     parentComponentsNode\appendChild(transformInfoDomNodeView\toXmlNode(document))
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(InsertTemplateCustomizerTransformInfoObjectConfig, 'set', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(InsertTemplateCustomizerTransformInfoObjectConfig, 'set', 1, jm_fn_3)
 return InsertTemplateCustomizerTransformInfoObjectConfig
 

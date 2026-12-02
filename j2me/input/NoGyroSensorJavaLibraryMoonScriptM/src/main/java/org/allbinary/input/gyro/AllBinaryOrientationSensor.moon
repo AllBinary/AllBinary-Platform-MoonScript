@@ -175,9 +175,10 @@ AllBinaryOrientationSensor._init_fields = =>
 AllBinaryOrientationSensor.setListener = (completeMotionGestureInputEventListenerInterface) =>
   self.listener = completeMotionGestureInputEventListenerInterface
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CompleteMotionGestureInputEventListenerInterface'))
-java_overload(AllBinaryOrientationSensor, 'setListener', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CompleteMotionGestureInputEventListenerInterface'))
+  java_overload(AllBinaryOrientationSensor, 'setListener', 1, jm_fn_4)
 AllBinaryOrientationSensor._jinit = (self) ->
   java_super_init(AllBinarySensor, self)
   AllBinaryOrientationSensor._init_fields(self)

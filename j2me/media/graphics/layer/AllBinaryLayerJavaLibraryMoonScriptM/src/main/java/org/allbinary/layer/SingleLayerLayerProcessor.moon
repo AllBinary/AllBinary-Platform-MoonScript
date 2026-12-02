@@ -163,8 +163,9 @@ SingleLayerLayerProcessor.process = (allBinaryLayerManager) =>
   layerManager = self\getLayerManager()
   self\processAt(allBinaryLayerManager, layerManager\getLayerAt(0), 0)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(SingleLayerLayerProcessor, 'process', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(SingleLayerLayerProcessor, 'process', 1, jm_fn_3)
 return SingleLayerLayerProcessor
 

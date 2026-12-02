@@ -212,9 +212,10 @@ HtmlTable.addRow = (htmlRow) =>
     self.numberOfColumns = htmlRow\getNumberOfColumns()
   self.htmlRowsVector\add(htmlRow)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HtmlRow'))
-java_overload(HtmlTable, 'addRow', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HtmlRow'))
+  java_overload(HtmlTable, 'addRow', 1, jm_fn_3)
 HtmlTable.toString = =>
   stringUtil = StringUtil.getInstance()
   result = stringUtil.EMPTY_STRING

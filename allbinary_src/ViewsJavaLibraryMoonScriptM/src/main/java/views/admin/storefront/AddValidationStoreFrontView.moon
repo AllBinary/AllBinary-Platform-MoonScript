@@ -262,9 +262,10 @@ AddValidationStoreFrontView.toValidationInfoDoc = =>
 java_overload(AddValidationStoreFrontView, 'toValidationInfoDoc', 0)
 AddValidationStoreFrontView.toValidationInfoNode = (document) =>
   return nil
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(AddValidationStoreFrontView, 'toValidationInfoNode', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(AddValidationStoreFrontView, 'toValidationInfoNode', 1, jm_fn_5)
 AddValidationStoreFrontView.view = =>
   return ValidationOnlyTempUtil.getInstance()\view(self)
 java_overload(AddValidationStoreFrontView, 'view', 0)

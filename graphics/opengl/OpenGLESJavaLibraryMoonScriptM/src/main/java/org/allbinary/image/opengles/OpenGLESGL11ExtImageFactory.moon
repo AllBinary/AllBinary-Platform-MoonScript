@@ -159,8 +159,9 @@ OpenGLESGL11ExtImageFactory.new = ->
   return OpenGLESGL11ExtImageFactory._jinit(setmetatable({}, OpenGLESGL11ExtImageFactory))
 OpenGLESGL11ExtImageFactory.getInstance = (image, bitmapFactory, textureFactory) =>
   return OpenGLESGL11ExtImage.new(image, bitmapFactory, textureFactory)
-jm_fn_3 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Image')) and (java_a2 == nil or java_is(java_a2, 'PlatformBitmapBaseFactory')) and (java_a3 == nil or java_is(java_a3, 'PlatformTextureBaseFactory'))
-java_overload(OpenGLESGL11ExtImageFactory, 'getInstance', 3, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Image')) and (java_a2 == nil or java_is(java_a2, 'PlatformBitmapBaseFactory')) and (java_a3 == nil or java_is(java_a3, 'PlatformTextureBaseFactory'))
+  java_overload(OpenGLESGL11ExtImageFactory, 'getInstance', 3, jm_fn_3)
 return OpenGLESGL11ExtImageFactory
 

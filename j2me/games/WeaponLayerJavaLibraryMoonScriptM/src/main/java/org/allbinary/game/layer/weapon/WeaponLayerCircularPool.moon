@@ -181,8 +181,9 @@ WeaponLayerCircularPool.getInstanceWeaponLayer = (sourceLayerInterface, x, y, z,
   weaponLayer\initXYZ(x, y, z)
   weaponLayer\init(sourceLayerInterface, angle, otherAngle, weaponProperties, scoreable)
   return weaponLayer
-jm_fn_3 = (java_a1, java_a2, java_a3, java_a4, java_a5, java_a6, java_a7, java_a8) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number' and type(java_a5) == 'number' and type(java_a6) == 'number' and (java_a7 == nil or java_is(java_a7, 'WeaponProperties')) and (java_a8 == nil or java_is(java_a8, 'ScoreableInterface'))
-java_overload(WeaponLayerCircularPool, 'getInstanceWeaponLayer', 8, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3, java_a4, java_a5, java_a6, java_a7, java_a8) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number' and type(java_a5) == 'number' and type(java_a6) == 'number' and (java_a7 == nil or java_is(java_a7, 'WeaponProperties')) and (java_a8 == nil or java_is(java_a8, 'ScoreableInterface'))
+  java_overload(WeaponLayerCircularPool, 'getInstanceWeaponLayer', 8, jm_fn_3)
 return WeaponLayerCircularPool
 

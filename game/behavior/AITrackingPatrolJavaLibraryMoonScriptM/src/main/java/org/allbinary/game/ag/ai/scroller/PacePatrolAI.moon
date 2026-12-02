@@ -223,9 +223,10 @@ PacePatrolAI.processAI = (allBinaryLayerManager) =>
   else
     java_super(BasePatrolAI, 'processKeyAI', 1)(self, self.keyDirection)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(PacePatrolAI, 'processAI', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(PacePatrolAI, 'processAI', 1, jm_fn_3)
 PacePatrolAI.setFiringDirectionForTargetIfInRange = =>
   directionFactory = DirectionFactory.getInstance()
   ownerLayerInterface = self\getOwnerLayerInterface()
@@ -258,24 +259,27 @@ java_overload(PacePatrolAI, 'disable', 0)
 PacePatrolAI.onEvent = (eventObject) =>
   ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(PacePatrolAI, 'onEvent', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(PacePatrolAI, 'onEvent', 1, jm_fn_4)
 PacePatrolAI.onMovement = (trackingEvent) =>
   self.trackingList\clear()
   self.trackingList\add(trackingEvent)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'TrackingEvent'))
-java_overload(PacePatrolAI, 'onMovement', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'TrackingEvent'))
+  java_overload(PacePatrolAI, 'onMovement', 1, jm_fn_5)
 PacePatrolAI.getFiringDistance = =>
   return self.firingDistance
 java_overload(PacePatrolAI, 'getFiringDistance', 0)
 PacePatrolAI.setFiringDistance = (firingDistance) =>
   self.firingDistance = firingDistance
   return
-jm_fn_6 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(PacePatrolAI, 'setFiringDistance', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(PacePatrolAI, 'setFiringDistance', 1, jm_fn_6)
 return PacePatrolAI
 

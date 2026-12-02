@@ -165,14 +165,16 @@ OpenGLESDeviceImageTranslate.new = ->
 OpenGLESDeviceImageTranslate.translate = (gl, openGLESImage, x, y) =>
   openGLESImage.imageProcessor\translate(gl, self.translateX + (openGLESImage.openGLESImageProperties.scaleX * x), self.translateY + (openGLESImage.openGLESImageProperties.scaleY * y))
   return
-jm_fn_3 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL10')) and (java_a2 == nil or java_is(java_a2, 'OpenGLESImage')) and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(OpenGLESDeviceImageTranslate, 'translate', 4, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL10')) and (java_a2 == nil or java_is(java_a2, 'OpenGLESImage')) and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(OpenGLESDeviceImageTranslate, 'translate', 4, jm_fn_3)
 OpenGLESDeviceImageTranslate.translate2 = (gl, openGLESImage) =>
   openGLESImage.imageProcessor\translate(gl, self.translateX2, self.translateY2)
   return
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL10')) and (java_a2 == nil or java_is(java_a2, 'OpenGLESImage'))
-java_overload(OpenGLESDeviceImageTranslate, 'translate2', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL10')) and (java_a2 == nil or java_is(java_a2, 'OpenGLESImage'))
+  java_overload(OpenGLESDeviceImageTranslate, 'translate2', 2, jm_fn_4)
 return OpenGLESDeviceImageTranslate
 

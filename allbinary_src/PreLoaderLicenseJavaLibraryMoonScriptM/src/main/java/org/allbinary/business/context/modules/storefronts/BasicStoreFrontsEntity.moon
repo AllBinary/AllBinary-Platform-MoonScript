@@ -214,8 +214,9 @@ BasicStoreFrontsEntity.getStoreFrontInterface = (name) =>
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().FACTORYERROR)
     self.logUtil\putF(require('allbinary_java').to_string('StoreFront: ') .. require('allbinary_java').to_string(tostring(storeHashMap)), self, 'getStore()')
   return BasicStoreFront.new(storeHashMap)
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(BasicStoreFrontsEntity, 'getStoreFrontInterface', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(BasicStoreFrontsEntity, 'getStoreFrontInterface', 1, jm_fn_4)
 return BasicStoreFrontsEntity
 

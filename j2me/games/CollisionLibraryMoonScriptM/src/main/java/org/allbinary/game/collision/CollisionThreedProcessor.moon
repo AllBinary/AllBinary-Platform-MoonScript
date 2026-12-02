@@ -148,8 +148,9 @@ CollisionThreedProcessor.isCollision = (myLayer, myLayer2) =>
   else
     return true
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayer'))
-java_overload(CollisionThreedProcessor, 'isCollision', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayer'))
+  java_overload(CollisionThreedProcessor, 'isCollision', 2, jm_fn_3)
 return CollisionThreedProcessor
 

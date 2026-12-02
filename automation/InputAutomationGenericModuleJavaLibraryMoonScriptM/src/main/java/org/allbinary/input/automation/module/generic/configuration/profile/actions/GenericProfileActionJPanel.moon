@@ -211,18 +211,20 @@ java_overload(GenericProfileActionJPanel, 'getGenericProfileAction', 0)
 GenericProfileActionJPanel.setGenericProfileAction = (genericProfileAction) =>
   self.genericProfileAction = genericProfileAction
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GenericProfileAction'))
-java_overload(GenericProfileActionJPanel, 'setGenericProfileAction', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GenericProfileAction'))
+  java_overload(GenericProfileActionJPanel, 'setGenericProfileAction', 1, jm_fn_3)
 GenericProfileActionJPanel.getGenericProfileActionScriptJPanel = =>
   return self.genericProfileActionScriptJPanel
 java_overload(GenericProfileActionJPanel, 'getGenericProfileActionScriptJPanel', 0)
 GenericProfileActionJPanel.setGenericProfileActionScriptJPanel = (genericProfileActionScriptJPanel) =>
   self.genericProfileActionScriptJPanel = genericProfileActionScriptJPanel
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GenericProfileActionScriptJPanel'))
-java_overload(GenericProfileActionJPanel, 'setGenericProfileActionScriptJPanel', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GenericProfileActionScriptJPanel'))
+  java_overload(GenericProfileActionJPanel, 'setGenericProfileActionScriptJPanel', 1, jm_fn_4)
 GenericProfileActionJPanel.initComponents = =>
   self.genericProfileActionScriptJScrollPane = JScrollPane.new()
   self.blankProfileActionScriptJPanel = JPanel.new()
@@ -287,24 +289,27 @@ GenericProfileActionJPanel.newTimeIntervalJButtonActionPerformed = (evt) =>
   self\getGenericProfileAction()\getGenericProfileActionScript()\addCondition(TimeIntervalActionScriptCondition.new())
   self\updateProfileActionUI()
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(GenericProfileActionJPanel, 'newTimeIntervalJButtonActionPerformed', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(GenericProfileActionJPanel, 'newTimeIntervalJButtonActionPerformed', 1, jm_fn_11)
 GenericProfileActionJPanel.newAlwaysJButtonActionPerformed = (evt) =>
   self.logUtil\putF('New EveryTime Action Condition', self, 'newEveryTimeJButtonActionPerformed')
   self\getGenericProfileAction()\getGenericProfileActionScript()\addCondition(AlwaysActionScriptCondition.new())
   self\updateProfileActionUI()
   return
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(GenericProfileActionJPanel, 'newAlwaysJButtonActionPerformed', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(GenericProfileActionJPanel, 'newAlwaysJButtonActionPerformed', 1, jm_fn_12)
 GenericProfileActionJPanel.newColorAtJButtonActionPerformed = (evt) =>
   self.logUtil\putF('New Color At Action Condition', self, 'newColorAtJButtonActionPerformed')
   self\getGenericProfileAction()\getGenericProfileActionScript()\addCondition(ColorAtActionScriptCondition.new())
   self\updateProfileActionUI()
   return
-jm_fn_13 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(GenericProfileActionJPanel, 'newColorAtJButtonActionPerformed', 1, jm_fn_13)
+do
+  jm_fn_13 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(GenericProfileActionJPanel, 'newColorAtJButtonActionPerformed', 1, jm_fn_13)
 return GenericProfileActionJPanel
 

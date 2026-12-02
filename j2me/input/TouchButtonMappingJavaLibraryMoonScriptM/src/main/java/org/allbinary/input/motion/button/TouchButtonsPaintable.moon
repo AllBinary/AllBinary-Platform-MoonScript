@@ -193,8 +193,9 @@ TouchButtonsPaintable.paint = (graphics) =>
       touchButton = list.objectArray[index + 1]
       touchButton\paintHint(graphics)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(TouchButtonsPaintable, 'paint', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(TouchButtonsPaintable, 'paint', 1, jm_fn_5)
 return TouchButtonsPaintable
 

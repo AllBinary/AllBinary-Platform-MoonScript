@@ -243,16 +243,18 @@ RaceTrackAdjacentDropCellPositionGenerator.getFirstNonRoadAdjacentCellPosition =
         nonRoadGeographicMapCellPosition = geographicMapCellPosition
         break
   return nonRoadGeographicMapCellPosition
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(RaceTrackAdjacentDropCellPositionGenerator, 'getFirstNonRoadAdjacentCellPosition', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(RaceTrackAdjacentDropCellPositionGenerator, 'getFirstNonRoadAdjacentCellPosition', 2, jm_fn_4)
 RaceTrackAdjacentDropCellPositionGenerator.update = (allBinaryGameLayerManager, geographicMapInterface) =>
   self.hashtable\put(AllBinaryGameLayerManager.ID, allBinaryGameLayerManager)
   java_super(RaceTrackDropCellPositionGenerator, 'update', 2)(self, allBinaryGameLayerManager, geographicMapInterface)
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager')) and (java_a2 == nil or java_is(java_a2, 'BasicGeographicMap'))
-java_overload(RaceTrackAdjacentDropCellPositionGenerator, 'update', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager')) and (java_a2 == nil or java_is(java_a2, 'BasicGeographicMap'))
+  java_overload(RaceTrackAdjacentDropCellPositionGenerator, 'update', 2, jm_fn_5)
 RaceTrackAdjacentDropCellPositionGenerator.drop = (allBinaryLayerManager, index) =>
   geographicMapCellPosition = self.list\get(index)
   randomGeographicMapCellPosition = self\getFirstNonRoadAdjacentCellPosition(geographicMapCellPosition\getColumn(), geographicMapCellPosition\getRow())
@@ -289,9 +291,10 @@ RaceTrackAdjacentDropCellPositionGenerator.drop = (allBinaryLayerManager, index)
     dropCellPositionHistory\addAll(list, layerInterface)
     allBinaryLayerManager\append(layerInterface)
   return
-jm_fn_7 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and type(java_a2) == 'number'
-java_overload(RaceTrackAdjacentDropCellPositionGenerator, 'drop', 2, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and type(java_a2) == 'number'
+  java_overload(RaceTrackAdjacentDropCellPositionGenerator, 'drop', 2, jm_fn_7)
 RaceTrackAdjacentDropCellPositionGenerator.SINGLETON = RaceTrackAdjacentDropCellPositionGenerator.new()
 return RaceTrackAdjacentDropCellPositionGenerator
 

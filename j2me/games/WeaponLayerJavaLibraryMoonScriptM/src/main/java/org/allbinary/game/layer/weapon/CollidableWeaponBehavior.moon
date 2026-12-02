@@ -199,24 +199,27 @@ CollidableWeaponBehavior.init = (sourceLayerInterface) =>
   self\setCollided(false)
   self.collisionHelper\setOwnerLayerInterface(sourceLayerInterface)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
-java_overload(CollidableWeaponBehavior, 'init', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
+  java_overload(CollidableWeaponBehavior, 'init', 1, jm_fn_3)
 CollidableWeaponBehavior.isCollision = (ownerLayer, collisionLayer) =>
   if self.collisionHelper\isCollidable(collisionLayer)
     if not rawequal(ownerLayer\getGroupInterface()[1], collisionLayer\getGroupInterface()[1])
       return java_super(CollidableDestroyableDamageableBehavior, 'isCollision', 2)(self, ownerLayer, collisionLayer)
   return false
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
-java_overload(CollidableWeaponBehavior, 'isCollision', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
+  java_overload(CollidableWeaponBehavior, 'isCollision', 2, jm_fn_4)
 CollidableWeaponBehavior.collide = (ownerLayer, collisionLayer) =>
   java_super(CollidableDestroyableDamageableBehavior, 'collide', 2)(self, ownerLayer, collisionLayer)
   self.collided = true
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
-java_overload(CollidableWeaponBehavior, 'collide', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
+  java_overload(CollidableWeaponBehavior, 'collide', 2, jm_fn_5)
 CollidableWeaponBehavior.isCollisionInterface = (ownerLayer, collidableInterfaceCompositeInterface) =>
   if self.collisionHelper\isCollidable(collidableInterfaceCompositeInterface)
     layerInterface = collidableInterfaceCompositeInterface
@@ -224,32 +227,36 @@ CollidableWeaponBehavior.isCollisionInterface = (ownerLayer, collidableInterface
       if self.layerCollisionUtil\isCollision(ownerLayer, layerInterface)
         return true
   return false
-jm_fn_6 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableInterfaceCompositeInterface'))
-java_overload(CollidableWeaponBehavior, 'isCollisionInterface', 2, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableInterfaceCompositeInterface'))
+  java_overload(CollidableWeaponBehavior, 'isCollisionInterface', 2, jm_fn_6)
 CollidableWeaponBehavior.collideInterface = (ownerLayer, collidableInterfaceCompositeInterface) =>
   ownerDamageableInterface = ownerLayer
   damageableInterface = collidableInterfaceCompositeInterface
   self.damageUtil\process(ownerDamageableInterface, damageableInterface)
   self.collided = true
   return
-jm_fn_7 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableInterfaceCompositeInterface'))
-java_overload(CollidableWeaponBehavior, 'collideInterface', 2, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableInterfaceCompositeInterface'))
+  java_overload(CollidableWeaponBehavior, 'collideInterface', 2, jm_fn_7)
 CollidableWeaponBehavior.getCollisionTypeWith = (layerInterface) =>
   return CollisionTypeFactory.getInstance().COLLISION
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
-java_overload(CollidableWeaponBehavior, 'getCollisionTypeWith', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
+  java_overload(CollidableWeaponBehavior, 'getCollisionTypeWith', 1, jm_fn_8)
 CollidableWeaponBehavior.isCollided = =>
   return self.collided
 java_overload(CollidableWeaponBehavior, 'isCollided', 0)
 CollidableWeaponBehavior.setCollided = (collided) =>
   self.collided = collided
   return
-jm_fn_9 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(CollidableWeaponBehavior, 'setCollided', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(CollidableWeaponBehavior, 'setCollided', 1, jm_fn_9)
 CollidableWeaponBehavior.NULL_COLLIDABLE_WEAPON_BEHAVIOR = NullUtil.getInstance().NULL_OBJECT
 return CollidableWeaponBehavior
 

@@ -205,9 +205,10 @@ NewValidationView.toValidationInfoDoc = =>
 java_overload(NewValidationView, 'toValidationInfoDoc', 0)
 NewValidationView.toValidationInfoNode = (document) =>
   return nil
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(NewValidationView, 'toValidationInfoNode', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(NewValidationView, 'toValidationInfoNode', 1, jm_fn_4)
 NewValidationView.validationInfo = =>
   return 'Error Creating New Downloadable Item'
 java_overload(NewValidationView, 'validationInfo', 0)

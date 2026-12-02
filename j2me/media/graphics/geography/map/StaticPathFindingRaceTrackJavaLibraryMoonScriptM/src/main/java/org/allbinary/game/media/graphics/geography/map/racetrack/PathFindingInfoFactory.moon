@@ -171,9 +171,10 @@ PathFindingInfoFactory.getInstancePathFindingInfo = (geographicMapInterface, gra
   RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance()\init()
   self\init(geographicMapInterface, pathFindingInfo, graphArray)
   return pathFindingInfo
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap')) and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == 'table')))
-java_overload(PathFindingInfoFactory, 'getInstancePathFindingInfo', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap')) and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == 'table')))
+  java_overload(PathFindingInfoFactory, 'getInstancePathFindingInfo', 2, jm_fn_3)
 PathFindingInfoFactory.instance_f = PathFindingInfoFactory.new()
 return PathFindingInfoFactory
 

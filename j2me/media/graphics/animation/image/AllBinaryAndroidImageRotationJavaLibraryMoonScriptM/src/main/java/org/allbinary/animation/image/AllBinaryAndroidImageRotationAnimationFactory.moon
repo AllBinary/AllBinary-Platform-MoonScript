@@ -188,9 +188,10 @@ AllBinaryAndroidImageRotationAnimationFactory.init = (dx, dy) =>
   self.animationFactoryInitializationVisitor.originalDx = dx
   self.animationFactoryInitializationVisitor.originalDy = dy
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(AllBinaryAndroidImageRotationAnimationFactory, 'init', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(AllBinaryAndroidImageRotationAnimationFactory, 'init', 2, jm_fn_3)
 AllBinaryAndroidImageRotationAnimationFactory._jinit = (self, image, width, height, angleIncrement, animationBehaviorFactory, resizeCanvasForRotation) ->
   java_super_init(BaseImageAnimationFactory, self, image, PrimitiveIntUtil.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory)
   AllBinaryAndroidImageRotationAnimationFactory._init_fields(self)
@@ -219,8 +220,9 @@ AllBinaryAndroidImageRotationAnimationFactory.getInstance = (instanceId) =>
   else
     return AllBinaryFlickerAndroidImageRotationAnimation.new(scaledImage, copyOfScaledImage, AngleInfo.getInstance(self.angleIncrement), AngleFactory.getInstance().TOTAL_ANGLE, self.animationBehaviorFactory\getOrCreateInstance())
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AllBinaryAndroidImageRotationAnimationFactory, 'getInstance', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AllBinaryAndroidImageRotationAnimationFactory, 'getInstance', 1, jm_fn_4)
 return AllBinaryAndroidImageRotationAnimationFactory
 

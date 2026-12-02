@@ -201,9 +201,10 @@ AllBinaryMidlet.setDisplay = (newDisplay) =>
   display = self\getDisplay()
   display\setCurrent(newDisplay)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Displayable'))
-java_overload(AllBinaryMidlet, 'setDisplay', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Displayable'))
+  java_overload(AllBinaryMidlet, 'setDisplay', 1, jm_fn_3)
 AllBinaryMidlet.getDisplay = =>
   return Display.getDisplay(self)
 java_overload(AllBinaryMidlet, 'getDisplay', 0)
@@ -213,9 +214,10 @@ java_overload(AllBinaryMidlet, 'getCurrentDisplayable', 0)
 AllBinaryMidlet.setDestroyed = (destroyed) =>
   self.midletDestroyed = destroyed
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(AllBinaryMidlet, 'setDestroyed', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(AllBinaryMidlet, 'setDestroyed', 1, jm_fn_4)
 AllBinaryMidlet.isDestroyed = =>
   return self.midletDestroyed
 java_overload(AllBinaryMidlet, 'isDestroyed', 0)
@@ -229,9 +231,10 @@ AllBinaryMidlet.pauseApp = =>
 java_overload(AllBinaryMidlet, 'pauseApp', 0)
 AllBinaryMidlet.destroyAppInRunnable = (unconditional, isProgress) =>
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'boolean' and type(java_a2) == 'boolean'
-java_overload(AllBinaryMidlet, 'destroyAppInRunnable', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'boolean' and type(java_a2) == 'boolean'
+  java_overload(AllBinaryMidlet, 'destroyAppInRunnable', 2, jm_fn_5)
 AllBinaryMidlet.destroyApp = (unconditional) =>
   METHOD_NAME = 'AllBinaryMidlet::destroyApp'
   jm_fn_6 = ->
@@ -246,16 +249,18 @@ AllBinaryMidlet.destroyApp = (unconditional) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, METHOD_NAME, e)
   return
-jm_fn_7 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(AllBinaryMidlet, 'destroyApp', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(AllBinaryMidlet, 'destroyApp', 1, jm_fn_7)
 AllBinaryMidlet.setStartStateHashtable = (hashtable) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(CommonLabels.getInstance().START_LABEL)\append(StringUtil.getInstance()\toString(hashtable))), self, 'setStartStateHashtable')
   self.hashtable = hashtable
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ABHashtable'))
-java_overload(AllBinaryMidlet, 'setStartStateHashtable', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ABHashtable'))
+  java_overload(AllBinaryMidlet, 'setStartStateHashtable', 1, jm_fn_8)
 AllBinaryMidlet.getStartStateHashtable = =>
   self.logUtil\putF(tostring(StringMaker.new()\append(CommonLabels.getInstance().START_LABEL)\append(StringUtil.getInstance()\toString(self.hashtable))), self, 'getStartStateHashtable')
   return self.hashtable
@@ -266,9 +271,10 @@ AllBinaryMidlet.getCurrentStateHashtable = =>
 java_overload(AllBinaryMidlet, 'getCurrentStateHashtable', 0)
 AllBinaryMidlet.commandAction = (command, displayable) =>
   return
-jm_fn_9 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Command')) and (java_a2 == nil or java_is(java_a2, 'Displayable'))
-java_overload(AllBinaryMidlet, 'commandAction', 2, jm_fn_9)
+do
+  jm_fn_9 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Command')) and (java_a2 == nil or java_is(java_a2, 'Displayable'))
+  java_overload(AllBinaryMidlet, 'commandAction', 2, jm_fn_9)
 AllBinaryMidlet.NULL_ALLBINARY_MIDLET = NullUtil.getInstance().NULL_OBJECT
 return AllBinaryMidlet
 

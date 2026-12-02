@@ -178,22 +178,25 @@ HackRotationSpriteIndexedAnimation.paintFrame = (g, frame, x, y) =>
   self\setFrame(frame)
   self\paintXY(g, x, y)
   return
-jm_fn_3 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(HackRotationSpriteIndexedAnimation, 'paintFrame', 4, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(HackRotationSpriteIndexedAnimation, 'paintFrame', 4, jm_fn_3)
 HackRotationSpriteIndexedAnimation.paintXY = (g, x, y) =>
   self.sprite\setPosition(x, y)
   self\paint(g)
   return
-jm_fn_4 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(HackRotationSpriteIndexedAnimation, 'paintXY', 3, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(HackRotationSpriteIndexedAnimation, 'paintXY', 3, jm_fn_4)
 HackRotationSpriteIndexedAnimation.paint = (g) =>
   self.sprite\paint(g)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(HackRotationSpriteIndexedAnimation, 'paint', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(HackRotationSpriteIndexedAnimation, 'paint', 1, jm_fn_5)
 HackRotationSpriteIndexedAnimation.nextRotation = =>
   self.sprite\nextFrame()
   return
@@ -208,17 +211,19 @@ java_overload(HackRotationSpriteIndexedAnimation, 'getSize', 0)
 HackRotationSpriteIndexedAnimation.setFrame = (frame) =>
   self.sprite\setFrame(frame)
   return
-jm_fn_6 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(HackRotationSpriteIndexedAnimation, 'setFrame', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(HackRotationSpriteIndexedAnimation, 'setFrame', 1, jm_fn_6)
 HackRotationSpriteIndexedAnimation.getFrame = =>
   return self.sprite\getFrame()
 java_overload(HackRotationSpriteIndexedAnimation, 'getFrame', 0)
 HackRotationSpriteIndexedAnimation.setSequence = (sequence) =>
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
-java_overload(HackRotationSpriteIndexedAnimation, 'setSequence', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
+  java_overload(HackRotationSpriteIndexedAnimation, 'setSequence', 1, jm_fn_7)
 HackRotationSpriteIndexedAnimation.getSequence = =>
   return PrimitiveIntUtil.getArrayInstance()
 java_overload(HackRotationSpriteIndexedAnimation, 'getSequence', 0)

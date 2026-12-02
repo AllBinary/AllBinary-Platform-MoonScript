@@ -247,9 +247,10 @@ PaymentGatewayEntity.add = (paymentGatewayInterface) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, 'add', e)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PaymentGatewayInterface'))
-java_overload(PaymentGatewayEntity, 'add', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PaymentGatewayInterface'))
+  java_overload(PaymentGatewayEntity, 'add', 1, jm_fn_5)
 PaymentGatewayEntity.update = (paymentGatewayInterface) =>
   jm_fn_6 = ->
     calendar = Calendar.getInstance()
@@ -273,9 +274,10 @@ PaymentGatewayEntity.update = (paymentGatewayInterface) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, 'update', e)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PaymentGatewayInterface'))
-java_overload(PaymentGatewayEntity, 'update', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PaymentGatewayInterface'))
+  java_overload(PaymentGatewayEntity, 'update', 1, jm_fn_7)
 PaymentGatewayEntity.getPaymentGatewayInterface = (storeName, paymentType) =>
   jm_fn_8 = ->
     paymentGatewayHashMap = StdUtil.getInstance()\createHashMap()
@@ -327,9 +329,10 @@ PaymentGatewayEntity.getPaymentGatewayInterface = (storeName, paymentType) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_9 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or java_is(java_a2, 'BasicPaymentType'))
-java_overload(PaymentGatewayEntity, 'getPaymentGatewayInterface', 2, jm_fn_9)
+do
+  jm_fn_9 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or java_is(java_a2, 'BasicPaymentType'))
+  java_overload(PaymentGatewayEntity, 'getPaymentGatewayInterface', 2, jm_fn_9)
 PaymentGatewayEntity.findPaymentTypeVectorByStore = (storeName) =>
   jm_fn_10 = ->
     paymentGatewayNameVector = BasicArrayListD.new()
@@ -360,9 +363,10 @@ PaymentGatewayEntity.findPaymentTypeVectorByStore = (storeName) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(PaymentGatewayEntity, 'findPaymentTypeVectorByStore', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(PaymentGatewayEntity, 'findPaymentTypeVectorByStore', 1, jm_fn_11)
 PaymentGatewayEntity.remove = (storeName, paymentType) =>
   jm_fn_12 = ->
     whereHashMap = StdUtil.getInstance()\createHashMap()
@@ -380,9 +384,10 @@ PaymentGatewayEntity.remove = (storeName, paymentType) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, 'remove', e)
   return
-jm_fn_13 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or java_is(java_a2, 'BasicPaymentType'))
-java_overload(PaymentGatewayEntity, 'remove', 2, jm_fn_13)
+do
+  jm_fn_13 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or java_is(java_a2, 'BasicPaymentType'))
+  java_overload(PaymentGatewayEntity, 'remove', 2, jm_fn_13)
 PaymentGatewayEntity.createTableStatement = =>
   stringBuffer = StringMaker.new()
   stringBuffer\append(self.sqlStrings.CREATE_TABLE)

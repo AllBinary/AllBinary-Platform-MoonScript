@@ -204,9 +204,10 @@ RaceTrackGeographicMapCellTypeFactory.isPath = (cellType) =>
   if (not rawequal(cellType, self.EMPTY_CELL_TYPE)) and (not rawequal(cellType, self.EASY_CELL_TYPE))
     return true
   return false
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellType'))
-java_overload(RaceTrackGeographicMapCellTypeFactory, 'isPath', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellType'))
+  java_overload(RaceTrackGeographicMapCellTypeFactory, 'isPath', 1, jm_fn_3)
 RaceTrackGeographicMapCellTypeFactory.instanceC = RaceTrackGeographicMapCellTypeFactory.new()
 return RaceTrackGeographicMapCellTypeFactory
 

@@ -291,9 +291,10 @@ MultipassWaypointPathRunnable.setRunning = (isRunning) =>
     self\reset()
     self.done = false
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(MultipassWaypointPathRunnable, 'setRunning', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(MultipassWaypointPathRunnable, 'setRunning', 1, jm_fn_5)
 MultipassWaypointPathRunnable.run = =>
   logUtil = LogUtil.getInstance()
   jm_fn_6 = ->

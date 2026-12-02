@@ -226,25 +226,29 @@ ProgressCanvas.updateMeasurement = (graphics) =>
   self.gauge\setHeight(font\getHeight() + 2)
   self.myFontProcessor = MyFontProcessor.getInstance()
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(ProgressCanvas, 'updateMeasurement', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(ProgressCanvas, 'updateMeasurement', 1, jm_fn_4)
 ProgressCanvas.init = (gameMidlet) =>
   self.allbinaryMidlet = gameMidlet
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryMidlet'))
-java_overload(ProgressCanvas, 'init', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryMidlet'))
+  java_overload(ProgressCanvas, 'init', 1, jm_fn_5)
 ProgressCanvas.update = (graphics) =>
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(ProgressCanvas, 'update', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(ProgressCanvas, 'update', 1, jm_fn_6)
 ProgressCanvas.initCommands = (cmdListener) =>
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
-java_overload(ProgressCanvas, 'initCommands', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
+  java_overload(ProgressCanvas, 'initCommands', 1, jm_fn_7)
 ProgressCanvas.getMaxValue = =>
   return self.maxValue
 java_overload(ProgressCanvas, 'getMaxValue', 0)
@@ -270,9 +274,10 @@ ProgressCanvas.startBackground = (background) =>
   self.inGameProcessor = Processor.getInstance()
   self.paintable = self.GAUGE_PAINTABLE
   return
-jm_fn_8 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(ProgressCanvas, 'startBackground', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(ProgressCanvas, 'startBackground', 1, jm_fn_8)
 ProgressCanvas.endActual = =>
   self.allbinaryMidlet\commandAction(GameCommandsFactory.getInstance().SHOW_GAME_CANVAS, NullCanvas.NULL_CANVAS)
   self.inProgress = false
@@ -309,39 +314,44 @@ ProgressCanvas.addEarlyPortion = (value, text, index) =>
   self\setText(tostring(StringMaker.new()\append(text)\append(tostring(SmallIntegerSingletonFactory.getInstance()\getAt(index)))))
   self.gauge\setValue(self.gauge\getValue() + self\getMaxValue() / (value + 0.0))
   return
-jm_fn_9 = (java_a1, java_a2, java_a3) ->
-  return true and type(java_a1) == 'number' and (java_a2 == nil or type(java_a2) == 'string') and type(java_a3) == 'number'
-java_overload(ProgressCanvas, 'addEarlyPortion', 3, jm_fn_9)
+do
+  jm_fn_9 = (java_a1, java_a2, java_a3) ->
+    return true and type(java_a1) == 'number' and (java_a2 == nil or type(java_a2) == 'string') and type(java_a3) == 'number'
+  java_overload(ProgressCanvas, 'addEarlyPortion', 3, jm_fn_9)
 ProgressCanvas.addPortion = (value, text, index) =>
   self\setText(tostring(StringMaker.new()\append(text)\append(tostring(SmallIntegerSingletonFactory.getInstance()\getAt(index)))))
   PreLogUtil.put(self.text, self, self.ADD_PORTION)
   self.gauge\setValue(self.gauge\getValue() + self\getMaxValue() / (value + 0.0))
   return
-jm_fn_10 = (java_a1, java_a2, java_a3) ->
-  return true and type(java_a1) == 'number' and (java_a2 == nil or type(java_a2) == 'string') and type(java_a3) == 'number'
-java_overload(ProgressCanvas, 'addPortion', 3, jm_fn_10)
+do
+  jm_fn_10 = (java_a1, java_a2, java_a3) ->
+    return true and type(java_a1) == 'number' and (java_a2 == nil or type(java_a2) == 'string') and type(java_a3) == 'number'
+  java_overload(ProgressCanvas, 'addPortion', 3, jm_fn_10)
 ProgressCanvas.addNormalPortion = (value, text) =>
   if not rawequal(self.text, text)
     PreLogUtil.put(text, self, self.ADD_PORTION)
   self\setText(text)
   self.gauge\setValue(self.gauge\getValue() + self\getMaxValue() / (value + 0.0))
   return
-jm_fn_11 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and (java_a2 == nil or type(java_a2) == 'string')
-java_overload(ProgressCanvas, 'addNormalPortion', 2, jm_fn_11)
+do
+  jm_fn_11 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and (java_a2 == nil or type(java_a2) == 'string')
+  java_overload(ProgressCanvas, 'addNormalPortion', 2, jm_fn_11)
 ProgressCanvas.setValue = (value) =>
   self.value = (value + 0.0)
   self.gauge\setValue((value + 0.0))
   return
-jm_fn_12 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ProgressCanvas, 'setValue', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ProgressCanvas, 'setValue', 1, jm_fn_12)
 ProgressCanvas.paint = (graphics) =>
   self.paintable\paint(graphics)
   return
-jm_fn_13 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(ProgressCanvas, 'paint', 1, jm_fn_13)
+do
+  jm_fn_13 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(ProgressCanvas, 'paint', 1, jm_fn_13)
 ProgressCanvas.paint2 = (graphics) =>
   self.myFontProcessor\process(graphics)
   graphics\setColor(require('allbinary_java').number_value(self.backgroundBasicColor, 'intValue'))
@@ -349,32 +359,36 @@ ProgressCanvas.paint2 = (graphics) =>
   self.gauge\paintXY(graphics, 0, 0)
   self.hasPainted = true
   return
-jm_fn_14 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(ProgressCanvas, 'paint2', 1, jm_fn_14)
+do
+  jm_fn_14 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(ProgressCanvas, 'paint2', 1, jm_fn_14)
 ProgressCanvas.paintThreed = (graphics) =>
   return
-jm_fn_15 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(ProgressCanvas, 'paintThreed', 1, jm_fn_15)
+do
+  jm_fn_15 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(ProgressCanvas, 'paintThreed', 1, jm_fn_15)
 ProgressCanvas.getValue = =>
   return self.value
 java_overload(ProgressCanvas, 'getValue', 0)
 ProgressCanvas.setText = (text) =>
   self.text = text
   return
-jm_fn_16 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(ProgressCanvas, 'setText', 1, jm_fn_16)
+do
+  jm_fn_16 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(ProgressCanvas, 'setText', 1, jm_fn_16)
 ProgressCanvas.getText = =>
   return self.text
 java_overload(ProgressCanvas, 'getText', 0)
 ProgressCanvas.setBackground = (background) =>
   self.background = background
   return
-jm_fn_17 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(ProgressCanvas, 'setBackground', 1, jm_fn_17)
+do
+  jm_fn_17 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(ProgressCanvas, 'setBackground', 1, jm_fn_17)
 ProgressCanvas.isBackground = =>
   return self.background
 java_overload(ProgressCanvas, 'isBackground', 0)

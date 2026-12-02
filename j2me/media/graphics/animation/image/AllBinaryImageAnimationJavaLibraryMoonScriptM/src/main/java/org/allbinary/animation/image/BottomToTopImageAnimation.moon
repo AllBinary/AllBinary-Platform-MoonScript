@@ -201,9 +201,10 @@ BottomToTopImageAnimation.setFrame = (index) =>
   java_super(ImageSegmentAnimation, 'setFrame', 1)(self, index)
   self\update()
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(BottomToTopImageAnimation, 'setFrame', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(BottomToTopImageAnimation, 'setFrame', 1, jm_fn_3)
 BottomToTopImageAnimation.update = =>
   self.startHeight = self\getDrawHeight() * self\getFrame() / self\getSize()
   self.currentHeight = self\getDrawHeight() - self.startHeight
@@ -212,8 +213,9 @@ java_overload(BottomToTopImageAnimation, 'update', 0)
 BottomToTopImageAnimation.paintXY = (graphics, x, y) =>
   graphics\drawRegion(self\getImage(), self\getStartX(), self.startHeight, self\getDrawWidth(), self.currentHeight, Sprite.TRANS_NONE, x, y + self.startHeight, self.anchor)
   return
-jm_fn_4 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(BottomToTopImageAnimation, 'paintXY', 3, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(BottomToTopImageAnimation, 'paintXY', 3, jm_fn_4)
 return BottomToTopImageAnimation
 

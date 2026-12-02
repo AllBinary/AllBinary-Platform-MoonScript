@@ -185,9 +185,10 @@ NoHighScoresFactory.fetchHighScores = (gameInfo, highScoresResultsListener) =>
   self.logUtil\putF('Getting No HighScores', self, 'fetchHighScores')
   highScoresResultsListener\setHighScoresArray(self.NO_HIGH_SCORES)
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameInfo')) and (java_a2 == nil or java_is(java_a2, 'HighScoresResultsListener'))
-java_overload(NoHighScoresFactory, 'fetchHighScores', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameInfo')) and (java_a2 == nil or java_is(java_a2, 'HighScoresResultsListener'))
+  java_overload(NoHighScoresFactory, 'fetchHighScores', 2, jm_fn_3)
 NoHighScoresFactory.createHighScoresHelper = =>
   return HighScoresHelperBase.new()
 java_overload(NoHighScoresFactory, 'createHighScoresHelper', 0)

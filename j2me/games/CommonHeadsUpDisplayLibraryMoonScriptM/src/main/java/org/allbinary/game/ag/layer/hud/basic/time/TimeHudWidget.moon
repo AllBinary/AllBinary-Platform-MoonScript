@@ -200,9 +200,10 @@ TimeHudWidget.updateMeasurement = (graphics) =>
   self.offset = font\stringWidth(self.TIME_STRING) + MyFontProcessor.defaultStringWidth(font, 3)
   java_super(BasicHud, 'updateMeasurement', 1)(self, graphics)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(TimeHudWidget, 'updateMeasurement', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(TimeHudWidget, 'updateMeasurement', 1, jm_fn_3)
 TimeHudWidget.update = =>
   self.timer\update()
   self\set()
@@ -219,8 +220,9 @@ java_overload(TimeHudWidget, 'getTimer', 0)
 TimeHudWidget.paint = (graphics) =>
   java_super(BasicHud, 'paintDX', 8)(self, graphics, self.TIME_CHAR_ARRAY, 0, (self.TIME_CHAR_ARRAY.n or (#self.TIME_CHAR_ARRAY)), self.string_, 0, self.totalDigits, self.offset)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(TimeHudWidget, 'paint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(TimeHudWidget, 'paint', 1, jm_fn_4)
 return TimeHudWidget
 

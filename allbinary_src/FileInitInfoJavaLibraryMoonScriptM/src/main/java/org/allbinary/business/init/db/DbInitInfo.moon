@@ -298,9 +298,10 @@ java_overload(DbInitInfo, 'load', 0)
 DbInitInfo.setHasRead = (value) =>
   self.hasRead = value
   return
-jm_fn_7 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(DbInitInfo, 'setHasRead', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(DbInitInfo, 'setHasRead', 1, jm_fn_7)
 DbInitInfo.updateIfNeeded = =>
   jm_fn_8 = ->
     if not (self.hasRead)

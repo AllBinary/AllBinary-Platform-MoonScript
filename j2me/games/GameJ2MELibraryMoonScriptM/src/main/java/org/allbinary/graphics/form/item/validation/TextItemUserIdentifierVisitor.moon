@@ -192,8 +192,9 @@ java_overload(TextItemUserIdentifierVisitor, 'visit', 1)
 TextItemUserIdentifierVisitor.isLetter = (charValue) =>
   value = require('allbinary_java').char_code(charValue)
   return (value > 64 and value < 91) or (value > 96 and value < 123)
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'string' and utf8.len(java_a1) == 1
-java_overload(TextItemUserIdentifierVisitor, 'isLetter', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'string' and utf8.len(java_a1) == 1
+  java_overload(TextItemUserIdentifierVisitor, 'isLetter', 1, jm_fn_4)
 return TextItemUserIdentifierVisitor
 

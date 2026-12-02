@@ -178,8 +178,9 @@ AllBinaryEventCircularPool.initAllBinaryEventCircularPool = (allBinaryEventObjec
   for index = 0, size - 1
     self.OBJECT_ARRAY[index + 1] = allBinaryEventObjectFactoryInterface\getInstance()
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObjectFactoryInterface'))
-java_overload(AllBinaryEventCircularPool, 'initAllBinaryEventCircularPool', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObjectFactoryInterface'))
+  java_overload(AllBinaryEventCircularPool, 'initAllBinaryEventCircularPool', 1, jm_fn_3)
 return AllBinaryEventCircularPool
 

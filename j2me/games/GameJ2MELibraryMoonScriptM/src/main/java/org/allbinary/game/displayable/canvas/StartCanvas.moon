@@ -342,9 +342,10 @@ StartCanvas.new = (...) ->
 StartCanvas.onEvent = (eventObject) =>
   ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(StartCanvas, 'onEvent', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(StartCanvas, 'onEvent', 1, jm_fn_4)
 StartCanvas.onDisplayChangeEvent = (displayChangeEvent) =>
   jm_fn_5 = ->
     scrollSelectionForm = self\getMenuForm()
@@ -361,9 +362,10 @@ StartCanvas.onDisplayChangeEvent = (displayChangeEvent) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, self.canvasStrings.ON_DISPLAY_CHANGE_EVENT, e)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'DisplayChangeEvent'))
-java_overload(StartCanvas, 'onDisplayChangeEvent', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'DisplayChangeEvent'))
+  java_overload(StartCanvas, 'onDisplayChangeEvent', 1, jm_fn_6)
 StartCanvas.getCustomCommands = =>
   gameCommandsFactory = GameCommandsFactory.getInstance()
   if J2MEUtil.isHTML()
@@ -406,9 +408,10 @@ StartCanvas.initCommands = (cmdListener) =>
   CustomGameMenuUtil.add(self)
   self\setCommandListener(cmdListener)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
-java_overload(StartCanvas, 'initCommands', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
+  java_overload(StartCanvas, 'initCommands', 1, jm_fn_8)
 StartCanvas.initPostPaint = =>
   return
 java_overload(StartCanvas, 'initPostPaint', 0)
@@ -419,9 +422,10 @@ java_overload(StartCanvas, 'mediaInit', 0)
 StartCanvas.itemStateChanged = (item) =>
   ForcedLogUtil.log(self.commonStrings.NOT_IMPLEMENTED, self)
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Item'))
-java_overload(StartCanvas, 'itemStateChanged', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Item'))
+  java_overload(StartCanvas, 'itemStateChanged', 1, jm_fn_9)
 StartCanvas.initMenu = =>
   self\close()
   self\open()
@@ -443,40 +447,46 @@ java_overload(StartCanvas, 'getSourceId', 0)
 StartCanvas.keyPressed = (keyCode) =>
   self\keyPressedByDevice(keyCode, 0)
   return
-jm_fn_10 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(StartCanvas, 'keyPressed', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(StartCanvas, 'keyPressed', 1, jm_fn_10)
 StartCanvas.keyReleased = (keyCode) =>
   self\keyReleasedByDevice(keyCode, 0)
   return
-jm_fn_11 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(StartCanvas, 'keyReleased', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(StartCanvas, 'keyReleased', 1, jm_fn_11)
 StartCanvas.keyRepeated = (keyCode) =>
   self\keyRepeatedByDevice(keyCode, 0)
   return
-jm_fn_12 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(StartCanvas, 'keyRepeated', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(StartCanvas, 'keyRepeated', 1, jm_fn_12)
 StartCanvas.keyPressedByDevice = (keyCode, deviceId) =>
   self\addGameKeyEvent(keyCode, false)
   return
-jm_fn_13 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(StartCanvas, 'keyPressedByDevice', 2, jm_fn_13)
+do
+  jm_fn_13 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(StartCanvas, 'keyPressedByDevice', 2, jm_fn_13)
 StartCanvas.keyReleasedByDevice = (keyCode, deviceId) =>
   self\removeGameKeyEvent(keyCode, false)
   return
-jm_fn_14 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(StartCanvas, 'keyReleasedByDevice', 2, jm_fn_14)
+do
+  jm_fn_14 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(StartCanvas, 'keyReleasedByDevice', 2, jm_fn_14)
 StartCanvas.keyRepeatedByDevice = (keyCode, deviceId) =>
   if self.isSingleKeyRepeatableProcessing
     self\addGameKeyEvent(keyCode, true)
   return
-jm_fn_15 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(StartCanvas, 'keyRepeatedByDevice', 2, jm_fn_15)
+do
+  jm_fn_15 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(StartCanvas, 'keyRepeatedByDevice', 2, jm_fn_15)
 StartCanvas.addGameKeyEvent = (keyCode, repeated) =>
   jm_fn_16 = ->
     gameKey = self.inputToGameKeyMapping\getInstanceForCanvas(self, keyCode)
@@ -493,9 +503,10 @@ StartCanvas.addGameKeyEvent = (keyCode, repeated) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put('Key Event Error', self, self.gameInputStrings.ADD_KEY_EVENT, e)
   return
-jm_fn_17 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'boolean'
-java_overload(StartCanvas, 'addGameKeyEvent', 2, jm_fn_17)
+do
+  jm_fn_17 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'boolean'
+  java_overload(StartCanvas, 'addGameKeyEvent', 2, jm_fn_17)
 StartCanvas.removeGameKeyEvent = (keyCode, repeated) =>
   jm_fn_18 = ->
     gameKey = self.inputToGameKeyMapping\getInstanceForCanvas(self, keyCode)
@@ -512,9 +523,10 @@ StartCanvas.removeGameKeyEvent = (keyCode, repeated) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put('Key Event Error', self, self.gameInputStrings.REMOVE_KEY_EVENT, e)
   return
-jm_fn_19 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'boolean'
-java_overload(StartCanvas, 'removeGameKeyEvent', 2, jm_fn_19)
+do
+  jm_fn_19 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'boolean'
+  java_overload(StartCanvas, 'removeGameKeyEvent', 2, jm_fn_19)
 StartCanvas.pause = =>
   self\close()
   self\setPaused(true)
@@ -539,9 +551,10 @@ java_overload(StartCanvas, 'isGameOver', 0)
 StartCanvas.setLoadStateHashtable = (hashtable) =>
   self.logUtil\putF('Trying to continue a demo lol - only continue a game canvas not the demo', self, 'setLoadStateHashtable')
   return
-jm_fn_20 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ABHashtable'))
-java_overload(StartCanvas, 'setLoadStateHashtable', 1, jm_fn_20)
+do
+  jm_fn_20 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ABHashtable'))
+  java_overload(StartCanvas, 'setLoadStateHashtable', 1, jm_fn_20)
 StartCanvas.getLoadStateHashtable = =>
   self.logUtil\putF('Trying to continue a demo lol - only continue a game canvas not the demo', self, 'getLoadStateHashtable')
   return self.stdUtil.NULL_TABLE
@@ -552,9 +565,10 @@ StartCanvas.getCurrentStateHashtable = =>
 java_overload(StartCanvas, 'getCurrentStateHashtable', 0)
 StartCanvas.setHighScoreSubmitted = (isNotUsed) =>
   return
-jm_fn_21 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(StartCanvas, 'setHighScoreSubmitted', 1, jm_fn_21)
+do
+  jm_fn_21 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(StartCanvas, 'setHighScoreSubmitted', 1, jm_fn_21)
 StartCanvas.paint = (graphics) =>
   self.paintableInterface\paint(graphics)
   self.paintedSpecialAnimationInterface\paintXY(graphics, 0, 0)
@@ -563,16 +577,18 @@ StartCanvas.paint = (graphics) =>
   self.overlayPaintable\paint(graphics)
   self.progressPaintable\paint(graphics)
   return
-jm_fn_22 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(StartCanvas, 'paint', 1, jm_fn_22)
+do
+  jm_fn_22 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(StartCanvas, 'paint', 1, jm_fn_22)
 StartCanvas.paintThreed = (graphics) =>
   self.paintableInterface\paintThreed(graphics)
   self.paintedSpecialAnimationInterface\paintThreedXYZ(graphics, 0, 0, 0)
   return
-jm_fn_23 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(StartCanvas, 'paintThreed', 1, jm_fn_23)
+do
+  jm_fn_23 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(StartCanvas, 'paintThreed', 1, jm_fn_23)
 StartCanvas.processGameOver = =>
   self.logUtil\putF('Not Implemented since not a game', self, 'setGameOver')
   return
@@ -616,15 +632,17 @@ java_overload(StartCanvas, 'getNextRandom', 0)
 StartCanvas.createGameLayerManager = (randomValue) =>
   error(require('java.lang.Exception').new(self.commonStrings.NOT_IMPLEMENTED), 0)
   return
-jm_fn_24 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(StartCanvas, 'createGameLayerManager', 1, jm_fn_24)
+do
+  jm_fn_24 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(StartCanvas, 'createGameLayerManager', 1, jm_fn_24)
 StartCanvas.createRunnable = (randomLevel) =>
   error(require('java.lang.Exception').new(self.commonStrings.NOT_IMPLEMENTED), 0)
   return
-jm_fn_25 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(StartCanvas, 'createRunnable', 1, jm_fn_25)
+do
+  jm_fn_25 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(StartCanvas, 'createRunnable', 1, jm_fn_25)
 StartCanvas.createCanvas = =>
   self.highScoresPaintable = NullPaintable.getInstance()
   randomLevel = self\getNextRandom()
@@ -706,9 +724,10 @@ StartCanvas.setRunning = (running) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, self.SET_RUNNING, e)
   return
-jm_fn_28 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(StartCanvas, 'setRunning', 1, jm_fn_28)
+do
+  jm_fn_28 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(StartCanvas, 'setRunning', 1, jm_fn_28)
 StartCanvas.end_ = =>
   progressCanvas = ProgressCanvasFactory.getInstance()
   self.baseGameStatistics\add(tostring(StringMaker.new()\append(StartCanvas.BOT_GAME_STATS)\append(tostring(self.baseGameStatistics))\append(CommonSeps.getInstance().NEW_LINE)))
@@ -722,9 +741,10 @@ StartCanvas.end_ = =>
 java_overload(StartCanvas, 'end_', 0)
 StartCanvas.setGameState = (gameState) =>
   return
-jm_fn_29 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameState'))
-java_overload(StartCanvas, 'setGameState', 1, jm_fn_29)
+do
+  jm_fn_29 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameState'))
+  java_overload(StartCanvas, 'setGameState', 1, jm_fn_29)
 StartCanvas.getGameState = =>
   return self.gameStateFactory.PLAYING_GAME_STATE
 java_overload(StartCanvas, 'getGameState', 0)
@@ -734,9 +754,10 @@ java_overload(StartCanvas, 'getState', 0)
 StartCanvas.setState = (state) =>
   self.state = state
   return
-jm_fn_30 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(StartCanvas, 'setState', 1, jm_fn_30)
+do
+  jm_fn_30 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(StartCanvas, 'setState', 1, jm_fn_30)
 StartCanvas.isHighScoreSubmitted = =>
   self.logUtil\putF('Wow the AI got a high score!', self, 'isHighScoreSubmitted')
   return false
@@ -748,27 +769,30 @@ StartCanvas.setSpecialAnimationInterface = (specialAnimationInterface) =>
   specialAnimationInterface\setFrame(0)
   self.specialAnimationInterface = specialAnimationInterface
   return
-jm_fn_31 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'SpecialAnimation'))
-java_overload(StartCanvas, 'setSpecialAnimationInterface', 1, jm_fn_31)
+do
+  jm_fn_31 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'SpecialAnimation'))
+  java_overload(StartCanvas, 'setSpecialAnimationInterface', 1, jm_fn_31)
 StartCanvas.getSpecialAnimationInterface = =>
   return self.specialAnimationInterface
 java_overload(StartCanvas, 'getSpecialAnimationInterface', 0)
 StartCanvas.setPaintableInterface = (paintableInterface) =>
   self.paintableInterface = paintableInterface
   return
-jm_fn_32 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PaintableInterface'))
-java_overload(StartCanvas, 'setPaintableInterface', 1, jm_fn_32)
+do
+  jm_fn_32 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PaintableInterface'))
+  java_overload(StartCanvas, 'setPaintableInterface', 1, jm_fn_32)
 StartCanvas.getPaintableInterface = =>
   return self.paintableInterface
 java_overload(StartCanvas, 'getPaintableInterface', 0)
 StartCanvas.setDefaultPaintableInterface = (defaultPaintableInterface) =>
   self.defaultPaintableInterface = defaultPaintableInterface
   return
-jm_fn_33 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Paintable'))
-java_overload(StartCanvas, 'setDefaultPaintableInterface', 1, jm_fn_33)
+do
+  jm_fn_33 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Paintable'))
+  java_overload(StartCanvas, 'setDefaultPaintableInterface', 1, jm_fn_33)
 StartCanvas.getDefaultPaintableInterface = =>
   return self.defaultPaintableInterface
 java_overload(StartCanvas, 'getDefaultPaintableInterface', 0)
@@ -778,9 +802,10 @@ java_overload(StartCanvas, 'getHighScoresFactoryInterface', 0)
 StartCanvas.setMenuInputProcessor = (menuInputProcessor) =>
   self.menuInputProcessor = menuInputProcessor
   return
-jm_fn_34 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicMenuInputProcessor'))
-java_overload(StartCanvas, 'setMenuInputProcessor', 1, jm_fn_34)
+do
+  jm_fn_34 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicMenuInputProcessor'))
+  java_overload(StartCanvas, 'setMenuInputProcessor', 1, jm_fn_34)
 StartCanvas.getMenuInputProcessor = =>
   return self.menuInputProcessor
 java_overload(StartCanvas, 'getMenuInputProcessor', 0)
@@ -790,9 +815,10 @@ java_overload(StartCanvas, 'getMenuForm', 0)
 StartCanvas.setMenuForm = (menuForm) =>
   self.menuForm = menuForm
   return
-jm_fn_35 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ScrollSelectionForm'))
-java_overload(StartCanvas, 'setMenuForm', 1, jm_fn_35)
+do
+  jm_fn_35 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ScrollSelectionForm'))
+  java_overload(StartCanvas, 'setMenuForm', 1, jm_fn_35)
 StartCanvas.isInitialized = =>
   return self.initialized
 java_overload(StartCanvas, 'isInitialized', 0)
@@ -802,18 +828,20 @@ java_overload(StartCanvas, 'getOverlayPaintable', 0)
 StartCanvas.setBasicGameDemoPaintable = (basicGameDemoPaintable) =>
   self.basicGameDemoPaintable = basicGameDemoPaintable
   return
-jm_fn_36 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'StatePaintable'))
-java_overload(StartCanvas, 'setBasicGameDemoPaintable', 1, jm_fn_36)
+do
+  jm_fn_36 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'StatePaintable'))
+  java_overload(StartCanvas, 'setBasicGameDemoPaintable', 1, jm_fn_36)
 StartCanvas.getBasicGameDemoPaintable = =>
   return self.basicGameDemoPaintable
 java_overload(StartCanvas, 'getBasicGameDemoPaintable', 0)
 StartCanvas.setTempWait = (tempWait) =>
   self.tempWait = tempWait
   return
-jm_fn_37 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(StartCanvas, 'setTempWait', 1, jm_fn_37)
+do
+  jm_fn_37 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(StartCanvas, 'setTempWait', 1, jm_fn_37)
 StartCanvas.getTempWait = =>
   return self.tempWait
 java_overload(StartCanvas, 'getTempWait', 0)

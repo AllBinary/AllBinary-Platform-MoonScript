@@ -203,22 +203,25 @@ BasicAI.new = (...) ->
 BasicAI.processAI = (allBinaryLayerManager) =>
   error(require('java.lang.Exception').new(self.commonStrings.NOT_IMPLEMENTED), 0)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(BasicAI, 'processAI', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(BasicAI, 'processAI', 1, jm_fn_4)
 BasicAI.processKeyAI = (key) =>
   if not rawequal(key, -1)
     self.gameInput\add(self.gameKeyEventFactory\getInstanceForKey(self, key))
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(BasicAI, 'processKeyAI', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(BasicAI, 'processKeyAI', 1, jm_fn_5)
 BasicAI.setLastKey = (lastKey) =>
   self.lastKey = lastKey
   return
-jm_fn_6 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(BasicAI, 'setLastKey', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(BasicAI, 'setLastKey', 1, jm_fn_6)
 BasicAI.getLastKey = =>
   return self.lastKey
 java_overload(BasicAI, 'getLastKey', 0)

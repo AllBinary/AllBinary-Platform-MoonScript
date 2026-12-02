@@ -192,8 +192,9 @@ StoreThemeCategoryView.toXmlNode = (document) =>
     themeValidation = themeValidationArray[index + 1]
     node\appendChild(themeValidation\toXmlNode(document))
   return node
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(StoreThemeCategoryView, 'toXmlNode', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(StoreThemeCategoryView, 'toXmlNode', 1, jm_fn_3)
 return StoreThemeCategoryView
 

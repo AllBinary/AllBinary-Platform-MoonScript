@@ -201,9 +201,10 @@ WorkWaypoint.visit = (unitLayer) =>
           unitWaypointBehavior\insertWaypoint(0, rtsLayer)
           break
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'UnitLayer'))
-java_overload(WorkWaypoint, 'visit', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'UnitLayer'))
+  java_overload(WorkWaypoint, 'visit', 1, jm_fn_4)
 WorkWaypoint.getType = =>
   return 2
 java_overload(WorkWaypoint, 'getType', 0)

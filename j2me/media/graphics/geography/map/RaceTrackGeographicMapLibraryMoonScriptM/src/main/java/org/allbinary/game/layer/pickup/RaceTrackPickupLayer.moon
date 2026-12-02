@@ -192,17 +192,19 @@ RaceTrackPickupLayer.setTiledLayer = (tiledLayer) =>
   viewPosition\setTiledLayer(tiledLayer)
   self.viewPositionEventHandler\addListener(self)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryTiledLayer'))
-java_overload(RaceTrackPickupLayer, 'setTiledLayer', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryTiledLayer'))
+  java_overload(RaceTrackPickupLayer, 'setTiledLayer', 1, jm_fn_3)
 RaceTrackPickupLayer.setDestroyed = (destroyed) =>
   java_super(PickupLayer, 'setDestroyed', 1)(self, destroyed)
   if self\isDestroyed()
     self.viewPositionEventHandler\removeListener(self)
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(RaceTrackPickupLayer, 'setDestroyed', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(RaceTrackPickupLayer, 'setDestroyed', 1, jm_fn_4)
 RaceTrackPickupLayer.NAME = 'RaceTrackPickupLayer'
 return RaceTrackPickupLayer
 

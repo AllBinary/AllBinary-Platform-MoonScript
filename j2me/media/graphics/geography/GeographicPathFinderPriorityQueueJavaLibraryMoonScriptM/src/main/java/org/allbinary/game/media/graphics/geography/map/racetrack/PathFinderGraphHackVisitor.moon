@@ -162,32 +162,37 @@ PathFinderGraphHackVisitor.visit = (graph, startPathFindingNodeList, endPathFind
   self\fixEnd(graph, endPathFindingNodeList)
   self\fixOverPassEdges(graph)
   return
-jm_fn_3 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a2 == nil or java_is(java_a2, 'BasicArrayList')) and (java_a3 == nil or java_is(java_a3, 'BasicArrayList'))
-java_overload(PathFinderGraphHackVisitor, 'visit', 3, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a2 == nil or java_is(java_a2, 'BasicArrayList')) and (java_a3 == nil or java_is(java_a3, 'BasicArrayList'))
+  java_overload(PathFinderGraphHackVisitor, 'visit', 3, jm_fn_3)
 PathFinderGraphHackVisitor.fixStart = (graph, startPathFindingNodeList) =>
   return
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and (java_a2 == nil or java_is(java_a2, 'BasicArrayList'))
-java_overload(PathFinderGraphHackVisitor, 'fixStart', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and (java_a2 == nil or java_is(java_a2, 'BasicArrayList'))
+  java_overload(PathFinderGraphHackVisitor, 'fixStart', 2, jm_fn_4)
 PathFinderGraphHackVisitor.fixEnd = (graph, endPathFindingNodeList) =>
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and (java_a2 == nil or java_is(java_a2, 'BasicArrayList'))
-java_overload(PathFinderGraphHackVisitor, 'fixEnd', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and (java_a2 == nil or java_is(java_a2, 'BasicArrayList'))
+  java_overload(PathFinderGraphHackVisitor, 'fixEnd', 2, jm_fn_5)
 PathFinderGraphHackVisitor.fixOverPassEdges = (graph) =>
   return
 java_overload(PathFinderGraphHackVisitor, 'fixOverPassEdges', 1)
 PathFinderGraphHackVisitor.fixPath = (startPathFindingNodeList, endPathFindingNodeList, pathList) =>
   return
-jm_fn_6 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList')) and (java_a2 == nil or java_is(java_a2, 'BasicArrayList')) and (java_a3 == nil or java_is(java_a3, 'BasicArrayList'))
-java_overload(PathFinderGraphHackVisitor, 'fixPath', 3, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList')) and (java_a2 == nil or java_is(java_a2, 'BasicArrayList')) and (java_a3 == nil or java_is(java_a3, 'BasicArrayList'))
+  java_overload(PathFinderGraphHackVisitor, 'fixPath', 3, jm_fn_6)
 PathFinderGraphHackVisitor.removeOverPassEdges = (pathList) =>
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(PathFinderGraphHackVisitor, 'removeOverPassEdges', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(PathFinderGraphHackVisitor, 'removeOverPassEdges', 1, jm_fn_7)
 PathFinderGraphHackVisitor.isValid = (graphPath) =>
   return false
 java_overload(PathFinderGraphHackVisitor, 'isValid', 1)

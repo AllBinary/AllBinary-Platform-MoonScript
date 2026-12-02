@@ -204,9 +204,10 @@ AllBinaryJ2SEImageRotationAnimationFactory.getInstance = (instanceId) =>
   else
     return AllBinaryJ2SEImageRotationAnimation.new(scaledImage, copyOfScaledImage, AngleInfo.getInstance(self.angleIncrementP), AngleFactory.getInstance().TOTAL_ANGLE, self.animationBehaviorFactory\getOrCreateInstance())
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AllBinaryJ2SEImageRotationAnimationFactory, 'getInstance', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AllBinaryJ2SEImageRotationAnimationFactory, 'getInstance', 1, jm_fn_3)
 AllBinaryJ2SEImageRotationAnimationFactory.getAngleIncrement = =>
   return self.angleIncrementP
 java_overload(AllBinaryJ2SEImageRotationAnimationFactory, 'getAngleIncrement', 0)

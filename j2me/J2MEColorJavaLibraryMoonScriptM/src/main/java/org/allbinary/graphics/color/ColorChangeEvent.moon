@@ -164,9 +164,10 @@ ColorChangeEvent.new = (...) ->
 ColorChangeEvent.setBasicColorP = (basicColor) =>
   self.basicColor = basicColor
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(ColorChangeEvent, 'setBasicColorP', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(ColorChangeEvent, 'setBasicColorP', 1, jm_fn_3)
 ColorChangeEvent.getBasicColorP = =>
   return self.basicColor
 java_overload(ColorChangeEvent, 'getBasicColorP', 0)

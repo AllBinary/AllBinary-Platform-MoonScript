@@ -182,15 +182,17 @@ OrderTag.new = (...) ->
 OrderTag.setCommand = (command) =>
   self.command = command
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(OrderTag, 'setCommand', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(OrderTag, 'setCommand', 1, jm_fn_3)
 OrderTag.setStoreName = (value) =>
   self.storeName = value
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(OrderTag, 'setStoreName', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(OrderTag, 'setStoreName', 1, jm_fn_4)
 OrderTag.process = =>
   jm_fn_5 = ->
     anyType = OrderHelperFactory.new()\getInstance(self.propertiesHashMap, self.pageContext)

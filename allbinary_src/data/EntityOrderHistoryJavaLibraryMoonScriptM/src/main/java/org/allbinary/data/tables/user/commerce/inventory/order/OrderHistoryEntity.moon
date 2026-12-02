@@ -366,9 +366,10 @@ OrderHistoryEntity.setStatus = (orderId, status) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, 'setStatus', e)
   return
-jm_fn_6 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string')
-java_overload(OrderHistoryEntity, 'setStatus', 2, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string')
+  java_overload(OrderHistoryEntity, 'setStatus', 2, jm_fn_6)
 OrderHistoryEntity.setPaymentMethod = (orderId, paymentMethod) =>
   jm_fn_7 = ->
     calendar = Calendar.getInstance()
@@ -386,9 +387,10 @@ OrderHistoryEntity.setPaymentMethod = (orderId, paymentMethod) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, 'setPaymentMethod', e)
   return
-jm_fn_8 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string')
-java_overload(OrderHistoryEntity, 'setPaymentMethod', 2, jm_fn_8)
+do
+  jm_fn_8 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string')
+  java_overload(OrderHistoryEntity, 'setPaymentMethod', 2, jm_fn_8)
 OrderHistoryEntity.getStoreOrders = (storeFrontInterface) =>
   orderReviewVector = BasicArrayListD.new()
   whereHashMap = StdUtil.getInstance()\createHashMap()
@@ -400,9 +402,10 @@ OrderHistoryEntity.getStoreOrders = (storeFrontInterface) =>
     orderReview = OrderHistory.new(Basket.new(), orderReviewHashMap)
     orderReviewVector\add(orderReview)
   return orderReviewVector
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'StoreFrontInterface'))
-java_overload(OrderHistoryEntity, 'getStoreOrders', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'StoreFrontInterface'))
+  java_overload(OrderHistoryEntity, 'getStoreOrders', 1, jm_fn_9)
 OrderHistoryEntity.getOrders_j1 = (userName) =>
   orderReviewVector = BasicArrayListD.new()
   whereHashMap = StdUtil.getInstance()\createHashMap()
@@ -458,9 +461,10 @@ OrderHistoryEntity.getOrder = (id) =>
   else
     return nil
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(OrderHistoryEntity, 'getOrder', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(OrderHistoryEntity, 'getOrder', 1, jm_fn_10)
 OrderHistoryEntity.createTableStatement = =>
   entryData = EntryData.getInstance()
   stringBuffer = StringMaker.new()
@@ -563,8 +567,9 @@ OrderHistoryEntity.update = (whereHashMap, orderHashMap) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     error(e, 0)
   return
-jm_fn_12 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HashMap')) and (java_a2 == nil or java_is(java_a2, 'HashMap'))
-java_overload(OrderHistoryEntity, 'update', 2, jm_fn_12)
+do
+  jm_fn_12 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HashMap')) and (java_a2 == nil or java_is(java_a2, 'HashMap'))
+  java_overload(OrderHistoryEntity, 'update', 2, jm_fn_12)
 return OrderHistoryEntity
 

@@ -211,18 +211,20 @@ java_overload(GenericProfileActionScriptJPanel, 'getGenericProfileActionScript',
 GenericProfileActionScriptJPanel.setGenericProfileActionScript = (genericProfileActionScript) =>
   self.genericProfileActionScript = genericProfileActionScript
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GenericProfileActionScript'))
-java_overload(GenericProfileActionScriptJPanel, 'setGenericProfileActionScript', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GenericProfileActionScript'))
+  java_overload(GenericProfileActionScriptJPanel, 'setGenericProfileActionScript', 1, jm_fn_3)
 GenericProfileActionScriptJPanel.getActionScriptJTree = =>
   return self.actionScriptJTree
 java_overload(GenericProfileActionScriptJPanel, 'getActionScriptJTree', 0)
 GenericProfileActionScriptJPanel.setActionScriptJTree = (actionScriptJTree) =>
   self.actionScriptJTree = actionScriptJTree
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JTree'))
-java_overload(GenericProfileActionScriptJPanel, 'setActionScriptJTree', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JTree'))
+  java_overload(GenericProfileActionScriptJPanel, 'setActionScriptJTree', 1, jm_fn_4)
 GenericProfileActionScriptJPanel.initComponents = =>
   self.jScrollPane1 = JScrollPane.new()
   self.actionScriptJTree = JTree.new()
@@ -260,13 +262,15 @@ GenericProfileActionScriptJPanel.actionScriptJTreeMouseReleased = (evt) =>
         jPopupMenu = customTreeNodeInterface\getJPopupMenu()
         jPopupMenu\show(evt\getSource(), evt\getX(), evt\getY())
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(GenericProfileActionScriptJPanel, 'actionScriptJTreeMouseReleased', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(GenericProfileActionScriptJPanel, 'actionScriptJTreeMouseReleased', 1, jm_fn_8)
 GenericProfileActionScriptJPanel.actionScriptJTreeMouseClicked = (evt) =>
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(GenericProfileActionScriptJPanel, 'actionScriptJTreeMouseClicked', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(GenericProfileActionScriptJPanel, 'actionScriptJTreeMouseClicked', 1, jm_fn_9)
 return GenericProfileActionScriptJPanel
 

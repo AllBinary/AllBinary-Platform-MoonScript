@@ -166,14 +166,16 @@ TouchButtonsListBuilder.addList = (list) =>
     baseTouchInput = self.baseTouchInputList\get(index)
     list\addAllList(baseTouchInput\getList())
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(TouchButtonsListBuilder, 'addList', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(TouchButtonsListBuilder, 'addList', 1, jm_fn_3)
 TouchButtonsListBuilder.add = (baseTouchInput) =>
   self.baseTouchInputList\add(baseTouchInput)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BaseTouchInput'))
-java_overload(TouchButtonsListBuilder, 'add', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BaseTouchInput'))
+  java_overload(TouchButtonsListBuilder, 'add', 1, jm_fn_4)
 return TouchButtonsListBuilder
 

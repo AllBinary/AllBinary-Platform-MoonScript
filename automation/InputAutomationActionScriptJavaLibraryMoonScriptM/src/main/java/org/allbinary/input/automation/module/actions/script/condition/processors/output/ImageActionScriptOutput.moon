@@ -269,15 +269,17 @@ ImageActionScriptOutput.toXmlNode = (document) =>
   newNode\appendChild(self\getImageTypes()\toXmlNode(document))
   node\appendChild(newNode)
   return node
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(ImageActionScriptOutput, 'toXmlNode', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(ImageActionScriptOutput, 'toXmlNode', 1, jm_fn_4)
 ImageActionScriptOutput.process = (frame) =>
   ImageActionScriptOutputProcessor.process(self, frame)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or math.type(java_a1) == 'integer')
-java_overload(ImageActionScriptOutput, 'process', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or math.type(java_a1) == 'integer')
+  java_overload(ImageActionScriptOutput, 'process', 1, jm_fn_5)
 ImageActionScriptOutput.showDialog = =>
   self.actionScriptOutputJPanel\getCapturedImageActionJDialog()\setVisible(true)
   return
@@ -288,18 +290,20 @@ java_overload(ImageActionScriptOutput, 'isSaved', 0)
 ImageActionScriptOutput.setSaved = (saved) =>
   self.saved = saved
   return
-jm_fn_6 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(ImageActionScriptOutput, 'setSaved', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(ImageActionScriptOutput, 'setSaved', 1, jm_fn_6)
 ImageActionScriptOutput.isDisplay = =>
   return self.display
 java_overload(ImageActionScriptOutput, 'isDisplay', 0)
 ImageActionScriptOutput.setDisplay = (display) =>
   self.display = display
   return
-jm_fn_7 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(ImageActionScriptOutput, 'setDisplay', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(ImageActionScriptOutput, 'setDisplay', 1, jm_fn_7)
 ImageActionScriptOutput.future_toString = =>
   stringBuffer = StringMaker.new()
   stringBuffer\append(' Is Save: ')
@@ -320,9 +324,10 @@ java_overload(ImageActionScriptOutput, 'getImageTypes', 0)
 ImageActionScriptOutput.setImageTypes = (imageTypes) =>
   self.imageTypes = imageTypes
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ImageTypes'))
-java_overload(ImageActionScriptOutput, 'setImageTypes', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ImageTypes'))
+  java_overload(ImageActionScriptOutput, 'setImageTypes', 1, jm_fn_8)
 ImageActionScriptOutput.NAME = 'Captures'
 return ImageActionScriptOutput
 

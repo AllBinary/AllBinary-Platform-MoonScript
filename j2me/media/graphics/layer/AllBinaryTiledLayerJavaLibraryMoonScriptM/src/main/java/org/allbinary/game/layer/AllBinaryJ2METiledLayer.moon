@@ -191,9 +191,10 @@ AllBinaryJ2METiledLayer.new = (...) ->
 AllBinaryJ2METiledLayer.paint = (graphics) =>
   self.tiledLayerP\paint(graphics)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(AllBinaryJ2METiledLayer, 'paint', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(AllBinaryJ2METiledLayer, 'paint', 1, jm_fn_3)
 AllBinaryJ2METiledLayer.paintDebug = (graphics) =>
   font = graphics\getFont()
   graphics\setFont(self.font2)
@@ -233,23 +234,26 @@ AllBinaryJ2METiledLayer.paintDebug = (graphics) =>
       y = y + (tileHeight)
   graphics\setFont(font)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(AllBinaryJ2METiledLayer, 'paintDebug', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(AllBinaryJ2METiledLayer, 'paintDebug', 1, jm_fn_4)
 AllBinaryJ2METiledLayer.moveDXY = (dx, dy) =>
   self.tiledLayerP\move(dx, dy)
   java_super(AllBinaryTiledLayer, 'moveDXY', 2)(self, -dx, -dy)
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(AllBinaryJ2METiledLayer, 'moveDXY', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(AllBinaryJ2METiledLayer, 'moveDXY', 2, jm_fn_5)
 AllBinaryJ2METiledLayer.setPosition = (x, y, z) =>
   self.tiledLayerP\setPosition(x, y)
   java_super(AllBinaryTiledLayer, 'setPosition', 3)(self, -x, -y, z)
   return
-jm_fn_6 = (java_a1, java_a2, java_a3) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(AllBinaryJ2METiledLayer, 'setPosition', 3, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(AllBinaryJ2METiledLayer, 'setPosition', 3, jm_fn_6)
 AllBinaryJ2METiledLayer.getTiledLayer = =>
   return self.tiledLayerP
 java_overload(AllBinaryJ2METiledLayer, 'getTiledLayer', 0)
@@ -261,9 +265,10 @@ AllBinaryJ2METiledLayer.getCellHeight = =>
 java_overload(AllBinaryJ2METiledLayer, 'getCellHeight', 0)
 AllBinaryJ2METiledLayer.getCell = (col, row) =>
   return self.tiledLayerP\getCell(col, row)
-jm_fn_7 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(AllBinaryJ2METiledLayer, 'getCell', 2, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(AllBinaryJ2METiledLayer, 'getCell', 2, jm_fn_7)
 AllBinaryJ2METiledLayer.getColumns = =>
   return self.tiledLayerP\getColumns()
 java_overload(AllBinaryJ2METiledLayer, 'getColumns', 0)
@@ -273,13 +278,15 @@ java_overload(AllBinaryJ2METiledLayer, 'getRows', 0)
 AllBinaryJ2METiledLayer.setCell = (col, row, index) =>
   self.tiledLayerP\setCell(col, row, index)
   return
-jm_fn_8 = (java_a1, java_a2, java_a3) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(AllBinaryJ2METiledLayer, 'setCell', 3, jm_fn_8)
+do
+  jm_fn_8 = (java_a1, java_a2, java_a3) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(AllBinaryJ2METiledLayer, 'setCell', 3, jm_fn_8)
 AllBinaryJ2METiledLayer.getAnimatedTile = (animationTileIndex) =>
   return self.tiledLayerP\getAnimatedTile(animationTileIndex)
-jm_fn_9 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AllBinaryJ2METiledLayer, 'getAnimatedTile', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AllBinaryJ2METiledLayer, 'getAnimatedTile', 1, jm_fn_9)
 return AllBinaryJ2METiledLayer
 

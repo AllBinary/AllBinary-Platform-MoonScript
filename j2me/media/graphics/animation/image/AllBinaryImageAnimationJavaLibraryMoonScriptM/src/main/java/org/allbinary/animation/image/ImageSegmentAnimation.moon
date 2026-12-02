@@ -191,9 +191,10 @@ java_overload(ImageSegmentAnimation, 'previousFrame', 0)
 ImageSegmentAnimation.setFrame = (index) =>
   self.circularIndexUtil\setIndex(index)
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ImageSegmentAnimation, 'setFrame', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ImageSegmentAnimation, 'setFrame', 1, jm_fn_3)
 ImageSegmentAnimation.getFrame = =>
   return self.circularIndexUtil\getIndex()
 java_overload(ImageSegmentAnimation, 'getFrame', 0)
@@ -203,52 +204,58 @@ java_overload(ImageSegmentAnimation, 'getSize', 0)
 ImageSegmentAnimation.setSequence = (sequenceArray) =>
   self.sequenceArray = sequenceArray
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
-java_overload(ImageSegmentAnimation, 'setSequence', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
+  java_overload(ImageSegmentAnimation, 'setSequence', 1, jm_fn_4)
 ImageSegmentAnimation.getSequence = =>
   return self.sequenceArray
 java_overload(ImageSegmentAnimation, 'getSequence', 0)
 ImageSegmentAnimation.paintXY = (graphics, x, y) =>
   return
-jm_fn_5 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(ImageSegmentAnimation, 'paintXY', 3, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(ImageSegmentAnimation, 'paintXY', 3, jm_fn_5)
 ImageSegmentAnimation.getStartX = =>
   return self.startX
 java_overload(ImageSegmentAnimation, 'getStartX', 0)
 ImageSegmentAnimation.setStartX = (startX) =>
   self.startX = startX
   return
-jm_fn_6 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ImageSegmentAnimation, 'setStartX', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ImageSegmentAnimation, 'setStartX', 1, jm_fn_6)
 ImageSegmentAnimation.getStartY = =>
   return self.startY
 java_overload(ImageSegmentAnimation, 'getStartY', 0)
 ImageSegmentAnimation.setStartY = (startY) =>
   self.startY = startY
   return
-jm_fn_7 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ImageSegmentAnimation, 'setStartY', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ImageSegmentAnimation, 'setStartY', 1, jm_fn_7)
 ImageSegmentAnimation.getDrawWidth = =>
   return self.drawWidth
 java_overload(ImageSegmentAnimation, 'getDrawWidth', 0)
 ImageSegmentAnimation.setDrawWidth = (drawWidth) =>
   self.drawWidth = drawWidth
   return
-jm_fn_8 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ImageSegmentAnimation, 'setDrawWidth', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ImageSegmentAnimation, 'setDrawWidth', 1, jm_fn_8)
 ImageSegmentAnimation.getDrawHeight = =>
   return self.drawHeight
 java_overload(ImageSegmentAnimation, 'getDrawHeight', 0)
 ImageSegmentAnimation.setDrawHeight = (drawHeight) =>
   self.drawHeight = drawHeight
   return
-jm_fn_9 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ImageSegmentAnimation, 'setDrawHeight', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ImageSegmentAnimation, 'setDrawHeight', 1, jm_fn_9)
 return ImageSegmentAnimation
 

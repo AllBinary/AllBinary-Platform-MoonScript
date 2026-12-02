@@ -183,8 +183,9 @@ AdvancedRTSLayerFormFactory.new = (...) ->
   return self
 AdvancedRTSLayerFormFactory.getInstance = (rtsLayer) =>
   return self.scrollSelectionForm
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
-java_overload(AdvancedRTSLayerFormFactory, 'getInstance', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
+  java_overload(AdvancedRTSLayerFormFactory, 'getInstance', 1, jm_fn_4)
 return AdvancedRTSLayerFormFactory
 

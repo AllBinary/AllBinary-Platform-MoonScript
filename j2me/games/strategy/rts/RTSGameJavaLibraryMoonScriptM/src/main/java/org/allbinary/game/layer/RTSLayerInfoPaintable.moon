@@ -169,21 +169,24 @@ java_overload(RTSLayerInfoPaintable, 'update', 0)
 RTSLayerInfoPaintable.paint = (graphics) =>
   self.initUpdatePaintable\paint(graphics)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(RTSLayerInfoPaintable, 'paint', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(RTSLayerInfoPaintable, 'paint', 1, jm_fn_3)
 RTSLayerInfoPaintable.updateRTSLayerInfoInit = (hudPaintable) =>
   self.initUpdatePaintable = hudPaintable
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'InitUpdatePaintable'))
-java_overload(RTSLayerInfoPaintable, 'updateRTSLayerInfoInit', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'InitUpdatePaintable'))
+  java_overload(RTSLayerInfoPaintable, 'updateRTSLayerInfoInit', 1, jm_fn_4)
 RTSLayerInfoPaintable.updateRTSLayerInfoSelection = (hudPaintable) =>
   hudPaintable\updateSelectionInfo()
   self.initUpdatePaintable = hudPaintable
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'SelectionHudPaintable'))
-java_overload(RTSLayerInfoPaintable, 'updateRTSLayerInfoSelection', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'SelectionHudPaintable'))
+  java_overload(RTSLayerInfoPaintable, 'updateRTSLayerInfoSelection', 1, jm_fn_5)
 return RTSLayerInfoPaintable
 

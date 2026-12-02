@@ -170,17 +170,19 @@ PaymentGatewayViewAbstract.getFormData = (request) =>
   gatewayName = request\getParameter(tostring(PaymentGatewayData.NAME))
   self\setPaymentGatewayPrimaryKey(PaymentGatewayPrimaryKey.new(storeName, gatewayName))
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest'))
-java_overload(PaymentGatewayViewAbstract, 'getFormData', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest'))
+  java_overload(PaymentGatewayViewAbstract, 'getFormData', 1, jm_fn_3)
 PaymentGatewayViewAbstract.getPaymentGatewayPrimaryKey = =>
   return self.paymentGatewayPrimaryKey
 java_overload(PaymentGatewayViewAbstract, 'getPaymentGatewayPrimaryKey', 0)
 PaymentGatewayViewAbstract.setPaymentGatewayPrimaryKey = (paymentGatewayPrimaryKey) =>
   self.paymentGatewayPrimaryKey = paymentGatewayPrimaryKey
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PaymentGatewayPrimaryKey'))
-java_overload(PaymentGatewayViewAbstract, 'setPaymentGatewayPrimaryKey', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PaymentGatewayPrimaryKey'))
+  java_overload(PaymentGatewayViewAbstract, 'setPaymentGatewayPrimaryKey', 1, jm_fn_4)
 return PaymentGatewayViewAbstract
 

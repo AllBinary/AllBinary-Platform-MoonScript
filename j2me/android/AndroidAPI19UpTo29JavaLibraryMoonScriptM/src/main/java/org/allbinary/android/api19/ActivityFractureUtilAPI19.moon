@@ -162,9 +162,10 @@ ActivityFractureUtilAPI19.setFullScreen = (activity) =>
   visibility = View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_FULLSCREEN
   decorView\setSystemUiVisibility(visibility)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Activity'))
-java_overload(ActivityFractureUtilAPI19, 'setFullScreen', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Activity'))
+  java_overload(ActivityFractureUtilAPI19, 'setFullScreen', 1, jm_fn_3)
 ActivityFractureUtilAPI19.instance19 = ActivityFractureUtilAPI19.new()
 return ActivityFractureUtilAPI19
 

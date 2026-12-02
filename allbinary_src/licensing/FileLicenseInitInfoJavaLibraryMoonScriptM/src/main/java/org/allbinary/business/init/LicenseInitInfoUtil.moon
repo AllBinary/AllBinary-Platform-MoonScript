@@ -137,14 +137,24 @@ LicenseInitInfoUtil.readAgain = (initializeCounter) =>
       iData = AbDataInputStream.new(iFile)
       initInfo = LicenseInitInfo.new()
       decodedByteArray = DatabaseEncoder.decode(iData\readUTF())
-      licenseIdDecoded = string.char(table.unpack(decodedByteArray))
+      jm_fn_6 = (value) ->
+        parts = {}
+        for index = 1, value.n or (#value)
+          parts[index] = string.char(value[index] & 0xFF)
+        return table.concat(parts)
+      licenseIdDecoded = (jm_fn_6)(decodedByteArray)
       initInfo\setLicenseId(WeakCrypt.new(1)\decrypt(licenseIdDecoded))
       numberOfLicenseServers = iData\readInt()
       NEXT_FILE = tostring(StringMaker.new()\append(CommonLabels.getInstance().NEXT)\append(' License Server From File: '))
       licenseServerDecoded = nil
       for index = 0, numberOfLicenseServers - 1
         decodedByteArray = DatabaseEncoder.decode(iData\readUTF())
-        licenseServerDecoded = string.char(table.unpack(decodedByteArray))
+        jm_fn_7 = (value) ->
+          parts = {}
+          for index = 1, value.n or (#value)
+            parts[index] = string.char(value[index] & 0xFF)
+          return table.concat(parts)
+        licenseServerDecoded = (jm_fn_7)(decodedByteArray)
         initInfo\setServer(WeakCrypt.new(3)\decrypt(licenseServerDecoded), index)
         self.logUtil\putF(require('allbinary_java').to_string(NEXT_FILE) .. require('allbinary_java').to_string(initInfo\getServer(index)), self, METHOD_NAME)
       do
@@ -157,12 +167,12 @@ LicenseInitInfoUtil.readAgain = (initializeCounter) =>
     e = try_error
     if type(e) != 'table'
       e = require('java.lang.RuntimeException').new(tostring(e))
-    jm_fn_6 = ->
+    jm_fn_8 = ->
       self.logUtil\put(require('allbinary_java').to_string('Command Failed: ') .. require('allbinary_java').to_string(self.INITFILENAME), self, METHOD_NAME, e)
       return
-    try_ok_jm7, try_error_jm8, try_value_jm9 = pcall(jm_fn_6)
-    if not try_ok_jm7
-      e2 = try_error_jm8
+    try_ok_jm9, try_error_jm10, try_value_jm11 = pcall(jm_fn_8)
+    if not try_ok_jm9
+      e2 = try_error_jm10
       if type(e2) != 'table'
         e2 = require('java.lang.RuntimeException').new(tostring(e2))
       self.logUtil\put(require('allbinary_java').to_string('LicenseInitInfo Read Retry: ') .. require('allbinary_java').to_string(self.INITFILENAME), self, 'readAgain()', e2)

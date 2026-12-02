@@ -200,14 +200,16 @@ IndexedBasicArrayListCache.init = (size) =>
       self\addDefault()
     self.size_f = size
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(IndexedBasicArrayListCache, 'init', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(IndexedBasicArrayListCache, 'init', 1, jm_fn_4)
 IndexedBasicArrayListCache.getAt = (index) =>
   return self.list.objectArray[index + 1]
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(IndexedBasicArrayListCache, 'getAt', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(IndexedBasicArrayListCache, 'getAt', 1, jm_fn_5)
 IndexedBasicArrayListCache.addDefault = =>
   return
 java_overload(IndexedBasicArrayListCache, 'addDefault', 0)
@@ -218,15 +220,17 @@ java_overload(IndexedBasicArrayListCache, 'addObject', 1)
 IndexedBasicArrayListCache.add = (cacheableInterface) =>
   self.list\add(cacheableInterface)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CacheableInterface'))
-java_overload(IndexedBasicArrayListCache, 'add', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CacheableInterface'))
+  java_overload(IndexedBasicArrayListCache, 'add', 1, jm_fn_6)
 IndexedBasicArrayListCache.addArray = (cacheableInterfaces) =>
   error(require('java.lang.Exception').new('No Imple'), 0)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
-java_overload(IndexedBasicArrayListCache, 'addArray', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
+  java_overload(IndexedBasicArrayListCache, 'addArray', 1, jm_fn_7)
 IndexedBasicArrayListCache.clear = =>
   self.index = 0
   return

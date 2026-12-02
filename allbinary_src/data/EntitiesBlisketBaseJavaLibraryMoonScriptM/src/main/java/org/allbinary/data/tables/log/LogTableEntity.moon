@@ -198,15 +198,17 @@ java_overload(LogTableEntity, 'createTable', 0)
 LogTableEntity.deleteWhere = (key, value) =>
   java_super(AbSqlBean, 'deleteWhere', 2)(self, key, value)
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string')
-java_overload(LogTableEntity, 'deleteWhere', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string')
+  java_overload(LogTableEntity, 'deleteWhere', 2, jm_fn_3)
 LogTableEntity.insert = (values) =>
   java_super(AbSqlBean, 'insert', 1)(self, values)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(LogTableEntity, 'insert', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(LogTableEntity, 'insert', 1, jm_fn_4)
 LogTableEntity.dropTable = =>
   return java_super(AbSqlBean, 'dropTable', 0)(self)
 java_overload(LogTableEntity, 'dropTable', 0)

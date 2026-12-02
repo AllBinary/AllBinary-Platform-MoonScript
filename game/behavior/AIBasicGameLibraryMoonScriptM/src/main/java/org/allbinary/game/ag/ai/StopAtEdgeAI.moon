@@ -185,8 +185,9 @@ StopAtEdgeAI.processAI = (allBinaryLayerManager) =>
     ownerLayerInterface\setPosition(x, 0, ownerLayerInterface\getZP())
     velocityProperties\getVelocityXBasicDecimalP()\setint(0)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(StopAtEdgeAI, 'processAI', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(StopAtEdgeAI, 'processAI', 1, jm_fn_3)
 return StopAtEdgeAI
 

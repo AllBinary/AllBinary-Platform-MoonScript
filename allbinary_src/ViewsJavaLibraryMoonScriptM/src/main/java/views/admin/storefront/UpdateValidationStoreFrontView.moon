@@ -237,9 +237,10 @@ UpdateValidationStoreFrontView.toValidationInfoDoc = =>
 java_overload(UpdateValidationStoreFrontView, 'toValidationInfoDoc', 0)
 UpdateValidationStoreFrontView.toValidationInfoNode = (document) =>
   return nil
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(UpdateValidationStoreFrontView, 'toValidationInfoNode', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(UpdateValidationStoreFrontView, 'toValidationInfoNode', 1, jm_fn_5)
 UpdateValidationStoreFrontView.getTransformInfoInterface = =>
   return java_super(StoreFrontComponent, 'getTransformInfoInterface', 0)(self)
 java_overload(UpdateValidationStoreFrontView, 'getTransformInfoInterface', 0)

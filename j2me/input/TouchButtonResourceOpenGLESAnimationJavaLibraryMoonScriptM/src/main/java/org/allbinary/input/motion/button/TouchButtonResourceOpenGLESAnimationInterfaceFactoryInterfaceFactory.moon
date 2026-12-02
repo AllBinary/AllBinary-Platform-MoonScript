@@ -178,9 +178,10 @@ TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory.new = (...)
 TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory.init = (level) =>
   java_super(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory, 'initImageCache', 2)(self, OpenGLImageCacheFactory.getInstance(), level)
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory, 'init', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory, 'init', 1, jm_fn_3)
 TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory.isFeature = =>
   if Features.getInstance()\isDefault(OpenGLFeatureFactory.getInstance().OPENGL)
     return true

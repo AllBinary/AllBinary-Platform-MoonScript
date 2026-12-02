@@ -190,9 +190,10 @@ GeographicMapCellPositionEventHandler.addListener = (miniMapLayer) =>
   if not (self.list\contains(miniMapLayer))
     self.list\add(miniMapLayer)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MiniMapLayer'))
-java_overload(GeographicMapCellPositionEventHandler, 'addListener', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MiniMapLayer'))
+  java_overload(GeographicMapCellPositionEventHandler, 'addListener', 1, jm_fn_3)
 GeographicMapCellPositionEventHandler.removeAllListeners = =>
   self.list\clear()
   java_super(BasicEventHandler, 'removeAllListeners', 0)(self)
@@ -202,9 +203,10 @@ GeographicMapCellPositionEventHandler.removeListener = (eventListenerInterface) 
   self.list\remove(eventListenerInterface)
   java_super(BasicEventHandler, 'removeListener', 1)(self, eventListenerInterface)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'EventListenerInterface'))
-java_overload(GeographicMapCellPositionEventHandler, 'removeListener', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'EventListenerInterface'))
+  java_overload(GeographicMapCellPositionEventHandler, 'removeListener', 1, jm_fn_4)
 GeographicMapCellPositionEventHandler.fireEvent = (eventObject) =>
   do
     index = self.list\size()
@@ -224,9 +226,10 @@ GeographicMapCellPositionEventHandler.fireEvent = (eventObject) =>
         self.logUtil\put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
   java_super(BasicEventHandler, 'fireEvent', 1)(self, eventObject)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(GeographicMapCellPositionEventHandler, 'fireEvent', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(GeographicMapCellPositionEventHandler, 'fireEvent', 1, jm_fn_7)
 GeographicMapCellPositionEventHandler.fireRemoveEvent = (eventObject) =>
   list = self.eventListenerInterfaceList
   do
@@ -261,16 +264,18 @@ GeographicMapCellPositionEventHandler.fireRemoveEvent = (eventObject) =>
         e = require('java.lang.RuntimeException').new(tostring(e))
       self.logUtil\put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(GeographicMapCellPositionEventHandler, 'fireRemoveEvent', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(GeographicMapCellPositionEventHandler, 'fireRemoveEvent', 1, jm_fn_11)
 GeographicMapCellPositionEventHandler.process = (eventObject, eventListenerInterface) =>
   geographicMapCellPositionEventListenerInterface = (eventListenerInterface)
   geographicMapCellPositionEventListenerInterface\onGeographicMapCellPositionEvent(eventObject)
   return
-jm_fn_12 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject')) and (java_a2 == nil or java_is(java_a2, 'EventListenerInterface'))
-java_overload(GeographicMapCellPositionEventHandler, 'process', 2, jm_fn_12)
+do
+  jm_fn_12 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject')) and (java_a2 == nil or java_is(java_a2, 'EventListenerInterface'))
+  java_overload(GeographicMapCellPositionEventHandler, 'process', 2, jm_fn_12)
 GeographicMapCellPositionEventHandler.instance_f = GeographicMapCellPositionEventHandler.new()
 return GeographicMapCellPositionEventHandler
 

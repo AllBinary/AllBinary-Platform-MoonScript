@@ -227,9 +227,10 @@ GameOptionsForm.closeClientInformation = (abeClientInformation) =>
   java_super(CommandForm, 'close', 0)(self)
   self\save(abeClientInformation)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface'))
-java_overload(GameOptionsForm, 'closeClientInformation', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface'))
+  java_overload(GameOptionsForm, 'closeClientInformation', 1, jm_fn_3)
 GameOptionsForm.addTextFieldsIfSimulated = =>
   key = OrientationData.getInstance().ORIENTATION_SENSOR_INPUT
   hashtable = GameFeatureChoiceGroups.getExclusiveInstance()\get()
@@ -279,9 +280,10 @@ GameOptionsForm.initCommands = (cmdListener) =>
   self\addCommand(gameCommandsFactory.DEFAULT_OPTIONS)
   self\setCommandListener(cmdListener)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
-java_overload(GameOptionsForm, 'initCommands', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
+  java_overload(GameOptionsForm, 'initCommands', 1, jm_fn_4)
 GameOptionsForm.save = (abeClientInformation) =>
   size = self\size()
   item = nil
@@ -306,8 +308,9 @@ GameOptionsForm.save = (abeClientInformation) =>
     integer = list.objectArray[index + 1]
     keyValuePersistance\delete(abeClientInformation, require('allbinary_java').number_value(integer, 'intValue'))
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface'))
-java_overload(GameOptionsForm, 'save', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface'))
+  java_overload(GameOptionsForm, 'save', 1, jm_fn_5)
 return GameOptionsForm
 

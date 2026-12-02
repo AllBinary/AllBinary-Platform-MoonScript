@@ -178,13 +178,15 @@ CompoundRotationAnimationInterfaceFactory.new = (...) ->
   return self
 CompoundRotationAnimationInterfaceFactory.createArray = (size) =>
   return java_new_array(nil, size)
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(CompoundRotationAnimationInterfaceFactory, 'createArray', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(CompoundRotationAnimationInterfaceFactory, 'createArray', 1, jm_fn_3)
 CompoundRotationAnimationInterfaceFactory.createAnimation = (animationInterfaceArray) =>
   return CompoundRotationAnimation.new(animationInterfaceArray, self.animationBehaviorFactory\getOrCreateInstance())
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
-java_overload(CompoundRotationAnimationInterfaceFactory, 'createAnimation', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
+  java_overload(CompoundRotationAnimationInterfaceFactory, 'createAnimation', 1, jm_fn_4)
 return CompoundRotationAnimationInterfaceFactory
 

@@ -209,9 +209,10 @@ TechRTSFormInput.setAllBinaryGameLayerManager = (allBinaryGameLayerManager) =>
   geographicMapInterface = geographicMapCompositeInterface\getGeographicMapInterface()[1]
   self.noMoneyGameNotificationEvent\setBasicColorP(geographicMapInterface\getForegroundBasicColor())
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager'))
-java_overload(TechRTSFormInput, 'setAllBinaryGameLayerManager', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager'))
+  java_overload(TechRTSFormInput, 'setAllBinaryGameLayerManager', 1, jm_fn_3)
 TechRTSFormInput.processGameSpecific = (associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, itemIndex) =>
   java_super(RTSFormInput, 'process', 1)(self, layerManager)
   commonStrings = CommonStrings.getInstance()
@@ -235,8 +236,9 @@ TechRTSFormInput.processGameSpecific = (associatedRtsLayer, rtsPlayerLayerInterf
       if not (rtsPlayerLayerInterface\implmentsArtificialIntelligenceCompositeInterface())
         GameNotificationEventHandler.getInstance()\fireEvent(self.noMoneyGameNotificationEvent)
   return
-jm_fn_4 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableDestroyableDamageableLayer')) and (java_a2 == nil or java_is(java_a2, 'RTSPlayerLayerInterface')) and (java_a3 == nil or java_is(java_a3, 'AllBinaryLayerManager')) and (java_a4 == nil or java_is(java_a4, 'ABCustomItem')) and type(java_a5) == 'number'
-java_overload(TechRTSFormInput, 'processGameSpecific', 5, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableDestroyableDamageableLayer')) and (java_a2 == nil or java_is(java_a2, 'RTSPlayerLayerInterface')) and (java_a3 == nil or java_is(java_a3, 'AllBinaryLayerManager')) and (java_a4 == nil or java_is(java_a4, 'ABCustomItem')) and type(java_a5) == 'number'
+  java_overload(TechRTSFormInput, 'processGameSpecific', 5, jm_fn_4)
 return TechRTSFormInput
 

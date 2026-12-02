@@ -210,24 +210,27 @@ StaticPagesEntity.insert = (values) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, self.INSERT, e)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(StaticPagesEntity, 'insert', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(StaticPagesEntity, 'insert', 1, jm_fn_4)
 StaticPagesEntity.getFile = (store, keywords) =>
   whereHashMap = StdUtil.getInstance()\createHashMap()
   whereHashMap\put(StoreFrontData.getInstance().NAME, store)
   whereHashMap\put(self.basicItemData.KEYWORDS, keywords)
   file = java_super(AbSqlBean, 'getField', 2)(self, whereHashMap, SearchData.PAGE)
   return file
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string')
-java_overload(StaticPagesEntity, 'getFile', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string')
+  java_overload(StaticPagesEntity, 'getFile', 2, jm_fn_5)
 StaticPagesEntity.delete = (keywords) =>
   java_super(AbSqlBean, 'deleteWhere', 2)(self, self.basicItemData.KEYWORDS, keywords)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(StaticPagesEntity, 'delete', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(StaticPagesEntity, 'delete', 1, jm_fn_6)
 StaticPagesEntity.dropTable = =>
   returnStr = java_super(AbSqlBean, 'dropTable', 0)(self)
   return returnStr
@@ -235,9 +238,10 @@ java_overload(StaticPagesEntity, 'dropTable', 0)
 StaticPagesEntity.update = (updatedValues) =>
   java_super(AbSqlBean, 'updateWhere', 3)(self, self.basicItemData.KEYWORDS, updatedValues\get(self.basicItemData.KEYWORDS), updatedValues)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
-java_overload(StaticPagesEntity, 'update', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
+  java_overload(StaticPagesEntity, 'update', 1, jm_fn_7)
 StaticPagesEntity.createTableStatement = =>
   stringBuffer = StringMaker.new()
   stringBuffer\append(self.sqlStrings.CREATE_TABLE)\append(self.TABLENAME)\append(self.sqlStrings.START)\append(StoreFrontData.getInstance().NAME)\append(self.sqlTypeStrings.SIXTY_CHAR_COLUMN_NOT_NULL)\append(self.basicItemData.KEYWORDS)\append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)\append(SearchData.PAGE)\append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)\append(self.sqlStrings.PRIMARY_KEY)\append(StoreFrontData.getInstance().NAME)\append(CommonSeps.getInstance().COMMA_SEP)\append(self.basicItemData.KEYWORDS)\append(self.sqlStrings.END)

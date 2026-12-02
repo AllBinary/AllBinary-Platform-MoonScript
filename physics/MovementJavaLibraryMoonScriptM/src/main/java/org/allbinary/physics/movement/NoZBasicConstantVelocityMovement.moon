@@ -179,24 +179,27 @@ NoZBasicConstantVelocityMovement.init = (speedBasicDecimal, angle, otherAngle) =
   angleFactory = AngleFactory.getInstance()
   self.velocityProperties\setVelocityWithBigDecimal(speedBasicDecimal, angleFactory\getAt(angle), angleFactory\getAt(otherAngle))
   return
-jm_fn_3 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicDecimal')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(NoZBasicConstantVelocityMovement, 'init', 3, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicDecimal')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(NoZBasicConstantVelocityMovement, 'init', 3, jm_fn_3)
 NoZBasicConstantVelocityMovement.moveOutsideRadius = (layer, radius, angle, otherAngle) =>
   scaleFactorValue = self.speedBasicDecimal\getScaledFactorValue()
   xVector = java_int((self.axisMathVectorUtil\calculateX(radius, angle) / scaleFactorValue))
   yVector = java_int((self.axisMathVectorUtil\calculateY(radius, angle) / scaleFactorValue))
   layer\moveDXYZ(xVector, yVector, 0)
   return
-jm_fn_4 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(NoZBasicConstantVelocityMovement, 'moveOutsideRadius', 4, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(NoZBasicConstantVelocityMovement, 'moveOutsideRadius', 4, jm_fn_4)
 NoZBasicConstantVelocityMovement.process = (layer) =>
   layer\moveDXYZ(self.velocityProperties\getVelocityXBasicDecimalP()\getScaled(), self.velocityProperties\getVelocityYBasicDecimalP()\getScaled(), 0)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayer'))
-java_overload(NoZBasicConstantVelocityMovement, 'process', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayer'))
+  java_overload(NoZBasicConstantVelocityMovement, 'process', 1, jm_fn_5)
 NoZBasicConstantVelocityMovement.toString = =>
   return tostring(self.velocityProperties)
 java_overload(NoZBasicConstantVelocityMovement, 'toString', 0)
@@ -212,15 +215,17 @@ java_overload(NoZBasicConstantVelocityMovement, 'getVelocityProperties', 0)
 NoZBasicConstantVelocityMovement.setVelocityProperties = (velocityProperties) =>
   self.velocityProperties = velocityProperties
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicVelocityProperties'))
-java_overload(NoZBasicConstantVelocityMovement, 'setVelocityProperties', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicVelocityProperties'))
+  java_overload(NoZBasicConstantVelocityMovement, 'setVelocityProperties', 1, jm_fn_6)
 NoZBasicConstantVelocityMovement.setSpeedBasicDecimal = (speedBasicDecimal) =>
   self.speedBasicDecimal = speedBasicDecimal
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicDecimal'))
-java_overload(NoZBasicConstantVelocityMovement, 'setSpeedBasicDecimal', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicDecimal'))
+  java_overload(NoZBasicConstantVelocityMovement, 'setSpeedBasicDecimal', 1, jm_fn_7)
 NoZBasicConstantVelocityMovement.getSpeedBasicDecimal = =>
   return self.speedBasicDecimal
 java_overload(NoZBasicConstantVelocityMovement, 'getSpeedBasicDecimal', 0)

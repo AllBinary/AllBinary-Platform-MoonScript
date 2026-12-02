@@ -206,9 +206,10 @@ KeyPressesAI.processAI = (allBinaryLayerManager) =>
     for index = 0, (self.keys.n or (#self.keys)) - 1
       java_super(BasicAI, 'processKeyAI', 1)(self, require('allbinary_java').number_value(self.keys[index + 1], 'intValue'))
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(KeyPressesAI, 'processAI', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(KeyPressesAI, 'processAI', 1, jm_fn_3)
 KeyPressesAI.toggle = =>
   if self\isOn()
     self\setOn(false)
@@ -227,9 +228,10 @@ java_overload(KeyPressesAI, 'enable', 0)
 KeyPressesAI.setOn = (on) =>
   self.on = on
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(KeyPressesAI, 'setOn', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(KeyPressesAI, 'setOn', 1, jm_fn_4)
 KeyPressesAI.isOn = =>
   return self.on
 java_overload(KeyPressesAI, 'isOn', 0)

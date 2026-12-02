@@ -167,14 +167,16 @@ NullCanvas.new = (...) ->
   return self
 NullCanvas.setFullScreenMode = (mode) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(NullCanvas, 'setFullScreenMode', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(NullCanvas, 'setFullScreenMode', 1, jm_fn_4)
 NullCanvas.sizeChanged = (w, h) =>
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(NullCanvas, 'sizeChanged', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(NullCanvas, 'sizeChanged', 2, jm_fn_5)
 NullCanvas.getCommandStack = =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
@@ -182,27 +184,31 @@ java_overload(NullCanvas, 'getCommandStack', 0)
 NullCanvas.isCommand = (command) =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Command'))
-java_overload(NullCanvas, 'isCommand', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Command'))
+  java_overload(NullCanvas, 'isCommand', 1, jm_fn_6)
 NullCanvas.addCommand = (command) =>
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Command'))
-java_overload(NullCanvas, 'addCommand', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Command'))
+  java_overload(NullCanvas, 'addCommand', 1, jm_fn_7)
 NullCanvas.removeCommand = (command) =>
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Command'))
-java_overload(NullCanvas, 'removeCommand', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Command'))
+  java_overload(NullCanvas, 'removeCommand', 1, jm_fn_8)
 NullCanvas.removeAllCommands = =>
   return
 java_overload(NullCanvas, 'removeAllCommands', 0)
 NullCanvas.setCommandListener = (l) =>
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
-java_overload(NullCanvas, 'setCommandListener', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
+  java_overload(NullCanvas, 'setCommandListener', 1, jm_fn_9)
 NullCanvas.getCustomCommandListener = =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
@@ -225,33 +231,38 @@ NullCanvas.process = =>
 java_overload(NullCanvas, 'process', 0)
 NullCanvas.paint = (graphics) =>
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(NullCanvas, 'paint', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(NullCanvas, 'paint', 1, jm_fn_10)
 NullCanvas.destroy = =>
   return
 java_overload(NullCanvas, 'destroy', 0)
 NullCanvas.setPaused = (isPaused) =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
-jm_fn_11 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(NullCanvas, 'setPaused', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(NullCanvas, 'setPaused', 1, jm_fn_11)
 NullCanvas.pointerDragged = (x, y) =>
   return
-jm_fn_12 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(NullCanvas, 'pointerDragged', 2, jm_fn_12)
+do
+  jm_fn_12 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(NullCanvas, 'pointerDragged', 2, jm_fn_12)
 NullCanvas.pointerPressed = (x, y) =>
   return
-jm_fn_13 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(NullCanvas, 'pointerPressed', 2, jm_fn_13)
+do
+  jm_fn_13 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(NullCanvas, 'pointerPressed', 2, jm_fn_13)
 NullCanvas.pointerReleased = (x, y) =>
   return
-jm_fn_14 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(NullCanvas, 'pointerReleased', 2, jm_fn_14)
+do
+  jm_fn_14 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(NullCanvas, 'pointerReleased', 2, jm_fn_14)
 NullCanvas.NULL_CANVAS = NullCanvas.new()
 return NullCanvas
 

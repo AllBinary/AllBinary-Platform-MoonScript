@@ -206,9 +206,10 @@ TaxValidationView.toValidationInfoDoc = =>
 java_overload(TaxValidationView, 'toValidationInfoDoc', 0)
 TaxValidationView.toValidationInfoNode = (document) =>
   return nil
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(TaxValidationView, 'toValidationInfoNode', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(TaxValidationView, 'toValidationInfoNode', 1, jm_fn_3)
 TaxValidationView.getTransformInfoInterface = =>
   return java_super(ShippingAddressView, 'getTransformInfoInterface', 0)(self)
 java_overload(TaxValidationView, 'getTransformInfoInterface', 0)

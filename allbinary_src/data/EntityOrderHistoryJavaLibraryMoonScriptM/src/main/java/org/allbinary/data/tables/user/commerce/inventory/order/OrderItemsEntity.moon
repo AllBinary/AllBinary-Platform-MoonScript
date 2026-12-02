@@ -298,9 +298,10 @@ OrderItemsEntity.setStatus = (orderId, groupId, status) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, 'setStatus', e)
   return
-jm_fn_5 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string') and (java_a3 == nil or type(java_a3) == 'string')
-java_overload(OrderItemsEntity, 'setStatus', 3, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string') and (java_a3 == nil or type(java_a3) == 'string')
+  java_overload(OrderItemsEntity, 'setStatus', 3, jm_fn_5)
 OrderItemsEntity.isEverythingShipped = (orderId) =>
   jm_fn_6 = ->
     itemStatusVector = java_super(AbSqlBean, 'getColumnWhere', 3)(self, OrderHistoryData.STATUS, OrderData.ID, orderId)
@@ -324,9 +325,10 @@ OrderItemsEntity.isEverythingShipped = (orderId) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(OrderItemsEntity, 'isEverythingShipped', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(OrderItemsEntity, 'isEverythingShipped', 1, jm_fn_7)
 OrderItemsEntity.getBasketReview = (orderId) =>
   jm_fn_8 = ->
     basketReview = BasketReview.new()
@@ -367,9 +369,10 @@ OrderItemsEntity.getBasketReview = (orderId) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(OrderItemsEntity, 'getBasketReview', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(OrderItemsEntity, 'getBasketReview', 1, jm_fn_9)
 OrderItemsEntity.createTableStatement = =>
   entryData = EntryData.getInstance()
   stringBuffer = StringMaker.new()

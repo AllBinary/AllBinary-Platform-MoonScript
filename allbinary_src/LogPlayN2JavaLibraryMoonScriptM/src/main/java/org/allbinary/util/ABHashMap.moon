@@ -187,15 +187,17 @@ ABHashMap.containsKey = (key) =>
 java_overload(ABHashMap, 'containsKey', 1)
 ABHashMap.put = (key, value) =>
   return java_super(HashMap, 'put', 2)(self, key, value)
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'K')) and (java_a2 == nil or java_is(java_a2, 'V'))
-java_overload(ABHashMap, 'put', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'K')) and (java_a2 == nil or java_is(java_a2, 'V'))
+  java_overload(ABHashMap, 'put', 2, jm_fn_3)
 ABHashMap.putAll = (map) =>
   java_super(HashMap, 'putAll', 1)(self, map)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Map'))
-java_overload(ABHashMap, 'putAll', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Map'))
+  java_overload(ABHashMap, 'putAll', 1, jm_fn_4)
 ABHashMap.remove = (key) =>
   return java_super(HashMap, 'remove', 1)(self, key)
 java_overload(ABHashMap, 'remove', 1)
@@ -214,14 +216,16 @@ ABHashMap.entrySet = =>
 java_overload(ABHashMap, 'entrySet', 0)
 ABHashMap.getOrDefault = (key, defaultValue) =>
   return java_super(HashMap, 'getOrDefault', 2)(self, key, defaultValue)
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and (java_a2 == nil or java_is(java_a2, 'V'))
-java_overload(ABHashMap, 'getOrDefault', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and (java_a2 == nil or java_is(java_a2, 'V'))
+  java_overload(ABHashMap, 'getOrDefault', 2, jm_fn_5)
 ABHashMap.putIfAbsent = (key, value) =>
   return java_super(HashMap, 'putIfAbsent', 2)(self, key, value)
-jm_fn_6 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'K')) and (java_a2 == nil or java_is(java_a2, 'V'))
-java_overload(ABHashMap, 'putIfAbsent', 2, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'K')) and (java_a2 == nil or java_is(java_a2, 'V'))
+  java_overload(ABHashMap, 'putIfAbsent', 2, jm_fn_6)
 ABHashMap.clone = =>
   return java_super(HashMap, 'clone', 0)(self)
 java_overload(ABHashMap, 'clone', 0)

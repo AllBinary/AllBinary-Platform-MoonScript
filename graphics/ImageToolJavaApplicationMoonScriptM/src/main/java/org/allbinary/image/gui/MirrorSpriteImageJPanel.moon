@@ -321,22 +321,25 @@ java_overload(MirrorSpriteImageJPanel, 'initComponents', 0)
 MirrorSpriteImageJPanel.generateJButtonActionPerformed = (evt) =>
   self\process()
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(MirrorSpriteImageJPanel, 'generateJButtonActionPerformed', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(MirrorSpriteImageJPanel, 'generateJButtonActionPerformed', 1, jm_fn_11)
 MirrorSpriteImageJPanel.imageHeightIsFrameSizeJCheckBoxActionPerformed = (evt) =>
   return
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(MirrorSpriteImageJPanel, 'imageHeightIsFrameSizeJCheckBoxActionPerformed', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(MirrorSpriteImageJPanel, 'imageHeightIsFrameSizeJCheckBoxActionPerformed', 1, jm_fn_12)
 MirrorSpriteImageJPanel.getImageProcessorInput = =>
   return self.imageProcessorInput
 java_overload(MirrorSpriteImageJPanel, 'getImageProcessorInput', 0)
 MirrorSpriteImageJPanel.setImageProcessorInput = (imageProcessorInput) =>
   self.imageProcessorInput = imageProcessorInput
   return
-jm_fn_13 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ImageProcessorInput'))
-java_overload(MirrorSpriteImageJPanel, 'setImageProcessorInput', 1, jm_fn_13)
+do
+  jm_fn_13 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ImageProcessorInput'))
+  java_overload(MirrorSpriteImageJPanel, 'setImageProcessorInput', 1, jm_fn_13)
 return MirrorSpriteImageJPanel
 

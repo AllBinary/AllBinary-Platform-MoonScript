@@ -204,9 +204,10 @@ PageValidation._new1_2 = (self, hashMap) ->
 PageValidation.getFormData = (hashMap) =>
   self.title = TitleValidation.new(hashMap)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
-java_overload(PageValidation, 'getFormData', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
+  java_overload(PageValidation, 'getFormData', 1, jm_fn_3)
 PageValidation.isValid = =>
   jm_fn_4 = ->
     valid = true
@@ -256,15 +257,17 @@ PageValidation.toValidationInfoDoc = =>
 java_overload(PageValidation, 'toValidationInfoDoc', 0)
 PageValidation.toValidationInfoNode = (document) =>
   return nil
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(PageValidation, 'toValidationInfoNode', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(PageValidation, 'toValidationInfoNode', 1, jm_fn_6)
 PageValidation.toXmlNode = (document) =>
   node = document\createElement(PageData.getInstance().NAME)
   node\appendChild(self.title\toXmlNode(document))
   return node
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(PageValidation, 'toXmlNode', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(PageValidation, 'toXmlNode', 1, jm_fn_7)
 return PageValidation
 

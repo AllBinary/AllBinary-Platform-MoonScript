@@ -219,9 +219,10 @@ WorkAreaJTreeJPanel.new = (...) ->
 WorkAreaJTreeJPanel.add = (treeNode) =>
   self.rootTreeNode\add(treeNode)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MutableTreeNode'))
-java_overload(WorkAreaJTreeJPanel, 'add', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MutableTreeNode'))
+  java_overload(WorkAreaJTreeJPanel, 'add', 1, jm_fn_3)
 WorkAreaJTreeJPanel.updateTree = =>
   self.workAreaJTree = JTree.new(self.rootTreeNode)
   jm_fn_4 = ->
@@ -280,21 +281,24 @@ WorkAreaJTreeJPanel.selectGraphicItem = (node) =>
   self.highlightedBasicArrayList\add(node)
   MyGraphicItemEventService.fire(MyGraphicItemEvent.new(MyGraphicItemEventSource.new(MyGraphicItemEventService.SELECT, node)))
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'DefaultMutableTreeNode'))
-java_overload(WorkAreaJTreeJPanel, 'selectGraphicItem', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'DefaultMutableTreeNode'))
+  java_overload(WorkAreaJTreeJPanel, 'selectGraphicItem', 1, jm_fn_6)
 WorkAreaJTreeJPanel.removeGraphicItem = (node) =>
   MyGraphicItemEventService.fire(MyGraphicItemEvent.new(MyGraphicItemEventSource.new(MyGraphicItemEventService.DELETE, node)))
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'DefaultMutableTreeNode'))
-java_overload(WorkAreaJTreeJPanel, 'removeGraphicItem', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'DefaultMutableTreeNode'))
+  java_overload(WorkAreaJTreeJPanel, 'removeGraphicItem', 1, jm_fn_7)
 WorkAreaJTreeJPanel.removeCanvas = (node) =>
   MyCanvasEventService.fire(MyCanvasEvent.new(MyCanvasEventSource.new(MyCanvasEventService.DELETE, node)))
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'DefaultMutableTreeNode'))
-java_overload(WorkAreaJTreeJPanel, 'removeCanvas', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'DefaultMutableTreeNode'))
+  java_overload(WorkAreaJTreeJPanel, 'removeCanvas', 1, jm_fn_8)
 WorkAreaJTreeJPanel.remove = (treePath) =>
   node = self\getNode(treePath)
   if not rawequal(node, nil)
@@ -305,9 +309,10 @@ WorkAreaJTreeJPanel.remove = (treePath) =>
   parent = node\getParent()
   parent\remove(node)
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'TreePath'))
-java_overload(WorkAreaJTreeJPanel, 'remove', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'TreePath'))
+  java_overload(WorkAreaJTreeJPanel, 'remove', 1, jm_fn_9)
 WorkAreaJTreeJPanel.copy_j0 = =>
   treePath = self.workAreaJTree\getSelectionPath()
   self\copy(treePath)
@@ -343,9 +348,10 @@ WorkAreaJTreeJPanel.rotate = (treePath, angle) =>
     else
       MyGraphicItemEventService.fire(MyGraphicItemEvent.new(MyGraphicItemEventSource.new(MyGraphicItemEventService.ROTATE, angle, node)))
   return
-jm_fn_10 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'TreePath')) and type(java_a2) == 'number'
-java_overload(WorkAreaJTreeJPanel, 'rotate', 2, jm_fn_10)
+do
+  jm_fn_10 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'TreePath')) and type(java_a2) == 'number'
+  java_overload(WorkAreaJTreeJPanel, 'rotate', 2, jm_fn_10)
 WorkAreaJTreeJPanel.getRootTreeNode = =>
   return self.rootTreeNode
 java_overload(WorkAreaJTreeJPanel, 'getRootTreeNode', 0)
@@ -468,9 +474,10 @@ WorkAreaJTreeJPanel.rotateJMenuItemMousePressed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'rotateJMenuItemMousePressed', e)
   return
-jm_fn_24 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(WorkAreaJTreeJPanel, 'rotateJMenuItemMousePressed', 1, jm_fn_24)
+do
+  jm_fn_24 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(WorkAreaJTreeJPanel, 'rotateJMenuItemMousePressed', 1, jm_fn_24)
 WorkAreaJTreeJPanel.workAreaJTreeMousePressed = (evt) =>
   jm_fn_25 = ->
     selectedTreePathArray = self.workAreaJTree\getSelectionPaths()
@@ -499,19 +506,22 @@ WorkAreaJTreeJPanel.workAreaJTreeMousePressed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'workAreaJTreeMousePressed', e)
   return
-jm_fn_26 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(WorkAreaJTreeJPanel, 'workAreaJTreeMousePressed', 1, jm_fn_26)
+do
+  jm_fn_26 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(WorkAreaJTreeJPanel, 'workAreaJTreeMousePressed', 1, jm_fn_26)
 WorkAreaJTreeJPanel.itemJPopupMenuPopupMenuWillBecomeInvisible = (evt) =>
   return
-jm_fn_27 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PopupMenuEvent'))
-java_overload(WorkAreaJTreeJPanel, 'itemJPopupMenuPopupMenuWillBecomeInvisible', 1, jm_fn_27)
+do
+  jm_fn_27 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PopupMenuEvent'))
+  java_overload(WorkAreaJTreeJPanel, 'itemJPopupMenuPopupMenuWillBecomeInvisible', 1, jm_fn_27)
 WorkAreaJTreeJPanel.itemJPopupMenuPopupMenuWillBecomeVisible = (evt) =>
   return
-jm_fn_28 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PopupMenuEvent'))
-java_overload(WorkAreaJTreeJPanel, 'itemJPopupMenuPopupMenuWillBecomeVisible', 1, jm_fn_28)
+do
+  jm_fn_28 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PopupMenuEvent'))
+  java_overload(WorkAreaJTreeJPanel, 'itemJPopupMenuPopupMenuWillBecomeVisible', 1, jm_fn_28)
 WorkAreaJTreeJPanel.copyJMenuItemMousePressed = (evt) =>
   jm_fn_29 = ->
     self\copy()
@@ -523,9 +533,10 @@ WorkAreaJTreeJPanel.copyJMenuItemMousePressed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'copyJMenuItemMousePressed', e)
   return
-jm_fn_30 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(WorkAreaJTreeJPanel, 'copyJMenuItemMousePressed', 1, jm_fn_30)
+do
+  jm_fn_30 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(WorkAreaJTreeJPanel, 'copyJMenuItemMousePressed', 1, jm_fn_30)
 WorkAreaJTreeJPanel.deleteJMenuItemMousePressed = (evt) =>
   jm_fn_31 = ->
     selectedTreePathArray = self.workAreaJTree\getSelectionPaths()
@@ -543,13 +554,15 @@ WorkAreaJTreeJPanel.deleteJMenuItemMousePressed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'deleteJMenuItemMousePressed', e)
   return
-jm_fn_32 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(WorkAreaJTreeJPanel, 'deleteJMenuItemMousePressed', 1, jm_fn_32)
+do
+  jm_fn_32 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(WorkAreaJTreeJPanel, 'deleteJMenuItemMousePressed', 1, jm_fn_32)
 WorkAreaJTreeJPanel.workAreaPropertiesJPanelMousePressed = (evt) =>
   return
-jm_fn_33 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(WorkAreaJTreeJPanel, 'workAreaPropertiesJPanelMousePressed', 1, jm_fn_33)
+do
+  jm_fn_33 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(WorkAreaJTreeJPanel, 'workAreaPropertiesJPanelMousePressed', 1, jm_fn_33)
 return WorkAreaJTreeJPanel
 

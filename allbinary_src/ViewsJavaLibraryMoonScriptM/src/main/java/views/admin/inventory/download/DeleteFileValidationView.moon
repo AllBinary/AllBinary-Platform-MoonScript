@@ -257,9 +257,10 @@ DeleteFileValidationView.toValidationInfoDoc = =>
 java_overload(DeleteFileValidationView, 'toValidationInfoDoc', 0)
 DeleteFileValidationView.toValidationInfoNode = (document) =>
   return nil
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(DeleteFileValidationView, 'toValidationInfoNode', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(DeleteFileValidationView, 'toValidationInfoNode', 1, jm_fn_5)
 DeleteFileValidationView.validationInfo = =>
   jm_fn_6 = ->
     stringBuffer = StringMaker.new()

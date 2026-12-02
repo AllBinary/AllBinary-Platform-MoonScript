@@ -188,9 +188,10 @@ RequestHandler.new = ->
 RequestHandler.init = (config) =>
   java_super(HttpServlet, 'init', 1)(self, config)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ServletConfig'))
-java_overload(RequestHandler, 'init', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ServletConfig'))
+  java_overload(RequestHandler, 'init', 1, jm_fn_3)
 RequestHandler.destroy = =>
   return
 java_overload(RequestHandler, 'destroy', 0)
@@ -213,21 +214,24 @@ RequestHandler.processRequest = (request, response) =>
       self.logUtil\put('Servlet LicensingException', self, 'processRequest()', e)
     response\sendRedirect(self.abcs.globals.URLGLOBALS.LICENSEERRORPAGE)
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
-java_overload(RequestHandler, 'processRequest', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
+  java_overload(RequestHandler, 'processRequest', 2, jm_fn_5)
 RequestHandler.doGet = (request, response) =>
   self\processRequest(request, response)
   return
-jm_fn_6 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
-java_overload(RequestHandler, 'doGet', 2, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
+  java_overload(RequestHandler, 'doGet', 2, jm_fn_6)
 RequestHandler.doPost = (request, response) =>
   self\processRequest(request, response)
   return
-jm_fn_7 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
-java_overload(RequestHandler, 'doPost', 2, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
+  java_overload(RequestHandler, 'doPost', 2, jm_fn_7)
 RequestHandler.getServletInfo = =>
   return 'WorkFlow Request Handler'
 java_overload(RequestHandler, 'getServletInfo', 0)

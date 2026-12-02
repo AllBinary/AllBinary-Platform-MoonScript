@@ -183,9 +183,10 @@ HudCapital.removeMoney = (points) =>
   java_super(Capital, 'removeMoney', 1)(self, points)
   self.capitalGraphic\reduce(points)
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(HudCapital, 'removeMoney', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(HudCapital, 'removeMoney', 1, jm_fn_3)
 HudCapital.getTotalMoney = =>
   return self.capitalGraphic\get()
 java_overload(HudCapital, 'getTotalMoney', 0)
@@ -193,8 +194,9 @@ HudCapital.addMoney = (points) =>
   java_super(Capital, 'addMoney', 1)(self, points)
   self.capitalGraphic\add(points)
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(HudCapital, 'addMoney', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(HudCapital, 'addMoney', 1, jm_fn_4)
 return HudCapital
 

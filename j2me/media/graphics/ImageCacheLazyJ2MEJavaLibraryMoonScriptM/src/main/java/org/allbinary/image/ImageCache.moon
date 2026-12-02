@@ -408,9 +408,10 @@ ImageCache.loadImageForLazyAnimation = (lazyImageRotationAnimation) =>
     lazyImageRotationAnimation\setRealAnimation()
     return true
   return false
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'LazyImageRotationAnimation'))
-java_overload(ImageCache, 'loadImageForLazyAnimation', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'LazyImageRotationAnimation'))
+  java_overload(ImageCache, 'loadImageForLazyAnimation', 1, jm_fn_5)
 ImageCache.loadNextImage = =>
   image = nil
   do
@@ -438,23 +439,26 @@ ImageCache.loadImage = (image) =>
       else
         image\setImage(image2\getImage())
   return false
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Image'))
-java_overload(ImageCache, 'loadImage', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Image'))
+  java_overload(ImageCache, 'loadImage', 1, jm_fn_6)
 ImageCache.init = (image, image2) =>
   image\init(image2\getImage())
   return
-jm_fn_7 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Image')) and (java_a2 == nil or java_is(java_a2, 'Image'))
-java_overload(ImageCache, 'init', 2, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Image')) and (java_a2 == nil or java_is(java_a2, 'Image'))
+  java_overload(ImageCache, 'init', 2, jm_fn_7)
 ImageCache.creatImage = (key) =>
   inputStream = self.resourceUtil\getResourceAsStream(key)
   image = ImageFactory.getInstance()\createImageFromInputStream(inputStream)
   image\setName(key)
   return image
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(ImageCache, 'creatImage', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(ImageCache, 'creatImage', 1, jm_fn_8)
 ImageCache.get = (caller, width, height) =>
   foundIndex = self\getIndexWH(width, height)
   image = self\getFromAvailable(foundIndex, width, height)
@@ -472,9 +476,10 @@ ImageCache.get = (caller, width, height) =>
         self.nextIndex = self.nextIndex + 1
       self.listOfList[foundIndex + 1]\add(image)
   return image
-jm_fn_9 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(ImageCache, 'get', 3, jm_fn_9)
+do
+  jm_fn_9 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(ImageCache, 'get', 3, jm_fn_9)
 ImageCache.getWithKey = (key) =>
   image = self\getImage(key)
   if rawequal(image, NullImage.NULL_IMAGE)
@@ -523,14 +528,16 @@ ImageCache.createImageFromInputStream = (key, inputStream) =>
   do
     self.loadList\add(image)
   return image
-jm_fn_11 = (java_a1, java_a2) ->
-  return true and (java_a2 == nil or java_is(java_a2, 'InputStream'))
-java_overload(ImageCache, 'createImageFromInputStream', 2, jm_fn_11)
+do
+  jm_fn_11 = (java_a1, java_a2) ->
+    return true and (java_a2 == nil or java_is(java_a2, 'InputStream'))
+  java_overload(ImageCache, 'createImageFromInputStream', 2, jm_fn_11)
 ImageCache.createImageLater = (key, width, height) =>
   return Image.createImageLater(key, width, height)
-jm_fn_12 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(ImageCache, 'createImageLater', 3, jm_fn_12)
+do
+  jm_fn_12 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(ImageCache, 'createImageLater', 3, jm_fn_12)
 ImageCache.getAssociated = (lazyImageRotationAnimation) =>
   list = BasicArrayListD.new()
   do
@@ -544,16 +551,18 @@ ImageCache.getAssociated = (lazyImageRotationAnimation) =>
     for index = 0, size2 - 1
       self.loadAfterList\remove(list\get(index))
   return list
-jm_fn_13 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'LazyImageRotationAnimation'))
-java_overload(ImageCache, 'getAssociated', 1, jm_fn_13)
+do
+  jm_fn_13 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'LazyImageRotationAnimation'))
+  java_overload(ImageCache, 'getAssociated', 1, jm_fn_13)
 ImageCache.add = (lazyImageRotationAnimation) =>
   do
     self.loadAfterList\add(lazyImageRotationAnimation)
   return
-jm_fn_14 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'LazyImageRotationAnimation'))
-java_overload(ImageCache, 'add', 1, jm_fn_14)
+do
+  jm_fn_14 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'LazyImageRotationAnimation'))
+  java_overload(ImageCache, 'add', 1, jm_fn_14)
 ImageCache.insertFirst = (lazyImageRotationAnimation) =>
   if self.loadNowList\contains(lazyImageRotationAnimation)
     nil
@@ -563,9 +572,10 @@ ImageCache.insertFirst = (lazyImageRotationAnimation) =>
       self.loadAfterList\remove(lazyImageRotationAnimation)
   self\runTask()
   return
-jm_fn_15 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'LazyImageRotationAnimation'))
-java_overload(ImageCache, 'insertFirst', 1, jm_fn_15)
+do
+  jm_fn_15 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'LazyImageRotationAnimation'))
+  java_overload(ImageCache, 'insertFirst', 1, jm_fn_15)
 ImageCache.progressEnded = =>
   self.progressEnded_f = true
   return

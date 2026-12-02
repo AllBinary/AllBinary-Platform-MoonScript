@@ -161,9 +161,10 @@ LinePathRelativeAnimation.getInstance = ->
 LinePathRelativeAnimation.paint = (graphics, point, nextPoint, tiledLayer) =>
   graphics\drawLine(nextPoint\getX() - tiledLayer\getXP(), nextPoint\getY() - tiledLayer\getYP(), point\getX() - tiledLayer\getXP(), point\getY() - tiledLayer\getYP())
   return
-jm_fn_3 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and (java_a2 == nil or java_is(java_a2, 'GPoint')) and (java_a3 == nil or java_is(java_a3, 'GPoint')) and (java_a4 == nil or java_is(java_a4, 'Layer'))
-java_overload(LinePathRelativeAnimation, 'paint', 4, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and (java_a2 == nil or java_is(java_a2, 'GPoint')) and (java_a3 == nil or java_is(java_a3, 'GPoint')) and (java_a4 == nil or java_is(java_a4, 'Layer'))
+  java_overload(LinePathRelativeAnimation, 'paint', 4, jm_fn_3)
 LinePathRelativeAnimation.instanceC = LinePathRelativeAnimation.new()
 return LinePathRelativeAnimation
 

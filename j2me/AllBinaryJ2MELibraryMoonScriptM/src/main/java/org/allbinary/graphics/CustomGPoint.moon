@@ -171,27 +171,30 @@ CustomGPoint.new = (...) ->
 CustomGPoint.setX = (x) =>
   self.cx = x
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(CustomGPoint, 'setX', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(CustomGPoint, 'setX', 1, jm_fn_3)
 CustomGPoint.getX = =>
   return self.cx
 java_overload(CustomGPoint, 'getX', 0)
 CustomGPoint.setY = (y) =>
   self.cy = y
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(CustomGPoint, 'setY', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(CustomGPoint, 'setY', 1, jm_fn_4)
 CustomGPoint.getY = =>
   return self.cy
 java_overload(CustomGPoint, 'getY', 0)
 CustomGPoint.setZ = (z) =>
   self.cz = z
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(CustomGPoint, 'setZ', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(CustomGPoint, 'setZ', 1, jm_fn_5)
 CustomGPoint.getZ = =>
   return self.cz
 java_overload(CustomGPoint, 'getZ', 0)

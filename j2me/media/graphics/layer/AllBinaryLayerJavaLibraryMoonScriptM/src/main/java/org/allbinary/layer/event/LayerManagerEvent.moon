@@ -171,9 +171,10 @@ java_overload(LayerManagerEvent, 'getLayerInterface', 0)
 LayerManagerEvent.setLayerInterface = (layerInterface) =>
   self.layerInterface = layerInterface
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
-java_overload(LayerManagerEvent, 'setLayerInterface', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
+  java_overload(LayerManagerEvent, 'setLayerInterface', 1, jm_fn_3)
 LayerManagerEvent.toString = =>
   stringBuffer = StringMaker.new()
   stringBuffer\append('LayerManagerEvent: \n')

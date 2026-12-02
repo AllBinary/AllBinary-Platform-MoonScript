@@ -172,9 +172,10 @@ java_overload(GeographicMapCellPositionEvent, 'init', 1)
 GeographicMapCellPositionEvent.setGeographicMapCellPosition = (geographicMapCellPosition) =>
   self.geographicMapCellPosition = geographicMapCellPosition
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
-java_overload(GeographicMapCellPositionEvent, 'setGeographicMapCellPosition', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
+  java_overload(GeographicMapCellPositionEvent, 'setGeographicMapCellPosition', 1, jm_fn_3)
 GeographicMapCellPositionEvent.getGeographicMapCellPosition = =>
   return self.geographicMapCellPosition
 java_overload(GeographicMapCellPositionEvent, 'getGeographicMapCellPosition', 0)

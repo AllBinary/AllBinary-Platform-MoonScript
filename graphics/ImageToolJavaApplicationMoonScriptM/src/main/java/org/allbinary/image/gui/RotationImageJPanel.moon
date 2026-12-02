@@ -313,23 +313,26 @@ java_overload(RotationImageJPanel, 'initComponents', 0)
 RotationImageJPanel.generateJButtonActionPerformed = (evt) =>
   self\process()
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(RotationImageJPanel, 'generateJButtonActionPerformed', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(RotationImageJPanel, 'generateJButtonActionPerformed', 1, jm_fn_11)
 RotationImageJPanel.totalAngleJComboBoxActionPerformed = (evt) =>
   return
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(RotationImageJPanel, 'totalAngleJComboBoxActionPerformed', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(RotationImageJPanel, 'totalAngleJComboBoxActionPerformed', 1, jm_fn_12)
 RotationImageJPanel.getImageProcessorInput = =>
   return self.imageProcessorInput
 java_overload(RotationImageJPanel, 'getImageProcessorInput', 0)
 RotationImageJPanel.setImageProcessorInput = (imageProcessorInput) =>
   self.imageProcessorInput = imageProcessorInput
   return
-jm_fn_13 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ImageProcessorInput'))
-java_overload(RotationImageJPanel, 'setImageProcessorInput', 1, jm_fn_13)
+do
+  jm_fn_13 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ImageProcessorInput'))
+  java_overload(RotationImageJPanel, 'setImageProcessorInput', 1, jm_fn_13)
 RotationImageJPanel.visit = (generatedBufferedImage, name, index) =>
   self.result = generatedBufferedImage
   self\getParent()\repaint()
@@ -342,8 +345,9 @@ RotationImageJPanel.visit = (generatedBufferedImage, name, index) =>
   isWritten = ImageIO.write(self.result, self.imageStrings.PNG, file)
   self.logUtil\putF(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('File: ') .. require('allbinary_java').to_string(file)) .. require('allbinary_java').to_string(' Wrote: ')) .. require('allbinary_java').to_string(isWritten), self, self.commonStrings.RUN)
   return
-jm_fn_14 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BufferedImage')) and (java_a2 == nil or type(java_a2) == 'string') and type(java_a3) == 'number'
-java_overload(RotationImageJPanel, 'visit', 3, jm_fn_14)
+do
+  jm_fn_14 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BufferedImage')) and (java_a2 == nil or type(java_a2) == 'string') and type(java_a3) == 'number'
+  java_overload(RotationImageJPanel, 'visit', 3, jm_fn_14)
 return RotationImageJPanel
 

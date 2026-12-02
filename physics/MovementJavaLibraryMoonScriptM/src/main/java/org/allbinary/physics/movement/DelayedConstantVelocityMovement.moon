@@ -183,15 +183,17 @@ DelayedConstantVelocityMovement.new = (...) ->
   return self
 DelayedConstantVelocityMovement.init = (speedBasicDecimal, angle, otherAngle) =>
   return
-jm_fn_3 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicDecimal')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(DelayedConstantVelocityMovement, 'init', 3, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicDecimal')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(DelayedConstantVelocityMovement, 'init', 3, jm_fn_3)
 DelayedConstantVelocityMovement.process = (layer) =>
   if self.timeDelayHelper\isTime(GameTickTimeDelayHelperFactory.getInstance().startTime)
     java_super(BasicConstantVelocityMovement, 'process', 1)(self, layer)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayer'))
-java_overload(DelayedConstantVelocityMovement, 'process', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayer'))
+  java_overload(DelayedConstantVelocityMovement, 'process', 1, jm_fn_4)
 return DelayedConstantVelocityMovement
 

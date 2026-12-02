@@ -215,9 +215,10 @@ HealthBarAnimation.onHealthChange = (newX2) =>
     self.basicColor = self.basicColorFactory.RED
     self.colorP = require('allbinary_java').number_value(self.basicColor, 'intValue')
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(HealthBarAnimation, 'onHealthChange', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(HealthBarAnimation, 'onHealthChange', 1, jm_fn_4)
 HealthBarAnimation.getY = =>
   basicHudFactory = BasicHudFactory.getInstance()
   if rawequal(self.location, basicHudFactory.TOPLEFT)

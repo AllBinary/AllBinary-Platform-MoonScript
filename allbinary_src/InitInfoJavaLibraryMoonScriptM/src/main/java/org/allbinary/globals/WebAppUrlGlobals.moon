@@ -189,9 +189,10 @@ WebAppUrlGlobals.setWebappPath = (path) =>
   path = path
   self.isWebappPathSet = true
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(WebAppUrlGlobals, 'setWebappPath', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(WebAppUrlGlobals, 'setWebappPath', 1, jm_fn_4)
 WebAppUrlGlobals.getTestHtmlPath = =>
   return InitInfo.getInstance()\getTestHtmlPath()
 java_overload(WebAppUrlGlobals, 'getTestHtmlPath', 0)

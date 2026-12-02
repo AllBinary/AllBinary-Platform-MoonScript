@@ -219,9 +219,10 @@ CommandFormInputProcessor.processInput = (key) =>
     PrimaryPlayerQueueFactory.getInstance()\add(SelectSound.getInstance())
     return self\processCommand()
   return 0
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(CommandFormInputProcessor, 'processInput', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(CommandFormInputProcessor, 'processInput', 1, jm_fn_3)
 CommandFormInputProcessor.processCommand = =>
   commandCurrentSelectionForm = self.form
   command = commandCurrentSelectionForm\getSelectedCommand()
@@ -305,9 +306,10 @@ CommandFormInputProcessor.processMotionInput = (motionGestureEvent) =>
     self.doubleClickTimeHelper.delay = 0
     self.hasPressed = true
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MotionGestureEvent'))
-java_overload(CommandFormInputProcessor, 'processMotionInput', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MotionGestureEvent'))
+  java_overload(CommandFormInputProcessor, 'processMotionInput', 1, jm_fn_5)
 CommandFormInputProcessor.toString = =>
   return tostring(StringMaker.new()\append(tostring(BasicMenuInputProcessor))\append(self.NAME_LABEL)\append(tostring(self.form)))
 java_overload(CommandFormInputProcessor, 'toString', 0)

@@ -180,9 +180,10 @@ HtmlRow.addCell = (htmlCell) =>
   self.htmlCellsVector\add(htmlCell)
   self.numberOfColumns = self.numberOfColumns + 1
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HtmlCell'))
-java_overload(HtmlRow, 'addCell', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HtmlCell'))
+  java_overload(HtmlRow, 'addCell', 1, jm_fn_3)
 HtmlRow.getNumberOfColumns = =>
   return self.numberOfColumns
 java_overload(HtmlRow, 'getNumberOfColumns', 0)

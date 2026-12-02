@@ -179,14 +179,16 @@ PopupCommandFormInputProcessor.new = (...) ->
   return self
 PopupCommandFormInputProcessor.processInput = (key) =>
   return java_super(CommandFormInputProcessor, 'processInput', 1)(self, key)
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(PopupCommandFormInputProcessor, 'processInput', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(PopupCommandFormInputProcessor, 'processInput', 1, jm_fn_3)
 PopupCommandFormInputProcessor.processMotionInput = (motionGestureEvent) =>
   java_super(CommandFormInputProcessor, 'processMotionInput', 1)(self, motionGestureEvent)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MotionGestureEvent'))
-java_overload(PopupCommandFormInputProcessor, 'processMotionInput', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MotionGestureEvent'))
+  java_overload(PopupCommandFormInputProcessor, 'processMotionInput', 1, jm_fn_4)
 return PopupCommandFormInputProcessor
 

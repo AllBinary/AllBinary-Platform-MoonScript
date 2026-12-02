@@ -215,9 +215,10 @@ RunnableCanvas.new = (...) ->
 RunnableCanvas.initCommands = (cmdListener) =>
   self.logUtil\putF(self.commonStrings.NOT_IMPLEMENTED, self, 'initCommands')
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
-java_overload(RunnableCanvas, 'initCommands', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
+  java_overload(RunnableCanvas, 'initCommands', 1, jm_fn_3)
 RunnableCanvas.isMainCanvas = =>
   if not rawequal(self\getCustomCommandListener(), nil)
     return true
@@ -228,9 +229,10 @@ java_overload(RunnableCanvas, 'isMainCanvas', 0)
 RunnableCanvas.setThread = (thread) =>
   self.thread = thread
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Thread'))
-java_overload(RunnableCanvas, 'setThread', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Thread'))
+  java_overload(RunnableCanvas, 'setThread', 1, jm_fn_4)
 RunnableCanvas.setRunning = (running) =>
   self.running = running
   if not (self.running)
@@ -239,9 +241,10 @@ RunnableCanvas.setRunning = (running) =>
       self.threadObjectUtil\notifyObject(self)
   self.logUtil\putF(tostring(StringMaker.new()\append(self.IS_RUNNING)\appendboolean(self.running)), self, self.SET_RUNNING)
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(RunnableCanvas, 'setRunning', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(RunnableCanvas, 'setRunning', 1, jm_fn_5)
 RunnableCanvas.isRunning = =>
   if rawequal(self.thread, self.currentThread)
     return self.running
@@ -265,9 +268,10 @@ RunnableCanvas.setWait = (wait) =>
   self.pauseWait = wait * 3
   self.logUtil\putF(tostring(StringMaker.new()\append('setWait - delay: ')\appendint(java_int(self.loopTimeHelper.delay))), self, self.commonStrings.CONSTRUCTOR)
   return
-jm_fn_6 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(RunnableCanvas, 'setWait', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(RunnableCanvas, 'setWait', 1, jm_fn_6)
 RunnableCanvas.getWait = =>
   return self.loopTimeHelper.delay
 java_overload(RunnableCanvas, 'getWait', 0)
@@ -305,9 +309,10 @@ RunnableCanvas.waitOnNotify = (wait) =>
     else
       self.threadObjectUtil\waitObject(self)
   return
-jm_fn_8 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(RunnableCanvas, 'waitOnNotify', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(RunnableCanvas, 'waitOnNotify', 1, jm_fn_8)
 RunnableCanvas.processSleep = =>
   require('java.lang.Thread').sleep(self.pauseWait)
   return
@@ -318,9 +323,10 @@ java_overload(RunnableCanvas, 'isPausable', 0)
 RunnableCanvas.processGameSleep = (sleep) =>
   require('java.lang.Thread').sleep(sleep)
   return
-jm_fn_9 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(RunnableCanvas, 'processGameSleep', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(RunnableCanvas, 'processGameSleep', 1, jm_fn_9)
 RunnableCanvas.processLoopSleep = =>
   require('java.lang.Thread').yieldIfDue()
   self.runnableCanvasRefreshHelper\process()

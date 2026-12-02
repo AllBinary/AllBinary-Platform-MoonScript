@@ -202,9 +202,10 @@ LoadGameForm.initCommands = (cmdListener) =>
   self\addCommand(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS)
   self\setCommandListener(cmdListener)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
-java_overload(LoadGameForm, 'initCommands', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
+  java_overload(LoadGameForm, 'initCommands', 1, jm_fn_3)
 LoadGameForm.update = =>
   list = GamePersistanceSingleton.getInstance()\getIds()
   self\deleteAll()
@@ -223,9 +224,10 @@ LoadGameForm.add = (list, name, option) =>
     choiceGroup\setSelectedIndex(0, true)
   self.meUtil\appendItem(self, choiceGroup)
   return
-jm_fn_4 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList')) and (java_a2 == nil or type(java_a2) == 'string') and type(java_a3) == 'number'
-java_overload(LoadGameForm, 'add', 3, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList')) and (java_a2 == nil or type(java_a2) == 'string') and type(java_a3) == 'number'
+  java_overload(LoadGameForm, 'add', 3, jm_fn_4)
 LoadGameForm.getChoiceGroup = (list, name, option) =>
   METHOD_NAME = 'getChoiceGroup'
   ADDING_CHOICE = 'Adding Choice: '
@@ -236,9 +238,10 @@ LoadGameForm.getChoiceGroup = (list, name, option) =>
     self.logUtil\putF(tostring(StringMaker.new()\append(ADDING_CHOICE)\append(tostring(anyType))), self, METHOD_NAME)
     choiceGroup\append(tostring(anyType), NullImage.NULL_IMAGE)
   return choiceGroup
-jm_fn_5 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList')) and (java_a2 == nil or type(java_a2) == 'string') and type(java_a3) == 'number'
-java_overload(LoadGameForm, 'getChoiceGroup', 3, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList')) and (java_a2 == nil or type(java_a2) == 'string') and type(java_a3) == 'number'
+  java_overload(LoadGameForm, 'getChoiceGroup', 3, jm_fn_5)
 LoadGameForm.getSelectedId = =>
   if self.areChoices
     choiceGroup = self\get(0)

@@ -182,16 +182,18 @@ ScoreableAddOnlyForHud.new = (...) ->
   return self
 ScoreableAddOnlyForHud.removePoints = (points) =>
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ScoreableAddOnlyForHud, 'removePoints', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ScoreableAddOnlyForHud, 'removePoints', 1, jm_fn_3)
 ScoreableAddOnlyForHud.addPoints = (points) =>
   java_super(Scoreable, 'addPoints', 1)(self, points)
   self\getScoreHudWidget()\add(points)
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ScoreableAddOnlyForHud, 'addPoints', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ScoreableAddOnlyForHud, 'addPoints', 1, jm_fn_4)
 ScoreableAddOnlyForHud.getScoreHudWidget = =>
   return self.scoreHudWidget
 java_overload(ScoreableAddOnlyForHud, 'getScoreHudWidget', 0)

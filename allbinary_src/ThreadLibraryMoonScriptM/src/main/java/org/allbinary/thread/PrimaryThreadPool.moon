@@ -180,21 +180,24 @@ PrimaryThreadPool.runTask = (task) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(StringUtil.getInstance()\toString(task))\appendlong(java_int(require('java.lang.System').currentTimeMillis()))), self, self.threadPoolStrings.ADD_TASK)
   java_super(ThreadPool, 'runTask', 1)(self, task)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Runnable'))
-java_overload(PrimaryThreadPool, 'runTask', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Runnable'))
+  java_overload(PrimaryThreadPool, 'runTask', 1, jm_fn_3)
 PrimaryThreadPool.startTask = (task) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(self.threadPoolStrings.START_TASK)\append(StringUtil.getInstance()\toString(task))), self, self.commonStrings.RUN)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Runnable'))
-java_overload(PrimaryThreadPool, 'startTask', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Runnable'))
+  java_overload(PrimaryThreadPool, 'startTask', 1, jm_fn_4)
 PrimaryThreadPool.completedTask = (task) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(self.threadPoolStrings.COMPLETE_TASK)\append(StringUtil.getInstance()\toString(task))), self, self.commonStrings.RUN)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Runnable'))
-java_overload(PrimaryThreadPool, 'completedTask', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Runnable'))
+  java_overload(PrimaryThreadPool, 'completedTask', 1, jm_fn_5)
 PrimaryThreadPool.THREAD_POOL = ThreadPool.new('Primary', 1, ThreadPool.NORMAL_PRIORITY)
 return PrimaryThreadPool
 

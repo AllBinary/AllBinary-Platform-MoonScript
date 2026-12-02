@@ -188,14 +188,16 @@ CollidableCharacterBehavior.collide = (ownerLayer, collidableInterfaceCompositeI
   else
     java_super(CollidableDestroyableDamageableBehavior, 'collide', 2)(self, ownerLayer, collidableInterfaceCompositeInterface)
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
-java_overload(CollidableCharacterBehavior, 'collide', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
+  java_overload(CollidableCharacterBehavior, 'collide', 2, jm_fn_3)
 CollidableCharacterBehavior.collideInterface = (ownerLayer, collidableInterfaceCompositeInterface) =>
   ForcedLogUtil.log(self.commonStrings.NOT_IMPLEMENTED, self)
   return
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableInterfaceCompositeInterface'))
-java_overload(CollidableCharacterBehavior, 'collideInterface', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableInterfaceCompositeInterface'))
+  java_overload(CollidableCharacterBehavior, 'collideInterface', 2, jm_fn_4)
 return CollidableCharacterBehavior
 

@@ -574,54 +574,63 @@ java_overload(ImageUnifierJPanel, 'initComponents', 0)
 ImageUnifierJPanel.jButton2ActionPerformed = (evt) =>
   self\updateOnPropertiesChange()
   return
-jm_fn_31 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ImageUnifierJPanel, 'jButton2ActionPerformed', 1, jm_fn_31)
+do
+  jm_fn_31 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ImageUnifierJPanel, 'jButton2ActionPerformed', 1, jm_fn_31)
 ImageUnifierJPanel.columnsJTextFieldKeyPressed = (evt) =>
   return
-jm_fn_32 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
-java_overload(ImageUnifierJPanel, 'columnsJTextFieldKeyPressed', 1, jm_fn_32)
+do
+  jm_fn_32 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
+  java_overload(ImageUnifierJPanel, 'columnsJTextFieldKeyPressed', 1, jm_fn_32)
 ImageUnifierJPanel.columnsJTextFieldKeyTyped = (evt) =>
   return
-jm_fn_33 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
-java_overload(ImageUnifierJPanel, 'columnsJTextFieldKeyTyped', 1, jm_fn_33)
+do
+  jm_fn_33 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
+  java_overload(ImageUnifierJPanel, 'columnsJTextFieldKeyTyped', 1, jm_fn_33)
 ImageUnifierJPanel.columnsJTextFieldPropertyChange = (evt) =>
   return
-jm_fn_34 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PropertyChangeEvent'))
-java_overload(ImageUnifierJPanel, 'columnsJTextFieldPropertyChange', 1, jm_fn_34)
+do
+  jm_fn_34 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PropertyChangeEvent'))
+  java_overload(ImageUnifierJPanel, 'columnsJTextFieldPropertyChange', 1, jm_fn_34)
 ImageUnifierJPanel.fudgeItJButtonActionPerformed = (evt) =>
   self\updateImageWithFudgedImages()
   return
-jm_fn_35 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ImageUnifierJPanel, 'fudgeItJButtonActionPerformed', 1, jm_fn_35)
+do
+  jm_fn_35 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ImageUnifierJPanel, 'fudgeItJButtonActionPerformed', 1, jm_fn_35)
 ImageUnifierJPanel.cellHeightJTextFieldActionPerformed = (evt) =>
   self\updateOnPropertiesChange()
   return
-jm_fn_36 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ImageUnifierJPanel, 'cellHeightJTextFieldActionPerformed', 1, jm_fn_36)
+do
+  jm_fn_36 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ImageUnifierJPanel, 'cellHeightJTextFieldActionPerformed', 1, jm_fn_36)
 ImageUnifierJPanel.cellWidthJTextFieldActionPerformed = (evt) =>
   self\updateOnPropertiesChange()
   return
-jm_fn_37 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ImageUnifierJPanel, 'cellWidthJTextFieldActionPerformed', 1, jm_fn_37)
+do
+  jm_fn_37 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ImageUnifierJPanel, 'cellWidthJTextFieldActionPerformed', 1, jm_fn_37)
 ImageUnifierJPanel.columnsJTextFieldActionPerformed = (evt) =>
   self\updateOnPropertiesChange()
   return
-jm_fn_38 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ImageUnifierJPanel, 'columnsJTextFieldActionPerformed', 1, jm_fn_38)
+do
+  jm_fn_38 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ImageUnifierJPanel, 'columnsJTextFieldActionPerformed', 1, jm_fn_38)
 ImageUnifierJPanel.rowsJTextFieldActionPerformed = (evt) =>
   self\updateOnPropertiesChange()
   return
-jm_fn_39 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ImageUnifierJPanel, 'rowsJTextFieldActionPerformed', 1, jm_fn_39)
+do
+  jm_fn_39 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ImageUnifierJPanel, 'rowsJTextFieldActionPerformed', 1, jm_fn_39)
 ImageUnifierJPanel.jButton1ActionPerformed = (evt) =>
   jm_fn_40 = ->
     fileArray = self.imageProcessorInput\getFiles()
@@ -640,9 +649,10 @@ ImageUnifierJPanel.jButton1ActionPerformed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'jButton1ActionPerformed', e)
   return
-jm_fn_41 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ImageUnifierJPanel, 'jButton1ActionPerformed', 1, jm_fn_41)
+do
+  jm_fn_41 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ImageUnifierJPanel, 'jButton1ActionPerformed', 1, jm_fn_41)
 ImageUnifierJPanel.downJButtonActionPerformed = (evt) =>
   index = self.imageJList\getSelectedIndex()
   defaultListModel = self.imageJList\getModel()
@@ -652,9 +662,10 @@ ImageUnifierJPanel.downJButtonActionPerformed = (evt) =>
     self.imageJList\setSelectedIndex(index + 1)
     self\updateImage()
   return
-jm_fn_42 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ImageUnifierJPanel, 'downJButtonActionPerformed', 1, jm_fn_42)
+do
+  jm_fn_42 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ImageUnifierJPanel, 'downJButtonActionPerformed', 1, jm_fn_42)
 ImageUnifierJPanel.upJButtonActionPerformed = (evt) =>
   index = self.imageJList\getSelectedIndex()
   if index > 0
@@ -664,9 +675,10 @@ ImageUnifierJPanel.upJButtonActionPerformed = (evt) =>
     self.imageJList\setSelectedIndex(index - 1)
     self\updateImage()
   return
-jm_fn_43 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ImageUnifierJPanel, 'upJButtonActionPerformed', 1, jm_fn_43)
+do
+  jm_fn_43 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ImageUnifierJPanel, 'upJButtonActionPerformed', 1, jm_fn_43)
 ImageUnifierJPanel.jButtonOrderActionPerformed = (evt) =>
   defaultListModel = self.imageJList\getModel()
   size = defaultListModel\size()
@@ -678,9 +690,10 @@ ImageUnifierJPanel.jButtonOrderActionPerformed = (evt) =>
     self.imageJList\setSelectedIndex(0)
     self\updateImage()
   return
-jm_fn_44 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ImageUnifierJPanel, 'jButtonOrderActionPerformed', 1, jm_fn_44)
+do
+  jm_fn_44 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ImageUnifierJPanel, 'jButtonOrderActionPerformed', 1, jm_fn_44)
 ImageUnifierJPanel.getImageProcessorInput = =>
   return self.imageProcessorInput
 java_overload(ImageUnifierJPanel, 'getImageProcessorInput', 0)
@@ -688,8 +701,9 @@ ImageUnifierJPanel.setImageProcessorInput = (imageProcessorInput) =>
   self.imageProcessorInput = imageProcessorInput
   self\init()
   return
-jm_fn_45 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ImageProcessorInput'))
-java_overload(ImageUnifierJPanel, 'setImageProcessorInput', 1, jm_fn_45)
+do
+  jm_fn_45 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ImageProcessorInput'))
+  java_overload(ImageUnifierJPanel, 'setImageProcessorInput', 1, jm_fn_45)
 return ImageUnifierJPanel
 

@@ -183,9 +183,10 @@ PreGameSelectorPaintable.paint = (graphics) =>
   self.canvasDrawLineString\paint(graphics, self.title, 0)
   self\getPreGameSelectionForm()\paint(graphics)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(PreGameSelectorPaintable, 'paint', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(PreGameSelectorPaintable, 'paint', 1, jm_fn_3)
 PreGameSelectorPaintable.getPreGameSelectionForm = =>
   return self.preGameScrollSelectionForm
 java_overload(PreGameSelectorPaintable, 'getPreGameSelectionForm', 0)

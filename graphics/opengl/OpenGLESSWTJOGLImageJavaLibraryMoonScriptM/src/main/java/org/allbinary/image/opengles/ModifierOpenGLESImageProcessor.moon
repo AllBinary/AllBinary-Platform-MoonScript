@@ -159,9 +159,10 @@ ModifierOpenGLESImageProcessor.getInstance = ->
 ModifierOpenGLESImageProcessor.colorMask = (gl, red, green, blue, alpha) =>
   gl\glColor4f(red, green, blue, alpha)
   return
-jm_fn_3 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL10')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number' and type(java_a5) == 'number'
-java_overload(ModifierOpenGLESImageProcessor, 'colorMask', 5, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL10')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number' and type(java_a5) == 'number'
+  java_overload(ModifierOpenGLESImageProcessor, 'colorMask', 5, jm_fn_3)
 ModifierOpenGLESImageProcessor.instanceC = ModifierOpenGLESImageProcessor.new()
 return ModifierOpenGLESImageProcessor
 

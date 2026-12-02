@@ -291,30 +291,34 @@ GameCommandCanvas.updateMeasurement = (graphics) =>
     self.logUtil\put(self.commonStrings.EXCEPTION, self, self.canvasStrings.ON_DISPLAY_CHANGE_EVENT, e)
   self.myFontProcessor = MyFontProcessor.getInstance()
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(GameCommandCanvas, 'updateMeasurement', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(GameCommandCanvas, 'updateMeasurement', 1, jm_fn_6)
 GameCommandCanvas.onEvent = (eventObject) =>
   ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(GameCommandCanvas, 'onEvent', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(GameCommandCanvas, 'onEvent', 1, jm_fn_7)
 GameCommandCanvas.onDisplayChangeEvent = (displayChangeEvent) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(self.commonStrings.START)\append(tostring(DisplayInfoSingleton.getInstance()))), self, self.canvasStrings.ON_DISPLAY_CHANGE_EVENT)
   self.myFontProcessor = self.updateMyFontProcessor
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'DisplayChangeEvent'))
-java_overload(GameCommandCanvas, 'onDisplayChangeEvent', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'DisplayChangeEvent'))
+  java_overload(GameCommandCanvas, 'onDisplayChangeEvent', 1, jm_fn_8)
 GameCommandCanvas.initCommands = (cmdListener) =>
   self\removeAllCommands()
   self\addCommand(GameCommandsFactory.getInstance().CLOSE_AND_SHOW_GAME_CANVAS)
   self\setCommandListener(cmdListener)
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
-java_overload(GameCommandCanvas, 'initCommands', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
+  java_overload(GameCommandCanvas, 'initCommands', 1, jm_fn_9)
 GameCommandCanvas.initMenu = =>
   form = self\createForm()
   self.menuForm = form
@@ -335,9 +339,10 @@ GameCommandCanvas.createRectangle = (size) =>
   pointFactory = PointFactory.getInstance()
   rectangle = Rectangle.new(pointFactory\createXY(30, startY), self.displayInfo\getLastWidth() - 30, startY)
   return rectangle
-jm_fn_10 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(GameCommandCanvas, 'createRectangle', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(GameCommandCanvas, 'createRectangle', 1, jm_fn_10)
 GameCommandCanvas.open = =>
   self.logUtil\putF(self.commonStrings.START, self, 'open')
   BasicMotionGesturesHandler.getInstance()\addListenerInterface(self\getMenuInputProcessor())
@@ -362,41 +367,47 @@ java_overload(GameCommandCanvas, 'getSourceId', 0)
 GameCommandCanvas.keyPressed = (keyCode) =>
   self\keyPressedByDevice(keyCode, 0)
   return
-jm_fn_11 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(GameCommandCanvas, 'keyPressed', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(GameCommandCanvas, 'keyPressed', 1, jm_fn_11)
 GameCommandCanvas.keyReleased = (keyCode) =>
   self\keyReleasedByDevice(keyCode, 0)
   return
-jm_fn_12 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(GameCommandCanvas, 'keyReleased', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(GameCommandCanvas, 'keyReleased', 1, jm_fn_12)
 GameCommandCanvas.keyRepeated = (keyCode) =>
   self\keyRepeatedByDevice(keyCode, 0)
   return
-jm_fn_13 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(GameCommandCanvas, 'keyRepeated', 1, jm_fn_13)
+do
+  jm_fn_13 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(GameCommandCanvas, 'keyRepeated', 1, jm_fn_13)
 GameCommandCanvas.keyPressedByDevice = (keyCode, deviceId) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(CommonSeps.getInstance().SPACE)\appendint(keyCode)), self, self.gameInputStrings.KEY_PRESSED)
   self\addGameKeyEvent(keyCode, 0, false)
   return
-jm_fn_14 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(GameCommandCanvas, 'keyPressedByDevice', 2, jm_fn_14)
+do
+  jm_fn_14 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(GameCommandCanvas, 'keyPressedByDevice', 2, jm_fn_14)
 GameCommandCanvas.keyReleasedByDevice = (keyCode, deviceId) =>
   self\removeGameKeyEvent(keyCode, deviceId, false)
   return
-jm_fn_15 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(GameCommandCanvas, 'keyReleasedByDevice', 2, jm_fn_15)
+do
+  jm_fn_15 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(GameCommandCanvas, 'keyReleasedByDevice', 2, jm_fn_15)
 GameCommandCanvas.keyRepeatedByDevice = (keyCode, deviceId) =>
   if self.isSingleKeyRepeatableProcessing
     self\addGameKeyEvent(keyCode, deviceId, true)
   return
-jm_fn_16 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(GameCommandCanvas, 'keyRepeatedByDevice', 2, jm_fn_16)
+do
+  jm_fn_16 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(GameCommandCanvas, 'keyRepeatedByDevice', 2, jm_fn_16)
 GameCommandCanvas.addGameKeyEvent = (keyCode, deviceId, repeated) =>
   jm_fn_17 = ->
     gameKey = self.inputToGameKeyMapping\getInstanceForCanvas(self, keyCode)
@@ -414,9 +425,10 @@ GameCommandCanvas.addGameKeyEvent = (keyCode, deviceId, repeated) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put('Key Event Error', self, self.gameInputStrings.ADD_KEY_EVENT, e)
   return
-jm_fn_18 = (java_a1, java_a2, java_a3) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'boolean'
-java_overload(GameCommandCanvas, 'addGameKeyEvent', 3, jm_fn_18)
+do
+  jm_fn_18 = (java_a1, java_a2, java_a3) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'boolean'
+  java_overload(GameCommandCanvas, 'addGameKeyEvent', 3, jm_fn_18)
 GameCommandCanvas.removeGameKeyEvent = (keyCode, deviceId, repeated) =>
   jm_fn_19 = ->
     gameKey = self.inputToGameKeyMapping\getInstanceForCanvas(self, keyCode)
@@ -434,23 +446,26 @@ GameCommandCanvas.removeGameKeyEvent = (keyCode, deviceId, repeated) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put('Key Event Error', self, self.gameInputStrings.REMOVE_KEY_EVENT, e)
   return
-jm_fn_20 = (java_a1, java_a2, java_a3) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'boolean'
-java_overload(GameCommandCanvas, 'removeGameKeyEvent', 3, jm_fn_20)
+do
+  jm_fn_20 = (java_a1, java_a2, java_a3) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'boolean'
+  java_overload(GameCommandCanvas, 'removeGameKeyEvent', 3, jm_fn_20)
 GameCommandCanvas.paint = (graphics) =>
   self.myFontProcessor\process(graphics)
   self.menuPaintable\paint(graphics)
   self.repaintBehavior\repaint(self)
   return
-jm_fn_21 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(GameCommandCanvas, 'paint', 1, jm_fn_21)
+do
+  jm_fn_21 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(GameCommandCanvas, 'paint', 1, jm_fn_21)
 GameCommandCanvas.setMenuInputProcessor = (menuInputProcessor) =>
   self.menuInputProcessor = menuInputProcessor
   return
-jm_fn_22 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicMenuInputProcessor'))
-java_overload(GameCommandCanvas, 'setMenuInputProcessor', 1, jm_fn_22)
+do
+  jm_fn_22 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicMenuInputProcessor'))
+  java_overload(GameCommandCanvas, 'setMenuInputProcessor', 1, jm_fn_22)
 GameCommandCanvas.getMenuInputProcessor = =>
   return self.menuInputProcessor
 java_overload(GameCommandCanvas, 'getMenuInputProcessor', 0)

@@ -275,9 +275,10 @@ UserNameOrderHistoryView.toXmlNode = (document) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(UserNameOrderHistoryView, 'toXmlNode', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(UserNameOrderHistoryView, 'toXmlNode', 1, jm_fn_5)
 UserNameOrderHistoryView.isValid = =>
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
     self.logUtil\putF('Started', self, self.commonStrings.IS_VALID)
@@ -290,9 +291,10 @@ UserNameOrderHistoryView.toValidationInfoDoc = =>
 java_overload(UserNameOrderHistoryView, 'toValidationInfoDoc', 0)
 UserNameOrderHistoryView.toValidationInfoNode = (document) =>
   return nil
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(UserNameOrderHistoryView, 'toValidationInfoNode', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(UserNameOrderHistoryView, 'toValidationInfoNode', 1, jm_fn_6)
 UserNameOrderHistoryView.validationInfo = =>
   if rawequal(self.userName, nil)
     return 'No User Name Specified<br />'

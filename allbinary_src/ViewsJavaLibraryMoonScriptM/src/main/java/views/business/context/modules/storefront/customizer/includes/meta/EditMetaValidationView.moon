@@ -228,9 +228,10 @@ EditMetaValidationView.toValidationInfoDoc = =>
 java_overload(EditMetaValidationView, 'toValidationInfoDoc', 0)
 EditMetaValidationView.toValidationInfoNode = (document) =>
   return nil
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(EditMetaValidationView, 'toValidationInfoNode', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(EditMetaValidationView, 'toValidationInfoNode', 1, jm_fn_5)
 EditMetaValidationView.getTransformInfoInterface = =>
   return java_super(MetaView, 'getTransformInfoInterface', 0)(self)
 java_overload(EditMetaValidationView, 'getTransformInfoInterface', 0)

@@ -177,18 +177,20 @@ java_overload(GameKeyCompleteMotionGestureInputEvent, 'update', 0)
 GameKeyCompleteMotionGestureInputEvent.setGameKeyEvent = (gameKeyEvent) =>
   self.gameKeyEvent = gameKeyEvent
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
-java_overload(GameKeyCompleteMotionGestureInputEvent, 'setGameKeyEvent', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
+  java_overload(GameKeyCompleteMotionGestureInputEvent, 'setGameKeyEvent', 1, jm_fn_3)
 GameKeyCompleteMotionGestureInputEvent.getGameKeyEvent = =>
   return self.gameKeyEvent
 java_overload(GameKeyCompleteMotionGestureInputEvent, 'getGameKeyEvent', 0)
 GameKeyCompleteMotionGestureInputEvent.setGameKey = (gameKey) =>
   self.gameKey = gameKey
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameKey'))
-java_overload(GameKeyCompleteMotionGestureInputEvent, 'setGameKey', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameKey'))
+  java_overload(GameKeyCompleteMotionGestureInputEvent, 'setGameKey', 1, jm_fn_4)
 GameKeyCompleteMotionGestureInputEvent.getGameKey = =>
   return self.gameKey
 java_overload(GameKeyCompleteMotionGestureInputEvent, 'getGameKey', 0)

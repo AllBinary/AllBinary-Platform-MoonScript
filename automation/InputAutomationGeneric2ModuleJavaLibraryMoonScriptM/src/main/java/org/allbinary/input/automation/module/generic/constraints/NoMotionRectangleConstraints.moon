@@ -164,8 +164,9 @@ NoMotionRectangleConstraints.new = (...) ->
   return self
 NoMotionRectangleConstraints.isValid = (frame, bufferedImage, rectangle) =>
   return true
-jm_fn_3 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or math.type(java_a1) == 'integer') and (java_a2 == nil or java_is(java_a2, 'BufferedImage')) and (java_a3 == nil or java_is(java_a3, 'Rectangle'))
-java_overload(NoMotionRectangleConstraints, 'isValid', 3, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or math.type(java_a1) == 'integer') and (java_a2 == nil or java_is(java_a2, 'BufferedImage')) and (java_a3 == nil or java_is(java_a3, 'Rectangle'))
+  java_overload(NoMotionRectangleConstraints, 'isValid', 3, jm_fn_3)
 return NoMotionRectangleConstraints
 

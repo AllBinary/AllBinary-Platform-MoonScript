@@ -210,8 +210,9 @@ NoTemplateTransformInfoObjectConfig.generate = (objectConfigDocument) =>
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
     self.logUtil\putF(require('allbinary_java').to_string('Final ObjectConfig: ') .. require('allbinary_java').to_string(XmlDocumentHelper.toString(newObjectConfigDocument)), self, 'generate()')
   return newObjectConfigDocument
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(NoTemplateTransformInfoObjectConfig, 'generate', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(NoTemplateTransformInfoObjectConfig, 'generate', 1, jm_fn_3)
 return NoTemplateTransformInfoObjectConfig
 

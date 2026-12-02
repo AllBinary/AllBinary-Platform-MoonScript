@@ -211,9 +211,10 @@ AdvertisementsEntity.delete = (value) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, self.commonStrings.delete, e)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(AdvertisementsEntity, 'delete', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(AdvertisementsEntity, 'delete', 1, jm_fn_4)
 AdvertisementsEntity.get_j1 = (storeName) =>
   keysAndValues = StdUtil.getInstance()\createHashMap()
   keysAndValues\put(StoreFrontData.getInstance().NAME, storeName)
@@ -256,17 +257,19 @@ java_overload(AdvertisementsEntity, 'createTable', 0)
 AdvertisementsEntity.update = (updatedValues) =>
   java_super(AbSqlBean, 'updateWhere', 3)(self, EntryData.getInstance().ID, updatedValues\get(EntryData.getInstance().ID), updatedValues)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
-java_overload(AdvertisementsEntity, 'update', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
+  java_overload(AdvertisementsEntity, 'update', 1, jm_fn_5)
 AdvertisementsEntity.dropTable = =>
   return java_super(AbSqlBean, 'dropTable', 0)(self)
 java_overload(AdvertisementsEntity, 'dropTable', 0)
 AdvertisementsEntity.insert = (values) =>
   java_super(AbSqlBean, 'insert', 1)(self, values)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(AdvertisementsEntity, 'insert', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(AdvertisementsEntity, 'insert', 1, jm_fn_6)
 return AdvertisementsEntity
 

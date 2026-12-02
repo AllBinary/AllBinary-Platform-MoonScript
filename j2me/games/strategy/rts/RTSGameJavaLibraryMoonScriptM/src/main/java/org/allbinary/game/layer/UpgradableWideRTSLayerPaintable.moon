@@ -186,21 +186,24 @@ UpgradableWideRTSLayerPaintable.update = (rtsLayer) =>
   java_super(RTSLayerCompositePaintable, 'update', 1)(self, rtsLayer)
   self\setCost(tostring(StringMaker.new()\append(self\getUpgradeCost())\append(CommonSeps.getInstance().SPACE)\append(self\getDownGradeCost())))
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
-java_overload(UpgradableWideRTSLayerPaintable, 'update', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
+  java_overload(UpgradableWideRTSLayerPaintable, 'update', 1, jm_fn_3)
 UpgradableWideRTSLayerPaintable.paint = (graphics) =>
   graphics\drawString(self\getCost(), self.upgradableRTSLayerHudPaintable.textX, self.upgradableRTSLayerHudPaintable.costY, 0)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(UpgradableWideRTSLayerPaintable, 'paint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(UpgradableWideRTSLayerPaintable, 'paint', 1, jm_fn_4)
 UpgradableWideRTSLayerPaintable.setCost = (cost) =>
   self.cost = cost
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(UpgradableWideRTSLayerPaintable, 'setCost', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(UpgradableWideRTSLayerPaintable, 'setCost', 1, jm_fn_5)
 UpgradableWideRTSLayerPaintable.getCost = =>
   return self.cost
 java_overload(UpgradableWideRTSLayerPaintable, 'getCost', 0)

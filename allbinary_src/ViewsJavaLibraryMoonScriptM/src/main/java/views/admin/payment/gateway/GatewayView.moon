@@ -191,9 +191,10 @@ GatewayView.getFormData = (request) =>
   if StringValidationUtil.getInstance()\isEmpty(self\getPaymentGatewayPrimaryKey()\getName())
     self\getPaymentGatewayPrimaryKey()\setName(self\getWeblisketSession()\getPaymentMethod())
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest'))
-java_overload(GatewayView, 'getFormData', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest'))
+  java_overload(GatewayView, 'getFormData', 1, jm_fn_3)
 GatewayView.view = =>
   jm_fn_4 = ->
     paymentGatewayInterface = PaymentGatewayEntityFactory.getInstance()\getPaymentGatewayInterface(self\getPaymentGatewayPrimaryKey()\getStoreName(), BasicPaymentTypeUtil.getInstance()\get(self\getPaymentGatewayPrimaryKey()\getName()))

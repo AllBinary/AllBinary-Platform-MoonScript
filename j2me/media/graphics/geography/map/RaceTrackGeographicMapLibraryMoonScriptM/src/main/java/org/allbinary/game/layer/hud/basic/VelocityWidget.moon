@@ -209,18 +209,20 @@ VelocityWidget.updateMeasurement = (graphics) =>
   self.offset = MyFontProcessor.defaultStringWidth(font, self.primitiveLongUtil\getMaxDigits()) + MyFontProcessor.defaultStringWidth(font, 2)
   self.offset2 = self.offset - MyFontProcessor.defaultStringWidth(font, self.totalDigits) - MyFontProcessor.defaultStringWidth(font, 2)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(VelocityWidget, 'updateMeasurement', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(VelocityWidget, 'updateMeasurement', 1, jm_fn_3)
 VelocityWidget.get = =>
   return self.velocity
 java_overload(VelocityWidget, 'get', 0)
 VelocityWidget.add = (value) =>
   self\set(self.velocity + value)
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(VelocityWidget, 'add', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(VelocityWidget, 'add', 1, jm_fn_4)
 VelocityWidget.set = (value) =>
   lastVelocity = self.velocity
   self.velocity = value
@@ -234,20 +236,23 @@ VelocityWidget.set = (value) =>
       self.totalDigits = self.primitiveLongUtil\getCurrentTotalDigits()
     self.myFontProcessor = self.updateMyFontProcessor
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(VelocityWidget, 'set', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(VelocityWidget, 'set', 1, jm_fn_5)
 VelocityWidget.reduce = (value) =>
   self\set(self.velocity - value)
   return
-jm_fn_6 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(VelocityWidget, 'reduce', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(VelocityWidget, 'reduce', 1, jm_fn_6)
 VelocityWidget.paint = (graphics) =>
   java_super(BasicHud, 'paintDXY', 9)(self, graphics, self.string_, 0, self.totalDigits, self.KILOMETERS_PER_HOUR_STR, 0, self.totalChars, self.offset2, self.offset)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(VelocityWidget, 'paint', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(VelocityWidget, 'paint', 1, jm_fn_7)
 return VelocityWidget
 

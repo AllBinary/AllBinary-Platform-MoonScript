@@ -185,22 +185,25 @@ J2MEGameInputMapping.init = (abeClientInformation) =>
     self\getInputMapping()\addMapping(self\getDefault())
     self\save(abeClientInformation)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface'))
-java_overload(J2MEGameInputMapping, 'init', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface'))
+  java_overload(J2MEGameInputMapping, 'init', 1, jm_fn_3)
 J2MEGameInputMapping.isDelete = (input) =>
   if rawequal(input, GameKeyFactory.getInstance().GAME_D)
     return true
   else
     return false
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Input'))
-java_overload(J2MEGameInputMapping, 'isDelete', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Input'))
+  java_overload(J2MEGameInputMapping, 'isDelete', 1, jm_fn_4)
 J2MEGameInputMapping.isSystemInput = (input) =>
   return false
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Input'))
-java_overload(J2MEGameInputMapping, 'isSystemInput', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Input'))
+  java_overload(J2MEGameInputMapping, 'isSystemInput', 1, jm_fn_5)
 return J2MEGameInputMapping
 

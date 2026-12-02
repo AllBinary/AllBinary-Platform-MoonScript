@@ -182,15 +182,17 @@ VirtualKeyboardAPI1.new = (...) ->
 VirtualKeyboardAPI1.onVirtualKeyboardEvent = (virtualKeyboardEvent) =>
   java_super(VirtualKeyboard, 'onVirtualKeyboardEvent', 1)(self, virtualKeyboardEvent)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'VirtualKeyboardEvent'))
-java_overload(VirtualKeyboardAPI1, 'onVirtualKeyboardEvent', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'VirtualKeyboardEvent'))
+  java_overload(VirtualKeyboardAPI1, 'onVirtualKeyboardEvent', 1, jm_fn_3)
 VirtualKeyboardAPI1.onEvent = (eventObject) =>
   java_super(VirtualKeyboard, 'onEvent', 1)(self, eventObject)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(VirtualKeyboardAPI1, 'onEvent', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(VirtualKeyboardAPI1, 'onEvent', 1, jm_fn_4)
 VirtualKeyboardAPI1.MIN_API = 1
 VirtualKeyboardAPI1.MAX_API = 2
 return VirtualKeyboardAPI1

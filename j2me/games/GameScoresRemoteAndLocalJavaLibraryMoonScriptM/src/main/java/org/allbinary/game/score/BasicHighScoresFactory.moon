@@ -206,9 +206,10 @@ BasicHighScoresFactory.fetchHighScores = (gameInfo, highScoresResultsListener) =
   self.logUtil\putF('Getting Remote/Local HighScores', self, self.FETCH)
   self\fetchHighScoresPreload(gameInfo, highScoresResultsListener, true)
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameInfo')) and (java_a2 == nil or java_is(java_a2, 'HighScoresResultsListener'))
-java_overload(BasicHighScoresFactory, 'fetchHighScores', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameInfo')) and (java_a2 == nil or java_is(java_a2, 'HighScoresResultsListener'))
+  java_overload(BasicHighScoresFactory, 'fetchHighScores', 2, jm_fn_3)
 BasicHighScoresFactory.fetchHighScoresPreload = (gameInfo, highScoresResultsListener, preload) =>
   jm_fn_4 = ->
     java_outer_self = self
@@ -241,9 +242,10 @@ BasicHighScoresFactory.fetchHighScoresPreload = (gameInfo, highScoresResultsList
     return o
   SecondaryThreadPool.getInstance()\runTask((jm_fn_4)())
   return
-jm_fn_6 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameInfo')) and (java_a2 == nil or java_is(java_a2, 'HighScoresResultsListener')) and type(java_a3) == 'boolean'
-java_overload(BasicHighScoresFactory, 'fetchHighScoresPreload', 3, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameInfo')) and (java_a2 == nil or java_is(java_a2, 'HighScoresResultsListener')) and type(java_a3) == 'boolean'
+  java_overload(BasicHighScoresFactory, 'fetchHighScoresPreload', 3, jm_fn_6)
 BasicHighScoresFactory.createHighScoresHelper = =>
   return HighScoresHelper2.new()
 java_overload(BasicHighScoresFactory, 'createHighScoresHelper', 0)

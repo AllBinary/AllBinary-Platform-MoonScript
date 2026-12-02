@@ -173,9 +173,10 @@ ColorFillBasePaintable.setBasicColorP = (basicColor) =>
   self.basicColor = basicColor
   self\setColor(require('allbinary_java').number_value(self\getBasicColorP(), 'intValue'))
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(ColorFillBasePaintable, 'setBasicColorP', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(ColorFillBasePaintable, 'setBasicColorP', 1, jm_fn_3)
 ColorFillBasePaintable.getBasicColorP = =>
   return self.basicColor
 java_overload(ColorFillBasePaintable, 'getBasicColorP', 0)
@@ -185,13 +186,15 @@ java_overload(ColorFillBasePaintable, 'getColor', 0)
 ColorFillBasePaintable.setColor = (color) =>
   self.colorP = color
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ColorFillBasePaintable, 'setColor', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ColorFillBasePaintable, 'setColor', 1, jm_fn_4)
 ColorFillBasePaintable.paint = (graphics) =>
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(ColorFillBasePaintable, 'paint', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(ColorFillBasePaintable, 'paint', 1, jm_fn_5)
 return ColorFillBasePaintable
 

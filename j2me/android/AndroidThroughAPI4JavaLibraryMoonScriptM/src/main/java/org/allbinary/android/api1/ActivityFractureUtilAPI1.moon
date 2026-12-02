@@ -159,15 +159,17 @@ ActivityFractureUtilAPI1.getInstance = ->
   return ActivityFractureUtilAPI1.instance_f
 ActivityFractureUtilAPI1.process = (activity) =>
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Activity'))
-java_overload(ActivityFractureUtilAPI1, 'process', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Activity'))
+  java_overload(ActivityFractureUtilAPI1, 'process', 1, jm_fn_3)
 ActivityFractureUtilAPI1.setFullScreen = (activity) =>
   activity\getWindow()\setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Activity'))
-java_overload(ActivityFractureUtilAPI1, 'setFullScreen', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Activity'))
+  java_overload(ActivityFractureUtilAPI1, 'setFullScreen', 1, jm_fn_4)
 ActivityFractureUtilAPI1.instance_f = ActivityFractureUtilAPI1.new()
 return ActivityFractureUtilAPI1
 

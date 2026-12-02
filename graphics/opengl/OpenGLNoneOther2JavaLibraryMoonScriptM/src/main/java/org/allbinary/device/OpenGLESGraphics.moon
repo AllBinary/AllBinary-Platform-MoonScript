@@ -179,14 +179,16 @@ OpenGLESGraphics.new = (...) ->
   return self
 OpenGLESGraphics.updateGL = (gl) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL'))
-java_overload(OpenGLESGraphics, 'updateGL', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL'))
+  java_overload(OpenGLESGraphics, 'updateGL', 1, jm_fn_4)
 OpenGLESGraphics.set = (gl) =>
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL'))
-java_overload(OpenGLESGraphics, 'set', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL'))
+  java_overload(OpenGLESGraphics, 'set', 1, jm_fn_5)
 OpenGLESGraphics.init = =>
   return
 java_overload(OpenGLESGraphics, 'init', 0)
@@ -205,8 +207,9 @@ java_overload(OpenGLESGraphics, 'getGl10', 0)
 OpenGLESGraphics.setFontDebug = (font, fontDebug) =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
-jm_fn_6 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Font')) and (java_a2 == nil or java_is(java_a2, 'FontDebugBase'))
-java_overload(OpenGLESGraphics, 'setFontDebug', 2, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Font')) and (java_a2 == nil or java_is(java_a2, 'FontDebugBase'))
+  java_overload(OpenGLESGraphics, 'setFontDebug', 2, jm_fn_6)
 return OpenGLESGraphics
 

@@ -204,9 +204,10 @@ PropsTileMapPlacementVisitor.visit = (lastMap, mapData) =>
           elseif rawequal(randomInt, 3)
             mapData[index + 1][index2 + 1] = 97
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'TiledMap')) and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == 'table')))
-java_overload(PropsTileMapPlacementVisitor, 'visit', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'TiledMap')) and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == 'table')))
+  java_overload(PropsTileMapPlacementVisitor, 'visit', 2, jm_fn_3)
 PropsTileMapPlacementVisitor.visit2 = (mapArray, mapData, index, index2) =>
   commonStrings = CommonStrings.getInstance()
   countX = 0
@@ -230,8 +231,9 @@ PropsTileMapPlacementVisitor.visit2 = (mapArray, mapData, index, index2) =>
     countY = countY + 1
     countX = countX + 1
   return
-jm_fn_4 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == 'table'))) and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(PropsTileMapPlacementVisitor, 'visit2', 4, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == 'table'))) and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(PropsTileMapPlacementVisitor, 'visit2', 4, jm_fn_4)
 return PropsTileMapPlacementVisitor
 

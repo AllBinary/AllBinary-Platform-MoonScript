@@ -174,9 +174,10 @@ SimultaneousCompoundIndexAnimation.setFrame = (frameIndex) =>
     while (jm_fn_3)() >= 0
       self.animationInterfaceArray[index + 1]\setFrame(frameIndex)
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(SimultaneousCompoundIndexAnimation, 'setFrame', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(SimultaneousCompoundIndexAnimation, 'setFrame', 1, jm_fn_4)
 SimultaneousCompoundIndexAnimation.getFrame = =>
   return self.animationInterfaceArray[1]\getFrame()
 java_overload(SimultaneousCompoundIndexAnimation, 'getFrame', 0)
@@ -208,9 +209,10 @@ SimultaneousCompoundIndexAnimation.nextFrame = =>
 java_overload(SimultaneousCompoundIndexAnimation, 'nextFrame', 0)
 SimultaneousCompoundIndexAnimation.setSequence = (sequence) =>
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
-java_overload(SimultaneousCompoundIndexAnimation, 'setSequence', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
+  java_overload(SimultaneousCompoundIndexAnimation, 'setSequence', 1, jm_fn_7)
 SimultaneousCompoundIndexAnimation.getSequence = =>
   return PrimitiveIntUtil.getArrayInstance()
 java_overload(SimultaneousCompoundIndexAnimation, 'getSequence', 0)
@@ -223,9 +225,10 @@ SimultaneousCompoundIndexAnimation.paintXY = (graphics, x, y) =>
     while (jm_fn_8)() >= 0
       self.animationInterfaceArray[index + 1]\paintXY(graphics, x, y)
   return
-jm_fn_9 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(SimultaneousCompoundIndexAnimation, 'paintXY', 3, jm_fn_9)
+do
+  jm_fn_9 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(SimultaneousCompoundIndexAnimation, 'paintXY', 3, jm_fn_9)
 SimultaneousCompoundIndexAnimation.paintThreedXYZ = (graphics, x, y, z) =>
   do
     index = (self.animationInterfaceArray.n or (#self.animationInterfaceArray))
@@ -235,9 +238,10 @@ SimultaneousCompoundIndexAnimation.paintThreedXYZ = (graphics, x, y, z) =>
     while (jm_fn_10)() >= 0
       self.animationInterfaceArray[index + 1]\paintThreedXYZ(graphics, x, y, z)
   return
-jm_fn_11 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(SimultaneousCompoundIndexAnimation, 'paintThreedXYZ', 4, jm_fn_11)
+do
+  jm_fn_11 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(SimultaneousCompoundIndexAnimation, 'paintThreedXYZ', 4, jm_fn_11)
 SimultaneousCompoundIndexAnimation.set = (gl) =>
   do
     index = (self.animationInterfaceArray.n or (#self.animationInterfaceArray))
@@ -247,17 +251,19 @@ SimultaneousCompoundIndexAnimation.set = (gl) =>
     while (jm_fn_12)() >= 0
       self.animationInterfaceArray[index + 1]\set(gl)
   return
-jm_fn_13 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL'))
-java_overload(SimultaneousCompoundIndexAnimation, 'set', 1, jm_fn_13)
+do
+  jm_fn_13 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL'))
+  java_overload(SimultaneousCompoundIndexAnimation, 'set', 1, jm_fn_13)
 SimultaneousCompoundIndexAnimation.getAnimationInterfaceArray = =>
   return self.animationInterfaceArray
 java_overload(SimultaneousCompoundIndexAnimation, 'getAnimationInterfaceArray', 0)
 SimultaneousCompoundIndexAnimation.setAnimationInterfaceArray = (animationInterfaceArray) =>
   self.animationInterfaceArray = animationInterfaceArray
   return
-jm_fn_14 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
-java_overload(SimultaneousCompoundIndexAnimation, 'setAnimationInterfaceArray', 1, jm_fn_14)
+do
+  jm_fn_14 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
+  java_overload(SimultaneousCompoundIndexAnimation, 'setAnimationInterfaceArray', 1, jm_fn_14)
 return SimultaneousCompoundIndexAnimation
 

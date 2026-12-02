@@ -241,9 +241,10 @@ HorizontaRotationManeuverAI.processAI = (allBinaryLayerManager) =>
   elseif rawequal(frame, require('allbinary_java').number_value(angleIncrementInfo.RIGHT_FRAME, 'intValue'))
     java_super(BasicAI, 'processKeyAI', 1)(self, Canvas.KEY_POUND)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(HorizontaRotationManeuverAI, 'processAI', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(HorizontaRotationManeuverAI, 'processAI', 1, jm_fn_3)
 HorizontaRotationManeuverAI.reverse = =>
   rotationAnimationInterface = self.rotationAnimationInterface
   angleIncrementInfo = rotationAnimationInterface\getAngleInfoP()\getAngleIncrementInfo()

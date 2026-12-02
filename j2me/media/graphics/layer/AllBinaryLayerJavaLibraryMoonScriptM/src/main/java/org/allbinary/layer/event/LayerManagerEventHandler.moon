@@ -192,9 +192,10 @@ LayerManagerEventHandler.addListener = (layerManagerEventListener) =>
   if not (self.list\contains(layerManagerEventListener))
     self.list\add(layerManagerEventListener)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'LayerManagerEventListener'))
-java_overload(LayerManagerEventHandler, 'addListener', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'LayerManagerEventListener'))
+  java_overload(LayerManagerEventHandler, 'addListener', 1, jm_fn_3)
 LayerManagerEventHandler.removeAllListeners = =>
   self.list\clear()
   java_super(BasicEventHandler, 'removeAllListeners', 0)(self)
@@ -204,9 +205,10 @@ LayerManagerEventHandler.removeListener = (eventListenerInterface) =>
   self.list\remove(eventListenerInterface)
   java_super(BasicEventHandler, 'removeListener', 1)(self, eventListenerInterface)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'EventListenerInterface'))
-java_overload(LayerManagerEventHandler, 'removeListener', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'EventListenerInterface'))
+  java_overload(LayerManagerEventHandler, 'removeListener', 1, jm_fn_4)
 LayerManagerEventHandler.fireEvent = (eventObject) =>
   do
     index = self.list\size()
@@ -226,9 +228,10 @@ LayerManagerEventHandler.fireEvent = (eventObject) =>
         self.logUtil\put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
   java_super(BasicEventHandler, 'fireEvent', 1)(self, eventObject)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(LayerManagerEventHandler, 'fireEvent', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(LayerManagerEventHandler, 'fireEvent', 1, jm_fn_7)
 LayerManagerEventHandler.fireDeleteEvent = (eventObject) =>
   do
     index = self.list\size()
@@ -264,16 +267,18 @@ LayerManagerEventHandler.fireDeleteEvent = (eventObject) =>
       self.logUtil\put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
     listenerIndex = listenerIndex + 1
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(LayerManagerEventHandler, 'fireDeleteEvent', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(LayerManagerEventHandler, 'fireDeleteEvent', 1, jm_fn_11)
 LayerManagerEventHandler.process = (eventObject, eventListenerInterface) =>
   layerManagerEventListenerInterface = (eventListenerInterface)
   layerManagerEventListenerInterface\onCreateLayerManagerEvent(eventObject)
   return
-jm_fn_12 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject')) and (java_a2 == nil or java_is(java_a2, 'EventListenerInterface'))
-java_overload(LayerManagerEventHandler, 'process', 2, jm_fn_12)
+do
+  jm_fn_12 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject')) and (java_a2 == nil or java_is(java_a2, 'EventListenerInterface'))
+  java_overload(LayerManagerEventHandler, 'process', 2, jm_fn_12)
 LayerManagerEventHandler.instance_f = LayerManagerEventHandler.new()
 return LayerManagerEventHandler
 

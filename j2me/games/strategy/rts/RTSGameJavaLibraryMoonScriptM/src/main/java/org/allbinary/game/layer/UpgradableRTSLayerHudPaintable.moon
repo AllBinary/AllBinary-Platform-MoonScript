@@ -214,9 +214,10 @@ UpgradableRTSLayerHudPaintable.updateMeasurement = (graphics) =>
   self.charHeight = font\getHeight()
   self.charWidth = MyFontProcessor.defaultCharWidth(font)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(UpgradableRTSLayerHudPaintable, 'updateMeasurement', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(UpgradableRTSLayerHudPaintable, 'updateMeasurement', 1, jm_fn_3)
 UpgradableRTSLayerHudPaintable.update = =>
   java_super(SelectionHudPaintable, 'update', 0)(self)
   commonButtons = CommonButtons.getInstance()
@@ -257,15 +258,17 @@ UpgradableRTSLayerHudPaintable.paint = (graphics) =>
   graphics\drawString(self.PERCENT, self.percentCompleteX2, self.costY, 0)
   self\getAnimationInterface()\paintXY(graphics, self.imageX, self.y)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(UpgradableRTSLayerHudPaintable, 'paint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(UpgradableRTSLayerHudPaintable, 'paint', 1, jm_fn_4)
 UpgradableRTSLayerHudPaintable.setRtsLayer = (rtsLayer) =>
   self.rtsLayer = rtsLayer
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
-java_overload(UpgradableRTSLayerHudPaintable, 'setRtsLayer', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
+  java_overload(UpgradableRTSLayerHudPaintable, 'setRtsLayer', 1, jm_fn_5)
 UpgradableRTSLayerHudPaintable.getRtsLayer = =>
   return self.rtsLayer
 java_overload(UpgradableRTSLayerHudPaintable, 'getRtsLayer', 0)

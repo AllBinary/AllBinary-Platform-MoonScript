@@ -166,8 +166,9 @@ MultipleScrollSelectionFormVerticalPaintable.new = (...) ->
   return self
 MultipleScrollSelectionFormVerticalPaintable.paint = (graphics, index, item, dx, dy) =>
   return self.multipleScrollSelectionForm\paintVertical(graphics, index, item, dx, dy)
-jm_fn_3 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and (java_a3 == nil or java_is(java_a3, 'ABCustomItem')) and type(java_a4) == 'number' and type(java_a5) == 'number'
-java_overload(MultipleScrollSelectionFormVerticalPaintable, 'paint', 5, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and (java_a3 == nil or java_is(java_a3, 'ABCustomItem')) and type(java_a4) == 'number' and type(java_a5) == 'number'
+  java_overload(MultipleScrollSelectionFormVerticalPaintable, 'paint', 5, jm_fn_3)
 return MultipleScrollSelectionFormVerticalPaintable
 

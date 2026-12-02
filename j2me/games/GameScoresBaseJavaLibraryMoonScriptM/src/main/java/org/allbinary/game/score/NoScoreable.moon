@@ -159,14 +159,16 @@ NoScoreable.new = (...) ->
   return self
 NoScoreable.addPoints = (points) =>
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(NoScoreable, 'addPoints', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(NoScoreable, 'addPoints', 1, jm_fn_3)
 NoScoreable.removePoints = (points) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(NoScoreable, 'removePoints', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(NoScoreable, 'removePoints', 1, jm_fn_4)
 NoScoreable.SINGLETON = NoScoreable.new()
 return NoScoreable
 

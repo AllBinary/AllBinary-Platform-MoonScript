@@ -181,9 +181,10 @@ HighScoresHelper2.new = ->
 HighScoresHelper2.setSelectedHighScores = (selectedHighScores) =>
   self.selectedHighScores = selectedHighScores
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HighScores'))
-java_overload(HighScoresHelper2, 'setSelectedHighScores', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HighScores'))
+  java_overload(HighScoresHelper2, 'setSelectedHighScores', 1, jm_fn_3)
 HighScoresHelper2.getSelectedHighScores = =>
   return self.selectedHighScores
 java_overload(HighScoresHelper2, 'getSelectedHighScores', 0)
@@ -192,9 +193,10 @@ HighScoresHelper2.setHighScoresArray = (highScoresArrayP) =>
   self.circularIndexUtil\setSize((self.highScoresArrayP.n or (#self.highScoresArrayP)))
   self\selectHighScores()
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
-java_overload(HighScoresHelper2, 'setHighScoresArray', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
+  java_overload(HighScoresHelper2, 'setHighScoresArray', 1, jm_fn_4)
 HighScoresHelper2.selectHighScores = =>
   if rawequal((self.highScoresArrayP.n or (#self.highScoresArrayP)), 0)
     self\setSelectedHighScores(NullHighScoresSingletonFactory.getInstance())

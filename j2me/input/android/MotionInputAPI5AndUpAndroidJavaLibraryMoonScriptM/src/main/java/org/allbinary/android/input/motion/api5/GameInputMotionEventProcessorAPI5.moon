@@ -203,9 +203,10 @@ GameInputMotionEventProcessorAPI5.isValid = (pointerId) =>
   else
     return true
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(GameInputMotionEventProcessorAPI5, 'isValid', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(GameInputMotionEventProcessorAPI5, 'isValid', 1, jm_fn_3)
 GameInputMotionEventProcessorAPI5.process = (motionEvent) =>
   jm_fn_4 = ->
     action = motionEvent\getAction()
@@ -248,9 +249,10 @@ GameInputMotionEventProcessorAPI5.process = (motionEvent) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MotionEvent'))
-java_overload(GameInputMotionEventProcessorAPI5, 'process', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MotionEvent'))
+  java_overload(GameInputMotionEventProcessorAPI5, 'process', 1, jm_fn_5)
 GameInputMotionEventProcessorAPI5.instance_f = NullUtil.getInstance().NULL_OBJECT
 return GameInputMotionEventProcessorAPI5
 

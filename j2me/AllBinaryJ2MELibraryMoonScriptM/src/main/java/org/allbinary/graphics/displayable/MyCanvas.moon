@@ -225,38 +225,43 @@ MyCanvas.setFullScreenMode = (mode) =>
   java_super(Canvas, 'setFullScreenMode', 1)(self, mode)
   self.displayInfo\update(self, self.canvasStrings.SET_FULL_SCREEN_MODE)
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(MyCanvas, 'setFullScreenMode', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(MyCanvas, 'setFullScreenMode', 1, jm_fn_3)
 MyCanvas.sizeChanged = (w, h) =>
   self.displayInfo\update(self, self.canvasStrings.SIZE_CHANGED)
   return
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(MyCanvas, 'sizeChanged', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(MyCanvas, 'sizeChanged', 2, jm_fn_4)
 MyCanvas.getCommandStack = =>
   return self.commandStack
 java_overload(MyCanvas, 'getCommandStack', 0)
 MyCanvas.isCommand = (command) =>
   return self.commandStack\contains(command)
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Command'))
-java_overload(MyCanvas, 'isCommand', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Command'))
+  java_overload(MyCanvas, 'isCommand', 1, jm_fn_5)
 MyCanvas.addCommand = (command) =>
   if not (self.commandStack\contains(command))
     self.commandStack\push(command)
     java_super(Canvas, 'addCommand', 1)(self, command)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Command'))
-java_overload(MyCanvas, 'addCommand', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Command'))
+  java_overload(MyCanvas, 'addCommand', 1, jm_fn_6)
 MyCanvas.removeCommand = (command) =>
   self.commandStack\removeElement(command)
   java_super(Canvas, 'removeCommand', 1)(self, command)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Command'))
-java_overload(MyCanvas, 'removeCommand', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Command'))
+  java_overload(MyCanvas, 'removeCommand', 1, jm_fn_7)
 MyCanvas.removeAllCommands = =>
   size = self.commandStack\size()
   for index = 0, size - 1
@@ -267,9 +272,10 @@ MyCanvas.setCommandListener = (l) =>
   java_super(Canvas, 'setCommandListener', 1)(self, l)
   self.commandListener = l
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
-java_overload(MyCanvas, 'setCommandListener', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
+  java_overload(MyCanvas, 'setCommandListener', 1, jm_fn_8)
 MyCanvas.getCustomCommandListener = =>
   return self.commandListener
 java_overload(MyCanvas, 'getCustomCommandListener', 0)
@@ -300,19 +306,22 @@ MyCanvas.process = =>
 java_overload(MyCanvas, 'process', 0)
 MyCanvas.paint = (graphics) =>
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(MyCanvas, 'paint', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(MyCanvas, 'paint', 1, jm_fn_9)
 MyCanvas.draw = (graphics) =>
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(MyCanvas, 'draw', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(MyCanvas, 'draw', 1, jm_fn_10)
 MyCanvas.hasChild = (displayable) =>
   return self.childNameList\contains(displayable.name_f)
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MyCanvas'))
-java_overload(MyCanvas, 'hasChild', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MyCanvas'))
+  java_overload(MyCanvas, 'hasChild', 1, jm_fn_11)
 MyCanvas.destroy = =>
   self.logUtil\putF('Destroyed MyCanvas', self, 'destroy')
   return
@@ -320,46 +329,54 @@ java_overload(MyCanvas, 'destroy', 0)
 MyCanvas.setPaused = (isPaused) =>
   self.paused = isPaused
   return
-jm_fn_12 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(MyCanvas, 'setPaused', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(MyCanvas, 'setPaused', 1, jm_fn_12)
 MyCanvas.keyPressedByDevice = (keyCode, deviceId) =>
   return
-jm_fn_13 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(MyCanvas, 'keyPressedByDevice', 2, jm_fn_13)
+do
+  jm_fn_13 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(MyCanvas, 'keyPressedByDevice', 2, jm_fn_13)
 MyCanvas.keyRepeatedByDevice = (keyCode, deviceId) =>
   return
-jm_fn_14 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(MyCanvas, 'keyRepeatedByDevice', 2, jm_fn_14)
+do
+  jm_fn_14 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(MyCanvas, 'keyRepeatedByDevice', 2, jm_fn_14)
 MyCanvas.keyReleasedByDevice = (keyCode, deviceId) =>
   return
-jm_fn_15 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(MyCanvas, 'keyReleasedByDevice', 2, jm_fn_15)
+do
+  jm_fn_15 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(MyCanvas, 'keyReleasedByDevice', 2, jm_fn_15)
 MyCanvas.pointerDragged = (x, y) =>
   self.touchME\pointerDragged(x, y)
   return
-jm_fn_16 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(MyCanvas, 'pointerDragged', 2, jm_fn_16)
+do
+  jm_fn_16 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(MyCanvas, 'pointerDragged', 2, jm_fn_16)
 MyCanvas.pointerPressed = (x, y) =>
   self.touchME\pointerPressed(x, y)
   return
-jm_fn_17 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(MyCanvas, 'pointerPressed', 2, jm_fn_17)
+do
+  jm_fn_17 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(MyCanvas, 'pointerPressed', 2, jm_fn_17)
 MyCanvas.pointerReleased = (x, y) =>
   self.touchME\pointerReleased(x, y)
   return
-jm_fn_18 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(MyCanvas, 'pointerReleased', 2, jm_fn_18)
+do
+  jm_fn_18 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(MyCanvas, 'pointerReleased', 2, jm_fn_18)
 MyCanvas.nextSong = (nextSongSound, leftVolume, rightVolume) =>
   return
-jm_fn_19 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Sound')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(MyCanvas, 'nextSong', 3, jm_fn_19)
+do
+  jm_fn_19 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Sound')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(MyCanvas, 'nextSong', 3, jm_fn_19)
 return MyCanvas
 

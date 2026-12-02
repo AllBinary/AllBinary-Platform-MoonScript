@@ -249,9 +249,10 @@ java_overload(AlwaysActionScriptCondition, 'isIsOn', 0)
 AlwaysActionScriptCondition.setIsOn = (isOn) =>
   self.isOn = isOn
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(AlwaysActionScriptCondition, 'setIsOn', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(AlwaysActionScriptCondition, 'setIsOn', 1, jm_fn_4)
 AlwaysActionScriptCondition.showDialog = =>
   self.alwaysActionScriptConditionJPanel\getAlwaysActionJDialog()\setVisible(true)
   return
@@ -266,16 +267,18 @@ AlwaysActionScriptCondition.toXmlNode = (document) =>
   node = java_super(BasicProfileActionScriptCondition, 'toXmlNode', 1)(self, document)
   node\appendChild(ModDomHelper.createNodeWithValueNodes(document, AlwaysActionScriptConditionData.NAME, self\toHashMap()))
   return node
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(AlwaysActionScriptCondition, 'toXmlNode', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(AlwaysActionScriptCondition, 'toXmlNode', 1, jm_fn_5)
 AlwaysActionScriptCondition.shouldProcess = (frame) =>
   if self\isIsOn()
     return java_super(BasicProfileActionScriptCondition, 'shouldProcess', 1)(self, frame)
   return false
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or math.type(java_a1) == 'integer')
-java_overload(AlwaysActionScriptCondition, 'shouldProcess', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or math.type(java_a1) == 'integer')
+  java_overload(AlwaysActionScriptCondition, 'shouldProcess', 1, jm_fn_6)
 AlwaysActionScriptCondition.log = =>
   self.logUtil\putF(require('allbinary_java').to_string('Is On: ') .. require('allbinary_java').to_string(self\isIsOn()), self, 'log')
   return

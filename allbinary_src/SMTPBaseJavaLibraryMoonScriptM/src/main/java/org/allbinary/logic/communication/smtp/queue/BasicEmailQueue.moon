@@ -176,9 +176,10 @@ BasicEmailQueue.offer = (emailInterface) =>
   self\offer(emailInterface)
   self\post(emailInterface)
   return true
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'EmailInterface'))
-java_overload(BasicEmailQueue, 'offer', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'EmailInterface'))
+  java_overload(BasicEmailQueue, 'offer', 1, jm_fn_3)
 BasicEmailQueue.remove_j1 = (emailInterface) =>
   self\remove(emailInterface)
   return
@@ -201,9 +202,10 @@ BasicEmailQueue.post = (emailInterface) =>
     self\remove(emailInterface)
     self\processAllUnsent()
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'EmailInterface'))
-java_overload(BasicEmailQueue, 'post', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'EmailInterface'))
+  java_overload(BasicEmailQueue, 'post', 1, jm_fn_4)
 BasicEmailQueue.processAllUnsent = =>
   size = self.queueVector\size()
   for index = 0, size - 1
@@ -234,9 +236,10 @@ BasicEmailQueue.send = (emailInterface) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'EmailInterface'))
-java_overload(BasicEmailQueue, 'send', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'EmailInterface'))
+  java_overload(BasicEmailQueue, 'send', 1, jm_fn_6)
 BasicEmailQueue.instance_f = BasicEmailQueue.new()
 BasicEmailQueue.basicEmailQueue = nil
 return BasicEmailQueue

@@ -178,9 +178,10 @@ NoShippingModuleView.toValidationInfoDoc = =>
 java_overload(NoShippingModuleView, 'toValidationInfoDoc', 0)
 NoShippingModuleView.toValidationInfoNode = (document) =>
   return nil
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(NoShippingModuleView, 'toValidationInfoNode', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(NoShippingModuleView, 'toValidationInfoNode', 1, jm_fn_3)
 NoShippingModuleView.toXmlDoc = =>
   return nil
 java_overload(NoShippingModuleView, 'toXmlDoc', 0)
@@ -203,9 +204,10 @@ NoShippingModuleView.toXmlNode = (document) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(NoShippingModuleView, 'toXmlNode', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(NoShippingModuleView, 'toXmlNode', 1, jm_fn_5)
 NoShippingModuleView.validationInfo = =>
   return nil
 java_overload(NoShippingModuleView, 'validationInfo', 0)

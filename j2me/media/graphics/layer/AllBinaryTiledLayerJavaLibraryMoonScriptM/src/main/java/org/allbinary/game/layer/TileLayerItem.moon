@@ -188,9 +188,10 @@ TileLayerItem.new = (...) ->
   return self
 TileLayerItem.setOwner = (owner) =>
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Screen'))
-java_overload(TileLayerItem, 'setOwner', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Screen'))
+  java_overload(TileLayerItem, 'setOwner', 1, jm_fn_3)
 TileLayerItem.getMinimumWidth = =>
   return self.tiledLayer\getWidth()
 java_overload(TileLayerItem, 'getMinimumWidth', 0)
@@ -205,26 +206,30 @@ TileLayerItem.getMinContentWidth = =>
 java_overload(TileLayerItem, 'getMinContentWidth', 0)
 TileLayerItem.getPrefContentHeight = (width) =>
   return self.tiledLayer\getHeight()
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(TileLayerItem, 'getPrefContentHeight', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(TileLayerItem, 'getPrefContentHeight', 1, jm_fn_4)
 TileLayerItem.getPrefContentWidth = (height) =>
   return self.tiledLayer\getWidth()
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(TileLayerItem, 'getPrefContentWidth', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(TileLayerItem, 'getPrefContentWidth', 1, jm_fn_5)
 TileLayerItem.paintXY = (graphics, x, y) =>
   self.tiledLayer\setPosition(x, y, self.tiledLayer\getZP())
   self.tiledLayer\paint(graphics)
   return
-jm_fn_6 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(TileLayerItem, 'paintXY', 3, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(TileLayerItem, 'paintXY', 3, jm_fn_6)
 TileLayerItem.paintUnselected = (graphics, x, y) =>
   return
-jm_fn_7 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(TileLayerItem, 'paintUnselected', 3, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(TileLayerItem, 'paintUnselected', 3, jm_fn_7)
 TileLayerItem.getLabel = =>
   return java_super(ABCustomItem, 'getLabel', 0)(self)
 java_overload(TileLayerItem, 'getLabel', 0)

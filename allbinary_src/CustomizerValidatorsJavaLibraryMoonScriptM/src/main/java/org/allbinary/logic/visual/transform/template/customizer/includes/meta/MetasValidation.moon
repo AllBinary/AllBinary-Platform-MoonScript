@@ -280,9 +280,10 @@ MetasValidation.toValidationInfoDoc = =>
 java_overload(MetasValidation, 'toValidationInfoDoc', 0)
 MetasValidation.toValidationInfoNode = (document) =>
   return nil
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(MetasValidation, 'toValidationInfoNode', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(MetasValidation, 'toValidationInfoNode', 1, jm_fn_6)
 MetasValidation.toXmlNode = (document) =>
   node = document\createElement(HtmlMetasData.getInstance().NAME)
   metaArray = self.metaValidationVector\toArrayType(java_new_array(nil, self.metaValidationVector\size()))
@@ -291,8 +292,9 @@ MetasValidation.toXmlNode = (document) =>
     metaValidation = metaArray[i + 1]
     node\appendChild(metaValidation\toXmlNode(document))
   return node
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(MetasValidation, 'toXmlNode', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(MetasValidation, 'toXmlNode', 1, jm_fn_7)
 return MetasValidation
 

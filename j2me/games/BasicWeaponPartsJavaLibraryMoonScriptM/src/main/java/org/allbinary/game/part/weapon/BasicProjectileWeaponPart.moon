@@ -176,8 +176,9 @@ BasicProjectileWeaponPart.processScore = (allbinaryLayerManager, angle, otherAng
   weaponLayer = self.weaponLayerCircularStaticPool\getInstanceWeaponLayer(self\getOwnerLayerInterface(), self.relativeRelationship\getX(), self.relativeRelationship\getY(), self.relativeRelationship\getZ(), angle, otherAngle, weaponProperties, scoreableInterface)
   allbinaryLayerManager\append(weaponLayer)
   return
-jm_fn_3 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and type(java_a2) == 'number' and type(java_a3) == 'number' and (java_a4 == nil or java_is(java_a4, 'WeaponProperties')) and (java_a5 == nil or java_is(java_a5, 'ScoreableInterface'))
-java_overload(BasicProjectileWeaponPart, 'processScore', 5, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and type(java_a2) == 'number' and type(java_a3) == 'number' and (java_a4 == nil or java_is(java_a4, 'WeaponProperties')) and (java_a5 == nil or java_is(java_a5, 'ScoreableInterface'))
+  java_overload(BasicProjectileWeaponPart, 'processScore', 5, jm_fn_3)
 return BasicProjectileWeaponPart
 

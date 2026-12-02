@@ -192,9 +192,10 @@ ShippingAddressTag.new = (...) ->
 ShippingAddressTag.setValue = (value) =>
   self.value = value
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(ShippingAddressTag, 'setValue', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(ShippingAddressTag, 'setValue', 1, jm_fn_3)
 ShippingAddressTag.set = =>
   jm_fn_4 = ->
     anyType = ShippingAddressHelperFactory.new()\getInstance(self\getPropertiesHashMap(), self.pageContext)

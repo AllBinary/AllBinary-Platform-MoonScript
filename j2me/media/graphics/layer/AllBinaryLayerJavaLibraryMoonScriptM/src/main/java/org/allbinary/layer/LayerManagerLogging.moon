@@ -179,16 +179,18 @@ LayerManagerLogging.append = (layerInterface) =>
   self.stringBuilder\delete(0, self.stringBuilder\length())
   self.logUtil\putF(tostring(self.stringBuilder\appendint(java_int(TsUtil.getInstance()\hashCode(self)))\append(self.APPEND_)\append(layerInterface\getName())), self, self.APPEND)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
-java_overload(LayerManagerLogging, 'append', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
+  java_overload(LayerManagerLogging, 'append', 1, jm_fn_3)
 LayerManagerLogging.appendAt = (layerInterface, index) =>
   self.stringBuilder\delete(0, self.stringBuilder\length())
   self.logUtil\putF(tostring(self.stringBuilder\appendint(java_int(TsUtil.getInstance()\hashCode(self)))\append(self.APPEND_)\append(layerInterface\getName())\append(self._AT_)\appendint(index)), self, self.APPEND)
   return
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and type(java_a2) == 'number'
-java_overload(LayerManagerLogging, 'appendAt', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and type(java_a2) == 'number'
+  java_overload(LayerManagerLogging, 'appendAt', 2, jm_fn_4)
 LayerManagerLogging.remove = (layerInterface) =>
   if rawequal(layerInterface, nil)
     self.stringBuilder\delete(0, self.stringBuilder\length())
@@ -197,9 +199,10 @@ LayerManagerLogging.remove = (layerInterface) =>
     self.stringBuilder\delete(0, self.stringBuilder\length())
     self.logUtil\putF(tostring(self.stringBuilder\appendint(java_int(TsUtil.getInstance()\hashCode(self)))\append(self.ATTEMPT_REMOVE_)\append(layerInterface\getName())), self, self.REMOVE)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
-java_overload(LayerManagerLogging, 'remove', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
+  java_overload(LayerManagerLogging, 'remove', 1, jm_fn_5)
 LayerManagerLogging.removeResult = (layerManager, layerInterface, result) =>
   if rawequal(layerInterface, nil)
     self.stringBuilder\delete(0, self.stringBuilder\length())
@@ -213,9 +216,10 @@ LayerManagerLogging.removeResult = (layerManager, layerInterface, result) =>
     self.logUtil\putF(tostring(self.stringBuilder\appendint(java_int(TsUtil.getInstance()\hashCode(self)))\append(self.DID_NOT_REMOVE)\append(layerInterface\getName())), self, self.REMOVE)
     LayerManagerLogging.removeFailed = true
   return
-jm_fn_6 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'LayerManager')) and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayer')) and type(java_a3) == 'boolean'
-java_overload(LayerManagerLogging, 'removeResult', 3, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'LayerManager')) and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayer')) and type(java_a3) == 'boolean'
+  java_overload(LayerManagerLogging, 'removeResult', 3, jm_fn_6)
 LayerManagerLogging.log = (layerManager) =>
   self.stringBuilder\delete(0, self.stringBuilder\length())
   size = layerManager\getSize()
@@ -228,9 +232,10 @@ LayerManagerLogging.log = (layerManager) =>
     self.stringBuilder\append(allBinaryLayer\getName())\append(commonSeps.COMMA)
   self.logUtil\putF(tostring(self.stringBuilder), self, self.REMOVE)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'LayerManager'))
-java_overload(LayerManagerLogging, 'log', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'LayerManager'))
+  java_overload(LayerManagerLogging, 'log', 1, jm_fn_7)
 LayerManagerLogging.clear = =>
   self.stringBuilder\delete(0, self.stringBuilder\length())
   self.logUtil\putF(tostring(self.stringBuilder\appendint(java_int(TsUtil.getInstance()\hashCode(self)))\append(self.CLEAR)), self, self.CLEAR)

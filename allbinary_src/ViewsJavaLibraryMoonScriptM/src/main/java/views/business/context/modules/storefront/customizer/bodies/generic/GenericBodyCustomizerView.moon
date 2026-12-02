@@ -189,9 +189,10 @@ GenericBodyCustomizerView.toXmlNode = (document) =>
   if StringValidationUtil.getInstance()\isEmpty(pageName)
     pageName = GenericBodyCustomizerView.NAME
   return ModDomHelper.createNameValueNodes(document, PageData.getInstance().NAME, pageName)
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(GenericBodyCustomizerView, 'toXmlNode', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(GenericBodyCustomizerView, 'toXmlNode', 1, jm_fn_3)
 GenericBodyCustomizerView.view = =>
   jm_fn_4 = ->
     self\addDomNodeInterfaces()

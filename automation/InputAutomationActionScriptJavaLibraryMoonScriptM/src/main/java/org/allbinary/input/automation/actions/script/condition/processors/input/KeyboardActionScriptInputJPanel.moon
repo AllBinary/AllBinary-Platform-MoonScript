@@ -296,9 +296,10 @@ java_overload(KeyboardActionScriptInputJPanel, 'getKeyActionJDialog', 0)
 KeyboardActionScriptInputJPanel.setKeyActionJDialog = (keyActionJDialog) =>
   self.keyActionJDialog = keyActionJDialog
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JDialog'))
-java_overload(KeyboardActionScriptInputJPanel, 'setKeyActionJDialog', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JDialog'))
+  java_overload(KeyboardActionScriptInputJPanel, 'setKeyActionJDialog', 1, jm_fn_3)
 KeyboardActionScriptInputJPanel.initComponents = =>
   self.keyActionJDialog = JDialog.new()
   self.titleJLabel = JLabel.new()
@@ -470,40 +471,45 @@ KeyboardActionScriptInputJPanel.prependText = (integer) =>
     newKey = require('allbinary_java').to_string(require('allbinary_java').to_string('&#') .. require('allbinary_java').to_string(tostring(integer))) .. require('allbinary_java').to_string(';')
     self.textJTextField\setText(require('allbinary_java').to_string(newKey) .. require('allbinary_java').to_string(self.textJTextField\getText()))
   return
-jm_fn_22 = (java_a1) ->
-  return true and (java_a1 == nil or math.type(java_a1) == 'integer')
-java_overload(KeyboardActionScriptInputJPanel, 'prependText', 1, jm_fn_22)
+do
+  jm_fn_22 = (java_a1) ->
+    return true and (java_a1 == nil or math.type(java_a1) == 'integer')
+  java_overload(KeyboardActionScriptInputJPanel, 'prependText', 1, jm_fn_22)
 KeyboardActionScriptInputJPanel.keyIntegerJComboBoxActionPerformed = (evt) =>
   self.keyIntegerJComboBox\getSelectedIndex()
   self.keyNameJComboBox\setSelectedIndex(self.keyIntegerJComboBox\getSelectedIndex())
   return
-jm_fn_23 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(KeyboardActionScriptInputJPanel, 'keyIntegerJComboBoxActionPerformed', 1, jm_fn_23)
+do
+  jm_fn_23 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(KeyboardActionScriptInputJPanel, 'keyIntegerJComboBoxActionPerformed', 1, jm_fn_23)
 KeyboardActionScriptInputJPanel.sequenceJRadioButtonActionPerformed = (evt) =>
   if self.sequenceJRadioButton\isSelected()
     self.delayJTextField\setText(CommonPhoneStrings.getInstance().ONE)
     self.simultaneousJRadioButton\setSelected(false)
   return
-jm_fn_24 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(KeyboardActionScriptInputJPanel, 'sequenceJRadioButtonActionPerformed', 1, jm_fn_24)
+do
+  jm_fn_24 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(KeyboardActionScriptInputJPanel, 'sequenceJRadioButtonActionPerformed', 1, jm_fn_24)
 KeyboardActionScriptInputJPanel.simultaneousJRadioButtonActionPerformed = (evt) =>
   if self.simultaneousJRadioButton\isSelected()
     self.delayJTextField\setText(CommonPhoneStrings.getInstance().ZERO)
     self.sequenceJRadioButton\setSelected(false)
   return
-jm_fn_25 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(KeyboardActionScriptInputJPanel, 'simultaneousJRadioButtonActionPerformed', 1, jm_fn_25)
+do
+  jm_fn_25 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(KeyboardActionScriptInputJPanel, 'simultaneousJRadioButtonActionPerformed', 1, jm_fn_25)
 KeyboardActionScriptInputJPanel.keyNameJComboBoxActionPerformed = (evt) =>
   integer = self\getSelectedKey()
   self\prependText(integer)
   self.keyIntegerJComboBox\setSelectedIndex(self.keyNameJComboBox\getSelectedIndex())
   return
-jm_fn_26 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(KeyboardActionScriptInputJPanel, 'keyNameJComboBoxActionPerformed', 1, jm_fn_26)
+do
+  jm_fn_26 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(KeyboardActionScriptInputJPanel, 'keyNameJComboBoxActionPerformed', 1, jm_fn_26)
 KeyboardActionScriptInputJPanel.okJButtonActionPerformed = (evt) =>
   jm_fn_27 = ->
     self\update()
@@ -516,24 +522,27 @@ KeyboardActionScriptInputJPanel.okJButtonActionPerformed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'okButtonActionPerformed', e)
   return
-jm_fn_28 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(KeyboardActionScriptInputJPanel, 'okJButtonActionPerformed', 1, jm_fn_28)
+do
+  jm_fn_28 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(KeyboardActionScriptInputJPanel, 'okJButtonActionPerformed', 1, jm_fn_28)
 KeyboardActionScriptInputJPanel.keyActionJButtonActionPerformed = (evt) =>
   self\getKeyActionJDialog()\setVisible(true)
   return
-jm_fn_29 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(KeyboardActionScriptInputJPanel, 'keyActionJButtonActionPerformed', 1, jm_fn_29)
+do
+  jm_fn_29 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(KeyboardActionScriptInputJPanel, 'keyActionJButtonActionPerformed', 1, jm_fn_29)
 KeyboardActionScriptInputJPanel.normalJRadioButtonActionPerformed = (evt) =>
   if self.normalJRadioButton\isSelected()
     self.keyActionScriptInputInterface\setNormal()
     self.pressJRadioButton\setSelected(false)
     self.releaseJRadioButton\setSelected(false)
   return
-jm_fn_30 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(KeyboardActionScriptInputJPanel, 'normalJRadioButtonActionPerformed', 1, jm_fn_30)
+do
+  jm_fn_30 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(KeyboardActionScriptInputJPanel, 'normalJRadioButtonActionPerformed', 1, jm_fn_30)
 KeyboardActionScriptInputJPanel.releaseJRadioButtonActionPerformed = (evt) =>
   if self.releaseJRadioButton\isSelected()
     self.keyActionScriptInputInterface\setRelease(true)
@@ -541,9 +550,10 @@ KeyboardActionScriptInputJPanel.releaseJRadioButtonActionPerformed = (evt) =>
     self.pressJRadioButton\setSelected(false)
     self.normalJRadioButton\setSelected(false)
   return
-jm_fn_31 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(KeyboardActionScriptInputJPanel, 'releaseJRadioButtonActionPerformed', 1, jm_fn_31)
+do
+  jm_fn_31 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(KeyboardActionScriptInputJPanel, 'releaseJRadioButtonActionPerformed', 1, jm_fn_31)
 KeyboardActionScriptInputJPanel.pressJRadioButtonActionPerformed = (evt) =>
   if self.pressJRadioButton\isSelected()
     self.keyActionScriptInputInterface\setPress(true)
@@ -551,8 +561,9 @@ KeyboardActionScriptInputJPanel.pressJRadioButtonActionPerformed = (evt) =>
     self.releaseJRadioButton\setSelected(false)
     self.normalJRadioButton\setSelected(false)
   return
-jm_fn_32 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(KeyboardActionScriptInputJPanel, 'pressJRadioButtonActionPerformed', 1, jm_fn_32)
+do
+  jm_fn_32 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(KeyboardActionScriptInputJPanel, 'pressJRadioButtonActionPerformed', 1, jm_fn_32)
 return KeyboardActionScriptInputJPanel
 

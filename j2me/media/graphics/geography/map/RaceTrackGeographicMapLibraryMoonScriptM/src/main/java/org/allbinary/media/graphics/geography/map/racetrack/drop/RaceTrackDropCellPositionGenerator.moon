@@ -212,9 +212,10 @@ RaceTrackDropCellPositionGenerator.isDropAllowedAt = (geographicMapCellPosition)
   if rawequal(raceTrackGeographicMapCellType, raceTrackGeographicMapCellTypeFactory.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE) or rawequal(raceTrackGeographicMapCellType, raceTrackGeographicMapCellTypeFactory.VERTICAL_STRAIGHT_ROAD_CELL_TYPE)
     return true
   return false
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
-java_overload(RaceTrackDropCellPositionGenerator, 'isDropAllowedAt', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
+  java_overload(RaceTrackDropCellPositionGenerator, 'isDropAllowedAt', 1, jm_fn_4)
 RaceTrackDropCellPositionGenerator.update = (allBinaryGameLayerManager, geographicMapInterface) =>
   self\init()
   baseRaceTrackGeographicMap = geographicMapInterface
@@ -242,22 +243,25 @@ RaceTrackDropCellPositionGenerator.update = (allBinaryGameLayerManager, geograph
   for index = size - 1, 0, -1
     self\drop(allBinaryGameLayerManager, index)
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager')) and (java_a2 == nil or java_is(java_a2, 'BasicGeographicMap'))
-java_overload(RaceTrackDropCellPositionGenerator, 'update', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager')) and (java_a2 == nil or java_is(java_a2, 'BasicGeographicMap'))
+  java_overload(RaceTrackDropCellPositionGenerator, 'update', 2, jm_fn_5)
 RaceTrackDropCellPositionGenerator.processTick = (allBinaryLayerManager) =>
   if self.timeDelayHelper\isTime(GameTickTimeDelayHelperFactory.getInstance().startTime)
     index = self.basicArrayListUtil\getRandomIndex(self.list)
     self\drop(allBinaryLayerManager, index)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(RaceTrackDropCellPositionGenerator, 'processTick', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(RaceTrackDropCellPositionGenerator, 'processTick', 1, jm_fn_6)
 RaceTrackDropCellPositionGenerator.drop = (allBinaryLayerManager, index) =>
   error(require('java.lang.Exception').new(CommonStrings.getInstance().NOT_IMPLEMENTED), 0)
   return
-jm_fn_7 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and type(java_a2) == 'number'
-java_overload(RaceTrackDropCellPositionGenerator, 'drop', 2, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and type(java_a2) == 'number'
+  java_overload(RaceTrackDropCellPositionGenerator, 'drop', 2, jm_fn_7)
 return RaceTrackDropCellPositionGenerator
 

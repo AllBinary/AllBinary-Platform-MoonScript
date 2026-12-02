@@ -181,21 +181,24 @@ MusicThreadPool.runTask = (task) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(StringUtil.getInstance()\toString(task))\appendlong(java_int(require('java.lang.System').currentTimeMillis()))), self, self.threadPoolStrings.ADD_TASK)
   java_super(ThreadPool, 'runTask', 1)(self, task)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Runnable'))
-java_overload(MusicThreadPool, 'runTask', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Runnable'))
+  java_overload(MusicThreadPool, 'runTask', 1, jm_fn_3)
 MusicThreadPool.startTask = (task) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(self.threadPoolStrings.START_TASK)\append(StringUtil.getInstance()\toString(task))\appendlong(java_int(require('java.lang.System').currentTimeMillis()))), self, self.commonStrings.RUN)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Runnable'))
-java_overload(MusicThreadPool, 'startTask', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Runnable'))
+  java_overload(MusicThreadPool, 'startTask', 1, jm_fn_4)
 MusicThreadPool.completedTask = (task) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(self.threadPoolStrings.COMPLETE_TASK)\append(StringUtil.getInstance()\toString(task))\appendlong(java_int(require('java.lang.System').currentTimeMillis()))), self, self.commonStrings.RUN)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Runnable'))
-java_overload(MusicThreadPool, 'completedTask', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Runnable'))
+  java_overload(MusicThreadPool, 'completedTask', 1, jm_fn_5)
 MusicThreadPool.THREAD_POOL = ThreadPool.new('Music', 2, ThreadPool.NORMAL_PRIORITY)
 return MusicThreadPool
 

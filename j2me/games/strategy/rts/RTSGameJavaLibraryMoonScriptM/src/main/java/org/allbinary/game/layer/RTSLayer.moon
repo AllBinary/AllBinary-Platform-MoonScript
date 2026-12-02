@@ -348,23 +348,26 @@ RTSLayer.setAllBinaryGameLayerManager = (allBinaryGameLayerManager) =>
   viewPosition2\setTiledLayer(tiledLayer)
   self\updateWaypointBehavior(geographicMapInterface)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager'))
-java_overload(RTSLayer, 'setAllBinaryGameLayerManager', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager'))
+  java_overload(RTSLayer, 'setAllBinaryGameLayerManager', 1, jm_fn_4)
 RTSLayer.updateWaypointBehavior = (geographicMapInterface) =>
   self.geographicMapCellPositionAreaBase\update(geographicMapInterface)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap'))
-java_overload(RTSLayer, 'updateWaypointBehavior', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap'))
+  java_overload(RTSLayer, 'updateWaypointBehavior', 1, jm_fn_5)
 RTSLayer.construct = (rtsPlayerLayerInterface) =>
   ViewPositionEventHandler.getInstance()\addListener(self)
   self.animationInterface = self.buildAnimationInterface
   self.hackVerticleBuild = 0
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSPlayerLayerInterface'))
-java_overload(RTSLayer, 'construct', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSPlayerLayerInterface'))
+  java_overload(RTSLayer, 'construct', 1, jm_fn_6)
 RTSLayer.select = =>
   self.rangeAnimation = self.initRangeAnimation
   self.sensorRangeAnimation = self.initSensorRangeAnimation
@@ -381,9 +384,10 @@ java_overload(RTSLayer, 'deselect', 0)
 RTSLayer.setSelected = (selected) =>
   self.selected = selected
   return
-jm_fn_7 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(RTSLayer, 'setSelected', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(RTSLayer, 'setSelected', 1, jm_fn_7)
 RTSLayer.isSelected = =>
   return self.selected
 java_overload(RTSLayer, 'isSelected', 0)
@@ -400,9 +404,10 @@ java_overload(RTSLayer, 'initInputProcessors', 0)
 RTSLayer.processBuiltTick = (allBinaryLayerManager) =>
   self.animationInterface = self.indexedButShouldBeRotationAnimationInterface
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(RTSLayer, 'processBuiltTick', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(RTSLayer, 'processBuiltTick', 1, jm_fn_8)
 RTSLayer.processTick = (allBinaryLayerManager) =>
   jm_fn_9 = ->
     if self\isCompleted()
@@ -417,27 +422,31 @@ RTSLayer.processTick = (allBinaryLayerManager) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'processTick', e)
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(RTSLayer, 'processTick', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(RTSLayer, 'processTick', 1, jm_fn_10)
 RTSLayer.processInput = (layerManager) =>
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(RTSLayer, 'processInput', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(RTSLayer, 'processInput', 1, jm_fn_11)
 RTSLayer.reload = =>
   return
 java_overload(RTSLayer, 'reload', 0)
 RTSLayer.onMovement = (trackingEvent) =>
   return
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'TrackingEvent'))
-java_overload(RTSLayer, 'onMovement', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'TrackingEvent'))
+  java_overload(RTSLayer, 'onMovement', 1, jm_fn_12)
 RTSLayer.onMovementFound = (trackingEvent) =>
   return
-jm_fn_13 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'TrackingEvent'))
-java_overload(RTSLayer, 'onMovementFound', 1, jm_fn_13)
+do
+  jm_fn_13 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'TrackingEvent'))
+  java_overload(RTSLayer, 'onMovementFound', 1, jm_fn_13)
 RTSLayer.paint = (graphics) =>
   java_super(MultiPlayerGameLayer, 'paintFirst', 1)(self, graphics)
   viewPosition = self\getViewPosition()
@@ -445,14 +454,16 @@ RTSLayer.paint = (graphics) =>
   viewY = viewPosition\getY()
   self\getAnimationInterface()\paintXY(graphics, viewX, viewY)
   return
-jm_fn_14 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(RTSLayer, 'paint', 1, jm_fn_14)
+do
+  jm_fn_14 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(RTSLayer, 'paint', 1, jm_fn_14)
 RTSLayer.damage = (damage, damageType) =>
   return
-jm_fn_15 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(RTSLayer, 'damage', 2, jm_fn_15)
+do
+  jm_fn_15 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(RTSLayer, 'damage', 2, jm_fn_15)
 RTSLayer.getSourceId = =>
   return RTSLayer.id
 java_overload(RTSLayer, 'getSourceId', 0)
@@ -512,9 +523,10 @@ java_overload(RTSLayer, 'getLevel', 0)
 RTSLayer.setLevel = (level) =>
   self.level = level
   return
-jm_fn_16 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(RTSLayer, 'setLevel', 1, jm_fn_16)
+do
+  jm_fn_16 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(RTSLayer, 'setLevel', 1, jm_fn_16)
 RTSLayer.getVerticleBuildAnimationInterface = =>
   return self.verticleBuildAnimationInterface
 java_overload(RTSLayer, 'getVerticleBuildAnimationInterface', 0)
@@ -524,17 +536,19 @@ java_overload(RTSLayer, 'getAnimationInterface', 0)
 RTSLayer.setAnimationInterface = (animationInterface) =>
   self.animationInterface = animationInterface
   return
-jm_fn_17 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Animation'))
-java_overload(RTSLayer, 'setAnimationInterface', 1, jm_fn_17)
+do
+  jm_fn_17 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Animation'))
+  java_overload(RTSLayer, 'setAnimationInterface', 1, jm_fn_17)
 RTSLayer.setTarget = (targetGameLayer) =>
   anotherTargetDistance = self.layerDistanceUtil\getDistance(self, targetGameLayer)
   waypointBehaviorBase = self\getWaypointBehavior()
   waypointBehaviorBase\setTargetWithDistance(targetGameLayer, anotherTargetDistance)
   return
-jm_fn_18 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
-java_overload(RTSLayer, 'setTarget', 1, jm_fn_18)
+do
+  jm_fn_18 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
+  java_overload(RTSLayer, 'setTarget', 1, jm_fn_18)
 RTSLayer.createHudPaintable = =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
@@ -549,18 +563,20 @@ java_overload(RTSLayer, 'getMaxLevel', 0)
 RTSLayer.setMaxLevel = (maxLevel) =>
   self.maxLevel = maxLevel
   return
-jm_fn_19 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(RTSLayer, 'setMaxLevel', 1, jm_fn_19)
+do
+  jm_fn_19 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(RTSLayer, 'setMaxLevel', 1, jm_fn_19)
 RTSLayer.getHealthInterface = =>
   return self.healthInterface
 java_overload(RTSLayer, 'getHealthInterface', 0)
 RTSLayer.setHealthInterface = (healthInterface) =>
   self.healthInterface = healthInterface
   return
-jm_fn_20 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Health'))
-java_overload(RTSLayer, 'setHealthInterface', 1, jm_fn_20)
+do
+  jm_fn_20 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Health'))
+  java_overload(RTSLayer, 'setHealthInterface', 1, jm_fn_20)
 RTSLayer.getRTSFormInput = =>
   return self.rtsFormInput
 java_overload(RTSLayer, 'getRTSFormInput', 0)
@@ -573,9 +589,10 @@ RTSLayer.setDestroyed = (destroyed) =>
     DestroyedLayerProcessor.getInstance()\add(self)
     ViewPositionEventHandler.getInstance()\removeListener(self)
   return
-jm_fn_21 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(RTSLayer, 'setDestroyed', 1, jm_fn_21)
+do
+  jm_fn_21 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(RTSLayer, 'setDestroyed', 1, jm_fn_21)
 RTSLayer.getEndGeographicMapCellPositionList = =>
   return self.geographicMapCellPositionAreaBase\getOccupyingGeographicMapCellPositionList()
 java_overload(RTSLayer, 'getEndGeographicMapCellPositionList', 0)
@@ -587,9 +604,10 @@ RTSLayer.shouldHandleStartSameAsEnd = =>
 java_overload(RTSLayer, 'shouldHandleStartSameAsEnd', 0)
 RTSLayer.handleCost = (ownerLayer) =>
   return
-jm_fn_22 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
-java_overload(RTSLayer, 'handleCost', 1, jm_fn_22)
+do
+  jm_fn_22 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
+  java_overload(RTSLayer, 'handleCost', 1, jm_fn_22)
 RTSLayer.getWaypointBehavior = =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
@@ -622,9 +640,10 @@ RTSLayer.isShowMoreCaptionStates = =>
 java_overload(RTSLayer, 'isShowMoreCaptionStates', 0)
 RTSLayer.init = (geographicMapCellHistory, geographicMapCellPositionBasicArrayList) =>
   return
-jm_fn_23 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellHistory')) and (java_a2 == nil or java_is(java_a2, 'BasicArrayList'))
-java_overload(RTSLayer, 'init', 2, jm_fn_23)
+do
+  jm_fn_23 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellHistory')) and (java_a2 == nil or java_is(java_a2, 'BasicArrayList'))
+  java_overload(RTSLayer, 'init', 2, jm_fn_23)
 RTSLayer.getCurrentGeographicMapCellPosition = =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
@@ -636,38 +655,44 @@ java_overload(RTSLayer, 'getTopLeftGeographicMapCellPosition', 0)
 RTSLayer.getMoveOutOfBuildAreaPath = (geographicMapCellPosition) =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
-jm_fn_24 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
-java_overload(RTSLayer, 'getMoveOutOfBuildAreaPath', 1, jm_fn_24)
+do
+  jm_fn_24 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
+  java_overload(RTSLayer, 'getMoveOutOfBuildAreaPath', 1, jm_fn_24)
 RTSLayer.setClosestGeographicMapCellHistory = (pathsList) =>
   return
-jm_fn_25 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(RTSLayer, 'setClosestGeographicMapCellHistory', 1, jm_fn_25)
+do
+  jm_fn_25 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(RTSLayer, 'setClosestGeographicMapCellHistory', 1, jm_fn_25)
 RTSLayer.teleportTo = (geographicMapCellPosition) =>
   return
-jm_fn_26 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
-java_overload(RTSLayer, 'teleportTo', 1, jm_fn_26)
+do
+  jm_fn_26 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
+  java_overload(RTSLayer, 'teleportTo', 1, jm_fn_26)
 RTSLayer.setLoad = (resource) =>
   return
-jm_fn_27 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(RTSLayer, 'setLoad', 1, jm_fn_27)
+do
+  jm_fn_27 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(RTSLayer, 'setLoad', 1, jm_fn_27)
 RTSLayer.getSurroundingGeographicMapCellPositionList = =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
 java_overload(RTSLayer, 'getSurroundingGeographicMapCellPositionList', 0)
 RTSLayer.trackTo = (reason) =>
   return
-jm_fn_28 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(RTSLayer, 'trackTo', 1, jm_fn_28)
+do
+  jm_fn_28 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(RTSLayer, 'trackTo', 1, jm_fn_28)
 RTSLayer.trackToDXY = (dx, dy) =>
   return
-jm_fn_29 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(RTSLayer, 'trackToDXY', 2, jm_fn_29)
+do
+  jm_fn_29 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(RTSLayer, 'trackToDXY', 2, jm_fn_29)
 RTSLayer.isWaypointListEmptyOrOnlyTargets = =>
   return false
 java_overload(RTSLayer, 'isWaypointListEmptyOrOnlyTargets', 0)
@@ -677,9 +702,10 @@ RTSLayer.getTrackingEvent = =>
 java_overload(RTSLayer, 'getTrackingEvent', 0)
 RTSLayer.buildingChase = (allbinaryLayer, cellPosition) =>
   return false
-jm_fn_30 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and (java_a2 == nil or java_is(java_a2, 'GeographicMapCellPosition'))
-java_overload(RTSLayer, 'buildingChase', 2, jm_fn_30)
+do
+  jm_fn_30 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and (java_a2 == nil or java_is(java_a2, 'GeographicMapCellPosition'))
+  java_overload(RTSLayer, 'buildingChase', 2, jm_fn_30)
 RTSLayer.allStop = =>
   return
 java_overload(RTSLayer, 'allStop', 0)
@@ -706,15 +732,17 @@ java_overload(RTSLayer, 'getRotationAnimationInterface', 0)
 RTSLayer.setFrame = (index) =>
   self\getRotationAnimationInterface()\setFrame(index)
   return
-jm_fn_31 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(RTSLayer, 'setFrame', 1, jm_fn_31)
+do
+  jm_fn_31 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(RTSLayer, 'setFrame', 1, jm_fn_31)
 RTSLayer.setRotationAnimationInterface = (rotationAnimationInterface) =>
   self.indexedButShouldBeRotationAnimationInterface = rotationAnimationInterface
   return
-jm_fn_32 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RotationAnimation'))
-java_overload(RTSLayer, 'setRotationAnimationInterface', 1, jm_fn_32)
+do
+  jm_fn_32 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RotationAnimation'))
+  java_overload(RTSLayer, 'setRotationAnimationInterface', 1, jm_fn_32)
 RTSLayer.id = 0
 RTSLayer.MAIN_INDEX = 0
 RTSLayer.SECONDARY_INDEX = 1

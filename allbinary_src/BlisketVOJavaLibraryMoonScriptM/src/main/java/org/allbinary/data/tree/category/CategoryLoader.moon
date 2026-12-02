@@ -237,9 +237,10 @@ CategoryLoader.getDoc = (categoryInterface) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CategoryInterface'))
-java_overload(CategoryLoader, 'getDoc', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CategoryInterface'))
+  java_overload(CategoryLoader, 'getDoc', 1, jm_fn_9)
 CategoryLoader.get_j1_1 = (categoryInterface) =>
   jm_fn_10 = ->
     document = self\getDoc(categoryInterface)
@@ -387,8 +388,9 @@ CategoryLoader.addProperties = (loadedCategoryInterface, categoryNodeList) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_16 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CategoryInterface')) and (java_a2 == nil or java_is(java_a2, 'NodeList'))
-java_overload(CategoryLoader, 'addProperties', 2, jm_fn_16)
+do
+  jm_fn_16 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CategoryInterface')) and (java_a2 == nil or java_is(java_a2, 'NodeList'))
+  java_overload(CategoryLoader, 'addProperties', 2, jm_fn_16)
 return CategoryLoader
 

@@ -234,9 +234,10 @@ AndroidMediaPlayerOnBufferingUpdateListener.onBufferingUpdate = (mediaPlayer, i)
   logUtil\putF(tostring(StringMaker.new()\append('Update buffer: ')\appendint(i)\append('%')), self, self.ON_BUFFERING_UPDATE)
   self.androidMediaPlayerWrapperListener.androidMediaPlayerWrapper\update(PlayerListener.DEVICE_UNAVAILABLE)
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MediaPlayer')) and type(java_a2) == 'number'
-java_overload(AndroidMediaPlayerOnBufferingUpdateListener, 'onBufferingUpdate', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MediaPlayer')) and type(java_a2) == 'number'
+  java_overload(AndroidMediaPlayerOnBufferingUpdateListener, 'onBufferingUpdate', 2, jm_fn_3)
 AndroidMediaPlayerOnPreparedListener = {}
 AndroidMediaPlayerOnPreparedListener.__index = AndroidMediaPlayerOnPreparedListener
 AndroidMediaPlayerOnPreparedListener.className = 'AndroidMediaPlayerOnPreparedListener'
@@ -267,9 +268,10 @@ AndroidMediaPlayerOnPreparedListener.onPrepared = (mp) =>
   logUtil\putF(commonStrings.START, self, self.ON_PREPARE)
   self.androidMediaPlayerWrapperListener.androidMediaPlayerWrapper\update(PlayerListener.DEVICE_AVAILABLE)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MediaPlayer'))
-java_overload(AndroidMediaPlayerOnPreparedListener, 'onPrepared', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MediaPlayer'))
+  java_overload(AndroidMediaPlayerOnPreparedListener, 'onPrepared', 1, jm_fn_4)
 AndroidMediaPlayerOnErrorListener = {}
 AndroidMediaPlayerOnErrorListener.__index = AndroidMediaPlayerOnErrorListener
 AndroidMediaPlayerOnErrorListener.className = 'AndroidMediaPlayerOnErrorListener'
@@ -299,9 +301,10 @@ AndroidMediaPlayerOnErrorListener.onError = (mp, what, extra) =>
   logUtil\putF(tostring(StringMaker.new()\append(CommonLabels.getInstance().START_LABEL)\append('What: ')\appendint(what)\append(' Extra: ')\appendint(extra)), self, self.ON_ERROR)
   self.androidMediaPlayerWrapperListener.androidMediaPlayerWrapper\update(PlayerListener.ERROR)
   return true
-jm_fn_5 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MediaPlayer')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(AndroidMediaPlayerOnErrorListener, 'onError', 3, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MediaPlayer')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(AndroidMediaPlayerOnErrorListener, 'onError', 3, jm_fn_5)
 AndroidMediaPlayerOnCompletionListener = {}
 AndroidMediaPlayerOnCompletionListener.__index = AndroidMediaPlayerOnCompletionListener
 AndroidMediaPlayerOnCompletionListener.className = 'AndroidMediaPlayerOnCompletionListener'
@@ -332,9 +335,10 @@ AndroidMediaPlayerOnCompletionListener.onCompletion = (mp) =>
   logUtil\putF(commonStrings.START, self, self.ON_COMPLETE)
   self.androidMediaPlayerWrapperListener.androidMediaPlayerWrapper\update(PlayerListener.END_OF_MEDIA)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MediaPlayer'))
-java_overload(AndroidMediaPlayerOnCompletionListener, 'onCompletion', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MediaPlayer'))
+  java_overload(AndroidMediaPlayerOnCompletionListener, 'onCompletion', 1, jm_fn_6)
 AndroidMediaPlayerWrapperListener._init_fields = =>
   self.logUtil = LogUtil.getInstance()
   self.commonStrings = CommonStrings.getInstance()

@@ -194,9 +194,10 @@ AddValidationView.toValidationInfoDoc = =>
 java_overload(AddValidationView, 'toValidationInfoDoc', 0)
 AddValidationView.toValidationInfoNode = (document) =>
   return nil
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(AddValidationView, 'toValidationInfoNode', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(AddValidationView, 'toValidationInfoNode', 1, jm_fn_3)
 AddValidationView.getTransformInfoInterface = =>
   return java_super(BillingAddressView, 'getTransformInfoInterface', 0)(self)
 java_overload(AddValidationView, 'getTransformInfoInterface', 0)

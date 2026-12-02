@@ -202,21 +202,24 @@ PathFindingInfoFactory.getInstancePathFindingInfo = (geographicMapInterface, map
   self.pathFinder\init(geographicMapInterface)
   pathFindingInfo\setPathFinder(self.pathFinder)
   return pathFindingInfo
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap')) and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == 'table')))
-java_overload(PathFindingInfoFactory, 'getInstancePathFindingInfo', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap')) and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == 'table')))
+  java_overload(PathFindingInfoFactory, 'getInstancePathFindingInfo', 2, jm_fn_3)
 PathFindingInfoFactory.init = (geographicMapInterface, pathFindingInfo, mapArray) =>
   java_super(BasePathFindingInfoFactory, 'init', 3)(self, geographicMapInterface, pathFindingInfo, mapArray)
   self\buildPathFindingNodes(geographicMapInterface, pathFindingInfo, mapArray)
   return
-jm_fn_4 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap')) and (java_a2 == nil or java_is(java_a2, 'PathFindingInfo')) and (java_a3 == nil or (type(java_a3) == 'table' and getmetatable(java_a3) == nil and java_a3.jt == nil and (java_a3[1] == nil or type(java_a3[1]) == 'table')))
-java_overload(PathFindingInfoFactory, 'init', 3, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap')) and (java_a2 == nil or java_is(java_a2, 'PathFindingInfo')) and (java_a3 == nil or (type(java_a3) == 'table' and getmetatable(java_a3) == nil and java_a3.jt == nil and (java_a3[1] == nil or type(java_a3[1]) == 'table')))
+  java_overload(PathFindingInfoFactory, 'init', 3, jm_fn_4)
 PathFindingInfoFactory.buildPathFindingNodesForCellPosition = (geographicMapInterface, pathFindingInfo, mapArray, cellPosition) =>
   return
-jm_fn_5 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap')) and (java_a2 == nil or java_is(java_a2, 'PathFindingInfo')) and (java_a3 == nil or (type(java_a3) == 'table' and getmetatable(java_a3) == nil and java_a3.jt == nil and (java_a3[1] == nil or type(java_a3[1]) == 'table'))) and (java_a4 == nil or java_is(java_a4, 'GeographicMapCellPosition'))
-java_overload(PathFindingInfoFactory, 'buildPathFindingNodesForCellPosition', 4, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap')) and (java_a2 == nil or java_is(java_a2, 'PathFindingInfo')) and (java_a3 == nil or (type(java_a3) == 'table' and getmetatable(java_a3) == nil and java_a3.jt == nil and (java_a3[1] == nil or type(java_a3[1]) == 'table'))) and (java_a4 == nil or java_is(java_a4, 'GeographicMapCellPosition'))
+  java_overload(PathFindingInfoFactory, 'buildPathFindingNodesForCellPosition', 4, jm_fn_5)
 PathFindingInfoFactory.buildPathFindingNodes = (geographicMapInterface, pathFindingInfo, mapArray) =>
   geographicMapCellPositionFactory = geographicMapInterface\getGeographicMapCellPositionFactory()
   allBinaryTiledLayer = geographicMapInterface\getAllBinaryTiledLayer()
@@ -226,9 +229,10 @@ PathFindingInfoFactory.buildPathFindingNodes = (geographicMapInterface, pathFind
     for row = 0, totalRows - 1
       self\buildPathFindingNodesForCellPosition(geographicMapInterface, pathFindingInfo, mapArray, geographicMapCellPositionFactory\getAt(column, row))
   return
-jm_fn_6 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap')) and (java_a2 == nil or java_is(java_a2, 'PathFindingInfo')) and (java_a3 == nil or (type(java_a3) == 'table' and getmetatable(java_a3) == nil and java_a3.jt == nil and (java_a3[1] == nil or type(java_a3[1]) == 'table')))
-java_overload(PathFindingInfoFactory, 'buildPathFindingNodes', 3, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap')) and (java_a2 == nil or java_is(java_a2, 'PathFindingInfo')) and (java_a3 == nil or (type(java_a3) == 'table' and getmetatable(java_a3) == nil and java_a3.jt == nil and (java_a3[1] == nil or type(java_a3[1]) == 'table')))
+  java_overload(PathFindingInfoFactory, 'buildPathFindingNodes', 3, jm_fn_6)
 PathFindingInfoFactory.instance_f = PathFindingInfoFactory.new()
 PathFindingInfoFactory.MAX = 32768
 return PathFindingInfoFactory

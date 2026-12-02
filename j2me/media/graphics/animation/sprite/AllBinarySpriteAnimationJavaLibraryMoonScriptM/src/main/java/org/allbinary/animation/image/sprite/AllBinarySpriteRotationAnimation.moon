@@ -177,33 +177,38 @@ AllBinarySpriteRotationAnimation.setFrameByDirection = (direction) =>
   angle = self.directionUtil\getFrameAngle(direction)
   self\adjustFrameToAngle(angle)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Direction'))
-java_overload(AllBinarySpriteRotationAnimation, 'setFrameByDirection', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Direction'))
+  java_overload(AllBinarySpriteRotationAnimation, 'setFrameByDirection', 1, jm_fn_3)
 AllBinarySpriteRotationAnimation.setFrameToAngle = (angle) =>
   self\adjustFrameToAngle(angle)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Angle'))
-java_overload(AllBinarySpriteRotationAnimation, 'setFrameToAngle', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Angle'))
+  java_overload(AllBinarySpriteRotationAnimation, 'setFrameToAngle', 1, jm_fn_4)
 AllBinarySpriteRotationAnimation.setFrame = (index) =>
   self.sprite\setFrame(index)
   self.angleInfo\adjustAngle(self\getFrame())
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AllBinarySpriteRotationAnimation, 'setFrame', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AllBinarySpriteRotationAnimation, 'setFrame', 1, jm_fn_5)
 AllBinarySpriteRotationAnimation.adjustFrameToAngle = (angle) =>
   self\adjustFrame(angle\getValue())
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Angle'))
-java_overload(AllBinarySpriteRotationAnimation, 'adjustFrameToAngle', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Angle'))
+  java_overload(AllBinarySpriteRotationAnimation, 'adjustFrameToAngle', 1, jm_fn_6)
 AllBinarySpriteRotationAnimation.adjustFrame = (angle) =>
   self\setFrame(self.frameUtil\getFrameForAngle(angle, java_int(self.angleInfo\getAngleIncrementInfo()\getAngleIncrement())))
   return
-jm_fn_7 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AllBinarySpriteRotationAnimation, 'adjustFrame', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AllBinarySpriteRotationAnimation, 'adjustFrame', 1, jm_fn_7)
 return AllBinarySpriteRotationAnimation
 

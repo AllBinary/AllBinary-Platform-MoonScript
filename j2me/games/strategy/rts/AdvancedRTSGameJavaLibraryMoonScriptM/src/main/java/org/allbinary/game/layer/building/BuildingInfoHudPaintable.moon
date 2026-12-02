@@ -218,9 +218,10 @@ BuildingNumberHud.updateMeasurement = (graphics) =>
   if self.positionBeforeMeasurement
     java_super(NumberStringHud, 'updateMeasurement', 1)(self, graphics)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(BuildingNumberHud, 'updateMeasurement', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(BuildingNumberHud, 'updateMeasurement', 1, jm_fn_3)
 BuildingInfoHudPaintable._init_fields = =>
   self.logUtil = LogUtil.getInstance()
   self.HEALTH = 'Health:'
@@ -277,9 +278,10 @@ BuildingInfoHudPaintable.updateMeasurement = (graphics) =>
   self.maxHealthHud\setX(self.textX + MyFontProcessor.defaultStringWidth(font, totalLength))
   self.myFontProcessor = MyFontProcessor.getInstance()
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(BuildingInfoHudPaintable, 'updateMeasurement', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(BuildingInfoHudPaintable, 'updateMeasurement', 1, jm_fn_5)
 BuildingInfoHudPaintable.setBasicColorP = (basicColor) =>
   java_super(SelectionHudPaintable, 'setBasicColorP', 1)(self, basicColor)
   self.productivityHud\setBasicColorP(basicColor)
@@ -287,9 +289,10 @@ BuildingInfoHudPaintable.setBasicColorP = (basicColor) =>
   self.healthHud\setBasicColorP(basicColor)
   self.maxHealthHud\setBasicColorP(basicColor)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(BuildingInfoHudPaintable, 'setBasicColorP', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(BuildingInfoHudPaintable, 'setBasicColorP', 1, jm_fn_6)
 BuildingInfoHudPaintable.paint = (graphics) =>
   java_super(SelectionHudPaintable, 'paint', 1)(self, graphics)
   self.myFontProcessor\process(graphics)
@@ -299,9 +302,10 @@ BuildingInfoHudPaintable.paint = (graphics) =>
   self.maxHealthHud\paint(graphics)
   self\getAnimationInterface()\paintXY(graphics, self.imageX, self.y)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(BuildingInfoHudPaintable, 'paint', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(BuildingInfoHudPaintable, 'paint', 1, jm_fn_7)
 BuildingInfoHudPaintable.updateSelectionInfo = =>
   buildingLayer = self.rtsLayer
   self\setName(buildingLayer\getName())
@@ -317,9 +321,10 @@ java_overload(BuildingInfoHudPaintable, 'updateSelectionInfo', 0)
 BuildingInfoHudPaintable.setRtsLayer = (rtsLayer) =>
   self.rtsLayer = rtsLayer
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
-java_overload(BuildingInfoHudPaintable, 'setRtsLayer', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
+  java_overload(BuildingInfoHudPaintable, 'setRtsLayer', 1, jm_fn_8)
 BuildingInfoHudPaintable.instance_f = BuildingInfoHudPaintable.new()
 return BuildingInfoHudPaintable
 

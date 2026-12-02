@@ -277,9 +277,10 @@ InputMappingHelpPaintable.updateMeasurement = (graphics) =>
   self.updateMyFontProperties = updateMyFontProperties
   java_super(HelpPaintable, 'updateMeasurement', 1)(self, graphics)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(InputMappingHelpPaintable, 'updateMeasurement', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(InputMappingHelpPaintable, 'updateMeasurement', 1, jm_fn_3)
 InputMappingHelpPaintable.update = (selectedGameKey, selectedInput) =>
   stringMaker = StringMaker.new()
   self.logUtil\putF(tostring(stringMaker\append(CommonLabels.getInstance().START_LABEL)\append('selected GameKey: ')\append(self.stringUtil\toString(selectedGameKey))\append(' Input: ')\append(self.stringUtil\toString(selectedInput))), self, self.commonStrings.UPDATE)
@@ -319,9 +320,10 @@ InputMappingHelpPaintable.update = (selectedGameKey, selectedInput) =>
   java_super(HelpPaintable, 'setInputInfoP', 1)(self, keyInfo)
   self.myFontProcessor = self.updateMyFontProcessor
   return
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameKey')) and (java_a2 == nil or java_is(java_a2, 'Input'))
-java_overload(InputMappingHelpPaintable, 'update', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameKey')) and (java_a2 == nil or java_is(java_a2, 'Input'))
+  java_overload(InputMappingHelpPaintable, 'update', 2, jm_fn_4)
 InputMappingHelpPaintable.get = (keyList) =>
   stringBuffer = StringMaker.new()
   key = nil
@@ -338,9 +340,10 @@ InputMappingHelpPaintable.get = (keyList) =>
         else
           stringBuffer\append(InputMappingHelpPaintable.SEP)
   return tostring(stringBuffer)
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(InputMappingHelpPaintable, 'get', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(InputMappingHelpPaintable, 'get', 1, jm_fn_5)
 InputMappingHelpPaintable.paint = (graphics) =>
   self.myFontProcessor\process(graphics)
   halfWidth = self.displayInfo\getLastHalfWidth()
@@ -376,9 +379,10 @@ InputMappingHelpPaintable.paint = (graphics) =>
       graphics\drawString(sep, halfWidth - beginWidth + deltaX, y, self.anchor)
       deltaX = deltaX + (self.updateMyFontProperties.sepWidthArray[index + 1][index2 + 1])
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(InputMappingHelpPaintable, 'paint', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(InputMappingHelpPaintable, 'paint', 1, jm_fn_6)
 InputMappingHelpPaintable.AND = ' and '
 InputMappingHelpPaintable.SEP = ', '
 InputMappingHelpPaintable.MORE_THAN_TWO_IN_LIST_AND = ', and '

@@ -209,9 +209,10 @@ java_overload(CollidableCompositeLayer, 'getCollidableInferface', 0)
 CollidableCompositeLayer.setCollidableInferface = (collidableInferface) =>
   self.collidableInferface = collidableInferface
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableBaseBehavior'))
-java_overload(CollidableCompositeLayer, 'setCollidableInferface', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableBaseBehavior'))
+  java_overload(CollidableCompositeLayer, 'setCollidableInferface', 1, jm_fn_3)
 CollidableCompositeLayer.implmentsCollidableInterface = =>
   return true
 java_overload(CollidableCompositeLayer, 'implmentsCollidableInterface', 0)
@@ -221,9 +222,10 @@ CollidableCompositeLayer.toStringAppend = (stringBuffer) =>
   stringBuffer\append(commonSeps.NEW_LINE)
   stringBuffer\append(tostring(self\getCollidableInferface()))
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'StringMaker'))
-java_overload(CollidableCompositeLayer, 'toStringAppend', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'StringMaker'))
+  java_overload(CollidableCompositeLayer, 'toStringAppend', 1, jm_fn_4)
 CollidableCompositeLayer.toString = =>
   stringBuffer = StringMaker.new()
   self\toStringAppend(stringBuffer)

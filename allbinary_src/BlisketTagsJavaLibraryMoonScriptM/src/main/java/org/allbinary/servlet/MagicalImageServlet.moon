@@ -210,21 +210,24 @@ MagicalImageServlet.processRequest = (request, response) =>
     if not (StreamUtil.getInstance()\close(inputStream))
       response\sendError(HttpServletResponse.SC_NOT_FOUND)
   return
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
-java_overload(MagicalImageServlet, 'processRequest', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
+  java_overload(MagicalImageServlet, 'processRequest', 2, jm_fn_4)
 MagicalImageServlet.doGet = (request, response) =>
   self\processRequest(request, response)
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
-java_overload(MagicalImageServlet, 'doGet', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
+  java_overload(MagicalImageServlet, 'doGet', 2, jm_fn_5)
 MagicalImageServlet.doPost = (request, response) =>
   self\processRequest(request, response)
   return
-jm_fn_6 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
-java_overload(MagicalImageServlet, 'doPost', 2, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
+  java_overload(MagicalImageServlet, 'doPost', 2, jm_fn_6)
 MagicalImageServlet.getServletInfo = =>
   return 'Serves Up Image From Local or Cloud'
 java_overload(MagicalImageServlet, 'getServletInfo', 0)

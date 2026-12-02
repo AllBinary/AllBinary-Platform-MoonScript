@@ -236,15 +236,17 @@ java_overload(BaseRaceTrackGeographicMap, 'getRaceTrackInfo', 0)
 BaseRaceTrackGeographicMap.setRaceTrackInfo = (aRaceTrackInfo) =>
   self.raceTrackInfo = aRaceTrackInfo
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RaceTrackInfo'))
-java_overload(BaseRaceTrackGeographicMap, 'setRaceTrackInfo', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RaceTrackInfo'))
+  java_overload(BaseRaceTrackGeographicMap, 'setRaceTrackInfo', 1, jm_fn_4)
 BaseRaceTrackGeographicMap.setMiniBasicGeographicMap = (miniBasicGeographicMap) =>
   self.miniGeographicMap = miniBasicGeographicMap
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap'))
-java_overload(BaseRaceTrackGeographicMap, 'setMiniBasicGeographicMap', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap'))
+  java_overload(BaseRaceTrackGeographicMap, 'setMiniBasicGeographicMap', 1, jm_fn_5)
 BaseRaceTrackGeographicMap.getMiniBasicGeographicMap = =>
   return self.miniGeographicMap
 java_overload(BaseRaceTrackGeographicMap, 'getMiniBasicGeographicMap', 0)
@@ -254,9 +256,10 @@ java_overload(BaseRaceTrackGeographicMap, 'getRaceTrackData', 0)
 BaseRaceTrackGeographicMap.setRaceTrackData = (raceTrackData) =>
   self.raceTrackData = raceTrackData
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RaceTrackData'))
-java_overload(BaseRaceTrackGeographicMap, 'setRaceTrackData', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RaceTrackData'))
+  java_overload(BaseRaceTrackGeographicMap, 'setRaceTrackData', 1, jm_fn_6)
 BaseRaceTrackGeographicMap.getId = =>
   return java_super(BasicGeographicMap, 'getId', 0)(self)
 java_overload(BaseRaceTrackGeographicMap, 'getId', 0)
@@ -272,14 +275,16 @@ BaseRaceTrackGeographicMap.getAllBinaryTiledLayer = =>
 java_overload(BaseRaceTrackGeographicMap, 'getAllBinaryTiledLayer', 0)
 BaseRaceTrackGeographicMap.getCellTypeFromMapCellTypeInt = (cellTypeId) =>
   return java_super(BasicGeographicMap, 'getCellTypeFromMapCellTypeInt', 1)(self, cellTypeId)
-jm_fn_7 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(BaseRaceTrackGeographicMap, 'getCellTypeFromMapCellTypeInt', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(BaseRaceTrackGeographicMap, 'getCellTypeFromMapCellTypeInt', 1, jm_fn_7)
 BaseRaceTrackGeographicMap.getCellTypeAt = (cellPosition) =>
   return java_super(BasicGeographicMap, 'getCellTypeAt', 1)(self, cellPosition)
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
-java_overload(BaseRaceTrackGeographicMap, 'getCellTypeAt', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
+  java_overload(BaseRaceTrackGeographicMap, 'getCellTypeAt', 1, jm_fn_8)
 BaseRaceTrackGeographicMap.getForegroundBasicColor = =>
   return java_super(BasicGeographicMap, 'getForegroundBasicColor', 0)(self)
 java_overload(BaseRaceTrackGeographicMap, 'getForegroundBasicColor', 0)

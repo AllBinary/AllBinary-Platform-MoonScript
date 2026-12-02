@@ -220,9 +220,10 @@ CommonGameInitialization.init = (abeClientInformation, commandListener, level) =
     self.resourceInitializationArray[self.GAME_RESOURCES + 1]\init()
   java_super(BaseGameInitialization, 'resourceInitialization', 1)(self, level)
   return
-jm_fn_4 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface')) and (java_a2 == nil or java_is(java_a2, 'CommandListener')) and type(java_a3) == 'number'
-java_overload(CommonGameInitialization, 'init', 3, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface')) and (java_a2 == nil or java_is(java_a2, 'CommandListener')) and type(java_a3) == 'number'
+  java_overload(CommonGameInitialization, 'init', 3, jm_fn_4)
 CommonGameInitialization.initGame = =>
   error(require('java.lang.Exception').new(self.commonStrings.NOT_IMPLEMENTED), 0)
   return

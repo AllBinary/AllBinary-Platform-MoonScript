@@ -179,9 +179,10 @@ NoPlayer.getContentType = =>
 java_overload(NoPlayer, 'getContentType', 0)
 NoPlayer.getControl = (controlType) =>
   return NullControl.new()
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(NoPlayer, 'getControl', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(NoPlayer, 'getControl', 1, jm_fn_3)
 NoPlayer.getControls = =>
   return java_new_array(nil, 0)
 java_overload(NoPlayer, 'getControls', 0)

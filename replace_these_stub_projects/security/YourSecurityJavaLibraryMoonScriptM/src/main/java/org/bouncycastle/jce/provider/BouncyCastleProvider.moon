@@ -145,9 +145,10 @@ BouncyCastleProvider.new = (...) ->
   return self
 BouncyCastleProvider.setParameter = (parameterName, parameter) =>
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(BouncyCastleProvider, 'setParameter', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(BouncyCastleProvider, 'setParameter', 2, jm_fn_3)
 BouncyCastleProvider.info = 'BouncyCastle Security Provider v1.41'
 BouncyCastleProvider.PROVIDER_NAME = 'BC'
 return BouncyCastleProvider

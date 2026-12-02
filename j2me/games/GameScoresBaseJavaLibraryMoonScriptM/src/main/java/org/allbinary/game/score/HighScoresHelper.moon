@@ -181,9 +181,10 @@ HighScoresHelper.setHighScoresArray = (highScoresArrayP) =>
   java_super(HighScoresHelperBase, 'setHighScoresArray', 1)(self, highScoresArrayP)
   self.circularIndexUtil\setSize((self.highScoresArrayP.n or (#self.highScoresArrayP)))
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
-java_overload(HighScoresHelper, 'setHighScoresArray', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
+  java_overload(HighScoresHelper, 'setHighScoresArray', 1, jm_fn_3)
 HighScoresHelper.getNextHighScores = =>
   highScores = self.highScoresArrayP[self.circularIndexUtil\getIndex() + 1]
   index = 0

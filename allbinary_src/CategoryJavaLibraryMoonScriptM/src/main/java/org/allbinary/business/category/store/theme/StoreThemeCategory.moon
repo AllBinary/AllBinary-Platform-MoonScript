@@ -244,15 +244,17 @@ StoreThemeCategory.addThemes = (node) =>
     if rawequal(themeNode\getNodeName()\compareTo(ThemeData.getInstance().NAME), 0)
       self.themeVector\add(ThemeValidation.new(self, themeNode))
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Node'))
-java_overload(StoreThemeCategory, 'addThemes', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Node'))
+  java_overload(StoreThemeCategory, 'addThemes', 1, jm_fn_3)
 StoreThemeCategory.addTheme = (themeValidation) =>
   self.themeVector\add(themeValidation)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ThemeValidation'))
-java_overload(StoreThemeCategory, 'addTheme', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ThemeValidation'))
+  java_overload(StoreThemeCategory, 'addTheme', 1, jm_fn_4)
 StoreThemeCategory.getThemes = =>
   return self.themeVector
 java_overload(StoreThemeCategory, 'getThemes', 0)

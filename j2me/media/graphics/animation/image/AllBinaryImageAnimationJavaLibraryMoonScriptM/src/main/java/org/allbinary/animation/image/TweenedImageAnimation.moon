@@ -195,9 +195,10 @@ java_overload(TweenedImageAnimation, 'previousFrame', 0)
 TweenedImageAnimation.setFrame = (index) =>
   self.circularIndexUtil\setIndex(index)
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(TweenedImageAnimation, 'setFrame', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(TweenedImageAnimation, 'setFrame', 1, jm_fn_3)
 TweenedImageAnimation.getFrame = =>
   return self.circularIndexUtil\getIndex()
 java_overload(TweenedImageAnimation, 'getFrame', 0)
@@ -206,9 +207,10 @@ TweenedImageAnimation.getSize = =>
 java_overload(TweenedImageAnimation, 'getSize', 0)
 TweenedImageAnimation.setSequence = (sequence) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
-java_overload(TweenedImageAnimation, 'setSequence', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
+  java_overload(TweenedImageAnimation, 'setSequence', 1, jm_fn_4)
 TweenedImageAnimation.getSequence = =>
   return PrimitiveIntUtil.getArrayInstance()
 java_overload(TweenedImageAnimation, 'getSequence', 0)
@@ -218,9 +220,10 @@ TweenedImageAnimation.paintXY = (graphics, x, y) =>
   currentY = self.dy * frame
   graphics\drawImage(self.image, x + currentX, y + currentY, self.anchor)
   return
-jm_fn_5 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(TweenedImageAnimation, 'paintXY', 3, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(TweenedImageAnimation, 'paintXY', 3, jm_fn_5)
 TweenedImageAnimation.close = =>
   DisposalUtil.getInstance()\disposeImage(self.image)
   return

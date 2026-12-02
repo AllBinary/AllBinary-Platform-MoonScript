@@ -188,9 +188,10 @@ ValidationView.toValidationInfoDoc = =>
 java_overload(ValidationView, 'toValidationInfoDoc', 0)
 ValidationView.toValidationInfoNode = (document) =>
   return nil
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(ValidationView, 'toValidationInfoNode', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(ValidationView, 'toValidationInfoNode', 1, jm_fn_3)
 ValidationView.validationInfo = =>
   return MESSAGES.CONTACTADMIN
 java_overload(ValidationView, 'validationInfo', 0)

@@ -220,9 +220,10 @@ IdGeneratorEntity.get = (name) =>
     error(require('java.lang.Exception').new('results do not match'), 0)
   value = hashMap\get(self.VALUE)
   return math.tointeger(tonumber(value))
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(IdGeneratorEntity, 'get', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(IdGeneratorEntity, 'get', 1, jm_fn_4)
 IdGeneratorEntity.insert = (values) =>
   jm_fn_5 = ->
     java_super(AbSqlBean, 'insert', 1)(self, values)
@@ -235,9 +236,10 @@ IdGeneratorEntity.insert = (values) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.FAILURE, self, self.INSERT, e)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(IdGeneratorEntity, 'insert', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(IdGeneratorEntity, 'insert', 1, jm_fn_6)
 IdGeneratorEntity.delete = (value) =>
   jm_fn_7 = ->
     java_super(AbSqlBean, 'deleteWhere', 2)(self, self.NAME, value)
@@ -250,9 +252,10 @@ IdGeneratorEntity.delete = (value) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.FAILURE, self, self.commonStrings.delete, e)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(IdGeneratorEntity, 'delete', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(IdGeneratorEntity, 'delete', 1, jm_fn_8)
 IdGeneratorEntity.update_j2 = (name, value) =>
   map = StdUtil.getInstance()\createHashMap()
   map\put(self.NAME, name)
@@ -284,8 +287,9 @@ java_overload(IdGeneratorEntity, 'dropTable', 0)
 IdGeneratorEntity.deleteWhere = (key, value) =>
   java_super(AbSqlBean, 'deleteWhere', 2)(self, key, value)
   return
-jm_fn_9 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string')
-java_overload(IdGeneratorEntity, 'deleteWhere', 2, jm_fn_9)
+do
+  jm_fn_9 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string')
+  java_overload(IdGeneratorEntity, 'deleteWhere', 2, jm_fn_9)
 return IdGeneratorEntity
 

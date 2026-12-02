@@ -96,7 +96,12 @@ WeakCrypt.decrypt = (value) =>
   jm_fn_5 = ->
     decrypted = self.abCrypt\decrypt(DatabaseEncoder.decode(value))
     do
-      return '__jreturn', string.char(table.unpack(decrypted))
+      jm_fn_6 = (value) ->
+        parts = {}
+        for index = 1, value.n or (#value)
+          parts[index] = string.char(value[index] & 0xFF)
+        return table.concat(parts)
+      return '__jreturn', (jm_fn_6)(decrypted)
     return
   try_ok, try_error, try_value = pcall(jm_fn_5)
   if not try_ok

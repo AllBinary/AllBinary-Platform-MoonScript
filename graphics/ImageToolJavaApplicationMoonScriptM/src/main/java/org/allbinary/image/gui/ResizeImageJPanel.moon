@@ -368,9 +368,10 @@ java_overload(ResizeImageJPanel, 'getImageProcessorInput', 0)
 ResizeImageJPanel.setImageProcessorInput = (imageProcessorInput) =>
   self.imageProcessorInput = imageProcessorInput
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ImageProcessorInput'))
-java_overload(ResizeImageJPanel, 'setImageProcessorInput', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ImageProcessorInput'))
+  java_overload(ResizeImageJPanel, 'setImageProcessorInput', 1, jm_fn_11)
 ResizeImageJPanel.initComponents = =>
   self.jLabel1 = JLabel.new()
   self.jComboBox1 = JComboBox.new()
@@ -446,26 +447,30 @@ java_overload(ResizeImageJPanel, 'initComponents', 0)
 ResizeImageJPanel.aboveJButtonActionPerformed = (evt) =>
   self\process()
   return
-jm_fn_20 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ResizeImageJPanel, 'aboveJButtonActionPerformed', 1, jm_fn_20)
+do
+  jm_fn_20 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ResizeImageJPanel, 'aboveJButtonActionPerformed', 1, jm_fn_20)
 ResizeImageJPanel.updateJButtonActionPerformed = (evt) =>
   self\update()
   return
-jm_fn_21 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ResizeImageJPanel, 'updateJButtonActionPerformed', 1, jm_fn_21)
+do
+  jm_fn_21 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ResizeImageJPanel, 'updateJButtonActionPerformed', 1, jm_fn_21)
 ResizeImageJPanel.adjustFor16AboveJButtonActionPerformed = (evt) =>
   self\updateFor16Above()
   return
-jm_fn_22 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ResizeImageJPanel, 'adjustFor16AboveJButtonActionPerformed', 1, jm_fn_22)
+do
+  jm_fn_22 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ResizeImageJPanel, 'adjustFor16AboveJButtonActionPerformed', 1, jm_fn_22)
 ResizeImageJPanel.adjustFor16BelowJButtonActionPerformed = (evt) =>
   self\updateFor16Below()
   return
-jm_fn_23 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ResizeImageJPanel, 'adjustFor16BelowJButtonActionPerformed', 1, jm_fn_23)
+do
+  jm_fn_23 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ResizeImageJPanel, 'adjustFor16BelowJButtonActionPerformed', 1, jm_fn_23)
 return ResizeImageJPanel
 

@@ -183,17 +183,19 @@ TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.new = (...) ->
 TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.init = (level) =>
   self\initImageCache(ImageCacheFactory.getInstance(), level)
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory, 'init', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory, 'init', 1, jm_fn_3)
 TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.initImageCache = (imageCache, level) =>
   if self\isInitialized()
     return
   java_super(BaseResourceAnimationInterfaceFactoryInterfaceFactory, 'init', 1)(self, level)
   return
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ImageCache')) and type(java_a2) == 'number'
-java_overload(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory, 'initImageCache', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ImageCache')) and type(java_a2) == 'number'
+  java_overload(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory, 'initImageCache', 2, jm_fn_4)
 TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.isLoadingLevel = (level) =>
   resourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance()
   if rawequal(level, resourceLoadingLevelFactory.LOAD_TOUCH\getLevel())
@@ -201,9 +203,10 @@ TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.isLoadingLevel = (l
   else
     return java_super(BaseResourceAnimationInterfaceFactoryInterfaceFactory, 'isLoadingLevel', 1)(self, level)
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory, 'isLoadingLevel', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory, 'isLoadingLevel', 1, jm_fn_5)
 TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.isFeature = =>
   if not (Features.getInstance()\isDefault(OpenGLFeatureFactory.getInstance().OPENGL))
     return true

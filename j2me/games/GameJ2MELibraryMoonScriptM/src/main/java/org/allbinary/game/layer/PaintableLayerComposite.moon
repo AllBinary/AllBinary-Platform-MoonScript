@@ -173,9 +173,10 @@ PaintableLayerComposite.paint = (graphics) =>
     while (jm_fn_3)() >= 0
       self.paintableArray[index + 1]\paint(graphics)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(PaintableLayerComposite, 'paint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(PaintableLayerComposite, 'paint', 1, jm_fn_4)
 PaintableLayerComposite.paintThreed = (graphics) =>
   paintableInterface = nil
   do
@@ -187,8 +188,9 @@ PaintableLayerComposite.paintThreed = (graphics) =>
       paintableInterface = self.paintableArray[index + 1]
       paintableInterface\paintThreed(graphics)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(PaintableLayerComposite, 'paintThreed', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(PaintableLayerComposite, 'paintThreed', 1, jm_fn_6)
 return PaintableLayerComposite
 

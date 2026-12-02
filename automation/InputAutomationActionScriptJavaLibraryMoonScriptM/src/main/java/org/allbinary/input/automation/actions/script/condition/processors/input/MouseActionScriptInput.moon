@@ -263,9 +263,10 @@ MouseActionScriptInput._new0 = (self) ->
 MouseActionScriptInput.setPoint = (point) =>
   self.point = point
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Point'))
-java_overload(MouseActionScriptInput, 'setPoint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Point'))
+  java_overload(MouseActionScriptInput, 'setPoint', 1, jm_fn_4)
 MouseActionScriptInput.getPoint = =>
   return self.point
 java_overload(MouseActionScriptInput, 'getPoint', 0)
@@ -275,9 +276,10 @@ java_overload(MouseActionScriptInput, 'getButtonClicks', 0)
 MouseActionScriptInput.setButtonClicks = (buttons) =>
   self.buttons = buttons
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(MouseActionScriptInput, 'setButtonClicks', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(MouseActionScriptInput, 'setButtonClicks', 1, jm_fn_5)
 MouseActionScriptInput.showDialog = =>
   self.mouseActionScriptInputJPanel\getMouseActionJDialog()\setVisible(true)
   return
@@ -297,15 +299,17 @@ MouseActionScriptInput.toXmlNode = (document) =>
   hashMap\put(MouseActionScriptInputData.MOVE_Y, tostring(self\getPoint().y))
   mouseNode\appendChild(ModDomHelper.createNodeWithValueNodes(document, MouseActionScriptInputData.MOVE, hashMap))
   return node
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(MouseActionScriptInput, 'toXmlNode', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(MouseActionScriptInput, 'toXmlNode', 1, jm_fn_6)
 MouseActionScriptInput.process = (frame) =>
   MouseInputAutomationProcessor.process(self)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or math.type(java_a1) == 'integer')
-java_overload(MouseActionScriptInput, 'process', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or math.type(java_a1) == 'integer')
+  java_overload(MouseActionScriptInput, 'process', 1, jm_fn_7)
 MouseActionScriptInput.log = =>
   buttonStringBuffer = StringMaker.new()
   buttonStringBuffer\append('1: ')

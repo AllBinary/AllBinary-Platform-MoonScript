@@ -203,9 +203,10 @@ PaymentEntity.new = (...) ->
   return self
 PaymentEntity.getLastId = (userName) =>
   return java_super(AbSqlBean, 'getLargestIntegerInColumnWhere', 3)(self, PaymentData.ID, UserData.USERNAME, userName)
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(PaymentEntity, 'getLastId', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(PaymentEntity, 'getLastId', 1, jm_fn_3)
 PaymentEntity.setDefault = (userName, index) =>
   jm_fn_4 = ->
     updateKeyAndValue = StdUtil.getInstance()\createHashMap()
@@ -230,9 +231,10 @@ PaymentEntity.setDefault = (userName, index) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, 'setDefault', e)
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or math.type(java_a2) == 'integer')
-java_overload(PaymentEntity, 'setDefault', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or math.type(java_a2) == 'integer')
+  java_overload(PaymentEntity, 'setDefault', 2, jm_fn_5)
 PaymentEntity.get = (userName) =>
   jm_fn_6 = ->
     paymentVector = BasicArrayListD.new()
@@ -259,9 +261,10 @@ PaymentEntity.get = (userName) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(PaymentEntity, 'get', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(PaymentEntity, 'get', 1, jm_fn_7)
 PaymentEntity.getDefault = (userName) =>
   jm_fn_8 = ->
     paymentHashMap = StdUtil.getInstance()\createHashMap()
@@ -290,9 +293,10 @@ PaymentEntity.getDefault = (userName) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(PaymentEntity, 'getDefault', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(PaymentEntity, 'getDefault', 1, jm_fn_9)
 PaymentEntity.remove = (userName, index) =>
   jm_fn_10 = ->
     whereHashMap = StdUtil.getInstance()\createHashMap()
@@ -310,9 +314,10 @@ PaymentEntity.remove = (userName, index) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, 'remove', e)
   return
-jm_fn_11 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or math.type(java_a2) == 'integer')
-java_overload(PaymentEntity, 'remove', 2, jm_fn_11)
+do
+  jm_fn_11 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or math.type(java_a2) == 'integer')
+  java_overload(PaymentEntity, 'remove', 2, jm_fn_11)
 PaymentEntity.add = (userName, paymentInterface) =>
   jm_fn_12 = ->
     vector = BasicArrayListD.new()
@@ -340,9 +345,10 @@ PaymentEntity.add = (userName, paymentInterface) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, 'add', e)
   return
-jm_fn_13 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or java_is(java_a2, 'PaymentInterface'))
-java_overload(PaymentEntity, 'add', 2, jm_fn_13)
+do
+  jm_fn_13 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or java_is(java_a2, 'PaymentInterface'))
+  java_overload(PaymentEntity, 'add', 2, jm_fn_13)
 PaymentEntity.createTableStatement = =>
   entryData = EntryData.getInstance()
   stringBuffer = StringMaker.new()
@@ -358,9 +364,10 @@ java_overload(PaymentEntity, 'drop', 0)
 PaymentEntity.insert = (values) =>
   java_super(AbSqlBean, 'insert', 1)(self, values)
   return
-jm_fn_14 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(PaymentEntity, 'insert', 1, jm_fn_14)
+do
+  jm_fn_14 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(PaymentEntity, 'insert', 1, jm_fn_14)
 PaymentEntity.dropTable = =>
   return java_super(AbSqlBean, 'dropTable', 0)(self)
 java_overload(PaymentEntity, 'dropTable', 0)

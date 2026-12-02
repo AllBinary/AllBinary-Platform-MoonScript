@@ -334,22 +334,25 @@ java_overload(RotationSpriteImageJPanel, 'initComponents', 0)
 RotationSpriteImageJPanel.generateJButtonActionPerformed = (evt) =>
   self\process()
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(RotationSpriteImageJPanel, 'generateJButtonActionPerformed', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(RotationSpriteImageJPanel, 'generateJButtonActionPerformed', 1, jm_fn_11)
 RotationSpriteImageJPanel.totalAngleJComboBoxActionPerformed = (evt) =>
   return
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(RotationSpriteImageJPanel, 'totalAngleJComboBoxActionPerformed', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(RotationSpriteImageJPanel, 'totalAngleJComboBoxActionPerformed', 1, jm_fn_12)
 RotationSpriteImageJPanel.getImageProcessorInput = =>
   return self.imageProcessorInput
 java_overload(RotationSpriteImageJPanel, 'getImageProcessorInput', 0)
 RotationSpriteImageJPanel.setImageProcessorInput = (imageProcessorInput) =>
   self.imageProcessorInput = imageProcessorInput
   return
-jm_fn_13 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ImageProcessorInput'))
-java_overload(RotationSpriteImageJPanel, 'setImageProcessorInput', 1, jm_fn_13)
+do
+  jm_fn_13 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ImageProcessorInput'))
+  java_overload(RotationSpriteImageJPanel, 'setImageProcessorInput', 1, jm_fn_13)
 return RotationSpriteImageJPanel
 

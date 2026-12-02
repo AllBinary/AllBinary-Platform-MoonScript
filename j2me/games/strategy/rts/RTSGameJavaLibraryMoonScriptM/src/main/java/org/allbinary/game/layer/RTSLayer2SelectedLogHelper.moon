@@ -167,63 +167,73 @@ RTSLayer2SelectedLogHelper.getInstance = ->
 RTSLayer2SelectedLogHelper.steeringUp = (pathFindingLayerInterface) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(pathFindingLayerInterface\getName())\append(' steering - Up')), self, self.TRACK_TO_FIRE_OR_MOVE)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
-java_overload(RTSLayer2SelectedLogHelper, 'steeringUp', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
+  java_overload(RTSLayer2SelectedLogHelper, 'steeringUp', 1, jm_fn_3)
 RTSLayer2SelectedLogHelper.steeringFireOrStop = (pathFindingLayerInterface) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(pathFindingLayerInterface\getName())\append(' steering - Fire/All Stop')), self, self.TRACK_TO_FIRE_OR_MOVE)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
-java_overload(RTSLayer2SelectedLogHelper, 'steeringFireOrStop', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
+  java_overload(RTSLayer2SelectedLogHelper, 'steeringFireOrStop', 1, jm_fn_4)
 RTSLayer2SelectedLogHelper.buildingAbove = (pathFindingLayerInterface) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(pathFindingLayerInterface\getName())\append(' Building Above')), self, self.BUILDING_CHASE)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
-java_overload(RTSLayer2SelectedLogHelper, 'buildingAbove', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
+  java_overload(RTSLayer2SelectedLogHelper, 'buildingAbove', 1, jm_fn_5)
 RTSLayer2SelectedLogHelper.buildingChaseLeft = (pathFindingLayerInterface, angle) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(pathFindingLayerInterface\getName())\append(' steering - Going Left: ')\appendint(angle)), self, self.BUILDING_CHASE)
   return
-jm_fn_6 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface')) and type(java_a2) == 'number'
-java_overload(RTSLayer2SelectedLogHelper, 'buildingChaseLeft', 2, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface')) and type(java_a2) == 'number'
+  java_overload(RTSLayer2SelectedLogHelper, 'buildingChaseLeft', 2, jm_fn_6)
 RTSLayer2SelectedLogHelper.buildingChaseRight = (pathFindingLayerInterface, angle) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(pathFindingLayerInterface\getName())\append(' steering - Going Right: ')\appendint(angle)), self, self.BUILDING_CHASE)
   return
-jm_fn_7 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface')) and type(java_a2) == 'number'
-java_overload(RTSLayer2SelectedLogHelper, 'buildingChaseRight', 2, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface')) and type(java_a2) == 'number'
+  java_overload(RTSLayer2SelectedLogHelper, 'buildingChaseRight', 2, jm_fn_7)
 RTSLayer2SelectedLogHelper.buildingDown = (pathFindingLayerInterface) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(pathFindingLayerInterface\getName())\append(' Building Below')), self, self.BUILDING_CHASE)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
-java_overload(RTSLayer2SelectedLogHelper, 'buildingDown', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
+  java_overload(RTSLayer2SelectedLogHelper, 'buildingDown', 1, jm_fn_8)
 RTSLayer2SelectedLogHelper.buildingChaseDown = (pathFindingLayerInterface, angle) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(pathFindingLayerInterface\getName())\append(' steering - Going Down: ')\appendint(angle)), self, self.BUILDING_CHASE)
   return
-jm_fn_9 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface')) and type(java_a2) == 'number'
-java_overload(RTSLayer2SelectedLogHelper, 'buildingChaseDown', 2, jm_fn_9)
+do
+  jm_fn_9 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface')) and type(java_a2) == 'number'
+  java_overload(RTSLayer2SelectedLogHelper, 'buildingChaseDown', 2, jm_fn_9)
 RTSLayer2SelectedLogHelper.buildingChaseUp = (pathFindingLayerInterface, angle) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(pathFindingLayerInterface\getName())\append(' steering - Going Up: ')\appendint(angle)), self, self.BUILDING_CHASE)
   return
-jm_fn_10 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface')) and type(java_a2) == 'number'
-java_overload(RTSLayer2SelectedLogHelper, 'buildingChaseUp', 2, jm_fn_10)
+do
+  jm_fn_10 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface')) and type(java_a2) == 'number'
+  java_overload(RTSLayer2SelectedLogHelper, 'buildingChaseUp', 2, jm_fn_10)
 RTSLayer2SelectedLogHelper.buildingLeft = (pathFindingLayerInterface) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(pathFindingLayerInterface\getName())\append(' Building Left')), self, self.BUILDING_CHASE)
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
-java_overload(RTSLayer2SelectedLogHelper, 'buildingLeft', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
+  java_overload(RTSLayer2SelectedLogHelper, 'buildingLeft', 1, jm_fn_11)
 RTSLayer2SelectedLogHelper.buildingRight = (pathFindingLayerInterface) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(pathFindingLayerInterface\getName())\append(' Building Right')), self, self.BUILDING_CHASE)
   return
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
-java_overload(RTSLayer2SelectedLogHelper, 'buildingRight', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
+  java_overload(RTSLayer2SelectedLogHelper, 'buildingRight', 1, jm_fn_12)
 RTSLayer2SelectedLogHelper.instanceC = RTSLayer2SelectedLogHelper.new()
 return RTSLayer2SelectedLogHelper
 

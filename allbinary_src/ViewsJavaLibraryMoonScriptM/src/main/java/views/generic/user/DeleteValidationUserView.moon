@@ -253,9 +253,10 @@ DeleteValidationUserView.toValidationInfoDoc = =>
 java_overload(DeleteValidationUserView, 'toValidationInfoDoc', 0)
 DeleteValidationUserView.toValidationInfoNode = (document) =>
   return nil
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(DeleteValidationUserView, 'toValidationInfoNode', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(DeleteValidationUserView, 'toValidationInfoNode', 1, jm_fn_5)
 DeleteValidationUserView.getTransformInfoInterface = =>
   return java_super(UserView, 'getTransformInfoInterface', 0)(self)
 java_overload(DeleteValidationUserView, 'getTransformInfoInterface', 0)

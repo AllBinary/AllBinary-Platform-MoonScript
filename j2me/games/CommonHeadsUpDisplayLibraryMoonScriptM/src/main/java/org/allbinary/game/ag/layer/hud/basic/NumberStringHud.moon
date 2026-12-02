@@ -239,18 +239,20 @@ NumberStringHud.updateMeasurement = (graphics) =>
   self.offset = font\stringWidth(self.prependString) + MyFontProcessor.defaultCharWidth(font)
   java_super(BasicHud, 'updateMeasurement', 1)(self, graphics)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(NumberStringHud, 'updateMeasurement', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(NumberStringHud, 'updateMeasurement', 1, jm_fn_4)
 NumberStringHud.get = =>
   return self.value
 java_overload(NumberStringHud, 'get', 0)
 NumberStringHud.add = (value) =>
   self\set(self.value + value)
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(NumberStringHud, 'add', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(NumberStringHud, 'add', 1, jm_fn_5)
 NumberStringHud.set = (value) =>
   self.value = value
   if self.value > self.max
@@ -258,21 +260,24 @@ NumberStringHud.set = (value) =>
   self.valueString = self.primitiveLongUtil\getCharArray(self.value)
   self.valueTotalDigits = self.primitiveLongUtil\getCurrentTotalDigits()
   return
-jm_fn_6 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(NumberStringHud, 'set', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(NumberStringHud, 'set', 1, jm_fn_6)
 NumberStringHud.reduce = (value) =>
   self\set(self.value - value)
   return
-jm_fn_7 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(NumberStringHud, 'reduce', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(NumberStringHud, 'reduce', 1, jm_fn_7)
 NumberStringHud.paint = (graphics) =>
   java_super(BasicHud, 'paintDX', 8)(self, graphics, self.PREPEND_STRING, 0, (self.PREPEND_STRING.n or (#self.PREPEND_STRING)), self.valueString, 0, self.valueTotalDigits, self.offset)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(NumberStringHud, 'paint', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(NumberStringHud, 'paint', 1, jm_fn_8)
 NumberStringHud.paintXY = (graphics, x, y) =>
   self.myFontProcessor\process(graphics)
   charArray = self.PREPEND_STRING
@@ -283,13 +288,15 @@ NumberStringHud.paintXY = (graphics, x, y) =>
   graphics\drawChars(charArray, 0, len, x, y, 0)
   graphics\drawChars(charArray2, 0, len2, x - self.offset, y, 0)
   return
-jm_fn_9 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(NumberStringHud, 'paintXY', 3, jm_fn_9)
+do
+  jm_fn_9 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(NumberStringHud, 'paintXY', 3, jm_fn_9)
 NumberStringHud.paintThreed = (graphics) =>
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(NumberStringHud, 'paintThreed', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(NumberStringHud, 'paintThreed', 1, jm_fn_10)
 return NumberStringHud
 

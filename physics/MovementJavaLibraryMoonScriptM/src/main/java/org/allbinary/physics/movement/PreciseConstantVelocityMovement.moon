@@ -160,9 +160,10 @@ PreciseConstantVelocityMovement.new = (...) ->
   return self
 PreciseConstantVelocityMovement.init = (speedBasicDecimal, angle, otherAngle) =>
   return
-jm_fn_3 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicDecimal')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(PreciseConstantVelocityMovement, 'init', 3, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicDecimal')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(PreciseConstantVelocityMovement, 'init', 3, jm_fn_3)
 PreciseConstantVelocityMovement.process = (layer) =>
   mathUtil = MathUtil.getInstance()
   velocityProperties = self\getVelocityProperties()
@@ -177,8 +178,9 @@ PreciseConstantVelocityMovement.process = (layer) =>
   if mathUtil\abs(self.accumulatedZ) > self.factorValue
     self.accumulatedZ = 0
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayer'))
-java_overload(PreciseConstantVelocityMovement, 'process', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayer'))
+  java_overload(PreciseConstantVelocityMovement, 'process', 1, jm_fn_4)
 return PreciseConstantVelocityMovement
 

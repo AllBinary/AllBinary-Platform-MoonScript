@@ -290,27 +290,30 @@ java_overload(KeyboardActionScriptInput, 'getDelayBetweenKeys', 0)
 KeyboardActionScriptInput.setDelayBetweenKeys = (delayBetweenKeys) =>
   self.delayBetweenKeys = delayBetweenKeys
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(KeyboardActionScriptInput, 'setDelayBetweenKeys', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(KeyboardActionScriptInput, 'setDelayBetweenKeys', 1, jm_fn_4)
 KeyboardActionScriptInput.isPress = =>
   return self.press
 java_overload(KeyboardActionScriptInput, 'isPress', 0)
 KeyboardActionScriptInput.setPress = (press) =>
   self.press = press
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(KeyboardActionScriptInput, 'setPress', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(KeyboardActionScriptInput, 'setPress', 1, jm_fn_5)
 KeyboardActionScriptInput.isRelease = =>
   return self.release
 java_overload(KeyboardActionScriptInput, 'isRelease', 0)
 KeyboardActionScriptInput.setRelease = (release) =>
   self.release = release
   return
-jm_fn_6 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(KeyboardActionScriptInput, 'setRelease', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(KeyboardActionScriptInput, 'setRelease', 1, jm_fn_6)
 KeyboardActionScriptInput.isNormal = =>
   return self\isRelease() and self\isPress()
 java_overload(KeyboardActionScriptInput, 'isNormal', 0)
@@ -327,9 +330,10 @@ KeyboardActionScriptInput.setKeyArray = (keyArray) =>
     self.logUtil\putF(CommonLabels.getInstance().START + (keyArray.n or (#keyArray)), self, 'setKeyArray')
   self.keyArray = keyArray
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
-java_overload(KeyboardActionScriptInput, 'setKeyArray', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
+  java_overload(KeyboardActionScriptInput, 'setKeyArray', 1, jm_fn_7)
 KeyboardActionScriptInput.showDialog = =>
   self.keyboardActionScriptInputJPanel\getKeyActionJDialog()\setVisible(true)
   return
@@ -342,9 +346,10 @@ KeyboardActionScriptInput.setText = (text) =>
   integerArray = self\integerArrayValue(text)
   self\setKeyArray(integerArray)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(KeyboardActionScriptInput, 'setText', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(KeyboardActionScriptInput, 'setText', 1, jm_fn_8)
 KeyboardActionScriptInput.getText = (integerArray) ->
   index = 0
   stringBuffer = StringMaker.new()
@@ -377,9 +382,10 @@ KeyboardActionScriptInput.integerArrayValue = (text) =>
       break
   integerArray = vector\toArrayType(java_new_array(nil, vector\size()))
   return integerArray
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(KeyboardActionScriptInput, 'integerArrayValue', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(KeyboardActionScriptInput, 'integerArrayValue', 1, jm_fn_9)
 KeyboardActionScriptInput.toHashMap = =>
   hashMap = StdUtil.getInstance()\createHashMap()
   for index = 0, (self\getKeyArray().n or (#self\getKeyArray())) - 1
@@ -394,15 +400,17 @@ KeyboardActionScriptInput.toXmlNode = (document) =>
   node = java_super(BasicProfileActionScriptInput, 'toXmlNode', 1)(self, document)
   node\appendChild(ModDomHelper.createNodeWithValueNodes(document, KeyboardActionScriptInputData.NAME, self\toHashMap()))
   return node
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(KeyboardActionScriptInput, 'toXmlNode', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(KeyboardActionScriptInput, 'toXmlNode', 1, jm_fn_10)
 KeyboardActionScriptInput.process = (frame) =>
   KeyboardInputAutomationProcessor.process(self)
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or math.type(java_a1) == 'integer')
-java_overload(KeyboardActionScriptInput, 'process', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or math.type(java_a1) == 'integer')
+  java_overload(KeyboardActionScriptInput, 'process', 1, jm_fn_11)
 KeyboardActionScriptInput.log = =>
   self.logUtil\putF(tostring(self), self, 'log')
   return

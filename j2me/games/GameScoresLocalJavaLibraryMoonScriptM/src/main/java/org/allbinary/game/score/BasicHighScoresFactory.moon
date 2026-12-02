@@ -182,9 +182,10 @@ BasicHighScoresFactory.fetchHighScores = (gameInfo, highScoresResultsListener) =
   self.logUtil\putF('Getting Local HighScores', self, self.FETCH)
   self\fetchHighScoresPreload(gameInfo, highScoresResultsListener, true)
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameInfo')) and (java_a2 == nil or java_is(java_a2, 'HighScoresResultsListener'))
-java_overload(BasicHighScoresFactory, 'fetchHighScores', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameInfo')) and (java_a2 == nil or java_is(java_a2, 'HighScoresResultsListener'))
+  java_overload(BasicHighScoresFactory, 'fetchHighScores', 2, jm_fn_3)
 BasicHighScoresFactory.fetchHighScoresPreload = (gameInfo, highScoresResultsListener, preload) =>
   jm_fn_4 = ->
     self.highScoresArray[1] = RecordStoreHighScores.getInstance(self.abeClientInformation, gameInfo, self.TOP, self.PERSONAL_HIGH_SCORES, self.SCORES, ScoreComparator.new(true))
@@ -197,9 +198,10 @@ BasicHighScoresFactory.fetchHighScoresPreload = (gameInfo, highScoresResultsList
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, self.FETCH, e)
   return
-jm_fn_5 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameInfo')) and (java_a2 == nil or java_is(java_a2, 'HighScoresResultsListener')) and type(java_a3) == 'boolean'
-java_overload(BasicHighScoresFactory, 'fetchHighScoresPreload', 3, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameInfo')) and (java_a2 == nil or java_is(java_a2, 'HighScoresResultsListener')) and type(java_a3) == 'boolean'
+  java_overload(BasicHighScoresFactory, 'fetchHighScoresPreload', 3, jm_fn_5)
 BasicHighScoresFactory.createHighScoresHelper = =>
   return HighScoresHelper2.new()
 java_overload(BasicHighScoresFactory, 'createHighScoresHelper', 0)

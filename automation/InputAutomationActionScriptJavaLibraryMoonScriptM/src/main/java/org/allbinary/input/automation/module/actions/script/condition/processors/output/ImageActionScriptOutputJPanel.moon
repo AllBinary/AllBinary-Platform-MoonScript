@@ -271,9 +271,10 @@ java_overload(ImageActionScriptOutputJPanel, 'getCapturedImageActionJDialog', 0)
 ImageActionScriptOutputJPanel.setCapturedImageActionJDialog = (capturedImageActionJDialog) =>
   self.capturedImageActionJDialog = capturedImageActionJDialog
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JDialog'))
-java_overload(ImageActionScriptOutputJPanel, 'setCapturedImageActionJDialog', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JDialog'))
+  java_overload(ImageActionScriptOutputJPanel, 'setCapturedImageActionJDialog', 1, jm_fn_4)
 ImageActionScriptOutputJPanel.initComponents = =>
   self.capturedImageActionJDialog = JDialog.new()
   self.titleJLabel = JLabel.new()
@@ -355,21 +356,24 @@ ImageActionScriptOutputJPanel.initComponents = =>
 java_overload(ImageActionScriptOutputJPanel, 'initComponents', 0)
 ImageActionScriptOutputJPanel.displayJCheckBoxActionPerformed = (evt) =>
   return
-jm_fn_13 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ImageActionScriptOutputJPanel, 'displayJCheckBoxActionPerformed', 1, jm_fn_13)
+do
+  jm_fn_13 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ImageActionScriptOutputJPanel, 'displayJCheckBoxActionPerformed', 1, jm_fn_13)
 ImageActionScriptOutputJPanel.okJButtonActionPerformed = (evt) =>
   self\update()
   self\getCapturedImageActionJDialog()\setVisible(false)
   return
-jm_fn_14 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ImageActionScriptOutputJPanel, 'okJButtonActionPerformed', 1, jm_fn_14)
+do
+  jm_fn_14 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ImageActionScriptOutputJPanel, 'okJButtonActionPerformed', 1, jm_fn_14)
 ImageActionScriptOutputJPanel.capturedImageActionJButtonActionPerformed = (evt) =>
   self\getCapturedImageActionJDialog()\setVisible(true)
   return
-jm_fn_15 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ImageActionScriptOutputJPanel, 'capturedImageActionJButtonActionPerformed', 1, jm_fn_15)
+do
+  jm_fn_15 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ImageActionScriptOutputJPanel, 'capturedImageActionJButtonActionPerformed', 1, jm_fn_15)
 return ImageActionScriptOutputJPanel
 

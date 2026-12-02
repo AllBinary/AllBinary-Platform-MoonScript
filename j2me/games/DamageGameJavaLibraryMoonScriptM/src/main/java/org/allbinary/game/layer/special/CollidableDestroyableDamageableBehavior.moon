@@ -185,28 +185,32 @@ CollidableDestroyableDamageableBehavior.isCollision = (ownerLayer, collisionLaye
   if not rawequal(ownerLayer\getGroupInterface()[1], collisionLayer\getGroupInterface()[1])
     return java_super(CollidableBaseBehavior, 'isCollision', 2)(self, ownerLayer, collisionLayer)
   return false
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
-java_overload(CollidableDestroyableDamageableBehavior, 'isCollision', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
+  java_overload(CollidableDestroyableDamageableBehavior, 'isCollision', 2, jm_fn_3)
 CollidableDestroyableDamageableBehavior.collide = (ownerLayer, collidableInterfaceCompositeInterface) =>
   ownerCollidableDestroyableDamageableLayer = ownerLayer
   collidableDestroyableDamageableLayer = collidableInterfaceCompositeInterface
   ownerCollidableDestroyableDamageableLayer\damage(collidableDestroyableDamageableLayer\getDamage(0), 0)
   return
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
-java_overload(CollidableDestroyableDamageableBehavior, 'collide', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
+  java_overload(CollidableDestroyableDamageableBehavior, 'collide', 2, jm_fn_4)
 CollidableDestroyableDamageableBehavior.isCollisionInterface = (ownerLayer, collidableInterfaceCompositeInterface) =>
   ForcedLogUtil.log('No Longer Used', self)
   return false
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableInterfaceCompositeInterface'))
-java_overload(CollidableDestroyableDamageableBehavior, 'isCollisionInterface', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableInterfaceCompositeInterface'))
+  java_overload(CollidableDestroyableDamageableBehavior, 'isCollisionInterface', 2, jm_fn_5)
 CollidableDestroyableDamageableBehavior.collideInterface = (ownerLayer, collidableInterfaceCompositeInterface) =>
   ForcedLogUtil.log('No Longer Used', self)
   return
-jm_fn_6 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableInterfaceCompositeInterface'))
-java_overload(CollidableDestroyableDamageableBehavior, 'collideInterface', 2, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableInterfaceCompositeInterface'))
+  java_overload(CollidableDestroyableDamageableBehavior, 'collideInterface', 2, jm_fn_6)
 return CollidableDestroyableDamageableBehavior
 

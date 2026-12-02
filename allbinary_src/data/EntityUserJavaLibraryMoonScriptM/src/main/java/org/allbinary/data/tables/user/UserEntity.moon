@@ -225,9 +225,10 @@ UserEntity.insert = (values) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, self.INSERT, e)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(UserEntity, 'insert', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(UserEntity, 'insert', 1, jm_fn_4)
 UserEntity.getAdministrators = =>
   return self\getUsersWithRole(UserRoleFactory.getInstance().ADMINISTRATOR)
 java_overload(UserEntity, 'getAdministrators', 0)
@@ -243,9 +244,10 @@ UserEntity.getStoreManagers = (storeFrontInterface) =>
     if not rawequal(userHashMap, nil)
       usersVector\add(User.new(userHashMap))
   return usersVector
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'StoreFrontInterface'))
-java_overload(UserEntity, 'getStoreManagers', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'StoreFrontInterface'))
+  java_overload(UserEntity, 'getStoreManagers', 1, jm_fn_5)
 UserEntity.getCustomers = =>
   return self\getUsersWithRole(UserRoleFactory.getInstance().CUSTOMER)
 java_overload(UserEntity, 'getCustomers', 0)
@@ -260,9 +262,10 @@ UserEntity.getUsersWithRole = (userRole) =>
     if not rawequal(userHashMap, nil)
       usersVector\add(User.new(userHashMap))
   return usersVector
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'UserRole'))
-java_overload(UserEntity, 'getUsersWithRole', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'UserRole'))
+  java_overload(UserEntity, 'getUsersWithRole', 1, jm_fn_6)
 UserEntity.getUsers = (storeFrontInterface) =>
   keysAndValues = StdUtil.getInstance()\createHashMap()
   usersVector = BasicArrayListD.new()
@@ -274,9 +277,10 @@ UserEntity.getUsers = (storeFrontInterface) =>
     if not rawequal(userHashMap, nil)
       usersVector\add(User.new(userHashMap))
   return usersVector
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'StoreFrontInterface'))
-java_overload(UserEntity, 'getUsers', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'StoreFrontInterface'))
+  java_overload(UserEntity, 'getUsers', 1, jm_fn_7)
 UserEntity.getUser = (userName) =>
   row = StdUtil.getInstance()\createHashMap()
   row\put(UserData.USERNAME, userName)
@@ -286,9 +290,10 @@ UserEntity.getUser = (userName) =>
   else
     return nil
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(UserEntity, 'getUser', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(UserEntity, 'getUser', 1, jm_fn_8)
 UserEntity.deleteWhere = (key, value) =>
   jm_fn_9 = ->
     java_super(AbSqlBean, 'deleteWhere', 2)(self, key, value)
@@ -303,9 +308,10 @@ UserEntity.deleteWhere = (key, value) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, 'deleteWhere', e)
   return
-jm_fn_10 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string')
-java_overload(UserEntity, 'deleteWhere', 2, jm_fn_10)
+do
+  jm_fn_10 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string')
+  java_overload(UserEntity, 'deleteWhere', 2, jm_fn_10)
 UserEntity.login = (userName, password) =>
   jm_fn_11 = ->
     isUserNameAndPasswordCorrect = 0
@@ -355,15 +361,17 @@ UserEntity.login = (userName, password) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_12 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string')
-java_overload(UserEntity, 'login', 2, jm_fn_12)
+do
+  jm_fn_12 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string')
+  java_overload(UserEntity, 'login', 2, jm_fn_12)
 UserEntity.update = (userName, updatedValues) =>
   java_super(AbSqlBean, 'updateWhere', 3)(self, UserData.USERNAME, userName, updatedValues)
   return
-jm_fn_13 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or java_is(java_a2, 'HashMap'))
-java_overload(UserEntity, 'update', 2, jm_fn_13)
+do
+  jm_fn_13 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or java_is(java_a2, 'HashMap'))
+  java_overload(UserEntity, 'update', 2, jm_fn_13)
 UserEntity.dropTables = =>
   return java_super(AbSqlBean, 'dropTable', 0)(self)
 java_overload(UserEntity, 'dropTables', 0)

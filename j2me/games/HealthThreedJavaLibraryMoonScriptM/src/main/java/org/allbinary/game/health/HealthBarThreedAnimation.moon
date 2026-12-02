@@ -236,9 +236,10 @@ HealthBarThreedAnimation.onHealthChange = (newX2) =>
   self\updateColor()
   self\updateSize()
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(HealthBarThreedAnimation, 'onHealthChange', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(HealthBarThreedAnimation, 'onHealthChange', 1, jm_fn_5)
 HealthBarThreedAnimation.paintThreedXYZ = (graphics, x, y, z) =>
   openGLESGraphics = graphics
   gl = openGLESGraphics\getGl10()
@@ -249,8 +250,9 @@ HealthBarThreedAnimation.paintThreedXYZ = (graphics, x, y, z) =>
   positionNumber3d.y = viewPosition\getZ() + self.allbinaryLayer\getHeight()
   self.object3dProcessor\drawObject(gl, self.rectangle)
   return
-jm_fn_6 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(HealthBarThreedAnimation, 'paintThreedXYZ', 4, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(HealthBarThreedAnimation, 'paintThreedXYZ', 4, jm_fn_6)
 return HealthBarThreedAnimation
 

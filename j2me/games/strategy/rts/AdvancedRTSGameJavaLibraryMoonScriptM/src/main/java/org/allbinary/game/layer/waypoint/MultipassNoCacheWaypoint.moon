@@ -227,9 +227,10 @@ MultipassNoCacheWaypoint.new = (...) ->
 MultipassNoCacheWaypoint.setAllBinaryGameLayerManager = (allBinaryGameLayerManager) =>
   java_super(WaypointBase, 'setAllBinaryGameLayerManager', 1)(self, allBinaryGameLayerManager)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager'))
-java_overload(MultipassNoCacheWaypoint, 'setAllBinaryGameLayerManager', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager'))
+  java_overload(MultipassNoCacheWaypoint, 'setAllBinaryGameLayerManager', 1, jm_fn_4)
 MultipassNoCacheWaypoint.releaseCachedPaths = =>
   return
 java_overload(MultipassNoCacheWaypoint, 'releaseCachedPaths', 0)
@@ -254,9 +255,10 @@ MultipassNoCacheWaypoint.getPathFindingInfo = (geographicMapCellPosition) =>
   customMapArray[endGeographicMapCellPosition\getRow() + 1][endGeographicMapCellPosition\getColumn() + 1] = raceTrackGeographicMapCellTypeFactory\getEndType()
   pathFindingInfo = PathFindingInfoFactory.getInstance()\getInstancePathFindingInfo(raceTrackGeographicMap, customMapArray)
   return pathFindingInfo
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
-java_overload(MultipassNoCacheWaypoint, 'getPathFindingInfo', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
+  java_overload(MultipassNoCacheWaypoint, 'getPathFindingInfo', 1, jm_fn_5)
 MultipassNoCacheWaypoint.getPathsList = (geographicMapCellPosition, pathFindingInfo, multipassState) =>
   jm_fn_6 = ->
     if rawequal(pathFindingInfo, nil)
@@ -285,9 +287,10 @@ MultipassNoCacheWaypoint.getPathsList = (geographicMapCellPosition, pathFindingI
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_7 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition')) and (java_a2 == nil or java_is(java_a2, 'PathFindingInfo')) and (java_a3 == nil or java_is(java_a3, 'MultipassState'))
-java_overload(MultipassNoCacheWaypoint, 'getPathsList', 3, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition')) and (java_a2 == nil or java_is(java_a2, 'PathFindingInfo')) and (java_a3 == nil or java_is(java_a3, 'MultipassState'))
+  java_overload(MultipassNoCacheWaypoint, 'getPathsList', 3, jm_fn_7)
 MultipassNoCacheWaypoint.getEndGeographicMapCellPosition = (startGeographicMapCellPosition) =>
   endList = self.ownerLayer\getEndGeographicMapCellPositionList()
   endGeographicMapCellPosition = BasicArrayListUtil.getInstance()\getRandom(endList)
@@ -297,20 +300,23 @@ MultipassNoCacheWaypoint.getEndGeographicMapCellPosition = (startGeographicMapCe
       if not rawequal(startGeographicMapCellPosition, endGeographicMapCellPosition)
         break
   return endGeographicMapCellPosition
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
-java_overload(MultipassNoCacheWaypoint, 'getEndGeographicMapCellPosition', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
+  java_overload(MultipassNoCacheWaypoint, 'getEndGeographicMapCellPosition', 1, jm_fn_8)
 MultipassNoCacheWaypoint.onEvent = (eventObject) =>
   ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(MultipassNoCacheWaypoint, 'onEvent', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(MultipassNoCacheWaypoint, 'onEvent', 1, jm_fn_9)
 MultipassNoCacheWaypoint.onBuildingEvent = (event) =>
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSLayerEvent'))
-java_overload(MultipassNoCacheWaypoint, 'onBuildingEvent', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSLayerEvent'))
+  java_overload(MultipassNoCacheWaypoint, 'onBuildingEvent', 1, jm_fn_10)
 MultipassNoCacheWaypoint.reset = =>
   self\getConnectedWaypointList()\clear()
   return
@@ -330,8 +336,9 @@ MultipassNoCacheWaypoint.visit = (unitLayer) =>
         unitWaypointBehavior\insertWaypoint(0, rtsLayer)
         break
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
-java_overload(MultipassNoCacheWaypoint, 'visit', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
+  java_overload(MultipassNoCacheWaypoint, 'visit', 1, jm_fn_11)
 return MultipassNoCacheWaypoint
 

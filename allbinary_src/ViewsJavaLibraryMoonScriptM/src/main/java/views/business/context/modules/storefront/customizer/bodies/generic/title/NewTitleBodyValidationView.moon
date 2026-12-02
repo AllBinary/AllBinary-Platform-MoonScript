@@ -242,9 +242,10 @@ NewTitleBodyValidationView.toValidationInfoDoc = =>
 java_overload(NewTitleBodyValidationView, 'toValidationInfoDoc', 0)
 NewTitleBodyValidationView.toValidationInfoNode = (document) =>
   return nil
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(NewTitleBodyValidationView, 'toValidationInfoNode', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(NewTitleBodyValidationView, 'toValidationInfoNode', 1, jm_fn_5)
 NewTitleBodyValidationView.view = =>
   return ValidationOnlyTempUtil.getInstance()\view(self)
 java_overload(NewTitleBodyValidationView, 'view', 0)

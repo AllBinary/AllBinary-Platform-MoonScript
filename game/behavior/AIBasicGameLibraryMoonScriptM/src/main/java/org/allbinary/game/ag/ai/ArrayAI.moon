@@ -170,9 +170,10 @@ ArrayAI.processAI = (allBinaryLayerManager) =>
   for index = 0, size - 1
     self.artificialIntelligenceInterfaceArray[index + 1]\processAI(allBinaryLayerManager)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(ArrayAI, 'processAI', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(ArrayAI, 'processAI', 1, jm_fn_3)
 ArrayAI.getArtificialIntelligenceInterface = =>
   return self.artificialIntelligenceInterfaceArray
 java_overload(ArrayAI, 'getArtificialIntelligenceInterface', 0)

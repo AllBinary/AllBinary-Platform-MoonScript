@@ -218,9 +218,10 @@ OpenGLESGL11ExtImage.onDisplayChangeEvent = (displayChangeEvent) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'onResize', e)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'DisplayChangeEvent'))
-java_overload(OpenGLESGL11ExtImage, 'onDisplayChangeEvent', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'DisplayChangeEvent'))
+  java_overload(OpenGLESGL11ExtImage, 'onDisplayChangeEvent', 1, jm_fn_4)
 OpenGLESGL11ExtImage.set = (gl) =>
   self\onDisplayChangeEvent(DisplayInfoSingleton.getInstance().displayChangeEvent)
   gl11 = gl
@@ -230,9 +231,10 @@ OpenGLESGL11ExtImage.set = (gl) =>
     gl11\glDisable(GL10.GL_TEXTURE_2D)
     OpenGLLogUtil.getInstance()\logError(gl11, self)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL'))
-java_overload(OpenGLESGL11ExtImage, 'set', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL'))
+  java_overload(OpenGLESGL11ExtImage, 'set', 1, jm_fn_5)
 OpenGLESGL11ExtImage.draw = (gl, x, y, z) =>
   gl\glEnable(GL10.GL_TEXTURE_2D)
   gl\glBindTexture(GL10.GL_TEXTURE_2D, self.openGLESImageProperties.textureID)
@@ -240,8 +242,9 @@ OpenGLESGL11ExtImage.draw = (gl, x, y, z) =>
   gl11Ext\glDrawTexfOES((x + 0.0), ((self.a - y) + 0.0), (z + 0.0), (self\getWidth() + 0.0), (self\getHeight() + 0.0))
   gl\glDisable(GL10.GL_TEXTURE_2D)
   return
-jm_fn_6 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL10')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(OpenGLESGL11ExtImage, 'draw', 4, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL10')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(OpenGLESGL11ExtImage, 'draw', 4, jm_fn_6)
 return OpenGLESGL11ExtImage
 

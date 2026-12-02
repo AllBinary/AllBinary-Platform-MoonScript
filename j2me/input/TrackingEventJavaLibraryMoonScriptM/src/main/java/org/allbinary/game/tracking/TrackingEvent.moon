@@ -174,15 +174,17 @@ java_overload(TrackingEvent, 'getLayerInterface', 0)
 TrackingEvent.setLayerInterface = (layerInterface) =>
   self.layerInterface = layerInterface
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
-java_overload(TrackingEvent, 'setLayerInterface', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
+  java_overload(TrackingEvent, 'setLayerInterface', 1, jm_fn_3)
 TrackingEvent.setLayerInterfaceForCircularStaticPool = (layerInterface) =>
   self.layerInterface = layerInterface
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
-java_overload(TrackingEvent, 'setLayerInterfaceForCircularStaticPool', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
+  java_overload(TrackingEvent, 'setLayerInterfaceForCircularStaticPool', 1, jm_fn_4)
 TrackingEvent.toString = =>
   stringBuffer = StringMaker.new()
   stringBuffer\append('TrackingEvent: \n')

@@ -227,9 +227,10 @@ GenericStoreTransformInfoObjectConfig.createReplaceHashMap = (transformInfoHttpS
   pageName = TransformTemplateCustomizerUtil.getInstance()\getPageNameHack(self\getTransformInfoInterface()\getName(), storeName)
   hashMap\put(transformInfoObjectConfigData.VARKEY + TransformInfoData.getInstance().PARTIAL, pageName)
   return hashMap
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'TransformInfoHttp')) and (java_a2 == nil or type(java_a2) == 'string')
-java_overload(GenericStoreTransformInfoObjectConfig, 'createReplaceHashMap', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'TransformInfoHttp')) and (java_a2 == nil or type(java_a2) == 'string')
+  java_overload(GenericStoreTransformInfoObjectConfig, 'createReplaceHashMap', 2, jm_fn_3)
 GenericStoreTransformInfoObjectConfig.createHashMap = (transformInfoHttpStoreInterface, objectConfigDocumentString) =>
   hashMap = StdUtil.getInstance()\createHashMap()
   storeName = transformInfoHttpStoreInterface\getStoreName()
@@ -248,9 +249,10 @@ GenericStoreTransformInfoObjectConfig.createHashMap = (transformInfoHttpStoreInt
     selectedTemplate = templateInterface\getName()
     hashMap\put(templateNameKey, selectedTemplate)
   return hashMap
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'TransformInfoHttp')) and (java_a2 == nil or type(java_a2) == 'string')
-java_overload(GenericStoreTransformInfoObjectConfig, 'createHashMap', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'TransformInfoHttp')) and (java_a2 == nil or type(java_a2) == 'string')
+  java_overload(GenericStoreTransformInfoObjectConfig, 'createHashMap', 2, jm_fn_4)
 GenericStoreTransformInfoObjectConfig.generate_j2 = (objectConfigDocumentString, hashMap) =>
   replace = Replace.new(hashMap)
   newObjectConfigDocument = DomDocumentHelper.create(replace\all(objectConfigDocumentString))

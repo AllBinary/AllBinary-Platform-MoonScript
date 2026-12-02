@@ -184,8 +184,9 @@ BasicGravityConstantVelocityMovement.process = (layer) =>
   java_super(BasicConstantVelocityMovement, 'process', 1)(self, layer)
   self.gravityUtil\process(self\getVelocityProperties(), self.gravityUtil.GAME_GRAVITY_VELOCITY)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayer'))
-java_overload(BasicGravityConstantVelocityMovement, 'process', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayer'))
+  java_overload(BasicGravityConstantVelocityMovement, 'process', 1, jm_fn_3)
 return BasicGravityConstantVelocityMovement
 

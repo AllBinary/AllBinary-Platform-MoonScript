@@ -193,9 +193,10 @@ QuoteRequestTag.new = (...) ->
 QuoteRequestTag.setStoreName = (storeName) =>
   self.storeName = storeName
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(QuoteRequestTag, 'setStoreName', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(QuoteRequestTag, 'setStoreName', 1, jm_fn_3)
 QuoteRequestTag.email = =>
   jm_fn_4 = ->
     anyType = QuoteHelperFactory.new()\getInstance(self\getPropertiesHashMap(), self.pageContext)

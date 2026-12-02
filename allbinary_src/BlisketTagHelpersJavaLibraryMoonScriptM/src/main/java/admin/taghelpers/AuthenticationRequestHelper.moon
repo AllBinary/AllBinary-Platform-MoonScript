@@ -358,8 +358,9 @@ AuthenticationRequestHelper.isRoleValid = (userName, password, roles) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_7 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string') and (java_a3 == nil or java_is(java_a3, 'BasicArrayList'))
-java_overload(AuthenticationRequestHelper, 'isRoleValid', 3, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string') and (java_a3 == nil or java_is(java_a3, 'BasicArrayList'))
+  java_overload(AuthenticationRequestHelper, 'isRoleValid', 3, jm_fn_7)
 return AuthenticationRequestHelper
 

@@ -186,14 +186,16 @@ java_overload(GameNotificationEvent, 'getPermanent', 0)
 GameNotificationEvent.setString = (string_) =>
   self.string_ = string_
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(GameNotificationEvent, 'setString', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(GameNotificationEvent, 'setString', 1, jm_fn_3)
 GameNotificationEvent.setBasicColorP = (basicColor) =>
   self.basicColor = basicColor
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(GameNotificationEvent, 'setBasicColorP', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(GameNotificationEvent, 'setBasicColorP', 1, jm_fn_4)
 return GameNotificationEvent
 

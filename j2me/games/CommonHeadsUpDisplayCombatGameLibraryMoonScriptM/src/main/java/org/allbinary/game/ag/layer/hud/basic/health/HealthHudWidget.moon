@@ -235,9 +235,10 @@ HealthHudWidget.setX = (x) =>
   java_super(BasicHud, 'setX', 1)(self, x)
   self\update()
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(HealthHudWidget, 'setX', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(HealthHudWidget, 'setX', 1, jm_fn_3)
 HealthHudWidget.onHealthChange = =>
   self.max = (self.healthInterface\getHealth() / self.healthScale)
   self.timeDelayHelper = NoTimeDelayHelper.SINGLETON
@@ -257,13 +258,15 @@ HealthHudWidget.paint = (graphics) =>
     if self.timeDelayHelper\isTime(self.gameTickTimeDelayHelper.startTime)
       self.animationInterface\paintXY(graphics, self.xArray[index + 1], self\getY())
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(HealthHudWidget, 'paint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(HealthHudWidget, 'paint', 1, jm_fn_4)
 HealthHudWidget.paintThreed = (graphics) =>
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(HealthHudWidget, 'paintThreed', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(HealthHudWidget, 'paintThreed', 1, jm_fn_5)
 return HealthHudWidget
 

@@ -178,9 +178,10 @@ CompoundIndexedAnimation.setFrame = (index) =>
   indexedAnimation = self.animationInterfaceArray[self.circularIndexUtil\getIndex() + 1]
   indexedAnimation\setFrame(index)
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(CompoundIndexedAnimation, 'setFrame', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(CompoundIndexedAnimation, 'setFrame', 1, jm_fn_3)
 CompoundIndexedAnimation.getFrame = =>
   indexedAnimation = self.animationInterfaceArray[self.circularIndexUtil\getIndex() + 1]
   return indexedAnimation\getFrame()
@@ -196,9 +197,10 @@ CompoundIndexedAnimation.previousFrame = =>
 java_overload(CompoundIndexedAnimation, 'previousFrame', 0)
 CompoundIndexedAnimation.setSequence = (sequence) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
-java_overload(CompoundIndexedAnimation, 'setSequence', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
+  java_overload(CompoundIndexedAnimation, 'setSequence', 1, jm_fn_4)
 CompoundIndexedAnimation.getSequence = =>
   return PrimitiveIntUtil.getArrayInstance()
 java_overload(CompoundIndexedAnimation, 'getSequence', 0)
@@ -209,15 +211,17 @@ java_overload(CompoundIndexedAnimation, 'nextFrame', 0)
 CompoundIndexedAnimation.paintXY = (graphics, x, y) =>
   self.animationInterfaceArray[self.circularIndexUtil\getIndex() + 1]\paintXY(graphics, x, y)
   return
-jm_fn_5 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(CompoundIndexedAnimation, 'paintXY', 3, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(CompoundIndexedAnimation, 'paintXY', 3, jm_fn_5)
 CompoundIndexedAnimation.paintThreedXYZ = (graphics, x, y, z) =>
   self.animationInterfaceArray[self.circularIndexUtil\getIndex() + 1]\paintThreedXYZ(graphics, x, y, z)
   return
-jm_fn_6 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(CompoundIndexedAnimation, 'paintThreedXYZ', 4, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(CompoundIndexedAnimation, 'paintThreedXYZ', 4, jm_fn_6)
 CompoundIndexedAnimation.getCurrentAnimation = =>
   return self.animationInterfaceArray[self.circularIndexUtil\getIndex() + 1]
 java_overload(CompoundIndexedAnimation, 'getCurrentAnimation', 0)
@@ -238,18 +242,20 @@ CompoundIndexedAnimation.setAnimation = (index) =>
   self.circularIndexUtil\setIndex(index)
   self\setFrame(frame)
   return
-jm_fn_7 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(CompoundIndexedAnimation, 'setAnimation', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(CompoundIndexedAnimation, 'setAnimation', 1, jm_fn_7)
 CompoundIndexedAnimation.getAnimationInterfaceArray = =>
   return self.animationInterfaceArray
 java_overload(CompoundIndexedAnimation, 'getAnimationInterfaceArray', 0)
 CompoundIndexedAnimation.setAnimationInterfaceArray = (animationInterfaceArray) =>
   self.animationInterfaceArray = animationInterfaceArray
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
-java_overload(CompoundIndexedAnimation, 'setAnimationInterfaceArray', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
+  java_overload(CompoundIndexedAnimation, 'setAnimationInterfaceArray', 1, jm_fn_8)
 CompoundIndexedAnimation.set = (gl) =>
   do
     index = (self.animationInterfaceArray.n or (#self.animationInterfaceArray))
@@ -259,8 +265,9 @@ CompoundIndexedAnimation.set = (gl) =>
     while (jm_fn_9)() >= 0
       self.animationInterfaceArray[index + 1]\set(gl)
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL'))
-java_overload(CompoundIndexedAnimation, 'set', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL'))
+  java_overload(CompoundIndexedAnimation, 'set', 1, jm_fn_10)
 return CompoundIndexedAnimation
 

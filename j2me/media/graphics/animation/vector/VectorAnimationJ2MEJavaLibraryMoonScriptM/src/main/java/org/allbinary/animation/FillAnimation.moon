@@ -183,9 +183,10 @@ FillAnimation.setBasicColorP = (basicColor) =>
   if changed
     self\updateModifiers()
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(FillAnimation, 'setBasicColorP', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(FillAnimation, 'setBasicColorP', 1, jm_fn_3)
 FillAnimation.changeBasicColor = (basicColor) =>
   changed = false
   if rawequal(self\getChangeBasicColor(), nil) or (not rawequal(require('allbinary_java').number_value(self\getChangeBasicColor(), 'intValue'), require('allbinary_java').number_value(basicColor, 'intValue')))
@@ -194,9 +195,10 @@ FillAnimation.changeBasicColor = (basicColor) =>
   if changed
     self\updateModifiers()
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(FillAnimation, 'changeBasicColor', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(FillAnimation, 'changeBasicColor', 1, jm_fn_4)
 FillAnimation.setAlpha = (alpha) =>
   changed = false
   if not rawequal(self.alphaP, alpha)
@@ -205,27 +207,31 @@ FillAnimation.setAlpha = (alpha) =>
   if changed
     self\updateModifiers()
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(FillAnimation, 'setAlpha', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(FillAnimation, 'setAlpha', 1, jm_fn_5)
 FillAnimation.setScale = (scaleX, scaleY) =>
   return
-jm_fn_6 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(FillAnimation, 'setScale', 2, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(FillAnimation, 'setScale', 2, jm_fn_6)
 FillAnimation.setMaxScale = (maxScaleX, maxScaleY) =>
   return
-jm_fn_7 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(FillAnimation, 'setMaxScale', 2, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(FillAnimation, 'setMaxScale', 2, jm_fn_7)
 FillAnimation.updateModifiers = =>
   return
 java_overload(FillAnimation, 'updateModifiers', 0)
 FillAnimation.paint = (g) =>
   g\drawRGB(self.pixelBuffer, 0, self.width, 0, 0, self.width, self.height, true)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(FillAnimation, 'paint', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(FillAnimation, 'paint', 1, jm_fn_8)
 return FillAnimation
 

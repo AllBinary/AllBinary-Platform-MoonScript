@@ -199,66 +199,76 @@ java_overload(NullInputRobot, 'getMousePoint', 0)
 NullInputRobot.keyPress = (keycode) =>
   self.logUtil\putF(require('allbinary_java').to_string('KeyCode: ') .. require('allbinary_java').to_string(keycode), self, 'keyPress')
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or math.type(java_a1) == 'integer')
-java_overload(NullInputRobot, 'keyPress', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or math.type(java_a1) == 'integer')
+  java_overload(NullInputRobot, 'keyPress', 1, jm_fn_3)
 NullInputRobot.keyRelease = (keycode) =>
   self.logUtil\putF(require('allbinary_java').to_string('KeyCode: ') .. require('allbinary_java').to_string(keycode), self, 'keyRelease')
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or math.type(java_a1) == 'integer')
-java_overload(NullInputRobot, 'keyRelease', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or math.type(java_a1) == 'integer')
+  java_overload(NullInputRobot, 'keyRelease', 1, jm_fn_4)
 NullInputRobot.mouseMove_j2 = (x, y) =>
   self.logUtil\putF(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('X: ') .. require('allbinary_java').to_string(x)) .. require('allbinary_java').to_string(' Y: ')) .. require('allbinary_java').to_string(y), self, 'mouseMove')
   return
 NullInputRobot.mousePress = (buttons) =>
   self.logUtil\putF(require('allbinary_java').to_string('Buttons: ') .. require('allbinary_java').to_string(buttons), self, 'mousePress')
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or math.type(java_a1) == 'integer')
-java_overload(NullInputRobot, 'mousePress', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or math.type(java_a1) == 'integer')
+  java_overload(NullInputRobot, 'mousePress', 1, jm_fn_5)
 NullInputRobot.mouseRelease = (buttons) =>
   self.logUtil\putF(require('allbinary_java').to_string('Buttons: ') .. require('allbinary_java').to_string(buttons), self, 'mouseRelease')
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or math.type(java_a1) == 'integer')
-java_overload(NullInputRobot, 'mouseRelease', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or math.type(java_a1) == 'integer')
+  java_overload(NullInputRobot, 'mouseRelease', 1, jm_fn_6)
 NullInputRobot.createScreenCapture = (screenRect) =>
   return nil
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Rectangle'))
-java_overload(NullInputRobot, 'createScreenCapture', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Rectangle'))
+  java_overload(NullInputRobot, 'createScreenCapture', 1, jm_fn_7)
 NullInputRobot.delay = (ms) =>
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or math.type(java_a1) == 'integer')
-java_overload(NullInputRobot, 'delay', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or math.type(java_a1) == 'integer')
+  java_overload(NullInputRobot, 'delay', 1, jm_fn_8)
 NullInputRobot.getAutoDelay = =>
   return -1
 java_overload(NullInputRobot, 'getAutoDelay', 0)
 NullInputRobot.getPixelColor = (x, y) =>
   return nil
-jm_fn_9 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or math.type(java_a1) == 'integer') and (java_a2 == nil or math.type(java_a2) == 'integer')
-java_overload(NullInputRobot, 'getPixelColor', 2, jm_fn_9)
+do
+  jm_fn_9 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or math.type(java_a1) == 'integer') and (java_a2 == nil or math.type(java_a2) == 'integer')
+  java_overload(NullInputRobot, 'getPixelColor', 2, jm_fn_9)
 NullInputRobot.isAutoWaitForIdle = =>
   return false
 java_overload(NullInputRobot, 'isAutoWaitForIdle', 0)
 NullInputRobot.mouseWheel = (wheelAmt) =>
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or math.type(java_a1) == 'integer')
-java_overload(NullInputRobot, 'mouseWheel', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or math.type(java_a1) == 'integer')
+  java_overload(NullInputRobot, 'mouseWheel', 1, jm_fn_10)
 NullInputRobot.setAutoDelay = (ms) =>
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or math.type(java_a1) == 'integer')
-java_overload(NullInputRobot, 'setAutoDelay', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or math.type(java_a1) == 'integer')
+  java_overload(NullInputRobot, 'setAutoDelay', 1, jm_fn_11)
 NullInputRobot.setAutoWaitForIdle = (isOn) =>
   return
-jm_fn_12 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(NullInputRobot, 'setAutoWaitForIdle', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(NullInputRobot, 'setAutoWaitForIdle', 1, jm_fn_12)
 NullInputRobot.toString = =>
   return 'DirectXWindowsInputRobot'
 java_overload(NullInputRobot, 'toString', 0)

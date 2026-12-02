@@ -178,9 +178,10 @@ GeographicMapCellPositionFactory.getInstance = (geographicMapInterface) =>
     self.logUtil\putF(tostring(StringMaker.new()\append('Reusing GeographicMapCellPositionFactory for TileLayer: ')\appendint(java_int(require('allbinary_java').number_value(allBinaryTiledLayer\getDataId(), 'intValue')))), self, commonStrings.GET_INSTANCE)
     return geographicMapCellPositionFactoryCanBeNull
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap'))
-java_overload(GeographicMapCellPositionFactory, 'getInstance', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap'))
+  java_overload(GeographicMapCellPositionFactory, 'getInstance', 1, jm_fn_3)
 GeographicMapCellPositionFactory.getHashtable = ->
   return GeographicMapCellPositionFactory.hashtable
 GeographicMapCellPositionFactory.hashtable = StdUtil.getInstance()\createHashtable()

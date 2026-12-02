@@ -121,7 +121,12 @@ GenericProfiles._jinit = (self, fileName) ->
     bytes = java_typed_array('B', java_new_array(0, 100000))
     idFile = FileInputStream.new(fileName)
     length = idFile\read(bytes)
-    data = string.char(table.unpack(bytes))
+    jm_fn_4 = (value) ->
+      parts = {}
+      for index = 1, value.n or (#value)
+        parts[index] = string.char(value[index] & 0xFF)
+      return table.concat(parts)
+    data = (jm_fn_4)(bytes)
     endIndex = data\lastIndexOf('>')
     document = DomDocumentHelper.create(string.sub(data, (0) + 1, endIndex + 1))
     nodeList = document\getElementsByTagName(GenericProfilesData.NAME)

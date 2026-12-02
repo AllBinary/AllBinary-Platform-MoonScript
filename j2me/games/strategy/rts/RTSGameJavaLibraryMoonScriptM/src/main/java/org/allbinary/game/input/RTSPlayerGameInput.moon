@@ -249,9 +249,10 @@ RTSPlayerGameInput.setAllBinaryGameLayerManager = (allBinaryGameLayerManager) =>
   if not rawequal(self.selectedRtsFormInput, NullRTSFormInputFactory.getInstance())
     self.selectedRtsFormInput\setAllBinaryGameLayerManager(allBinaryGameLayerManager)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager'))
-java_overload(RTSPlayerGameInput, 'setAllBinaryGameLayerManager', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager'))
+  java_overload(RTSPlayerGameInput, 'setAllBinaryGameLayerManager', 1, jm_fn_3)
 RTSPlayerGameInput.onDisplayChangeEvent = (displayChangeEvent) =>
   jm_fn_4 = ->
     self.logUtil\putF(self.commonStrings.START, self, 'onDisplayChangeEvent')
@@ -264,9 +265,10 @@ RTSPlayerGameInput.onDisplayChangeEvent = (displayChangeEvent) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'onDisplayChangeEvent', e)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'DisplayChangeEvent'))
-java_overload(RTSPlayerGameInput, 'onDisplayChangeEvent', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'DisplayChangeEvent'))
+  java_overload(RTSPlayerGameInput, 'onDisplayChangeEvent', 1, jm_fn_5)
 RTSPlayerGameInput.left = =>
   self.rtsPlayerLayerInterface\getCurrentScrollSelectionForm()\processInputKey(Canvas.LEFT)
   return
@@ -315,14 +317,16 @@ RTSPlayerGameInput.processInput = (layerManager) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.PROCESS_INPUT, e)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(RTSPlayerGameInput, 'processInput', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(RTSPlayerGameInput, 'processInput', 1, jm_fn_7)
 RTSPlayerGameInput.processMotionInput = (layerManager) =>
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(RTSPlayerGameInput, 'processMotionInput', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(RTSPlayerGameInput, 'processMotionInput', 1, jm_fn_8)
 RTSPlayerGameInput.select = (motionGestureEvent) =>
   point = motionGestureEvent\getCurrentPoint()
   geographicMapCompositeInterface = self.gameCanvas\getLayerManager()
@@ -344,15 +348,17 @@ RTSPlayerGameInput.select = (motionGestureEvent) =>
     commonLabels = CommonLabels.getInstance()
     self.logUtil\putF(tostring(StringMaker.new()\append('Off Of Map -')\append(commonLabels.WIDTH_LABEL)\appendint(java_int(allBinaryTiledLayer\getWidth()))\append(commonLabels.HEIGHT_LABEL)\appendint(java_int(allBinaryTiledLayer\getHeight()))), self, 'select')
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MotionGestureEvent'))
-java_overload(RTSPlayerGameInput, 'select', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MotionGestureEvent'))
+  java_overload(RTSPlayerGameInput, 'select', 1, jm_fn_9)
 RTSPlayerGameInput.setSelectedRTSLayer = (rtsLayer, geographicMapCellPosition) =>
   self\getSelectedBuildingPlayerGameInput()\setSelectedRTSLayer(rtsLayer)
   return
-jm_fn_10 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableDestroyableDamageableLayer')) and (java_a2 == nil or java_is(java_a2, 'GeographicMapCellPosition'))
-java_overload(RTSPlayerGameInput, 'setSelectedRTSLayer', 2, jm_fn_10)
+do
+  jm_fn_10 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableDestroyableDamageableLayer')) and (java_a2 == nil or java_is(java_a2, 'GeographicMapCellPosition'))
+  java_overload(RTSPlayerGameInput, 'setSelectedRTSLayer', 2, jm_fn_10)
 RTSPlayerGameInput.paint = (graphics) =>
   geographicMapCellPosition = self\getSelectedRtsFormInput()\getSelectedGeographicCellPosition()
   geographicMapCompositeInterface = self.gameCanvas\getLayerManager()
@@ -374,9 +380,10 @@ RTSPlayerGameInput.paint = (graphics) =>
     height = allBinaryTiledLayer\getCellHeight()
     graphics\drawRect(point\getX() - allBinaryTiledLayer\getXP(), point\getY() - allBinaryTiledLayer\getYP(), width, height)
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(RTSPlayerGameInput, 'paint', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(RTSPlayerGameInput, 'paint', 1, jm_fn_11)
 RTSPlayerGameInput.updatePaintable = =>
   return
 java_overload(RTSPlayerGameInput, 'updatePaintable', 0)
@@ -390,9 +397,10 @@ RTSPlayerGameInput.setSelectedRtsFormInput = (selectedRtsFormInput) =>
   self.logUtil\putF(tostring(StringMaker.new()\append('RTSFormInput: ')\append(StringUtil.getInstance()\toString(selectedRtsFormInput))), self, 'setSelectedRtsFormInput')
   self.selectedRtsFormInput = selectedRtsFormInput
   return
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSFormInput'))
-java_overload(RTSPlayerGameInput, 'setSelectedRtsFormInput', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSFormInput'))
+  java_overload(RTSPlayerGameInput, 'setSelectedRtsFormInput', 1, jm_fn_12)
 RTSPlayerGameInput.getRtsPlayerLayerInterface = =>
   return self.rtsPlayerLayerInterface
 java_overload(RTSPlayerGameInput, 'getRtsPlayerLayerInterface', 0)

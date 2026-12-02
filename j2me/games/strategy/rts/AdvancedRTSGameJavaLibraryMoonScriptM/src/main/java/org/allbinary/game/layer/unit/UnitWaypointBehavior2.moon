@@ -310,9 +310,10 @@ UnitWaypointBehavior2.initRange = (weaponRange) =>
   self.sensorRange = weaponRange * 4
   self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP\initRange(self.associatedAdvancedRTSGameLayer, self.closeRange, self.sensorRange)
   return
-jm_fn_6 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(UnitWaypointBehavior2, 'initRange', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(UnitWaypointBehavior2, 'initRange', 1, jm_fn_6)
 UnitWaypointBehavior2.getNextUnvisitedPathGeographicMapCellPosition = =>
   return self.nextUnvisitedPathGeographicMapCellPosition
 java_overload(UnitWaypointBehavior2, 'getNextUnvisitedPathGeographicMapCellPosition', 0)
@@ -349,9 +350,10 @@ UnitWaypointBehavior2.processTick = (allBinaryLayerManager) =>
   else
     return
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(UnitWaypointBehavior2, 'processTick', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(UnitWaypointBehavior2, 'processTick', 1, jm_fn_7)
 UnitWaypointBehavior2.onEnemyMovement = (layerInterface) =>
   anotherTargetDistance = self.layerDistanceUtil\getDistance(self.associatedAdvancedRTSGameLayer, layerInterface)
   if rawequal(layerInterface, self.currentTargetLayerInterfaceP)
@@ -359,9 +361,10 @@ UnitWaypointBehavior2.onEnemyMovement = (layerInterface) =>
   else
     self\processPossibleTarget(layerInterface, anotherTargetDistance)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AdvancedRTSGameLayer'))
-java_overload(UnitWaypointBehavior2, 'onEnemyMovement', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AdvancedRTSGameLayer'))
+  java_overload(UnitWaypointBehavior2, 'onEnemyMovement', 1, jm_fn_8)
 UnitWaypointBehavior2.processPossibleTarget = (layerInterface, anotherTargetDistance) =>
   isShorterThanCurrentTargetDistance = self\getCurrentTargetDistance() > anotherTargetDistance
   isCurrentTargetDestroyed = (not rawequal(self.currentTargetLayerInterfaceP, CollidableDestroyableDamageableLayer.getNullInstance())) and self.currentTargetLayerInterfaceP\isDestroyed()
@@ -373,9 +376,10 @@ UnitWaypointBehavior2.processPossibleTarget = (layerInterface, anotherTargetDist
     self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP\processPossibleTargetCloser(self.associatedAdvancedRTSGameLayer, self, layerInterface, anotherTargetDistance)
     self\setTarget(layerInterface, anotherTargetDistance)
   return
-jm_fn_9 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AdvancedRTSGameLayer')) and type(java_a2) == 'number'
-java_overload(UnitWaypointBehavior2, 'processPossibleTarget', 2, jm_fn_9)
+do
+  jm_fn_9 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AdvancedRTSGameLayer')) and type(java_a2) == 'number'
+  java_overload(UnitWaypointBehavior2, 'processPossibleTarget', 2, jm_fn_9)
 UnitWaypointBehavior2.teleportIfNoProgress = =>
   if self\isTrackingWaypoint() or self.associatedAdvancedRTSGameLayer\getParentLayer()\isDestroyed()
     if self.progressTimeDelayHelper\isTimeTNT() and (not rawequal(self.nextUnvisitedPathGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION))
@@ -404,9 +408,10 @@ UnitWaypointBehavior2.setTarget = (layerInterface, anotherTargetDistance) =>
     elseif not rawequal(self.waypointPathsListP\size(), 0)
       self\setTargetPath()
   return
-jm_fn_10 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AdvancedRTSGameLayer')) and type(java_a2) == 'number'
-java_overload(UnitWaypointBehavior2, 'setTarget', 2, jm_fn_10)
+do
+  jm_fn_10 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AdvancedRTSGameLayer')) and type(java_a2) == 'number'
+  java_overload(UnitWaypointBehavior2, 'setTarget', 2, jm_fn_10)
 UnitWaypointBehavior2.setTargetPath = =>
   if not rawequal(self.currentTargetLayerInterfaceP, CollidableDestroyableDamageableLayer.getNullInstance())
     if self.currentTargetLayerInterfaceP\isDestroyed()
@@ -425,9 +430,10 @@ UnitWaypointBehavior2.setGeographicMapCellHistoryPath = (geographicMapCellPositi
   self.nextUnvisitedPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
   java_super(UnitWaypointBehavior, 'setGeographicMapCellHistoryPath', 1)(self, geographicMapCellPositionBasicArrayList)
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(UnitWaypointBehavior2, 'setGeographicMapCellHistoryPath', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(UnitWaypointBehavior2, 'setGeographicMapCellHistoryPath', 1, jm_fn_11)
 UnitWaypointBehavior2.processWaypoint = =>
   size = self.targetList\size()
   if size > 0
@@ -495,9 +501,10 @@ UnitWaypointBehavior2.visitIfAtMidPoint = (geographicMapCellPosition) =>
     if beyondMidPoint
       return self.currentGeographicMapCellHistoryP\visit(geographicMapCellPosition)
   return false
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
-java_overload(UnitWaypointBehavior2, 'visitIfAtMidPoint', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
+  java_overload(UnitWaypointBehavior2, 'visitIfAtMidPoint', 1, jm_fn_12)
 UnitWaypointBehavior2.processTargetList = =>
   self.targetWithoutCachedPathLayerInterface = CollidableDestroyableDamageableLayer.getNullInstance()
   for index = self\getPossibleTargetList()\size() - 1, 0, -1
@@ -562,9 +569,10 @@ UnitWaypointBehavior2.setWaypointPath = (waypointLayer) =>
     self.associatedAdvancedRTSGameLayer\getCaptionAnimationHelper()\update(self.unitWaypointStrings.ALREADY_THERE_SHORT, self.basicColorFactory.YELLOW)
     self\removeWaypoint(waypointLayer, self.unitWaypointStrings.ALREADY_THERE)
   return
-jm_fn_13 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AdvancedRTSGameLayer'))
-java_overload(UnitWaypointBehavior2, 'setWaypointPath', 1, jm_fn_13)
+do
+  jm_fn_13 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AdvancedRTSGameLayer'))
+  java_overload(UnitWaypointBehavior2, 'setWaypointPath', 1, jm_fn_13)
 UnitWaypointBehavior2.runWaypointPathTask = (waypointLayer) =>
   self\setWaypointPathsList(UnitWaypointBehavior2.runningWaypointPathList)
   if self.waypointPathRunnable\isRunning()
@@ -574,9 +582,10 @@ UnitWaypointBehavior2.runWaypointPathTask = (waypointLayer) =>
   self.waypointPathRunnable\setTargetLayer(waypointLayer)
   self.pathFindingThreadPool\runTask(self.waypointPathRunnable)
   return
-jm_fn_14 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AdvancedRTSGameLayer'))
-java_overload(UnitWaypointBehavior2, 'runWaypointPathTask', 1, jm_fn_14)
+do
+  jm_fn_14 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AdvancedRTSGameLayer'))
+  java_overload(UnitWaypointBehavior2, 'runWaypointPathTask', 1, jm_fn_14)
 UnitWaypointBehavior2.removeWaypoint = (waypointLayer, reason) =>
   self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP\removeWaypoint(self.associatedAdvancedRTSGameLayer, self, waypointLayer, reason)
   self.targetList\remove(waypointLayer)
@@ -585,9 +594,10 @@ UnitWaypointBehavior2.removeWaypoint = (waypointLayer, reason) =>
     self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP\removeWaypointClear(self.associatedAdvancedRTSGameLayer)
     self\clearTarget()
   return
-jm_fn_15 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer')) and (java_a2 == nil or type(java_a2) == 'string')
-java_overload(UnitWaypointBehavior2, 'removeWaypoint', 2, jm_fn_15)
+do
+  jm_fn_15 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer')) and (java_a2 == nil or type(java_a2) == 'string')
+  java_overload(UnitWaypointBehavior2, 'removeWaypoint', 2, jm_fn_15)
 UnitWaypointBehavior2.clearTarget = =>
   self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP\clearTarget(self.associatedAdvancedRTSGameLayer)
   self\setCurrentTargetLayerInterface(CollidableDestroyableDamageableLayer.getNullInstance())
@@ -609,14 +619,16 @@ UnitWaypointBehavior2.isWaypointListEmptyOrOnlyTargets = =>
 java_overload(UnitWaypointBehavior2, 'isWaypointListEmptyOrOnlyTargets', 0)
 UnitWaypointBehavior2.isCloseRange = (layerInterface, targetDistance) =>
   return targetDistance < self.closeRange + layerInterface\getHalfHeight()
-jm_fn_16 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AdvancedRTSGameLayer')) and type(java_a2) == 'number'
-java_overload(UnitWaypointBehavior2, 'isCloseRange', 2, jm_fn_16)
+do
+  jm_fn_16 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AdvancedRTSGameLayer')) and type(java_a2) == 'number'
+  java_overload(UnitWaypointBehavior2, 'isCloseRange', 2, jm_fn_16)
 UnitWaypointBehavior2.isInSensorRange = (layerInterface, targetDistance) =>
   return targetDistance < self.sensorRange + layerInterface\getHalfHeight()
-jm_fn_17 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableDestroyableDamageableLayer')) and type(java_a2) == 'number'
-java_overload(UnitWaypointBehavior2, 'isInSensorRange', 2, jm_fn_17)
+do
+  jm_fn_17 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableDestroyableDamageableLayer')) and type(java_a2) == 'number'
+  java_overload(UnitWaypointBehavior2, 'isInSensorRange', 2, jm_fn_17)
 UnitWaypointBehavior2.getCurrentTargetingStateString = =>
   stringBuffer = StringMaker.new()
   if not rawequal(self.currentTargetLayerInterfaceP, CollidableDestroyableDamageableLayer.getNullInstance())
@@ -637,9 +649,10 @@ UnitWaypointBehavior2.addWaypointFromUser = (advancedRTSGameLayer) =>
   self.targetList\add(advancedRTSGameLayer)
   self\clearTarget()
   return
-jm_fn_18 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AdvancedRTSGameLayer'))
-java_overload(UnitWaypointBehavior2, 'addWaypointFromUser', 1, jm_fn_18)
+do
+  jm_fn_18 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AdvancedRTSGameLayer'))
+  java_overload(UnitWaypointBehavior2, 'addWaypointFromUser', 1, jm_fn_18)
 UnitWaypointBehavior2.addBuildingChase = (allbinaryLayer, cellPosition) =>
   if not (self.buildingSteeringVisitor\getList()\contains(allbinaryLayer))
     self.buildingSteeringVisitor\getList()\add(allbinaryLayer)
@@ -647,14 +660,16 @@ UnitWaypointBehavior2.addBuildingChase = (allbinaryLayer, cellPosition) =>
   if not (self\getSteeringVisitorList()\contains(self.buildingSteeringVisitor))
     self\getSteeringVisitorList()\add(self.buildingSteeringVisitor)
   return
-jm_fn_19 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and (java_a2 == nil or java_is(java_a2, 'GeographicMapCellPosition'))
-java_overload(UnitWaypointBehavior2, 'addBuildingChase', 2, jm_fn_19)
+do
+  jm_fn_19 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and (java_a2 == nil or java_is(java_a2, 'GeographicMapCellPosition'))
+  java_overload(UnitWaypointBehavior2, 'addBuildingChase', 2, jm_fn_19)
 UnitWaypointBehavior2.buildingChase = (allbinaryLayer, cellPosition) =>
   return self.associatedAdvancedRTSGameLayer\buildingChase(allbinaryLayer, cellPosition)
-jm_fn_20 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and (java_a2 == nil or java_is(java_a2, 'GeographicMapCellPosition'))
-java_overload(UnitWaypointBehavior2, 'buildingChase', 2, jm_fn_20)
+do
+  jm_fn_20 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and (java_a2 == nil or java_is(java_a2, 'GeographicMapCellPosition'))
+  java_overload(UnitWaypointBehavior2, 'buildingChase', 2, jm_fn_20)
 UnitWaypointBehavior2.runningWaypointPathList = BasicArrayListD.new()
 UnitWaypointBehavior2.TARGET_DISTANCE = 'Target Distance'
 UnitWaypointBehavior2.TARGET_LAYER = 'Target Layer'

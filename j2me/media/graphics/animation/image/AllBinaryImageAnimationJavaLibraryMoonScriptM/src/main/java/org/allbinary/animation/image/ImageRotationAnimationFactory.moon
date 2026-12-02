@@ -179,9 +179,10 @@ ImageRotationAnimationFactory.getInstance = (instanceId) =>
   else
     return ImageBaseRotationAnimation.new(self\getImage(), AngleInfo.getInstance(self.angleIncrement), AngleFactory.getInstance().TOTAL_ANGLE, self.animationBehaviorFactory\getOrCreateInstance())
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ImageRotationAnimationFactory, 'getInstance', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ImageRotationAnimationFactory, 'getInstance', 1, jm_fn_3)
 ImageRotationAnimationFactory.getAngleIncrementP = =>
   return self.angleIncrement
 java_overload(ImageRotationAnimationFactory, 'getAngleIncrementP', 0)

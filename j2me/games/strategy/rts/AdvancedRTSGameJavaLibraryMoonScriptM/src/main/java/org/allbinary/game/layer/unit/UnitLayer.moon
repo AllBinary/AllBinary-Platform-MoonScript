@@ -380,9 +380,10 @@ UnitLayer.setAllBinaryGameLayerManager = (allBinaryGameLayerManager) =>
   java_super(AdvancedRTSGameLayer, 'setAllBinaryGameLayerManager', 1)(self, allBinaryGameLayerManager)
   self.initPathAnimation\setAllBinaryGameLayerManager(allBinaryGameLayerManager)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager'))
-java_overload(UnitLayer, 'setAllBinaryGameLayerManager', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager'))
+  java_overload(UnitLayer, 'setAllBinaryGameLayerManager', 1, jm_fn_4)
 UnitLayer.updateWaypointBehavior = (geographicMapInterface) =>
   hashtable = StdUtil.getInstance()\createHashtable()
   hashtable\put(self.groupCommonFactory.ID, self\getGroupInterface())
@@ -401,9 +402,10 @@ UnitLayer.updateWaypointBehavior = (geographicMapInterface) =>
   java_super(AdvancedRTSGameLayer, 'updateWaypointBehavior', 1)(self, geographicMapInterface)
   self\initRangeHack()
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap'))
-java_overload(UnitLayer, 'updateWaypointBehavior', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap'))
+  java_overload(UnitLayer, 'updateWaypointBehavior', 1, jm_fn_6)
 UnitLayer.construct = (rtsPlayerLayerInterface) =>
   java_super(AdvancedRTSGameLayer, 'construct', 1)(self, rtsPlayerLayerInterface)
   TrackingEventHandler.getInstance()\addListenerInterface(self)
@@ -413,9 +415,10 @@ UnitLayer.construct = (rtsPlayerLayerInterface) =>
   self\updateSensorGeographicMapCellPositionList()
   self\getUnitWaypointBehavior()\setLastPathGeographicMapCellPosition(self\getUnitWaypointBehavior()\getCurrentPathGeographicMapCellPosition())
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSPlayerLayerInterface'))
-java_overload(UnitLayer, 'construct', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSPlayerLayerInterface'))
+  java_overload(UnitLayer, 'construct', 1, jm_fn_7)
 UnitLayer.updateSensorGeographicMapCellPositionList = =>
   if VisibleCellPositionsSingleton.getInstance()\shouldProcess()
     currentGeographicMapCellPosition = self\getCurrentGeographicMapCellPosition()
@@ -472,9 +475,10 @@ UnitLayer.setSelected = (selected) =>
       self.rtsLogHelper = RTSLayerLogHelper.getInstance()
     self.rtsLayer2LogHelper = RTSLayer2LogHelper.getInstance()
   return
-jm_fn_8 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(UnitLayer, 'setSelected', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(UnitLayer, 'setSelected', 1, jm_fn_8)
 UnitLayer.setClosestGeographicMapCellHistory = (pathsList) =>
   self.rtsLogHelper\setClosestGeographicMapCellHistory(self, pathsList)
   closestIndex = -1
@@ -492,15 +496,17 @@ UnitLayer.setClosestGeographicMapCellHistory = (pathsList) =>
     geographicMapCellPosition = geographicMapCellPositionBasicArrayList\get(0)
     self\teleportTo(geographicMapCellPosition)
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(UnitLayer, 'setClosestGeographicMapCellHistory', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(UnitLayer, 'setClosestGeographicMapCellHistory', 1, jm_fn_9)
 UnitLayer.init = (geographicMapCellHistory, geographicMapCellPositionBasicArrayList) =>
   geographicMapCellHistory\trackAll(geographicMapCellPositionBasicArrayList)
   return
-jm_fn_10 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellHistory')) and (java_a2 == nil or java_is(java_a2, 'BasicArrayList'))
-java_overload(UnitLayer, 'init', 2, jm_fn_10)
+do
+  jm_fn_10 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellHistory')) and (java_a2 == nil or java_is(java_a2, 'BasicArrayList'))
+  java_overload(UnitLayer, 'init', 2, jm_fn_10)
 UnitLayer.onMovement = (trackingEvent) =>
   jm_fn_11 = ->
     layerInterface = trackingEvent\getLayerInterface()
@@ -515,17 +521,19 @@ UnitLayer.onMovement = (trackingEvent) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'onMovement', e)
   return
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'TrackingEvent'))
-java_overload(UnitLayer, 'onMovement', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'TrackingEvent'))
+  java_overload(UnitLayer, 'onMovement', 1, jm_fn_12)
 UnitLayer.onMovementFound = (trackingEvent) =>
   layerInterface = trackingEvent\getLayerInterface()
   if not rawequal(layerInterface\getGroupInterface()[1], self\getGroupInterface()[1])
     self\getUnitWaypointBehavior()\getPossibleTargetList()\add(layerInterface)
   return
-jm_fn_13 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'TrackingEvent'))
-java_overload(UnitLayer, 'onMovementFound', 1, jm_fn_13)
+do
+  jm_fn_13 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'TrackingEvent'))
+  java_overload(UnitLayer, 'onMovementFound', 1, jm_fn_13)
 UnitLayer.initRangeHack = =>
   basicWeaponPart = self\getPartInterfaceArray()[1]
   weaponProperties = basicWeaponPart\getWeaponProperties()
@@ -558,16 +566,18 @@ UnitLayer.processBuiltTick = (allBinaryLayerManager) =>
   self.captionAnimationHelper\tick()
   self\getUnitWaypointBehavior()\processTick(allBinaryLayerManager)
   return
-jm_fn_14 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(UnitLayer, 'processBuiltTick', 1, jm_fn_14)
+do
+  jm_fn_14 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(UnitLayer, 'processBuiltTick', 1, jm_fn_14)
 UnitLayer.teleportTo = (geographicMapCellPosition) =>
   point = geographicMapCellPosition\getMidPoint()
   self\setPosition(point\getX() - self\getHalfWidth(), point\getY() - self\getHalfHeight(), self.z)
   return
-jm_fn_15 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
-java_overload(UnitLayer, 'teleportTo', 1, jm_fn_15)
+do
+  jm_fn_15 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
+  java_overload(UnitLayer, 'teleportTo', 1, jm_fn_15)
 UnitLayer.getCurrentGeographicMapCellPosition = =>
   geographicMapCompositeInterface = self.allBinaryGameLayerManagerP
   geographicMapInterface = geographicMapCompositeInterface\getGeographicMapInterface()[1]
@@ -583,9 +593,10 @@ UnitLayer.fire = (layerManager, gameKeyEvent) =>
   else
     self\reload()
   return
-jm_fn_16 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and (java_a2 == nil or java_is(java_a2, 'GameKeyEvent'))
-java_overload(UnitLayer, 'fire', 2, jm_fn_16)
+do
+  jm_fn_16 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and (java_a2 == nil or java_is(java_a2, 'GameKeyEvent'))
+  java_overload(UnitLayer, 'fire', 2, jm_fn_16)
 UnitLayer.left = =>
   self.initResourceAnimation\previousRotation()
   self.decalAnimation\previousRotation()
@@ -631,15 +642,17 @@ UnitLayer.processInput = (layerManager) =>
   self\groundFriction()
   self\move()
   return
-jm_fn_17 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(UnitLayer, 'processInput', 1, jm_fn_17)
+do
+  jm_fn_17 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(UnitLayer, 'processInput', 1, jm_fn_17)
 UnitLayer.accelerate = (accelerate) =>
   self\getVehicleProperties()\getVelocityProperties()\addVelocityi(accelerate\getUnscaled(), java_int(self.rotationAnimationInterfaceP\getAngleInfoP()\getAngle()), 90)
   return
-jm_fn_18 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicDecimal'))
-java_overload(UnitLayer, 'accelerate', 1, jm_fn_18)
+do
+  jm_fn_18 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicDecimal'))
+  java_overload(UnitLayer, 'accelerate', 1, jm_fn_18)
 UnitLayer.fireAll = (layerManager) =>
   angleInfo = self.rotationAnimationInterfaceP\getAngleInfoP()
   angle = java_int((angleInfo\getAngle() + self.slightAngle))
@@ -647,9 +660,10 @@ UnitLayer.fireAll = (layerManager) =>
   salvoInterface = self\getPartInterfaceArray()[1]
   salvoInterface\process(layerManager, angle, 90)
   return
-jm_fn_19 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(UnitLayer, 'fireAll', 1, jm_fn_19)
+do
+  jm_fn_19 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(UnitLayer, 'fireAll', 1, jm_fn_19)
 UnitLayer.downgrade = =>
   if self\getLevel() > 1
     java_super(AdvancedRTSGameLayer, 'downgrade', 0)(self)
@@ -674,16 +688,18 @@ UnitLayer.trackTo = (reason) =>
   self.rtsLogHelper\trackTo(self, nextUnvisitedPathGeographicMapCellPosition, dx, dy, reason)
   self\trackToDXY(dx, dy)
   return
-jm_fn_20 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(UnitLayer, 'trackTo', 1, jm_fn_20)
+do
+  jm_fn_20 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(UnitLayer, 'trackTo', 1, jm_fn_20)
 UnitLayer.trackToDXY = (dx, dy) =>
   angleOfTarget = 0
   self\trackToDXYTargetAngle(dx, dy, angleOfTarget)
   return
-jm_fn_21 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(UnitLayer, 'trackToDXY', 2, jm_fn_21)
+do
+  jm_fn_21 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(UnitLayer, 'trackToDXY', 2, jm_fn_21)
 UnitLayer.turnTo = (dx, dy, targetAngle) =>
   waypointBehaviorBase = self.waypointBehaviorBase
   nextUnvisitedPathGeographicMapCellPosition = waypointBehaviorBase\getNextUnvisitedPathGeographicMapCellPosition()
@@ -739,9 +755,10 @@ UnitLayer.turnTo = (dx, dy, targetAngle) =>
       self.rtsLogHelper\noRotation(self)
     return false
   return
-jm_fn_22 = (java_a1, java_a2, java_a3) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(UnitLayer, 'turnTo', 3, jm_fn_22)
+do
+  jm_fn_22 = (java_a1, java_a2, java_a3) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(UnitLayer, 'turnTo', 3, jm_fn_22)
 UnitLayer.handleDeltalX = (dx, dy) =>
   waypointBehaviorBase = self.waypointBehaviorBase
   nextUnvisitedPathGeographicMapCellPosition = waypointBehaviorBase\getNextUnvisitedPathGeographicMapCellPosition()
@@ -753,9 +770,10 @@ UnitLayer.handleDeltalX = (dx, dy) =>
     self.steeringInsideGeographicMapCellPosition = nextUnvisitedPathGeographicMapCellPosition
   self.rtsLogHelper\handle(self, self.movementAngle)
   return
-jm_fn_23 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(UnitLayer, 'handleDeltalX', 2, jm_fn_23)
+do
+  jm_fn_23 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(UnitLayer, 'handleDeltalX', 2, jm_fn_23)
 UnitLayer.handleDeltalY = (dx, dy) =>
   waypointBehaviorBase = self.waypointBehaviorBase
   nextUnvisitedPathGeographicMapCellPosition = waypointBehaviorBase\getNextUnvisitedPathGeographicMapCellPosition()
@@ -767,9 +785,10 @@ UnitLayer.handleDeltalY = (dx, dy) =>
     self.steeringInsideGeographicMapCellPosition = nextUnvisitedPathGeographicMapCellPosition
   self.rtsLogHelper\handle(self, self.movementAngle)
   return
-jm_fn_24 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(UnitLayer, 'handleDeltalY', 2, jm_fn_24)
+do
+  jm_fn_24 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(UnitLayer, 'handleDeltalY', 2, jm_fn_24)
 UnitLayer.trackToDXYTargetAngle = (dx, dy, targetAngle) =>
   list = self\getUnitWaypointBehavior()\getSteeringVisitorList()
   if list\size() > 0
@@ -782,9 +801,10 @@ UnitLayer.trackToDXYTargetAngle = (dx, dy, targetAngle) =>
   elseif not (self\turnTo(dx, dy, targetAngle))
     self\fireOrMove()
   return
-jm_fn_25 = (java_a1, java_a2, java_a3) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(UnitLayer, 'trackToDXYTargetAngle', 3, jm_fn_25)
+do
+  jm_fn_25 = (java_a1, java_a2, java_a3) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(UnitLayer, 'trackToDXYTargetAngle', 3, jm_fn_25)
 UnitLayer.fireOrMove = =>
   gameKeyEventFactory = GameKeyEventFactory.getInstance()
   if self\getUnitWaypointBehavior()\needToMove()
@@ -860,16 +880,18 @@ UnitLayer.paint = (graphics) =>
     self.pathAnimation\paintXY(graphics, viewX, viewY)
     self.resourceAnimation\paintXY(graphics, viewX, viewY)
   return
-jm_fn_27 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(UnitLayer, 'paint', 1, jm_fn_27)
+do
+  jm_fn_27 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(UnitLayer, 'paint', 1, jm_fn_27)
 UnitLayer.onBuildingEvent = (event) =>
   buildingLayer = event\getRtsLayer()
   self\getUnitWaypointBehavior()\moveAwayFromBuilding(buildingLayer)
   return
-jm_fn_28 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSLayerEvent'))
-java_overload(UnitLayer, 'onBuildingEvent', 1, jm_fn_28)
+do
+  jm_fn_28 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSLayerEvent'))
+  java_overload(UnitLayer, 'onBuildingEvent', 1, jm_fn_28)
 UnitLayer.getVehicleProperties = =>
   return self.vehicleProperties
 java_overload(UnitLayer, 'getVehicleProperties', 0)
@@ -879,14 +901,16 @@ UnitLayer.damage = (damage, damageType) =>
   if damage > 0
     self\getHealthInterface()\damage(damage)
   return
-jm_fn_29 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(UnitLayer, 'damage', 2, jm_fn_29)
+do
+  jm_fn_29 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(UnitLayer, 'damage', 2, jm_fn_29)
 UnitLayer.getDamage = (damageType) =>
   return 0
-jm_fn_30 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(UnitLayer, 'getDamage', 1, jm_fn_30)
+do
+  jm_fn_30 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(UnitLayer, 'getDamage', 1, jm_fn_30)
 UnitLayer.setDestroyed = (destroyed) =>
   self.logUtil\putF(self.commonStrings.START, self, 'setDestroyed')
   java_super(AdvancedRTSGameLayer, 'setDestroyed', 1)(self, destroyed)
@@ -908,9 +932,10 @@ UnitLayer.setDestroyed = (destroyed) =>
           self.shakeListener\onLargeShakeEvent()
           self.vibration\vibrate(self.duration * 4, 0, 0)
   return
-jm_fn_31 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(UnitLayer, 'setDestroyed', 1, jm_fn_31)
+do
+  jm_fn_31 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(UnitLayer, 'setDestroyed', 1, jm_fn_31)
 UnitLayer.getLoad = =>
   return self.resourceLoad
 java_overload(UnitLayer, 'getLoad', 0)
@@ -925,24 +950,27 @@ UnitLayer.setLoad = (resource) =>
     self\clearResourceAnimation()
   self.resourceLoad = resource
   return
-jm_fn_32 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(UnitLayer, 'setLoad', 1, jm_fn_32)
+do
+  jm_fn_32 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(UnitLayer, 'setLoad', 1, jm_fn_32)
 UnitLayer.addLoad = (resource) =>
   self.resourceLoad = self.resourceLoad + (resource)
   return
-jm_fn_33 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(UnitLayer, 'addLoad', 1, jm_fn_33)
+do
+  jm_fn_33 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(UnitLayer, 'addLoad', 1, jm_fn_33)
 UnitLayer.handleCost = (ownerLayer) =>
   if self\getLoad() > 0
     self.CAPITAL_EVENT\setValue(self\getLoad())
     CapitalEventHandlerFactory.getInstance(ownerLayer\getGroupInterface()[1])\fireEvent(self.CAPITAL_EVENT)
     self\setLoad(0)
   return
-jm_fn_34 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
-java_overload(UnitLayer, 'handleCost', 1, jm_fn_34)
+do
+  jm_fn_34 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
+  java_overload(UnitLayer, 'handleCost', 1, jm_fn_34)
 UnitLayer.createHudPaintable = =>
   rtsLayerHudPaintable = RTSLayerHudPaintable.getInstance()
   rtsLayerHudPaintable\setBasicColorP(self.allBinaryGameLayerManagerP\getForegroundBasicColor())

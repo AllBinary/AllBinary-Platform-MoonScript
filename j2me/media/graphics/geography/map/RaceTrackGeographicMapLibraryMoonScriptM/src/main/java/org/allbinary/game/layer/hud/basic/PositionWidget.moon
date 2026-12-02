@@ -191,15 +191,17 @@ PositionWidget.set = (position) =>
   self.position = position
   self.positionString = PositionWidget.toString(self\get())
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(PositionWidget, 'set', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(PositionWidget, 'set', 1, jm_fn_3)
 PositionWidget.paint = (graphics) =>
   java_super(BasicHud, 'paintString', 2)(self, graphics, self.positionString)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(PositionWidget, 'paint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(PositionWidget, 'paint', 1, jm_fn_4)
 PositionWidget.toString = (position) ->
   stringBuffer = StringMaker.new()
   stringBuffer\append(tostring(position))

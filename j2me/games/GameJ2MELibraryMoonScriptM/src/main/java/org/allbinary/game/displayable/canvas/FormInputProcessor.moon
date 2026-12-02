@@ -199,9 +199,10 @@ FormInputProcessor.keyPressedByDevice = (keyCode, deviceId) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.ADD_KEY_EVENT, e)
   return
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(FormInputProcessor, 'keyPressedByDevice', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(FormInputProcessor, 'keyPressedByDevice', 2, jm_fn_4)
 FormInputProcessor.keyReleasedByDevice = (canvas, keyCode, deviceId) =>
   jm_fn_5 = ->
     input = self.inputFactory\getInstanceById(keyCode)
@@ -220,8 +221,9 @@ FormInputProcessor.keyReleasedByDevice = (canvas, keyCode, deviceId) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.ADD_KEY_EVENT, e)
   return
-jm_fn_6 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Canvas')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(FormInputProcessor, 'keyReleasedByDevice', 3, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Canvas')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(FormInputProcessor, 'keyReleasedByDevice', 3, jm_fn_6)
 return FormInputProcessor
 

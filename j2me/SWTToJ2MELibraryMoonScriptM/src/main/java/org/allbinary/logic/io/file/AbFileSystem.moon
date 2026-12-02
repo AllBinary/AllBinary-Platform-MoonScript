@@ -158,7 +158,12 @@ AbFileSystem.readAsString_j2 = (fileName, bytes) =>
     size = idFile\read(bytes)
     if size > 0
       do
-        return '__jreturn', string.char(table.unpack(bytes, 0, size))
+        jm_fn_4 = (value) ->
+          parts = {}
+          for index = 1, value.n or (#value)
+            parts[index] = string.char(value[index] & 0xFF)
+          return table.concat(parts)
+        return '__jreturn', (jm_fn_4)(bytes, 0, size)
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
@@ -181,14 +186,14 @@ AbFileSystem.readAsString = (...) =>
   return
 AbFileSystem.readAsString__jdispatcher = AbFileSystem.readAsString
 AbFileSystem.close = (closeable) =>
-  jm_fn_4 = ->
+  jm_fn_5 = ->
     if not rawequal(closeable, nil)
       inputStream = (closeable)
       inputStream\close()
     do
       return '__jreturn', true
     return
-  try_ok, try_error, try_value = pcall(jm_fn_4)
+  try_ok, try_error, try_value = pcall(jm_fn_5)
   if not try_ok
     e = try_error
     if type(e) != 'table'

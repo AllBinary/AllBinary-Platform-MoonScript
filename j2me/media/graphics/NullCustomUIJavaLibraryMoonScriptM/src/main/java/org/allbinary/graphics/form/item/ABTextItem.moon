@@ -169,14 +169,16 @@ ABTextItem.new = (...) ->
   return self
 ABTextItem.keyPressed = (keyCode) =>
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ABTextItem, 'keyPressed', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ABTextItem, 'keyPressed', 1, jm_fn_3)
 ABTextItem.paintUnselected = (graphics, x, y) =>
   return
-jm_fn_4 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(ABTextItem, 'paintUnselected', 3, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(ABTextItem, 'paintUnselected', 3, jm_fn_4)
 ABTextItem.getLabelStringComponent = =>
   return ABStringComponent.NULL_STRING_COMPONENT
 java_overload(ABTextItem, 'getLabelStringComponent', 0)
@@ -192,8 +194,9 @@ java_overload(ABTextItem, 'getLabel', 0)
 ABTextItem.paintXY = (graphics, x, y) =>
   java_super(CustomCustomItem, 'paintXY', 3)(self, graphics, x, y)
   return
-jm_fn_5 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(ABTextItem, 'paintXY', 3, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(ABTextItem, 'paintXY', 3, jm_fn_5)
 return ABTextItem
 

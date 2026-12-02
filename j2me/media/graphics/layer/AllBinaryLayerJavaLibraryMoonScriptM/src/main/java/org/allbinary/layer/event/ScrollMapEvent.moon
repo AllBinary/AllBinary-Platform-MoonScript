@@ -165,18 +165,20 @@ ScrollMapEvent.new = (...) ->
 ScrollMapEvent.setDx = (dx) =>
   self.dx = dx
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ScrollMapEvent, 'setDx', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ScrollMapEvent, 'setDx', 1, jm_fn_3)
 ScrollMapEvent.getDx = =>
   return self.dx
 java_overload(ScrollMapEvent, 'getDx', 0)
 ScrollMapEvent.setDy = (dy) =>
   self.dy = dy
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ScrollMapEvent, 'setDy', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ScrollMapEvent, 'setDy', 1, jm_fn_4)
 ScrollMapEvent.getDy = =>
   return self.dy
 java_overload(ScrollMapEvent, 'getDy', 0)
@@ -184,8 +186,9 @@ ScrollMapEvent.setDxDy = (dx, dy) =>
   self.dx = dx
   self.dy = dy
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(ScrollMapEvent, 'setDxDy', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(ScrollMapEvent, 'setDxDy', 2, jm_fn_5)
 return ScrollMapEvent
 

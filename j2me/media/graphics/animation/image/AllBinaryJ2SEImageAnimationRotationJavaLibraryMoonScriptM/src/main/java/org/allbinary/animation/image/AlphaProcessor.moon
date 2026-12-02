@@ -160,9 +160,10 @@ AlphaProcessor.getInstance = ->
 AlphaProcessor.updateAlpha = (imageModifierUtil, originalImage, imageToShow, index, alpha) =>
   imageModifierUtil\setAlpha(originalImage, imageToShow, index, alpha)
   return
-jm_fn_3 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ImageModifierUtil')) and (java_a2 == nil or java_is(java_a2, 'Image')) and (java_a3 == nil or java_is(java_a3, 'Image')) and type(java_a4) == 'number' and type(java_a5) == 'number'
-java_overload(AlphaProcessor, 'updateAlpha', 5, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ImageModifierUtil')) and (java_a2 == nil or java_is(java_a2, 'Image')) and (java_a3 == nil or java_is(java_a3, 'Image')) and type(java_a4) == 'number' and type(java_a5) == 'number'
+  java_overload(AlphaProcessor, 'updateAlpha', 5, jm_fn_3)
 AlphaProcessor.instanceC = AlphaProcessor.new()
 return AlphaProcessor
 

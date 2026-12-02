@@ -217,9 +217,10 @@ CategoryModifierTree.insert = (parentCategoryInterface, newChildCategoryInterfac
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, 'insert', e)
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CategoryInterface')) and (java_a2 == nil or java_is(java_a2, 'CategoryInterface'))
-java_overload(CategoryModifierTree, 'insert', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CategoryInterface')) and (java_a2 == nil or java_is(java_a2, 'CategoryInterface'))
+  java_overload(CategoryModifierTree, 'insert', 2, jm_fn_5)
 CategoryModifierTree.delete = (parentCategoryInterface, existingChildCategoryInterface) =>
   jm_fn_6 = ->
     if parentCategoryInterface\isValid()
@@ -240,8 +241,9 @@ CategoryModifierTree.delete = (parentCategoryInterface, existingChildCategoryInt
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, self.commonStrings.delete, e)
   return
-jm_fn_7 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CategoryInterface')) and (java_a2 == nil or java_is(java_a2, 'CategoryInterface'))
-java_overload(CategoryModifierTree, 'delete', 2, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CategoryInterface')) and (java_a2 == nil or java_is(java_a2, 'CategoryInterface'))
+  java_overload(CategoryModifierTree, 'delete', 2, jm_fn_7)
 return CategoryModifierTree
 

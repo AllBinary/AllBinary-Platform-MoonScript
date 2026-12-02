@@ -163,19 +163,22 @@ NoMenuInputProcessor.new = (...) ->
   return self
 NoMenuInputProcessor.onDownGameKeyEvent = (gameKeyEvent) =>
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
-java_overload(NoMenuInputProcessor, 'onDownGameKeyEvent', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
+  java_overload(NoMenuInputProcessor, 'onDownGameKeyEvent', 1, jm_fn_3)
 NoMenuInputProcessor.onUpGameKeyEvent = (gameKeyEvent) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
-java_overload(NoMenuInputProcessor, 'onUpGameKeyEvent', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
+  java_overload(NoMenuInputProcessor, 'onUpGameKeyEvent', 1, jm_fn_4)
 NoMenuInputProcessor.onMotionGestureEvent = (motionGestureEvent) =>
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MotionGestureEvent'))
-java_overload(NoMenuInputProcessor, 'onMotionGestureEvent', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MotionGestureEvent'))
+  java_overload(NoMenuInputProcessor, 'onMotionGestureEvent', 1, jm_fn_5)
 NoMenuInputProcessor.SINGLETON = NoMenuInputProcessor.new()
 return NoMenuInputProcessor
 

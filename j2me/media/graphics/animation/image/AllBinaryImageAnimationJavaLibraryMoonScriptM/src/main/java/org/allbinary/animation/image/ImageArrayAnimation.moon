@@ -185,9 +185,10 @@ java_overload(ImageArrayAnimation, 'previousFrame', 0)
 ImageArrayAnimation.setFrame = (index) =>
   self.circularIndexUtil\setIndex(index)
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ImageArrayAnimation, 'setFrame', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ImageArrayAnimation, 'setFrame', 1, jm_fn_3)
 ImageArrayAnimation.getFrame = =>
   return self.circularIndexUtil\getIndex()
 java_overload(ImageArrayAnimation, 'getFrame', 0)
@@ -196,17 +197,19 @@ ImageArrayAnimation.getSize = =>
 java_overload(ImageArrayAnimation, 'getSize', 0)
 ImageArrayAnimation.setSequence = (sequence) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
-java_overload(ImageArrayAnimation, 'setSequence', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
+  java_overload(ImageArrayAnimation, 'setSequence', 1, jm_fn_4)
 ImageArrayAnimation.getSequence = =>
   return PrimitiveIntUtil.getArrayInstance()
 java_overload(ImageArrayAnimation, 'getSequence', 0)
 ImageArrayAnimation.getImage = (index) =>
   return self.imageArray[index + 1]
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ImageArrayAnimation, 'getImage', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ImageArrayAnimation, 'getImage', 1, jm_fn_5)
 ImageArrayAnimation.getImageArray = =>
   return self.imageArray
 java_overload(ImageArrayAnimation, 'getImageArray', 0)
@@ -215,14 +218,16 @@ ImageArrayAnimation.setImageArray = (imageArray) =>
   self.totalFrames = (imageArray.n or (#imageArray))
   self.circularIndexUtil = CircularIndexUtil.createInstance(self.totalFrames)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
-java_overload(ImageArrayAnimation, 'setImageArray', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
+  java_overload(ImageArrayAnimation, 'setImageArray', 1, jm_fn_6)
 ImageArrayAnimation.paintXY = (graphics, x, y) =>
   graphics\drawImage(self.imageArray[self.circularIndexUtil\getIndex() + 1], x, y, self.anchor)
   return
-jm_fn_7 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(ImageArrayAnimation, 'paintXY', 3, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(ImageArrayAnimation, 'paintXY', 3, jm_fn_7)
 return ImageArrayAnimation
 

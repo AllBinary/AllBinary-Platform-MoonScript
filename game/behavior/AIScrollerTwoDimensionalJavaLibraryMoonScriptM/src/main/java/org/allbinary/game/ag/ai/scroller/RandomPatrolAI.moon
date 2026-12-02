@@ -195,9 +195,10 @@ RandomPatrolAI.processAI = (allBinaryLayerManager) =>
     self\updateRandomDistance()
     self.changedDirection = false
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(RandomPatrolAI, 'processAI', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(RandomPatrolAI, 'processAI', 1, jm_fn_3)
 RandomPatrolAI.nextDirection = =>
   java_super(BasePatrolAI, 'nextDirection', 0)(self)
   self.changedDirection = true

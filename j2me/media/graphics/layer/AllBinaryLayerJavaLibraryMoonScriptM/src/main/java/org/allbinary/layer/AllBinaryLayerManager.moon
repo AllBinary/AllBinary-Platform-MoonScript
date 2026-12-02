@@ -203,9 +203,10 @@ java_overload(AllBinaryLayerManager, 'getLayerProcessorArray', 0)
 AllBinaryLayerManager.setLayerProcessorArray = (layerProcessorArray) =>
   self.basicLayerProcessorArray = layerProcessorArray
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
-java_overload(AllBinaryLayerManager, 'setLayerProcessorArray', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
+  java_overload(AllBinaryLayerManager, 'setLayerProcessorArray', 1, jm_fn_3)
 AllBinaryLayerManager.log = =>
   size = (self.basicLayerProcessorArray.n or (#self.basicLayerProcessorArray))
   for index = 0, size - 1
@@ -217,17 +218,19 @@ AllBinaryLayerManager.append = (layerInterface) =>
     self\appendProcessors(layerInterface)
     java_super(LayerManager, 'append', 1)(self, layerInterface)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
-java_overload(AllBinaryLayerManager, 'append', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
+  java_overload(AllBinaryLayerManager, 'append', 1, jm_fn_4)
 AllBinaryLayerManager.appendAt = (layerInterface, index) =>
   if not (self\contains(layerInterface))
     self\appendProcessors(layerInterface)
     java_super(LayerManager, 'appendAt', 2)(self, layerInterface, index)
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and type(java_a2) == 'number'
-java_overload(AllBinaryLayerManager, 'appendAt', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and type(java_a2) == 'number'
+  java_overload(AllBinaryLayerManager, 'appendAt', 2, jm_fn_5)
 AllBinaryLayerManager.appendProcessors = (layerInterface) =>
   self.createLayerManagerEvent\setLayerInterface(layerInterface)
   self.layerManagerEventHandler\fireEvent(self.createLayerManagerEvent)
@@ -242,9 +245,10 @@ AllBinaryLayerManager.appendProcessors = (layerInterface) =>
       if layerProcessorInterface\isProcessorLayer(layerInterface)
         layerProcessorInterface\getLayerManager()\append(layerInterface)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
-java_overload(AllBinaryLayerManager, 'appendProcessors', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
+  java_overload(AllBinaryLayerManager, 'appendProcessors', 1, jm_fn_7)
 AllBinaryLayerManager.remove = (layerInterface) =>
   self.deleteLayerManagerEvent\setLayerInterface(layerInterface)
   self.layerManagerEventHandler\fireDeleteEvent(self.deleteLayerManagerEvent)
@@ -259,9 +263,10 @@ AllBinaryLayerManager.remove = (layerInterface) =>
       layerProcessorInterface\getLayerManager()\remove(layerInterface)
   java_super(LayerManager, 'remove', 1)(self, layerInterface)
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
-java_overload(AllBinaryLayerManager, 'remove', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
+  java_overload(AllBinaryLayerManager, 'remove', 1, jm_fn_9)
 AllBinaryLayerManager.process = =>
   layerProcessorInterface = nil
   size = (self.basicLayerProcessorArray.n or (#self.basicLayerProcessorArray))

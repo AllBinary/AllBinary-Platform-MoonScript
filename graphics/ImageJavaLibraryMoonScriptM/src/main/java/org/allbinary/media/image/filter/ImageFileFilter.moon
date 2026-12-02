@@ -164,9 +164,10 @@ ImageFileFilter.accept = (f) =>
     if (ext == 'jpg') or (ext == 'jpeg')
       return true
   return false
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'File'))
-java_overload(ImageFileFilter, 'accept', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'File'))
+  java_overload(ImageFileFilter, 'accept', 1, jm_fn_3)
 ImageFileFilter.getDescription = =>
   return 'Accepts .jpg and .jpeg files'
 java_overload(ImageFileFilter, 'getDescription', 0)

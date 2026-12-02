@@ -179,9 +179,10 @@ CategoryComponent.getTransformInfoInterface = =>
 java_overload(CategoryComponent, 'getTransformInfoInterface', 0)
 CategoryComponent.setTransformDocumentInterface = (viewDocumentInterface) =>
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'TransformDocumentInterface'))
-java_overload(CategoryComponent, 'setTransformDocumentInterface', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'TransformDocumentInterface'))
+  java_overload(CategoryComponent, 'setTransformDocumentInterface', 1, jm_fn_3)
 CategoryComponent.toXmlDoc = =>
   document = DomDocumentHelper.create()
   document\appendChild(CategoryView.new(self\getCategoryInterface())\toXmlNode(document))

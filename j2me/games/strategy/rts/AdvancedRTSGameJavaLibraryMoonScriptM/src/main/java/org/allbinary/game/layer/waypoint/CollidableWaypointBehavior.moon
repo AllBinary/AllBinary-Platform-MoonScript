@@ -159,23 +159,27 @@ CollidableWaypointBehavior.new = (...) ->
   return self
 CollidableWaypointBehavior.isCollision = (ownerLayer, collisionLayer) =>
   return false
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
-java_overload(CollidableWaypointBehavior, 'isCollision', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
+  java_overload(CollidableWaypointBehavior, 'isCollision', 2, jm_fn_3)
 CollidableWaypointBehavior.collide = (ownerLayer, collisionLayer) =>
   return
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
-java_overload(CollidableWaypointBehavior, 'collide', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
+  java_overload(CollidableWaypointBehavior, 'collide', 2, jm_fn_4)
 CollidableWaypointBehavior.isCollisionInterface = (ownerLayer, collidableInterface) =>
   return false
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableInterfaceCompositeInterface'))
-java_overload(CollidableWaypointBehavior, 'isCollisionInterface', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableInterfaceCompositeInterface'))
+  java_overload(CollidableWaypointBehavior, 'isCollisionInterface', 2, jm_fn_5)
 CollidableWaypointBehavior.collideInterface = (ownerLayer, collidableInterface) =>
   return
-jm_fn_6 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableInterfaceCompositeInterface'))
-java_overload(CollidableWaypointBehavior, 'collideInterface', 2, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableInterfaceCompositeInterface'))
+  java_overload(CollidableWaypointBehavior, 'collideInterface', 2, jm_fn_6)
 return CollidableWaypointBehavior
 

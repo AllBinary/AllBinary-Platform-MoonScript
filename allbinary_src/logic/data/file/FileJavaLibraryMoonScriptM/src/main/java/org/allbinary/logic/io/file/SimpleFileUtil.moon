@@ -118,7 +118,12 @@ SimpleFileUtil.loadFileAsListReturnLine = (inputStream, max, byteArray1, include
         returnLine = 1
       else
         returnLine = 0
-    s = string.char(table.unpack(byteArray, startIndex, (index + includeReturnLine - returnLine - startIndex)))
+    jm_fn_4 = (value) ->
+      parts = {}
+      for index = 1, value.n or (#value)
+        parts[index] = string.char(value[index] & 0xFF)
+      return table.concat(parts)
+    s = (jm_fn_4)(byteArray, startIndex, (index + includeReturnLine - returnLine - startIndex))
     stringList\add(s)
     index = index + 1
   return stringList

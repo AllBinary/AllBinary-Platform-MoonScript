@@ -230,9 +230,10 @@ UploadFileServlet.processRequest = (request, response) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
-java_overload(UploadFileServlet, 'processRequest', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
+  java_overload(UploadFileServlet, 'processRequest', 2, jm_fn_4)
 UploadFileServlet.saveFile = (filePath) =>
   fileOutputStream = nil
   jm_fn_5 = ->
@@ -264,21 +265,24 @@ UploadFileServlet.saveFile = (filePath) =>
   if not try_ok
     error(try_error, 0)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(UploadFileServlet, 'saveFile', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(UploadFileServlet, 'saveFile', 1, jm_fn_6)
 UploadFileServlet.doGet = (request, response) =>
   self\processRequest(request, response)
   return
-jm_fn_7 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
-java_overload(UploadFileServlet, 'doGet', 2, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
+  java_overload(UploadFileServlet, 'doGet', 2, jm_fn_7)
 UploadFileServlet.doPost = (request, response) =>
   self\processRequest(request, response)
   return
-jm_fn_8 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
-java_overload(UploadFileServlet, 'doPost', 2, jm_fn_8)
+do
+  jm_fn_8 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
+  java_overload(UploadFileServlet, 'doPost', 2, jm_fn_8)
 UploadFileServlet.getServletInfo = =>
   return 'Upload Cloud Files'
 java_overload(UploadFileServlet, 'getServletInfo', 0)

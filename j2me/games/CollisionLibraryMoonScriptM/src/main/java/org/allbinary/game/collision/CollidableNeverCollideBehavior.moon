@@ -159,23 +159,27 @@ CollidableNeverCollideBehavior.new = (...) ->
   return self
 CollidableNeverCollideBehavior.isCollision = (ownerLayer, allbinaryCollidableLayer) =>
   return false
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
-java_overload(CollidableNeverCollideBehavior, 'isCollision', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
+  java_overload(CollidableNeverCollideBehavior, 'isCollision', 2, jm_fn_3)
 CollidableNeverCollideBehavior.collide = (ownerLayer, allbinaryCollidableLayer) =>
   return
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
-java_overload(CollidableNeverCollideBehavior, 'collide', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
+  java_overload(CollidableNeverCollideBehavior, 'collide', 2, jm_fn_4)
 CollidableNeverCollideBehavior.collideInterface = (ownerLayer, collidableInterfaceCompositeInterface) =>
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableInterfaceCompositeInterface'))
-java_overload(CollidableNeverCollideBehavior, 'collideInterface', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableInterfaceCompositeInterface'))
+  java_overload(CollidableNeverCollideBehavior, 'collideInterface', 2, jm_fn_5)
 CollidableNeverCollideBehavior.isCollisionInterface = (ownerLayer, collidableInterfaceCompositeInterface) =>
   return false
-jm_fn_6 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableInterfaceCompositeInterface'))
-java_overload(CollidableNeverCollideBehavior, 'isCollisionInterface', 2, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableInterfaceCompositeInterface'))
+  java_overload(CollidableNeverCollideBehavior, 'isCollisionInterface', 2, jm_fn_6)
 return CollidableNeverCollideBehavior
 

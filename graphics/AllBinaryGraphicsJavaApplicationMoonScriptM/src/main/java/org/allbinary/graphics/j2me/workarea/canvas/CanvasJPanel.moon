@@ -332,9 +332,10 @@ CanvasJPanel.setCanvasSize = (x, y) =>
   self\setCanvasDimension(IntegerDimension.new(x, y))
   self.grid.isChanged = true
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(CanvasJPanel, 'setCanvasSize', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(CanvasJPanel, 'setCanvasSize', 2, jm_fn_5)
 CanvasJPanel.setGrid_j1 = (point) =>
   self\setGrid(point\getX(), point\getY())
   return
@@ -378,15 +379,17 @@ java_overload(CanvasJPanel, 'getAngle', 0)
 CanvasJPanel.setAngle = (angle) =>
   self.angle = angle
   return
-jm_fn_7 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(CanvasJPanel, 'setAngle', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(CanvasJPanel, 'setAngle', 1, jm_fn_7)
 CanvasJPanel.addAngle = (angle) =>
   self\setAngle(self.angle + angle)
   return
-jm_fn_8 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(CanvasJPanel, 'addAngle', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(CanvasJPanel, 'addAngle', 1, jm_fn_8)
 CanvasJPanel.explodeAll = =>
   newPoints = BasicArrayListD.new()
   graphicItemArray = self\getGraphicItemHashMap()\keySet()\toArray()
@@ -426,9 +429,10 @@ CanvasJPanel.explode = (howMuch, explosionType) =>
     item\setAngle(angleDelta)
   self\repaint()
   return
-jm_fn_9 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(CanvasJPanel, 'explode', 2, jm_fn_9)
+do
+  jm_fn_9 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(CanvasJPanel, 'explode', 2, jm_fn_9)
 CanvasJPanel.mirror = =>
   width = self\getCanvasDimension()\getWidth()
   graphicItemArray = self\getGraphicItemHashMap()\keySet()\toArray()
@@ -469,9 +473,10 @@ CanvasJPanel.duplicateGraphicItem = (graphicItem) =>
   self\getGraphicItemHashMap()\put(graphicItemClone\getTreeNode(), graphicItemClone)
   self.canvasTreeNode\add(graphicItemClone\getTreeNode())
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GraphicItemInterface'))
-java_overload(CanvasJPanel, 'duplicateGraphicItem', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GraphicItemInterface'))
+  java_overload(CanvasJPanel, 'duplicateGraphicItem', 1, jm_fn_11)
 CanvasJPanel.duplicateGraphicItemHashMap = (hashMap) =>
   mutableTreeNodeArray = hashMap\keySet()\toArray()
   size = (mutableTreeNodeArray.n or (#mutableTreeNodeArray))
@@ -480,9 +485,10 @@ CanvasJPanel.duplicateGraphicItemHashMap = (hashMap) =>
     graphicItem = hashMap\get(treeNode)
     self\duplicateGraphicItem(graphicItem)
   return
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
-java_overload(CanvasJPanel, 'duplicateGraphicItemHashMap', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
+  java_overload(CanvasJPanel, 'duplicateGraphicItemHashMap', 1, jm_fn_12)
 CanvasJPanel.getGraphicItemHashMap = =>
   return self.graphicItemHashMap
 java_overload(CanvasJPanel, 'getGraphicItemHashMap', 0)
@@ -513,9 +519,10 @@ CanvasJPanel.drawItems = (graphics) =>
     item = self\getGraphicItemHashMap()\get(graphicItemArray[index + 1])
     item\paint(graphics, angleDouble, self\getCanvasDimension(), self\getXPixelsPerWorkAreaPixel(), self\getYPixelsPerWorkAreaPixel())
   return
-jm_fn_13 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(CanvasJPanel, 'drawItems', 1, jm_fn_13)
+do
+  jm_fn_13 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(CanvasJPanel, 'drawItems', 1, jm_fn_13)
 CanvasJPanel.drawGrid = (graphics) =>
   xAdjust = (self\getWidth() % self\getXPixelsPerWorkAreaPixel()) / 2
   yAdjust = (self\getHeight() % self\getYPixelsPerWorkAreaPixel()) / 2
@@ -529,9 +536,10 @@ CanvasJPanel.drawGrid = (graphics) =>
   for value = xAdjust, self\getWidth() - xAdjust, self\getYPixelsPerWorkAreaPixel()
     graphics\drawLine(value, yUpper, value, yLower)
   return
-jm_fn_14 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(CanvasJPanel, 'drawGrid', 1, jm_fn_14)
+do
+  jm_fn_14 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(CanvasJPanel, 'drawGrid', 1, jm_fn_14)
 CanvasJPanel.paint = (graphics) =>
   jm_fn_15 = ->
     if self\getGrid().isChanged
@@ -550,9 +558,10 @@ CanvasJPanel.paint = (graphics) =>
     if type(e) != 'table'
       e = require('java.lang.RuntimeException').new(tostring(e))
   return
-jm_fn_16 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(CanvasJPanel, 'paint', 1, jm_fn_16)
+do
+  jm_fn_16 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(CanvasJPanel, 'paint', 1, jm_fn_16)
 CanvasJPanel.repaint = =>
   if not rawequal(self.grid, nil)
     self.grid.isChanged = true
@@ -582,21 +591,24 @@ CanvasJPanel.mouseClicked = (mouseEvent) =>
   self.workAreaJTreeJPanel\expand()
   self.workAreaJTreeJPanel\repaint()
   return
-jm_fn_17 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(CanvasJPanel, 'mouseClicked', 1, jm_fn_17)
+do
+  jm_fn_17 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(CanvasJPanel, 'mouseClicked', 1, jm_fn_17)
 CanvasJPanel.mouseEntered = (mouseEvent) =>
   StatusFactory.getInstance()\setStatusNoLog(self\logMouseEvent(mouseEvent))
   return
-jm_fn_18 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(CanvasJPanel, 'mouseEntered', 1, jm_fn_18)
+do
+  jm_fn_18 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(CanvasJPanel, 'mouseEntered', 1, jm_fn_18)
 CanvasJPanel.mouseExited = (mouseEvent) =>
   StatusFactory.getInstance()\setStatusNoLog(self\logMouseEvent(mouseEvent))
   return
-jm_fn_19 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(CanvasJPanel, 'mouseExited', 1, jm_fn_19)
+do
+  jm_fn_19 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(CanvasJPanel, 'mouseExited', 1, jm_fn_19)
 CanvasJPanel.mousePressed = (mouseEvent) =>
   StatusFactory.getInstance()\setStatusNoLog(MouseStrings.getInstance().MOUSE_PRESSED_LABEL + self\logMouseEvent(mouseEvent))
   if not rawequal(self\getSelectedTool(), nil)
@@ -606,9 +618,10 @@ CanvasJPanel.mousePressed = (mouseEvent) =>
   self.grid.isChanged = true
   self\repaint()
   return
-jm_fn_20 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(CanvasJPanel, 'mousePressed', 1, jm_fn_20)
+do
+  jm_fn_20 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(CanvasJPanel, 'mousePressed', 1, jm_fn_20)
 CanvasJPanel.mouseReleased = (mouseEvent) =>
   StatusFactory.getInstance()\setStatusNoLog(MouseStrings.getInstance().MOUSE_RELEASED_LABEL + self\logMouseEvent(mouseEvent))
   graphicItem = self\getSelectedTool()
@@ -618,9 +631,10 @@ CanvasJPanel.mouseReleased = (mouseEvent) =>
   self.grid.isChanged = true
   self\repaint()
   return
-jm_fn_21 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(CanvasJPanel, 'mouseReleased', 1, jm_fn_21)
+do
+  jm_fn_21 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(CanvasJPanel, 'mouseReleased', 1, jm_fn_21)
 CanvasJPanel.mouseDragged = (mouseEvent) =>
   StatusFactory.getInstance()\setStatusNoLog(MouseStrings.getInstance().MOUSE_DRAGGED_LABEL + self\logMouseEvent(mouseEvent))
   graphicItem = self\getSelectedTool()
@@ -630,9 +644,10 @@ CanvasJPanel.mouseDragged = (mouseEvent) =>
   self.grid.isChanged = true
   self\repaint()
   return
-jm_fn_22 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(CanvasJPanel, 'mouseDragged', 1, jm_fn_22)
+do
+  jm_fn_22 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(CanvasJPanel, 'mouseDragged', 1, jm_fn_22)
 CanvasJPanel.mouseMoved = (mouseEvent) =>
   StatusFactory.getInstance()\setStatusNoLog(MouseStrings.getInstance().MOUSE_MOVED_LABEL + self\logMouseEvent(mouseEvent))
   if (not rawequal(self\getSelectedTool(), nil)) and self\getSelectedTool()\isActive()
@@ -642,9 +657,10 @@ CanvasJPanel.mouseMoved = (mouseEvent) =>
   self.grid.isChanged = true
   self\repaint()
   return
-jm_fn_23 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(CanvasJPanel, 'mouseMoved', 1, jm_fn_23)
+do
+  jm_fn_23 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(CanvasJPanel, 'mouseMoved', 1, jm_fn_23)
 CanvasJPanel.logMouseEvent = (mouseEvent) =>
   stringBuffer = StringMaker.new()
   stringBuffer\append(PositionStrings.getInstance().X_LABEL)
@@ -653,9 +669,10 @@ CanvasJPanel.logMouseEvent = (mouseEvent) =>
   stringBuffer\append(PositionStrings.getInstance().Y_LABEL)
   stringBuffer\appendint(java_int(mouseEvent\getY() / self\getYPixelsPerWorkAreaPixel()))
   return tostring(stringBuffer)
-jm_fn_24 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(CanvasJPanel, 'logMouseEvent', 1, jm_fn_24)
+do
+  jm_fn_24 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(CanvasJPanel, 'logMouseEvent', 1, jm_fn_24)
 CanvasJPanel.keyPressed = (keyEvent) =>
   StatusFactory.getInstance()\setStatus('Key Pressed')
   jm_fn_25 = ->
@@ -690,28 +707,32 @@ CanvasJPanel.keyPressed = (keyEvent) =>
   self.grid.isChanged = true
   self\repaint()
   return
-jm_fn_26 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
-java_overload(CanvasJPanel, 'keyPressed', 1, jm_fn_26)
+do
+  jm_fn_26 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
+  java_overload(CanvasJPanel, 'keyPressed', 1, jm_fn_26)
 CanvasJPanel.keyReleased = (keyEvent) =>
   return
-jm_fn_27 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
-java_overload(CanvasJPanel, 'keyReleased', 1, jm_fn_27)
+do
+  jm_fn_27 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
+  java_overload(CanvasJPanel, 'keyReleased', 1, jm_fn_27)
 CanvasJPanel.keyTyped = (keyEvent) =>
   return
-jm_fn_28 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
-java_overload(CanvasJPanel, 'keyTyped', 1, jm_fn_28)
+do
+  jm_fn_28 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
+  java_overload(CanvasJPanel, 'keyTyped', 1, jm_fn_28)
 CanvasJPanel.delete = (evt) =>
   self\getGraphicItemHashMap()\remove(evt\getTreeNode())
   self.workAreaJTreeJPanel\updateTree()
   self.workAreaJTreeJPanel\expand()
   self.workAreaJTreeJPanel\repaint()
   return
-jm_fn_29 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MyGraphicItemEvent'))
-java_overload(CanvasJPanel, 'delete', 1, jm_fn_29)
+do
+  jm_fn_29 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MyGraphicItemEvent'))
+  java_overload(CanvasJPanel, 'delete', 1, jm_fn_29)
 CanvasJPanel.deselect = (evt) =>
   graphicItemInterface = self\getGraphicItemHashMap()\get(evt\getTreeNode())
   if not rawequal(graphicItemInterface, nil)
@@ -719,9 +740,10 @@ CanvasJPanel.deselect = (evt) =>
     graphicItemInterface\deactivate()
     self.workAreaJTreeJPanel\repaint()
   return
-jm_fn_30 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MyGraphicItemEvent'))
-java_overload(CanvasJPanel, 'deselect', 1, jm_fn_30)
+do
+  jm_fn_30 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MyGraphicItemEvent'))
+  java_overload(CanvasJPanel, 'deselect', 1, jm_fn_30)
 CanvasJPanel.highlight = (evt) =>
   graphicItemInterface = self\getGraphicItemHashMap()\get(evt\getTreeNode())
   if not rawequal(graphicItemInterface, nil)
@@ -729,9 +751,10 @@ CanvasJPanel.highlight = (evt) =>
     graphicItemInterface\activate()
     self.workAreaJTreeJPanel\repaint()
   return
-jm_fn_31 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MyGraphicItemEvent'))
-java_overload(CanvasJPanel, 'highlight', 1, jm_fn_31)
+do
+  jm_fn_31 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MyGraphicItemEvent'))
+  java_overload(CanvasJPanel, 'highlight', 1, jm_fn_31)
 CanvasJPanel.duplicate_j0 = =>
   newCanvasJPanel = CanvasJPanel.new(self.workAreaJTreeJPanel, self\getSize(), self\getCanvasDimension()\getWidth(), self\getCanvasDimension()\getHeight())
   newCanvasJPanel\setGrid(self\getGrid()\getGrid())
@@ -768,18 +791,20 @@ CanvasJPanel.rotate = (event) =>
   if not rawequal(graphicItem, nil)
     graphicItem\addAngle(event\getAngle())
   return
-jm_fn_32 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MyGraphicItemEvent'))
-java_overload(CanvasJPanel, 'rotate', 1, jm_fn_32)
+do
+  jm_fn_32 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MyGraphicItemEvent'))
+  java_overload(CanvasJPanel, 'rotate', 1, jm_fn_32)
 CanvasJPanel.getCanvasDimension = =>
   return self.canvasDimension
 java_overload(CanvasJPanel, 'getCanvasDimension', 0)
 CanvasJPanel.setCanvasDimension = (canvasDimension) =>
   self.canvasDimension = canvasDimension
   return
-jm_fn_33 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'IntegerDimension'))
-java_overload(CanvasJPanel, 'setCanvasDimension', 1, jm_fn_33)
+do
+  jm_fn_33 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'IntegerDimension'))
+  java_overload(CanvasJPanel, 'setCanvasDimension', 1, jm_fn_33)
 CanvasJPanel.getGrid = =>
   return self.grid
 java_overload(CanvasJPanel, 'getGrid', 0)

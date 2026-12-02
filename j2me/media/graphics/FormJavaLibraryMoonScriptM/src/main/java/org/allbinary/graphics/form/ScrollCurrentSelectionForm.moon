@@ -244,15 +244,17 @@ ScrollCurrentSelectionForm.init = (rectangle, formType) =>
     self.logUtil\putF(formTypeFactory.UNK, self, self.commonStrings.INIT)
   self.myFontProcessor = self.updateMyFontProcessor
   return
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Rectangle')) and (java_a2 == nil or java_is(java_a2, 'FormType'))
-java_overload(ScrollCurrentSelectionForm, 'init', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Rectangle')) and (java_a2 == nil or java_is(java_a2, 'FormType'))
+  java_overload(ScrollCurrentSelectionForm, 'init', 2, jm_fn_4)
 ScrollCurrentSelectionForm.updateMeasurement = (graphics) =>
   self.myFontProcessor = MyFontProcessor.getInstance()
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(ScrollCurrentSelectionForm, 'updateMeasurement', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(ScrollCurrentSelectionForm, 'updateMeasurement', 1, jm_fn_5)
 ScrollCurrentSelectionForm.processTempHorizontalForm = =>
   self.dx = self.x - 30 + (((self.rectangle\getWidth()) // (1 << (1))))
   self.dy = self.y
@@ -295,24 +297,28 @@ ScrollCurrentSelectionForm.processVerticalForm = =>
 java_overload(ScrollCurrentSelectionForm, 'processVerticalForm', 0)
 ScrollCurrentSelectionForm.getXTempHorizontalForm = (index, item, dx, dy) =>
   return self\getDiffX(item)
-jm_fn_6 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'ABCustomItem')) and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(ScrollCurrentSelectionForm, 'getXTempHorizontalForm', 4, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'ABCustomItem')) and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(ScrollCurrentSelectionForm, 'getXTempHorizontalForm', 4, jm_fn_6)
 ScrollCurrentSelectionForm.getXHorizontalForm = (index, item, dx, dy) =>
   return 0
-jm_fn_7 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'ABCustomItem')) and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(ScrollCurrentSelectionForm, 'getXHorizontalForm', 4, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'ABCustomItem')) and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(ScrollCurrentSelectionForm, 'getXHorizontalForm', 4, jm_fn_7)
 ScrollCurrentSelectionForm.getXVerticalForm = (index, item, dx, dy) =>
   return self\getDiffX(item) + self.halfBorder
-jm_fn_8 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'ABCustomItem')) and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(ScrollCurrentSelectionForm, 'getXVerticalForm', 4, jm_fn_8)
+do
+  jm_fn_8 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'ABCustomItem')) and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(ScrollCurrentSelectionForm, 'getXVerticalForm', 4, jm_fn_8)
 ScrollCurrentSelectionForm.getDiffX = (item) =>
   return ((((self.maxWidth - item\getMinimumWidth())) // (1 << (1))))
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ABCustomItem'))
-java_overload(ScrollCurrentSelectionForm, 'getDiffX', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ABCustomItem'))
+  java_overload(ScrollCurrentSelectionForm, 'getDiffX', 1, jm_fn_9)
 ScrollCurrentSelectionForm.getDx = =>
   return self.dx
 java_overload(ScrollCurrentSelectionForm, 'getDx', 0)
@@ -353,8 +359,9 @@ ScrollCurrentSelectionForm.paint = (graphics) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, self.canvasStrings.PAINT, e)
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(ScrollCurrentSelectionForm, 'paint', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(ScrollCurrentSelectionForm, 'paint', 1, jm_fn_11)
 return ScrollCurrentSelectionForm
 

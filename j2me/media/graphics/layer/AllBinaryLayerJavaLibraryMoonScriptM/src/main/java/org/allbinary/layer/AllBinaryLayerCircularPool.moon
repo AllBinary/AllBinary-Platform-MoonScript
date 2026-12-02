@@ -176,8 +176,9 @@ AllBinaryLayerCircularPool.initAllBinaryLayerCircularPool = (allbinaryLayerFacto
   for localIndex = 0, total - 1
     self.OBJECT_ARRAY[localIndex + 1] = allbinaryLayerFactoryInterface\getInstance()
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerFactoryInterface')) and type(java_a2) == 'number'
-java_overload(AllBinaryLayerCircularPool, 'initAllBinaryLayerCircularPool', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerFactoryInterface')) and type(java_a2) == 'number'
+  java_overload(AllBinaryLayerCircularPool, 'initAllBinaryLayerCircularPool', 2, jm_fn_3)
 return AllBinaryLayerCircularPool
 

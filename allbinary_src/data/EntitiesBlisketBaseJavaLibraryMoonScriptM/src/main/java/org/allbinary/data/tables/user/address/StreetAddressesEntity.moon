@@ -228,9 +228,10 @@ StreetAddressesEntity.remove = (index) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, 'remove', e)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or math.type(java_a1) == 'integer')
-java_overload(StreetAddressesEntity, 'remove', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or math.type(java_a1) == 'integer')
+  java_overload(StreetAddressesEntity, 'remove', 1, jm_fn_4)
 StreetAddressesEntity.add_j1 = (address) =>
   self\add(address, TableDataFactory.getInstance().INTEGER_MAX_VALUE_STRING)
   return
@@ -293,9 +294,10 @@ StreetAddressesEntity.update = (address) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, 'add', e)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'StreetAddress'))
-java_overload(StreetAddressesEntity, 'update', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'StreetAddress'))
+  java_overload(StreetAddressesEntity, 'update', 1, jm_fn_7)
 StreetAddressesEntity.getLastId = =>
   return java_super(AbSqlBean, 'getLargestIntegerInColumnWhere', 3)(self, StreetAddressData.ID, UserData.USERNAME, self.userName)
 java_overload(StreetAddressesEntity, 'getLastId', 0)
@@ -416,9 +418,10 @@ StreetAddressesEntity.setDefault = (value) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, 'setShippingAddress', e)
   return
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(StreetAddressesEntity, 'setDefault', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(StreetAddressesEntity, 'setDefault', 1, jm_fn_12)
 StreetAddressesEntity.getUserName = =>
   return self.userName
 java_overload(StreetAddressesEntity, 'getUserName', 0)

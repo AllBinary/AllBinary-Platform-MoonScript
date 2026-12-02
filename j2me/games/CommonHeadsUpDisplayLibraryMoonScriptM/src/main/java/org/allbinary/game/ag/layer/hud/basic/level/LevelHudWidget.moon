@@ -218,9 +218,10 @@ LevelHudWidget.updateMeasurement = (graphics) =>
   self.offset = font\charsWidth(self.levelString, 0, (self.levelString.n or (#self.levelString))) + font\getSize()
   java_super(BasicHud, 'updateMeasurement', 1)(self, graphics)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(LevelHudWidget, 'updateMeasurement', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(LevelHudWidget, 'updateMeasurement', 1, jm_fn_3)
 LevelHudWidget.update = =>
   self.levelNumberCharArray = self.primitiveLongUtil\getCharArray(self.level)
   self.levelNumberTotalDigits = self.primitiveLongUtil\getCurrentTotalDigits()
@@ -230,9 +231,10 @@ LevelHudWidget.setLevel = (level) =>
   self.level = level
   self\update()
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(LevelHudWidget, 'setLevel', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(LevelHudWidget, 'setLevel', 1, jm_fn_4)
 LevelHudWidget.nextLevel = =>
   self.level = self.level + 1
   self\update()
@@ -255,13 +257,15 @@ java_overload(LevelHudWidget, 'isComplete', 0)
 LevelHudWidget.paint = (graphics) =>
   java_super(BasicHud, 'paintDX', 8)(self, graphics, self.levelString, 0, (self.levelString.n or (#self.levelString)), self.levelNumberCharArray, 0, self.levelNumberTotalDigits, self.offset)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(LevelHudWidget, 'paint', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(LevelHudWidget, 'paint', 1, jm_fn_5)
 LevelHudWidget.paintThreed = (graphics) =>
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(LevelHudWidget, 'paintThreed', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(LevelHudWidget, 'paintThreed', 1, jm_fn_6)
 return LevelHudWidget
 

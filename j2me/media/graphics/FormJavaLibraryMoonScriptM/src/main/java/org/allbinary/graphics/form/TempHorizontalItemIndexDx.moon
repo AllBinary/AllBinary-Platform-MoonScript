@@ -165,8 +165,9 @@ TempHorizontalItemIndexDx.new = (...) ->
   return self
 TempHorizontalItemIndexDx.getDx = (index, item, dx, dy) =>
   return self.scrollCurrentSelectionForm\getXTempHorizontalForm(index, item, dx, dy)
-jm_fn_3 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'ABCustomItem')) and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(TempHorizontalItemIndexDx, 'getDx', 4, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'ABCustomItem')) and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(TempHorizontalItemIndexDx, 'getDx', 4, jm_fn_3)
 return TempHorizontalItemIndexDx
 

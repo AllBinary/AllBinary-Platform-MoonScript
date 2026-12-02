@@ -202,9 +202,10 @@ FlockingAI.processAI = (allBinaryLayerManager) =>
       elseif farAllbinaryLayer\getYP() < ownerLayerInterface\getYP()
         self\processKeyAI(Canvas.DOWN)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(FlockingAI, 'processAI', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(FlockingAI, 'processAI', 1, jm_fn_3)
 FlockingAI.getXYDistance = (allBinaryLayer) =>
   ownerLayerInterface = self\getOwnerLayerInterface()
   xTotalDistance = (allBinaryLayer\getXP() + allBinaryLayer\getHalfWidth()) - (ownerLayerInterface\getXP() + ownerLayerInterface\getHalfWidth())
@@ -212,8 +213,9 @@ FlockingAI.getXYDistance = (allBinaryLayer) =>
   mathUtil = MathUtil.getInstance()
   totalDistance = mathUtil\abs(xTotalDistance) + mathUtil\abs(yTotalDistance)
   return totalDistance
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
-java_overload(FlockingAI, 'getXYDistance', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
+  java_overload(FlockingAI, 'getXYDistance', 1, jm_fn_4)
 return FlockingAI
 

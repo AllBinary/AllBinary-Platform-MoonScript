@@ -187,14 +187,16 @@ NonPlayerTopViewCharacterBehavior.terrainEvent = (layer, direction, x, y, geogra
       terrainEvent = TerrainEventCircularStaticPool.getInstance()\getNext(self.CLIFF)
       TerrainEventHandler.getInstance(layer)\fireEvent(terrainEvent)
   return
-jm_fn_3 = (java_a1, java_a2, java_a3, java_a4, java_a5, java_a6, java_a7) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and (java_a2 == nil or java_is(java_a2, 'Direction')) and type(java_a3) == 'number' and type(java_a4) == 'number' and (java_a5 == nil or (type(java_a5) == 'table' and getmetatable(java_a5) == nil and java_a5.jt == nil and (java_a5[1] == nil or type(java_a5[1]) == 'table'))) and (java_a6 == nil or (type(java_a6) == 'table' and getmetatable(java_a6) == nil and java_a6.jt == nil and (java_a6[1] == nil or type(java_a6[1]) == 'table'))) and (java_a7 == nil or java_is(java_a7, 'GeographicMapCellPosition'))
-java_overload(NonPlayerTopViewCharacterBehavior, 'terrainEvent', 7, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3, java_a4, java_a5, java_a6, java_a7) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and (java_a2 == nil or java_is(java_a2, 'Direction')) and type(java_a3) == 'number' and type(java_a4) == 'number' and (java_a5 == nil or (type(java_a5) == 'table' and getmetatable(java_a5) == nil and java_a5.jt == nil and (java_a5[1] == nil or type(java_a5[1]) == 'table'))) and (java_a6 == nil or (type(java_a6) == 'table' and getmetatable(java_a6) == nil and java_a6.jt == nil and (java_a6[1] == nil or type(java_a6[1]) == 'table'))) and (java_a7 == nil or java_is(java_a7, 'GeographicMapCellPosition'))
+  java_overload(NonPlayerTopViewCharacterBehavior, 'terrainEvent', 7, jm_fn_3)
 NonPlayerTopViewCharacterBehavior.terrainMove = (layer, geographicMapInterfaceArray, x, y) =>
   layer\moveDXY(x, y)
   return
-jm_fn_4 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == 'table'))) and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(NonPlayerTopViewCharacterBehavior, 'terrainMove', 4, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == 'table'))) and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(NonPlayerTopViewCharacterBehavior, 'terrainMove', 4, jm_fn_4)
 return NonPlayerTopViewCharacterBehavior
 

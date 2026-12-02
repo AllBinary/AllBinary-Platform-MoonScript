@@ -178,14 +178,16 @@ NumberTextFieldItemValidator.new = (...) ->
   return self
 NumberTextFieldItemValidator.isNumberValid = (value) =>
   return BooleanFactory.getInstance().TRUE
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or math.type(java_a1) == 'integer')
-java_overload(NumberTextFieldItemValidator, 'isNumberValid', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or math.type(java_a1) == 'integer')
+  java_overload(NumberTextFieldItemValidator, 'isNumberValid', 1, jm_fn_3)
 NumberTextFieldItemValidator.toNumberVector = (value) =>
   return BasicArrayListD.new()
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or math.type(java_a1) == 'integer')
-java_overload(NumberTextFieldItemValidator, 'toNumberVector', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or math.type(java_a1) == 'integer')
+  java_overload(NumberTextFieldItemValidator, 'toNumberVector', 1, jm_fn_4)
 NumberTextFieldItemValidator.isValid = =>
   result = BooleanFactory.getInstance().TRUE
   string_ = self.textFieldItem\getString()

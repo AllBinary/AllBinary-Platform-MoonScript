@@ -228,9 +228,10 @@ WorkflowsValidationView.toValidationInfoDoc = =>
 java_overload(WorkflowsValidationView, 'toValidationInfoDoc', 0)
 WorkflowsValidationView.toValidationInfoNode = (document) =>
   return nil
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(WorkflowsValidationView, 'toValidationInfoNode', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(WorkflowsValidationView, 'toValidationInfoNode', 1, jm_fn_5)
 WorkflowsValidationView.getTransformInfoInterface = =>
   return java_super(WorkFlowsView, 'getTransformInfoInterface', 0)(self)
 java_overload(WorkflowsValidationView, 'getTransformInfoInterface', 0)

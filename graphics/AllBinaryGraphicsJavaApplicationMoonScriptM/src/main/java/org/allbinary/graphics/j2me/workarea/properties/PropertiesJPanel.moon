@@ -194,9 +194,10 @@ PropertiesJPanel.set = (panel) =>
   self.workAreaPropertiesJPanel\add(panel)
   self\repaint()
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JPanel'))
-java_overload(PropertiesJPanel, 'set', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JPanel'))
+  java_overload(PropertiesJPanel, 'set', 1, jm_fn_3)
 PropertiesJPanel.initComponents = =>
   self.workAreaPropertiesJPanel = JPanel.new()
   self.modifierJPanel = JPanel.new()

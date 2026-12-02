@@ -190,9 +190,10 @@ GeologicalResourceInfoHudPaintable.updateMeasurement = (graphics) =>
   font = graphics\getFont()
   self.fontHeight = (2 * font\getHeight())
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(GeologicalResourceInfoHudPaintable, 'updateMeasurement', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(GeologicalResourceInfoHudPaintable, 'updateMeasurement', 1, jm_fn_3)
 GeologicalResourceInfoHudPaintable.updateSelectionInfo = =>
   java_super(WaypointInfoHudPaintable, 'updateSelectionInfo', 0)(self)
   rtsLayer = self.rtsLayerP
@@ -213,9 +214,10 @@ GeologicalResourceInfoHudPaintable.paint = (graphics) =>
   java_super(WaypointInfoHudPaintable, 'paint', 1)(self, graphics)
   self.keyvalueDrawString\paint(graphics, (self.y + self.fontHeight))
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(GeologicalResourceInfoHudPaintable, 'paint', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(GeologicalResourceInfoHudPaintable, 'paint', 1, jm_fn_5)
 GeologicalResourceInfoHudPaintable.RESOURCES = 'Resources: '
 return GeologicalResourceInfoHudPaintable
 

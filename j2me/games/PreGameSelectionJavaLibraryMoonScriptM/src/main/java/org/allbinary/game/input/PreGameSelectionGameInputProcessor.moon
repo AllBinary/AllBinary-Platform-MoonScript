@@ -267,17 +267,19 @@ PreGameSelectionGameInputProcessor.onInput = (list) =>
         LockedFeatureNotificationUtil.getInstance()\fire()
   list\clear()
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(PreGameSelectionGameInputProcessor, 'onInput', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(PreGameSelectionGameInputProcessor, 'onInput', 1, jm_fn_4)
 PreGameSelectionGameInputProcessor.getPreGameSelectorPaintable = =>
   return self.preGameSelectorPaintable
 java_overload(PreGameSelectionGameInputProcessor, 'getPreGameSelectorPaintable', 0)
 PreGameSelectionGameInputProcessor.processInput = (layerManager) =>
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(PreGameSelectionGameInputProcessor, 'processInput', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(PreGameSelectionGameInputProcessor, 'processInput', 1, jm_fn_5)
 PreGameSelectionGameInputProcessor.initInputProcessors = =>
   return
 java_overload(PreGameSelectionGameInputProcessor, 'initInputProcessors', 0)

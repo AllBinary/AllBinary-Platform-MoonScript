@@ -285,81 +285,94 @@ OrderHistory._new2_2 = (self, basketInterface, orderHistoryHashMap) ->
 OrderHistory.setUserName = (value) =>
   self.userName = value
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(OrderHistory, 'setUserName', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(OrderHistory, 'setUserName', 1, jm_fn_3)
 OrderHistory.setDefaultShippingAddress = (shippingAddress) =>
   self.shippingAddress = shippingAddress
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'StreetAddress'))
-java_overload(OrderHistory, 'setDefaultShippingAddress', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'StreetAddress'))
+  java_overload(OrderHistory, 'setDefaultShippingAddress', 1, jm_fn_4)
 OrderHistory.setBillingAddress = (billingAddress) =>
   self.billingAddress = billingAddress
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'StreetAddress'))
-java_overload(OrderHistory, 'setBillingAddress', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'StreetAddress'))
+  java_overload(OrderHistory, 'setBillingAddress', 1, jm_fn_5)
 OrderHistory.setPaymentInfo = (payment) =>
   self.payment = payment
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Payment'))
-java_overload(OrderHistory, 'setPaymentInfo', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Payment'))
+  java_overload(OrderHistory, 'setPaymentInfo', 1, jm_fn_6)
 OrderHistory.setShipDate = (value) =>
   self.shipDate = value
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(OrderHistory, 'setShipDate', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(OrderHistory, 'setShipDate', 1, jm_fn_7)
 OrderHistory.setOrderDate = (value) =>
   self.orderDate = value
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(OrderHistory, 'setOrderDate', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(OrderHistory, 'setOrderDate', 1, jm_fn_8)
 OrderHistory.setTransDate = (value) =>
   self.transDate = value
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(OrderHistory, 'setTransDate', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(OrderHistory, 'setTransDate', 1, jm_fn_9)
 OrderHistory.setCancelDate = (value) =>
   self.cancelDate = value
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(OrderHistory, 'setCancelDate', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(OrderHistory, 'setCancelDate', 1, jm_fn_10)
 OrderHistory.setStatus = (value) =>
   self.status = value
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(OrderHistory, 'setStatus', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(OrderHistory, 'setStatus', 1, jm_fn_11)
 OrderHistory.setSubTotal = (value) =>
   self.subTotal = value
   return
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Money'))
-java_overload(OrderHistory, 'setSubTotal', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Money'))
+  java_overload(OrderHistory, 'setSubTotal', 1, jm_fn_12)
 OrderHistory.setShippingCost = (value) =>
   self.shippingCost = value
   return
-jm_fn_13 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Money'))
-java_overload(OrderHistory, 'setShippingCost', 1, jm_fn_13)
+do
+  jm_fn_13 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Money'))
+  java_overload(OrderHistory, 'setShippingCost', 1, jm_fn_13)
 OrderHistory.setTaxes = (value) =>
   self.taxes = value
   return
-jm_fn_14 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Money'))
-java_overload(OrderHistory, 'setTaxes', 1, jm_fn_14)
+do
+  jm_fn_14 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Money'))
+  java_overload(OrderHistory, 'setTaxes', 1, jm_fn_14)
 OrderHistory.setTotal = (value) =>
   self.total = value
   return
-jm_fn_15 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Money'))
-java_overload(OrderHistory, 'setTotal', 1, jm_fn_15)
+do
+  jm_fn_15 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Money'))
+  java_overload(OrderHistory, 'setTotal', 1, jm_fn_15)
 OrderHistory.getUserName = =>
   return self.userName
 java_overload(OrderHistory, 'getUserName', 0)
@@ -437,9 +450,10 @@ OrderHistory.toXmlNode = (document) =>
     value = StringUtil.getInstance()\getNonNull(value)
     node\appendChild(ModDomHelper.createNameValueNodes(document, name, value))
   return node
-jm_fn_16 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(OrderHistory, 'toXmlNode', 1, jm_fn_16)
+do
+  jm_fn_16 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(OrderHistory, 'toXmlNode', 1, jm_fn_16)
 OrderHistory.getPaymentMethod = =>
   return java_super(Order, 'getPaymentMethod', 0)(self)
 java_overload(OrderHistory, 'getPaymentMethod', 0)

@@ -178,8 +178,9 @@ java_overload(GeographicMapCellPosition, 'getMidPoint', 0)
 GeographicMapCellPosition.setMidPoint = (midPoint) =>
   self.midPoint = midPoint
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GPoint'))
-java_overload(GeographicMapCellPosition, 'setMidPoint', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GPoint'))
+  java_overload(GeographicMapCellPosition, 'setMidPoint', 1, jm_fn_3)
 return GeographicMapCellPosition
 

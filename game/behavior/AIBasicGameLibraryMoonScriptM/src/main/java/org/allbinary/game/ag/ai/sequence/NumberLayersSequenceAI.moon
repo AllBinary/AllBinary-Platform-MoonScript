@@ -188,8 +188,9 @@ NumberLayersSequenceAI.processAI = (allBinaryLayerManager) =>
       self\setIndex(1)
   java_super(SequenceAI, 'processAI', 1)(self, allBinaryLayerManager)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(NumberLayersSequenceAI, 'processAI', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(NumberLayersSequenceAI, 'processAI', 1, jm_fn_3)
 return NumberLayersSequenceAI
 

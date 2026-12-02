@@ -174,9 +174,10 @@ ABVector.new = ->
 ABVector.ensureCapacity = (minCapacity) =>
   java_super(Vector, 'ensureCapacity', 1)(self, minCapacity)
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ABVector, 'ensureCapacity', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ABVector, 'ensureCapacity', 1, jm_fn_3)
 ABVector.capacity = =>
   return java_super(Vector, 'capacity', 0)(self)
 java_overload(ABVector, 'capacity', 0)
@@ -197,9 +198,10 @@ ABVector.lastIndexOf = (obj) =>
 java_overload(ABVector, 'lastIndexOf', 1)
 ABVector.elementAt = (index) =>
   return java_super(Vector, 'elementAt', 1)(self, index)
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ABVector, 'elementAt', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ABVector, 'elementAt', 1, jm_fn_4)
 ABVector.firstElement = =>
   return java_super(Vector, 'firstElement', 0)(self)
 java_overload(ABVector, 'firstElement', 0)
@@ -209,27 +211,31 @@ java_overload(ABVector, 'lastElement', 0)
 ABVector.setElementAt = (obj, index) =>
   java_super(Vector, 'setElementAt', 2)(self, obj, index)
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'E')) and type(java_a2) == 'number'
-java_overload(ABVector, 'setElementAt', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'E')) and type(java_a2) == 'number'
+  java_overload(ABVector, 'setElementAt', 2, jm_fn_5)
 ABVector.removeElementAt = (index) =>
   java_super(Vector, 'removeElementAt', 1)(self, index)
   return
-jm_fn_6 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ABVector, 'removeElementAt', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ABVector, 'removeElementAt', 1, jm_fn_6)
 ABVector.addElement = (obj) =>
   java_super(Vector, 'addElement', 1)(self, obj)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'E'))
-java_overload(ABVector, 'addElement', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'E'))
+  java_overload(ABVector, 'addElement', 1, jm_fn_7)
 ABVector.insertElementAt = (obj, index) =>
   java_super(Vector, 'insertElementAt', 2)(self, obj, index)
   return
-jm_fn_8 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'E')) and type(java_a2) == 'number'
-java_overload(ABVector, 'insertElementAt', 2, jm_fn_8)
+do
+  jm_fn_8 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'E')) and type(java_a2) == 'number'
+  java_overload(ABVector, 'insertElementAt', 2, jm_fn_8)
 ABVector.removeElement = (obj) =>
   return java_super(Vector, 'removeElement', 1)(self, obj)
 java_overload(ABVector, 'removeElement', 1)
@@ -245,9 +251,10 @@ ABVector.toArray = =>
 java_overload(ABVector, 'toArray', 0)
 ABVector.set = (index, element) =>
   return java_super(Vector, 'set', 2)(self, index, element)
-jm_fn_9 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'E'))
-java_overload(ABVector, 'set', 2, jm_fn_9)
+do
+  jm_fn_9 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'E'))
+  java_overload(ABVector, 'set', 2, jm_fn_9)
 ABVector.add_j1 = (element) =>
   return java_super(Vector, 'add', 1)(self, element)
 ABVector.remove_j1_1 = (obj) =>
@@ -304,8 +311,9 @@ ABVector.__tostring = (self) ->
 ABVector.removeRange = (fromIndex, toIndex) =>
   java_super(Vector, 'removeRange', 2)(self, fromIndex, toIndex)
   return
-jm_fn_10 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(ABVector, 'removeRange', 2, jm_fn_10)
+do
+  jm_fn_10 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(ABVector, 'removeRange', 2, jm_fn_10)
 return ABVector
 

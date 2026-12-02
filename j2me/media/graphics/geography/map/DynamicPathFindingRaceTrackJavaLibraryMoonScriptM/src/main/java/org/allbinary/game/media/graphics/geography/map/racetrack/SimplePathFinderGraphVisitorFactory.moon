@@ -172,8 +172,9 @@ SimplePathFinderGraphVisitorFactory.new = (...) ->
   return self
 SimplePathFinderGraphVisitorFactory.getInstance = (geographicMapInterface) =>
   return BasePathFinderGraphVisitor.new(geographicMapInterface, self.edgeMinimum, self.minPathWeight, self.maxPathWeight)
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap'))
-java_overload(SimplePathFinderGraphVisitorFactory, 'getInstance', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap'))
+  java_overload(SimplePathFinderGraphVisitorFactory, 'getInstance', 1, jm_fn_3)
 return SimplePathFinderGraphVisitorFactory
 

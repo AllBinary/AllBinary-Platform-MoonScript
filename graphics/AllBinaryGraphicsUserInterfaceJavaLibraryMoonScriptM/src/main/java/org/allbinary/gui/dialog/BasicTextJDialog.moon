@@ -188,15 +188,17 @@ BasicTextJDialog._new3 = (self, parent, modal, text) ->
 BasicTextJDialog.setText = (text) =>
   self.textJLabel\setText(text)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(BasicTextJDialog, 'setText', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(BasicTextJDialog, 'setText', 1, jm_fn_3)
 BasicTextJDialog.addCloseListener = (closeListenerInterface) =>
   self.closeListenerInterface = closeListenerInterface
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CloseJDialogListenerInterface'))
-java_overload(BasicTextJDialog, 'addCloseListener', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CloseJDialogListenerInterface'))
+  java_overload(BasicTextJDialog, 'addCloseListener', 1, jm_fn_4)
 BasicTextJDialog._new1 = (self, text) ->
   java_super_init(JDialog, self)
   BasicTextJDialog._init_fields(self)
@@ -232,9 +234,10 @@ BasicTextJDialog.jButton1ActionPerformed = (evt) =>
   if not rawequal(self.closeListenerInterface, nil)
     self.closeListenerInterface\onClose()
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(BasicTextJDialog, 'jButton1ActionPerformed', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(BasicTextJDialog, 'jButton1ActionPerformed', 1, jm_fn_7)
 BasicTextJDialog.main = (args) ->
   jm_fn_8 = ->
     o = ARunnable.new and ARunnable.new() or setmetatable({}, {__index: ARunnable})

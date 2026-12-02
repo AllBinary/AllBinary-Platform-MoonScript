@@ -169,9 +169,10 @@ AppUrlGlobals.setWebappPath = (path) =>
   if not (('\\' == '' or string.sub(self.path, -#'\\') == '\\') or ('/' == '' or string.sub(self.path, -#'/') == '/'))
     self.path = require('allbinary_java').to_string(self.path) .. require('allbinary_java').to_string('\\')
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(AppUrlGlobals, 'setWebappPath', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(AppUrlGlobals, 'setWebappPath', 1, jm_fn_3)
 AppUrlGlobals.getTestHtmlPath = =>
   return StringUtil.getInstance().EMPTY_STRING
 java_overload(AppUrlGlobals, 'getTestHtmlPath', 0)

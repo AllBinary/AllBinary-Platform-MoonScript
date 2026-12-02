@@ -162,8 +162,9 @@ TopToBottomImageAnimationFactory.new = (...) ->
 TopToBottomImageAnimationFactory.getInstance = (instanceId) =>
   scaledImage = self.animationFactoryImageScaleUtil\createImage(self\getImage(), self.animationFactoryInitializationVisitor.width, self.animationFactoryInitializationVisitor.height, self.scaleProperties.scaleWidth, self.scaleProperties.scaleHeight)
   return TopToBottomImageAnimation.new(scaledImage, self\getSequenceArray(), self.animationBehaviorFactory\getOrCreateInstance())
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(TopToBottomImageAnimationFactory, 'getInstance', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(TopToBottomImageAnimationFactory, 'getInstance', 1, jm_fn_3)
 return TopToBottomImageAnimationFactory
 

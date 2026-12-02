@@ -205,9 +205,10 @@ PtsDamageFloaters.add = (damage) =>
   self.lastDamageStringSizeArray[index + 1] = self.primitiveLongUtil\getCurrentTotalDigits()
   self.circularIndexUtil\next()
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(PtsDamageFloaters, 'add', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(PtsDamageFloaters, 'add', 1, jm_fn_3)
 PtsDamageFloaters.paint = (graphics) =>
   viewPosition = self.layerInterface\getViewPosition()
   x = viewPosition\getX()
@@ -220,9 +221,10 @@ PtsDamageFloaters.paint = (graphics) =>
       PtsDamageFloaters.basicColorArrayIndexer\next()
     self.lastDamage[index + 1] = 0
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(PtsDamageFloaters, 'paint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(PtsDamageFloaters, 'paint', 1, jm_fn_4)
 PtsDamageFloaters.basicColorArrayIndexer = BasicColorArrayIndexer.new({BasicColorFactory.getInstance().WHITE, BasicColorFactory.getInstance().RED, BasicColorFactory.getInstance().YELLOW, BasicColorFactory.getInstance().BLUE})
 return PtsDamageFloaters
 

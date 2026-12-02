@@ -197,9 +197,10 @@ GameInputMappingInstructionsCanvas.initCommands = (cmdListener) =>
   self\addCommand(GameInputMappingInstructionsCanvas.CLOSE)
   self\setCommandListener(cmdListener)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
-java_overload(GameInputMappingInstructionsCanvas, 'initCommands', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
+  java_overload(GameInputMappingInstructionsCanvas, 'initCommands', 1, jm_fn_3)
 GameInputMappingInstructionsCanvas.paint = (graphics) =>
   self.myFontProcessor\process(graphics)
   self.colorFillPaintable\paint(graphics)
@@ -210,9 +211,10 @@ GameInputMappingInstructionsCanvas.paint = (graphics) =>
   self.drawStringUtil\drawCenterStrings(graphics, self.instructions, self.displayInfo\getLastWidth(), self.fontHeight, halfWidth, 3 * self.fontHeight)
   java_super(GameCommandCanvas, 'paint', 1)(self, graphics)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(GameInputMappingInstructionsCanvas, 'paint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(GameInputMappingInstructionsCanvas, 'paint', 1, jm_fn_4)
 GameInputMappingInstructionsCanvas.DISPLAY = Command.new('Help', StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)
 GameInputMappingInstructionsCanvas.CLOSE = Command.new('Close', StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)
 GameInputMappingInstructionsCanvas.NAME = 'GameInputMappingInstructionsCanvas'

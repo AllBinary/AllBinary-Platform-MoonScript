@@ -172,8 +172,9 @@ DestroyableSimpleBehavior.setDestroyed = (destroyed) =>
   if self\isDestroyed()
     DestroyedLayerProcessor.getInstance()\add(self.ownerLayer)
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(DestroyableSimpleBehavior, 'setDestroyed', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(DestroyableSimpleBehavior, 'setDestroyed', 1, jm_fn_3)
 return DestroyableSimpleBehavior
 

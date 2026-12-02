@@ -168,9 +168,10 @@ AbFileInputStream.new = (...) ->
 AbFileInputStream.mark = (readlimit) =>
   self.fileInputStream\mark(readlimit)
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AbFileInputStream, 'mark', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AbFileInputStream, 'mark', 1, jm_fn_3)
 AbFileInputStream.markSupported = =>
   return self.fileInputStream\markSupported()
 java_overload(AbFileInputStream, 'markSupported', 0)
@@ -210,8 +211,9 @@ AbFileInputStream.read = (...) =>
 AbFileInputStream.read__jdispatcher = AbFileInputStream.read
 AbFileInputStream.skip = (n) =>
   return self.fileInputStream\skip(n)
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AbFileInputStream, 'skip', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AbFileInputStream, 'skip', 1, jm_fn_4)
 return AbFileInputStream
 

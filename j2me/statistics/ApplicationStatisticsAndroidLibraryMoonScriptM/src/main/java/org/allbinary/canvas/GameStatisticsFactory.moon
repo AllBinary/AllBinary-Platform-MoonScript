@@ -183,9 +183,10 @@ GameStatisticsFactory.add = (string_) =>
     self.stringBuffer\append('Old Stats Cleared')
   self.stringBuffer\append(string_)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(GameStatisticsFactory, 'add', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(GameStatisticsFactory, 'add', 1, jm_fn_3)
 GameStatisticsFactory.toString = =>
   return tostring(StringMaker.new()\append(tostring(AndroidGameStatistics))\append(tostring(self.stringBuffer)))
 java_overload(GameStatisticsFactory, 'toString', 0)

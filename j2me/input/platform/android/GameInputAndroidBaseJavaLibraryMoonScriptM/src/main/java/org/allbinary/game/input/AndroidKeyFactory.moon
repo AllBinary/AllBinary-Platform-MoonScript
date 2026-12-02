@@ -279,49 +279,56 @@ AndroidKeyFactory.isSubmission = (input) =>
   elseif rawequal(input, self.DPAD_CENTER)
     return true
   return false
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Input'))
-java_overload(AndroidKeyFactory, 'isSubmission', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Input'))
+  java_overload(AndroidKeyFactory, 'isSubmission', 1, jm_fn_3)
 AndroidKeyFactory.isDelete = (input) =>
   return false
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Input'))
-java_overload(AndroidKeyFactory, 'isDelete', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Input'))
+  java_overload(AndroidKeyFactory, 'isDelete', 1, jm_fn_4)
 AndroidKeyFactory.isBackSpace = (input) =>
   if rawequal(input, self.DEL)
     return true
   return false
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Input'))
-java_overload(AndroidKeyFactory, 'isBackSpace', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Input'))
+  java_overload(AndroidKeyFactory, 'isBackSpace', 1, jm_fn_5)
 AndroidKeyFactory.isLeft = (input) =>
   if rawequal(input, self.DPAD_LEFT)
     return true
   return false
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Input'))
-java_overload(AndroidKeyFactory, 'isLeft', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Input'))
+  java_overload(AndroidKeyFactory, 'isLeft', 1, jm_fn_6)
 AndroidKeyFactory.isRight = (input) =>
   if rawequal(input, self.DPAD_RIGHT)
     return true
   return false
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Input'))
-java_overload(AndroidKeyFactory, 'isRight', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Input'))
+  java_overload(AndroidKeyFactory, 'isRight', 1, jm_fn_7)
 AndroidKeyFactory.isUp = (input) =>
   if rawequal(input, self.DPAD_UP)
     return true
   return false
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Input'))
-java_overload(AndroidKeyFactory, 'isUp', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Input'))
+  java_overload(AndroidKeyFactory, 'isUp', 1, jm_fn_8)
 AndroidKeyFactory.isDown = (input) =>
   if rawequal(input, self.DPAD_DOWN)
     return true
   return false
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Input'))
-java_overload(AndroidKeyFactory, 'isDown', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Input'))
+  java_overload(AndroidKeyFactory, 'isDown', 1, jm_fn_9)
 AndroidKeyFactory.isEnter = (input) =>
   if rawequal(input, self.DPAD_CENTER)
     return true
@@ -330,8 +337,9 @@ AndroidKeyFactory.isEnter = (input) =>
   elseif rawequal(input, self.CALL)
     return true
   return false
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Input'))
-java_overload(AndroidKeyFactory, 'isEnter', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Input'))
+  java_overload(AndroidKeyFactory, 'isEnter', 1, jm_fn_10)
 return AndroidKeyFactory
 

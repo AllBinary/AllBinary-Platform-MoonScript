@@ -178,9 +178,10 @@ java_overload(EmailEvent, 'getAttempts', 0)
 EmailEvent.setAttempts = (attempts) =>
   self.attempts = attempts
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(EmailEvent, 'setAttempts', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(EmailEvent, 'setAttempts', 1, jm_fn_3)
 EmailEvent.toString = =>
   stringBuffer = StringMaker.new()
   stringBuffer\append('EmailEvent Log: \n')

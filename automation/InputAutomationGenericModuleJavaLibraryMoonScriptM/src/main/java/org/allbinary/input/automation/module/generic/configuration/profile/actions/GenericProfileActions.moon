@@ -232,7 +232,12 @@ GenericProfileActions.load = =>
 GenericProfileActions.fileInit = (fileInputStream) =>
   bytes = java_typed_array('B', java_new_array(0, 100000))
   length = fileInputStream\read(bytes)
-  data = string.char(table.unpack(bytes))
+  jm_fn_4 = (value) ->
+    parts = {}
+    for index = 1, value.n or (#value)
+      parts[index] = string.char(value[index] & 0xFF)
+    return table.concat(parts)
+  data = (jm_fn_4)(bytes)
   endIndex = data\lastIndexOf('>')
   document = DomDocumentHelper.create(string.sub(data, (0) + 1, endIndex + 1))
   nameNodeList = document\getElementsByTagName(GenericProfileActionsData.NAME)

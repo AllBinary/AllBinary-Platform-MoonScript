@@ -193,9 +193,10 @@ FileJDialog._new2 = (self, parent, modal) ->
 FileJDialog.addFinishedListener = (finishedListenerInterface) =>
   self.finishedListenerInterface = finishedListenerInterface
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'FileJDialogListenerInterface'))
-java_overload(FileJDialog, 'addFinishedListener', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'FileJDialogListenerInterface'))
+  java_overload(FileJDialog, 'addFinishedListener', 1, jm_fn_3)
 FileJDialog.initComponents = =>
   self.jFileChooser1 = JFileChooser.new()
   self\setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE)
@@ -226,9 +227,10 @@ FileJDialog.jFileChooser1ActionPerformed = (evt) =>
     if (not rawequal(files, nil)) and (files.n or (#files)) > 0
       self.finishedListenerInterface\onFiles(files)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(FileJDialog, 'jFileChooser1ActionPerformed', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(FileJDialog, 'jFileChooser1ActionPerformed', 1, jm_fn_6)
 FileJDialog.main = (args) ->
   jm_fn_7 = ->
     o = ARunnable.new and ARunnable.new() or setmetatable({}, {__index: ARunnable})
@@ -245,8 +247,9 @@ java_overload(FileJDialog, 'getJFileChooser1', 0)
 FileJDialog.setJFileChooser1 = (jFileChooser1) =>
   self.jFileChooser1 = jFileChooser1
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JFileChooser'))
-java_overload(FileJDialog, 'setJFileChooser1', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JFileChooser'))
+  java_overload(FileJDialog, 'setJFileChooser1', 1, jm_fn_8)
 return FileJDialog
 

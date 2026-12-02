@@ -208,9 +208,10 @@ XmlOptionItemsEntity.insert = (values) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, self.INSERT, e)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(XmlOptionItemsEntity, 'insert', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(XmlOptionItemsEntity, 'insert', 1, jm_fn_4)
 XmlOptionItemsEntity.delete = (value) =>
   jm_fn_5 = ->
     java_super(AbSqlBean, 'deleteWhere', 2)(self, self.basicItemData.ID, value)
@@ -225,9 +226,10 @@ XmlOptionItemsEntity.delete = (value) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, self.commonStrings.delete, e)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(XmlOptionItemsEntity, 'delete', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(XmlOptionItemsEntity, 'delete', 1, jm_fn_6)
 XmlOptionItemsEntity.createTableStatement = =>
   stringBuffer = StringMaker.new()
   stringBuffer\append(self.sqlStrings.CREATE_TABLE)\append(self.tableName)\append(self.sqlStrings.START)\append(self.basicItemData.ID)\append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
@@ -240,9 +242,10 @@ java_overload(XmlOptionItemsEntity, 'createTable', 0)
 XmlOptionItemsEntity.update = (updatedValues) =>
   java_super(AbSqlBean, 'updateWhere', 3)(self, self.basicItemData.ID, updatedValues\get(self.basicItemData.ID), updatedValues)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
-java_overload(XmlOptionItemsEntity, 'update', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
+  java_overload(XmlOptionItemsEntity, 'update', 1, jm_fn_7)
 XmlOptionItemsEntity.dropTable = =>
   return java_super(AbSqlBean, 'dropTable', 0)(self)
 java_overload(XmlOptionItemsEntity, 'dropTable', 0)

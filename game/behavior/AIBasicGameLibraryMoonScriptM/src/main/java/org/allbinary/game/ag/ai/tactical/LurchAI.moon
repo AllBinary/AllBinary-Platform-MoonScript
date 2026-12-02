@@ -207,9 +207,10 @@ LurchAI.processAI = (allBinaryLayerManager) =>
   elseif rawequal(self.currentRelativeAngle, 180)
     java_super(BasicAI, 'processKeyAI', 1)(self, Canvas.KEY_POUND)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(LurchAI, 'processAI', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(LurchAI, 'processAI', 1, jm_fn_3)
 LurchAI.reverse = =>
   if rawequal(self.currentRelativeAngle, 180)
     self.currentRelativeAngle = 0

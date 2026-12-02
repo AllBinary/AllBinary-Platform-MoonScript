@@ -274,16 +274,18 @@ BuildingLayer.initVisibility = (rtsPlayerLayerInterface) =>
     self.local_ = false
   java_super(AdvancedRTSGameLayer, 'initVisibility', 1)(self, rtsPlayerLayerInterface)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSPlayerLayerInterface'))
-java_overload(BuildingLayer, 'initVisibility', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSPlayerLayerInterface'))
+  java_overload(BuildingLayer, 'initVisibility', 1, jm_fn_3)
 BuildingLayer.construct = (rtsPlayerLayerInterface) =>
   java_super(AdvancedRTSGameLayer, 'construct', 1)(self, rtsPlayerLayerInterface)
   TrackingEventHandler.getInstance()\addListenerInterface(self)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSPlayerLayerInterface'))
-java_overload(BuildingLayer, 'construct', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSPlayerLayerInterface'))
+  java_overload(BuildingLayer, 'construct', 1, jm_fn_4)
 BuildingLayer.onMovement = (trackingEvent) =>
   jm_fn_5 = ->
     layerInterface = trackingEvent\getLayerInterface()
@@ -297,9 +299,10 @@ BuildingLayer.onMovement = (trackingEvent) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'onMovement', e)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'TrackingEvent'))
-java_overload(BuildingLayer, 'onMovement', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'TrackingEvent'))
+  java_overload(BuildingLayer, 'onMovement', 1, jm_fn_6)
 BuildingLayer.processBuiltTick = (allBinaryLayerManager) =>
   if self\getHealthInterface()\isDamaged()
     self\setAnimationInterface(self.destroyAnimationInterface)
@@ -323,9 +326,10 @@ BuildingLayer.processBuiltTick = (allBinaryLayerManager) =>
     java_super(AdvancedRTSGameLayer, 'processBuiltTick', 1)(self, allBinaryLayerManager)
   self.indexedButShouldBeRotationAnimationInterface\nextFrame()
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(BuildingLayer, 'processBuiltTick', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(BuildingLayer, 'processBuiltTick', 1, jm_fn_7)
 BuildingLayer.calculateEfficiency = =>
   return self.efficiencyPerLevel
 java_overload(BuildingLayer, 'calculateEfficiency', 0)
@@ -362,27 +366,30 @@ java_overload(BuildingLayer, 'getBuildingLevelCost', 0)
 BuildingLayer.setBuildingLevelCost = (buildingLevelCost) =>
   self.buildingLevelCost = buildingLevelCost
   return
-jm_fn_8 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(BuildingLayer, 'setBuildingLevelCost', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(BuildingLayer, 'setBuildingLevelCost', 1, jm_fn_8)
 BuildingLayer.getProductivity = =>
   return self.productivity
 java_overload(BuildingLayer, 'getProductivity', 0)
 BuildingLayer.setProductivity = (productivity) =>
   self.productivity = productivity
   return
-jm_fn_9 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(BuildingLayer, 'setProductivity', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(BuildingLayer, 'setProductivity', 1, jm_fn_9)
 BuildingLayer.getEfficiency = =>
   return self.efficiency
 java_overload(BuildingLayer, 'getEfficiency', 0)
 BuildingLayer.setEfficiency = (efficiency) =>
   self.efficiency = efficiency
   return
-jm_fn_10 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(BuildingLayer, 'setEfficiency', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(BuildingLayer, 'setEfficiency', 1, jm_fn_10)
 BuildingLayer.generateMoveOutOfBuildAreaPaths = =>
   occupyList = self.geographicMapCellPositionAreaBase\getOccupyingGeographicMapCellPositionList()
   surroundList = self.geographicMapCellPositionAreaBase\getSurroundingGeographicMapCellPositionList()
@@ -407,9 +414,10 @@ java_overload(BuildingLayer, 'generateMoveOutOfBuildAreaPaths', 0)
 BuildingLayer.getMoveOutOfBuildAreaPath = (geographicMapCellPosition) =>
   pathsList = self.pathsHashtable\get(geographicMapCellPosition)
   return pathsList
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
-java_overload(BuildingLayer, 'getMoveOutOfBuildAreaPath', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
+  java_overload(BuildingLayer, 'getMoveOutOfBuildAreaPath', 1, jm_fn_11)
 BuildingLayer.getEndGeographicMapCellPositionList = =>
   return self.geographicMapCellPositionAreaBase\getSurroundingGeographicMapCellPositionList()
 java_overload(BuildingLayer, 'getEndGeographicMapCellPositionList', 0)
@@ -422,23 +430,26 @@ BuildingLayer.paint = (graphics) =>
     self.damageFloatersPaintableInterface\paint(graphics)
     self.healthBar\paint(graphics)
   return
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(BuildingLayer, 'paint', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(BuildingLayer, 'paint', 1, jm_fn_12)
 BuildingLayer.damage = (damage, damageType) =>
   java_super(AdvancedRTSGameLayer, 'damage', 2)(self, damage, damageType)
   self.damageFloaters\add(damage)
   if damage > 0
     self\getHealthInterface()\damage(damage)
   return
-jm_fn_13 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(BuildingLayer, 'damage', 2, jm_fn_13)
+do
+  jm_fn_13 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(BuildingLayer, 'damage', 2, jm_fn_13)
 BuildingLayer.getDamage = (damageType) =>
   return 0
-jm_fn_14 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(BuildingLayer, 'getDamage', 1, jm_fn_14)
+do
+  jm_fn_14 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(BuildingLayer, 'getDamage', 1, jm_fn_14)
 BuildingLayer.addVisibility = =>
   geographicMapCellPositionArea = self.geographicMapCellPositionAreaBase
   occupyList = geographicMapCellPositionArea\getOccupyingGeographicMapCellPositionList()
@@ -475,9 +486,10 @@ BuildingLayer.setDestroyed = (destroyed) =>
           self.shakeListener\onLargeShakeEvent()
           self.vibration\vibrate(self.duration * 4, 0, 0)
   return
-jm_fn_15 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(BuildingLayer, 'setDestroyed', 1, jm_fn_15)
+do
+  jm_fn_15 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(BuildingLayer, 'setDestroyed', 1, jm_fn_15)
 BuildingLayer.createHudPaintable = =>
   buildingInfoHudPaintable = BuildingInfoHudPaintable.getInstance()
   buildingInfoHudPaintable\setBasicColorP(self.allBinaryGameLayerManagerP\getForegroundBasicColor())
@@ -499,8 +511,9 @@ java_overload(BuildingLayer, 'getRotationAnimationInterface', 0)
 BuildingLayer.setFrame = (index) =>
   java_super(AdvancedRTSGameLayer, 'setFrame', 1)(self, index)
   return
-jm_fn_16 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(BuildingLayer, 'setFrame', 1, jm_fn_16)
+do
+  jm_fn_16 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(BuildingLayer, 'setFrame', 1, jm_fn_16)
 return BuildingLayer
 

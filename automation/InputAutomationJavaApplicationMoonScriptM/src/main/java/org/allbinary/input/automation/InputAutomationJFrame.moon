@@ -297,15 +297,17 @@ InputAutomationJFrame.new = (...) ->
 InputAutomationJFrame.helpSetAdded = (helpSetEvent) =>
   self.helpSet\add(helpSetEvent\getHelpSet())
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HelpSetEvent'))
-java_overload(InputAutomationJFrame, 'helpSetAdded', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HelpSetEvent'))
+  java_overload(InputAutomationJFrame, 'helpSetAdded', 1, jm_fn_4)
 InputAutomationJFrame.helpSetRemoved = (helpSetEvent) =>
   self.helpSet\remove(helpSetEvent\getHelpSet())
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HelpSetEvent'))
-java_overload(InputAutomationJFrame, 'helpSetRemoved', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HelpSetEvent'))
+  java_overload(InputAutomationJFrame, 'helpSetRemoved', 1, jm_fn_5)
 InputAutomationJFrame.init = =>
   inputAutomationConfigurationFactory = InputAutomationConfigurationFactory.getInstance()
   inputAutomationConfigurationFactory\init(InputAutomationClientInformationFactory.getInstance())
@@ -550,9 +552,10 @@ InputAutomationJFrame.subscriptionJMenuItemActionPerformed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'subscriptionJMenuItemActionPerformed', e)
   return
-jm_fn_33 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(InputAutomationJFrame, 'subscriptionJMenuItemActionPerformed', 1, jm_fn_33)
+do
+  jm_fn_33 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(InputAutomationJFrame, 'subscriptionJMenuItemActionPerformed', 1, jm_fn_33)
 InputAutomationJFrame.updatesJMenuItemActionPerformed = (evt) =>
   jm_fn_34 = ->
     Desktop.getDesktop()\browse(self.uri)
@@ -564,17 +567,19 @@ InputAutomationJFrame.updatesJMenuItemActionPerformed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'updatesJMenuItemActionPerformed', e)
   return
-jm_fn_35 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(InputAutomationJFrame, 'updatesJMenuItemActionPerformed', 1, jm_fn_35)
+do
+  jm_fn_35 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(InputAutomationJFrame, 'updatesJMenuItemActionPerformed', 1, jm_fn_35)
 InputAutomationJFrame.aboutJMenuItemActionPerformed = (evt) =>
   textJDialog = BasicTextJDialog.new('Copyright (c) 2002-2007 AllBinary')
   textJDialog\setVisible(true)
   textJDialog\setLocationRelativeTo(self)
   return
-jm_fn_36 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(InputAutomationJFrame, 'aboutJMenuItemActionPerformed', 1, jm_fn_36)
+do
+  jm_fn_36 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(InputAutomationJFrame, 'aboutJMenuItemActionPerformed', 1, jm_fn_36)
 InputAutomationJFrame.modulesJMenuItemActionPerformed = (evt) =>
   jm_fn_37 = ->
     DesktopBundle.new()\start()
@@ -586,50 +591,58 @@ InputAutomationJFrame.modulesJMenuItemActionPerformed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'modulesJMenuItemActionPerformed', e)
   return
-jm_fn_38 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(InputAutomationJFrame, 'modulesJMenuItemActionPerformed', 1, jm_fn_38)
+do
+  jm_fn_38 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(InputAutomationJFrame, 'modulesJMenuItemActionPerformed', 1, jm_fn_38)
 InputAutomationJFrame.helpJMenuItemActionPerformed = (evt) =>
   JavaHelpUtil.getInstance()\show(self.helpSet)
   return
-jm_fn_39 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(InputAutomationJFrame, 'helpJMenuItemActionPerformed', 1, jm_fn_39)
+do
+  jm_fn_39 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(InputAutomationJFrame, 'helpJMenuItemActionPerformed', 1, jm_fn_39)
 InputAutomationJFrame.stopOnFocusJCheckBoxMenuItemActionPerformed = (evt) =>
   return
-jm_fn_40 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(InputAutomationJFrame, 'stopOnFocusJCheckBoxMenuItemActionPerformed', 1, jm_fn_40)
+do
+  jm_fn_40 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(InputAutomationJFrame, 'stopOnFocusJCheckBoxMenuItemActionPerformed', 1, jm_fn_40)
 InputAutomationJFrame.optionsJMenuActionPerformed = (evt) =>
   return
-jm_fn_41 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(InputAutomationJFrame, 'optionsJMenuActionPerformed', 1, jm_fn_41)
+do
+  jm_fn_41 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(InputAutomationJFrame, 'optionsJMenuActionPerformed', 1, jm_fn_41)
 InputAutomationJFrame.formWindowLostFocus = (evt) =>
   self.logUtil\putF('Nothing', self, 'focusLost')
   return
-jm_fn_42 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'WindowEvent'))
-java_overload(InputAutomationJFrame, 'formWindowLostFocus', 1, jm_fn_42)
+do
+  jm_fn_42 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'WindowEvent'))
+  java_overload(InputAutomationJFrame, 'formWindowLostFocus', 1, jm_fn_42)
 InputAutomationJFrame.formWindowGainedFocus = (evt) =>
   if self.stopOnFocusJCheckBoxMenuItem\isSelected()
     self.logUtil\putF('Stopping', self, 'focusGained')
     if not rawequal(self.runnableInterface, nil)
       self.runnableInterface\setRunning(false)
   return
-jm_fn_43 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'WindowEvent'))
-java_overload(InputAutomationJFrame, 'formWindowGainedFocus', 1, jm_fn_43)
+do
+  jm_fn_43 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'WindowEvent'))
+  java_overload(InputAutomationJFrame, 'formWindowGainedFocus', 1, jm_fn_43)
 InputAutomationJFrame.formFocusLost = (evt) =>
   return
-jm_fn_44 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'FocusEvent'))
-java_overload(InputAutomationJFrame, 'formFocusLost', 1, jm_fn_44)
+do
+  jm_fn_44 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'FocusEvent'))
+  java_overload(InputAutomationJFrame, 'formFocusLost', 1, jm_fn_44)
 InputAutomationJFrame.formFocusGained = (evt) =>
   return
-jm_fn_45 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'FocusEvent'))
-java_overload(InputAutomationJFrame, 'formFocusGained', 1, jm_fn_45)
+do
+  jm_fn_45 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'FocusEvent'))
+  java_overload(InputAutomationJFrame, 'formFocusGained', 1, jm_fn_45)
 InputAutomationJFrame.inputAutomationModuleJListValueChanged = (evt) =>
   jm_fn_46 = ->
     gameAutomationRobotModuleNameString = self.inputAutomationModuleJList\getSelectedValue()
@@ -652,9 +665,10 @@ InputAutomationJFrame.inputAutomationModuleJListValueChanged = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'gameAutomationRobotModuleJListValueChanged', e)
   return
-jm_fn_47 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ListSelectionEvent'))
-java_overload(InputAutomationJFrame, 'inputAutomationModuleJListValueChanged', 1, jm_fn_47)
+do
+  jm_fn_47 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ListSelectionEvent'))
+  java_overload(InputAutomationJFrame, 'inputAutomationModuleJListValueChanged', 1, jm_fn_47)
 InputAutomationJFrame.stopJMenuItemActionPerformed = (evt) =>
   if not rawequal(self.runnableInterface, nil)
     self.runnableInterface\setRunning(false)
@@ -662,9 +676,10 @@ InputAutomationJFrame.stopJMenuItemActionPerformed = (evt) =>
     self.noModuleSelectedJDialog\setVisible(true)
     self.noModuleSelectedJDialog\setLocationRelativeTo(self)
   return
-jm_fn_48 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(InputAutomationJFrame, 'stopJMenuItemActionPerformed', 1, jm_fn_48)
+do
+  jm_fn_48 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(InputAutomationJFrame, 'stopJMenuItemActionPerformed', 1, jm_fn_48)
 InputAutomationJFrame.startJMenuItemActionPerformed = (evt) =>
   jm_fn_49 = ->
     self.logUtil\putF('Starting', self, 'startJMenuItemActionPerformed')
@@ -690,9 +705,10 @@ InputAutomationJFrame.startJMenuItemActionPerformed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'startJMenuItemActionPerformed', e)
   return
-jm_fn_50 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(InputAutomationJFrame, 'startJMenuItemActionPerformed', 1, jm_fn_50)
+do
+  jm_fn_50 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(InputAutomationJFrame, 'startJMenuItemActionPerformed', 1, jm_fn_50)
 InputAutomationJFrame.getInstance = ->
   return InputAutomationJFrame.INPUTAUTOMATION_JFRAME
 InputAutomationJFrame.destroy = ->
@@ -739,9 +755,10 @@ java_overload(InputAutomationJFrame, 'getAutomationModuleConfigurationJPanel', 0
 InputAutomationJFrame.setAutomationModuleConfigurationJPanel = (automationModuleConfigurationJPanel) =>
   self.automationModuleConfigurationJPanel = automationModuleConfigurationJPanel
   return
-jm_fn_53 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JPanel'))
-java_overload(InputAutomationJFrame, 'setAutomationModuleConfigurationJPanel', 1, jm_fn_53)
+do
+  jm_fn_53 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JPanel'))
+  java_overload(InputAutomationJFrame, 'setAutomationModuleConfigurationJPanel', 1, jm_fn_53)
 InputAutomationJFrame.onAdd_j1_1 = (inputAutomationRobotChangeEvent) =>
   jm_fn_54 = ->
     self.logUtil\putF(self.commonStrings.START, self, 'onAdd')

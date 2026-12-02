@@ -169,14 +169,16 @@ PointsLayer.new = (...) ->
   return self
 PointsLayer.paint = (graphics) =>
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(PointsLayer, 'paint', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(PointsLayer, 'paint', 1, jm_fn_3)
 PointsLayer.visit = (scoreableInterface) =>
   scoreableInterface\addPoints(self.points)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ScoreableInterface'))
-java_overload(PointsLayer, 'visit', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ScoreableInterface'))
+  java_overload(PointsLayer, 'visit', 1, jm_fn_4)
 return PointsLayer
 

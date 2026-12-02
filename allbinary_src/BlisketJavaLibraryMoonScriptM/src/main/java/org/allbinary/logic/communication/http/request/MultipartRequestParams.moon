@@ -240,9 +240,10 @@ MultipartRequestParams.processMultipartRequest = (request) =>
       self.logUtil\putF('Using Normal RequestParams', self, 'processMultipartRequest()')
     java_super(RequestParams, 'setMap', 1)(self, request\getParameterMap())
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest'))
-java_overload(MultipartRequestParams, 'processMultipartRequest', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest'))
+  java_overload(MultipartRequestParams, 'processMultipartRequest', 1, jm_fn_4)
 MultipartRequestParams.toHashMap = =>
   if self.special
     return self\getMap()

@@ -187,9 +187,10 @@ AllMotionRectangles.createMotionRectangles = (imageComparisonInfo) =>
     pixelDelta = vector\get(index)
     self\addPixelDeltaToAMotionRectangle(pixelDelta)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ImageComparisonResult'))
-java_overload(AllMotionRectangles, 'createMotionRectangles', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ImageComparisonResult'))
+  java_overload(AllMotionRectangles, 'createMotionRectangles', 1, jm_fn_4)
 AllMotionRectangles.addPixelDeltaToExistingMotionRectangle = (pixelDelta) =>
   vector = self\getVector()
   size = vector\size()
@@ -205,9 +206,10 @@ AllMotionRectangles.addPixelDeltaToExistingMotionRectangle = (pixelDelta) =>
       motionRectangle\getRectangle()\setSize(newWidth, newHeight)
       return true
   return false
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PixelDelta'))
-java_overload(AllMotionRectangles, 'addPixelDeltaToExistingMotionRectangle', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PixelDelta'))
+  java_overload(AllMotionRectangles, 'addPixelDeltaToExistingMotionRectangle', 1, jm_fn_5)
 AllMotionRectangles.addPixelDeltaToAMotionRectangle = (pixelDelta) =>
   if not (self\addPixelDeltaToExistingMotionRectangle(pixelDelta))
     newRectangle = Rectangle.new(pixelDelta\getPoint()\getX(), pixelDelta\getPoint()\getY(), 1, 1)
@@ -215,9 +217,10 @@ AllMotionRectangles.addPixelDeltaToAMotionRectangle = (pixelDelta) =>
     motionRectangle\getPixelDeltaVector()\add(pixelDelta)
     self\getVector()\add(motionRectangle)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PixelDelta'))
-java_overload(AllMotionRectangles, 'addPixelDeltaToAMotionRectangle', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PixelDelta'))
+  java_overload(AllMotionRectangles, 'addPixelDeltaToAMotionRectangle', 1, jm_fn_6)
 AllMotionRectangles.shouldPixelDeltaPartOfMotionRectangle = (motionRectangle, pixelDelta) =>
   isPixelLeftOfTheRectangle = false
   if motionRectangle\getRectangle().y > pixelDelta\getPoint()\getY()
@@ -227,9 +230,10 @@ AllMotionRectangles.shouldPixelDeltaPartOfMotionRectangle = (motionRectangle, pi
   if not (isPixelLeftOfTheRectangle)
     return self\isPixelDeltaLikelyPartOfMotionRectangle(motionRectangle, pixelDelta)
   return false
-jm_fn_7 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MotionRectangle')) and (java_a2 == nil or java_is(java_a2, 'PixelDelta'))
-java_overload(AllMotionRectangles, 'shouldPixelDeltaPartOfMotionRectangle', 2, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MotionRectangle')) and (java_a2 == nil or java_is(java_a2, 'PixelDelta'))
+  java_overload(AllMotionRectangles, 'shouldPixelDeltaPartOfMotionRectangle', 2, jm_fn_7)
 AllMotionRectangles.isPixelDeltaLikelyPartOfMotionRectangle = (motionRectangle, pixelDelta) =>
   maxX = motionRectangle\getRectangle().x + motionRectangle\getRectangle().width
   maxY = motionRectangle\getRectangle().y + motionRectangle\getRectangle().height
@@ -238,9 +242,10 @@ AllMotionRectangles.isPixelDeltaLikelyPartOfMotionRectangle = (motionRectangle, 
   if horizontalDistance < self.MAX_PIXEL_DISTANCE_THRESHOLD and verticalDistance < self.MAX_PIXEL_DISTANCE_THRESHOLD
     return true
   return false
-jm_fn_8 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MotionRectangle')) and (java_a2 == nil or java_is(java_a2, 'PixelDelta'))
-java_overload(AllMotionRectangles, 'isPixelDeltaLikelyPartOfMotionRectangle', 2, jm_fn_8)
+do
+  jm_fn_8 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MotionRectangle')) and (java_a2 == nil or java_is(java_a2, 'PixelDelta'))
+  java_overload(AllMotionRectangles, 'isPixelDeltaLikelyPartOfMotionRectangle', 2, jm_fn_8)
 AllMotionRectangles.NAME = 'allMotionRectangles_'
 return AllMotionRectangles
 

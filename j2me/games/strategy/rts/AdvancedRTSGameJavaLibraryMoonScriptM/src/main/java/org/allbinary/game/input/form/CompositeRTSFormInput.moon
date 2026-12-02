@@ -221,9 +221,10 @@ CompositeRTSFormInput.setAllBinaryGameLayerManager = (allBinaryGameLayerManager)
   for index = 0, size - 1
     self.rtsFormInputArray[index + 1]\setAllBinaryGameLayerManager(allBinaryGameLayerManager)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager'))
-java_overload(CompositeRTSFormInput, 'setAllBinaryGameLayerManager', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager'))
+  java_overload(CompositeRTSFormInput, 'setAllBinaryGameLayerManager', 1, jm_fn_3)
 CompositeRTSFormInput.processAtPoint = (associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point) =>
   scrollSelectionForm = rtsPlayerLayerInterface\getCurrentScrollSelectionForm()
   index = scrollSelectionForm\getSelectedIndexForPoint(point)
@@ -233,9 +234,10 @@ CompositeRTSFormInput.processAtPoint = (associatedRtsLayer, rtsPlayerLayerInterf
   elseif index > self.itemIndex[1]
     self.rtsFormInputArray[2]\processAtPoint(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point)
   return
-jm_fn_4 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableDestroyableDamageableLayer')) and (java_a2 == nil or java_is(java_a2, 'RTSPlayerLayerInterface')) and (java_a3 == nil or java_is(java_a3, 'AllBinaryLayerManager')) and (java_a4 == nil or java_is(java_a4, 'GPoint'))
-java_overload(CompositeRTSFormInput, 'processAtPoint', 4, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableDestroyableDamageableLayer')) and (java_a2 == nil or java_is(java_a2, 'RTSPlayerLayerInterface')) and (java_a3 == nil or java_is(java_a3, 'AllBinaryLayerManager')) and (java_a4 == nil or java_is(java_a4, 'GPoint'))
+  java_overload(CompositeRTSFormInput, 'processAtPoint', 4, jm_fn_4)
 CompositeRTSFormInput.processGameSpecific = (associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index) =>
   commonStrings = CommonStrings.getInstance()
   self.logUtil\putF(require('allbinary_java').to_string(require('allbinary_java').to_string(CommonLabels.getInstance().INDEX_LABEL + index) .. require('allbinary_java').to_string(' > ')) .. require('allbinary_java').to_string(self.itemIndex[1]), self, commonStrings.PROCESS)
@@ -245,20 +247,23 @@ CompositeRTSFormInput.processGameSpecific = (associatedRtsLayer, rtsPlayerLayerI
   elseif index > self.itemIndex[1]
     self.rtsFormInputArray[2]\processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)
   return
-jm_fn_5 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableDestroyableDamageableLayer')) and (java_a2 == nil or java_is(java_a2, 'RTSPlayerLayerInterface')) and (java_a3 == nil or java_is(java_a3, 'AllBinaryLayerManager')) and (java_a4 == nil or java_is(java_a4, 'ABCustomItem')) and type(java_a5) == 'number'
-java_overload(CompositeRTSFormInput, 'processGameSpecific', 5, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableDestroyableDamageableLayer')) and (java_a2 == nil or java_is(java_a2, 'RTSPlayerLayerInterface')) and (java_a3 == nil or java_is(java_a3, 'AllBinaryLayerManager')) and (java_a4 == nil or java_is(java_a4, 'ABCustomItem')) and type(java_a5) == 'number'
+  java_overload(CompositeRTSFormInput, 'processGameSpecific', 5, jm_fn_5)
 CompositeRTSFormInput.processSticky = (associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point) =>
   return self.rtsFormInputArray[1]\processSticky(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point)
-jm_fn_6 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableDestroyableDamageableLayer')) and (java_a2 == nil or java_is(java_a2, 'RTSPlayerLayerInterface')) and (java_a3 == nil or java_is(java_a3, 'AllBinaryLayerManager')) and (java_a4 == nil or java_is(java_a4, 'GPoint'))
-java_overload(CompositeRTSFormInput, 'processSticky', 4, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableDestroyableDamageableLayer')) and (java_a2 == nil or java_is(java_a2, 'RTSPlayerLayerInterface')) and (java_a3 == nil or java_is(java_a3, 'AllBinaryLayerManager')) and (java_a4 == nil or java_is(java_a4, 'GPoint'))
+  java_overload(CompositeRTSFormInput, 'processSticky', 4, jm_fn_6)
 CompositeRTSFormInput.processStickyGameSpecific = (associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index) =>
   self.rtsFormInputArray[1]\processStickyGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)
   return
-jm_fn_7 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableDestroyableDamageableLayer')) and (java_a2 == nil or java_is(java_a2, 'RTSPlayerLayerInterface')) and (java_a3 == nil or java_is(java_a3, 'AllBinaryLayerManager')) and (java_a4 == nil or java_is(java_a4, 'ABCustomItem')) and type(java_a5) == 'number'
-java_overload(CompositeRTSFormInput, 'processStickyGameSpecific', 5, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableDestroyableDamageableLayer')) and (java_a2 == nil or java_is(java_a2, 'RTSPlayerLayerInterface')) and (java_a3 == nil or java_is(java_a3, 'AllBinaryLayerManager')) and (java_a4 == nil or java_is(java_a4, 'ABCustomItem')) and type(java_a5) == 'number'
+  java_overload(CompositeRTSFormInput, 'processStickyGameSpecific', 5, jm_fn_7)
 CompositeRTSFormInput.getSelectedStickyItemIndex = =>
   return self.rtsFormInputArray[1]\getSelectedStickyItemIndex()
 java_overload(CompositeRTSFormInput, 'getSelectedStickyItemIndex', 0)
@@ -268,17 +273,19 @@ java_overload(CompositeRTSFormInput, 'isStickyItemSelected', 0)
 CompositeRTSFormInput.setStickyItemSelected = (stickyItemSelected) =>
   self.rtsFormInputArray[1]\setStickyItemSelected(stickyItemSelected)
   return
-jm_fn_8 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(CompositeRTSFormInput, 'setStickyItemSelected', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(CompositeRTSFormInput, 'setStickyItemSelected', 1, jm_fn_8)
 CompositeRTSFormInput.getSelectedStickyItem = =>
   return self.rtsFormInputArray[1]\getSelectedStickyItem()
 java_overload(CompositeRTSFormInput, 'getSelectedStickyItem', 0)
 CompositeRTSFormInput.setSelectedStickyItem = (selectedStickyItem) =>
   self.rtsFormInputArray[1]\setSelectedStickyItem(selectedStickyItem)
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ABCustomItem'))
-java_overload(CompositeRTSFormInput, 'setSelectedStickyItem', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ABCustomItem'))
+  java_overload(CompositeRTSFormInput, 'setSelectedStickyItem', 1, jm_fn_9)
 return CompositeRTSFormInput
 

@@ -186,34 +186,40 @@ MidletActivityBase.new = ->
   return MidletActivityBase._jinit(setmetatable({}, MidletActivityBase))
 MidletActivityBase.onGameFeatureChange = (gameFeatureEvent) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameFeatureEvent'))
-java_overload(MidletActivityBase, 'onGameFeatureChange', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameFeatureEvent'))
+  java_overload(MidletActivityBase, 'onGameFeatureChange', 1, jm_fn_4)
 MidletActivityBase.onEvent = (eventObject) =>
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(MidletActivityBase, 'onEvent', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(MidletActivityBase, 'onEvent', 1, jm_fn_5)
 MidletActivityBase.onGameInitialized = (gameInitializedEvent) =>
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameInitializedEvent'))
-java_overload(MidletActivityBase, 'onGameInitialized', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameInitializedEvent'))
+  java_overload(MidletActivityBase, 'onGameInitialized', 1, jm_fn_6)
 MidletActivityBase.onSetProgress = (value, text) =>
   return
-jm_fn_7 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and (java_a2 == nil or type(java_a2) == 'string')
-java_overload(MidletActivityBase, 'onSetProgress', 2, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and (java_a2 == nil or type(java_a2) == 'string')
+  java_overload(MidletActivityBase, 'onSetProgress', 2, jm_fn_7)
 MidletActivityBase.onDismissProgress = (animationSequence) =>
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
-java_overload(MidletActivityBase, 'onDismissProgress', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
+  java_overload(MidletActivityBase, 'onDismissProgress', 1, jm_fn_8)
 MidletActivityBase.onShowProgress = (indeterminate, animationSequence) =>
   return
-jm_fn_9 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'boolean' and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and (java_a2.jt == nil or java_a2.jt == 'I') and (java_a2[1] == nil or math.type(java_a2[1]) == 'integer')))
-java_overload(MidletActivityBase, 'onShowProgress', 2, jm_fn_9)
+do
+  jm_fn_9 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'boolean' and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and (java_a2.jt == nil or java_a2.jt == 'I') and (java_a2[1] == nil or math.type(java_a2[1]) == 'integer')))
+  java_overload(MidletActivityBase, 'onShowProgress', 2, jm_fn_9)
 MidletActivityBase.getRootView = =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
@@ -224,14 +230,16 @@ MidletActivityBase.getView = =>
 java_overload(MidletActivityBase, 'getView', 0)
 MidletActivityBase.setKeyInputView = (keyInputView) =>
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'View'))
-java_overload(MidletActivityBase, 'setKeyInputView', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'View'))
+  java_overload(MidletActivityBase, 'setKeyInputView', 1, jm_fn_10)
 MidletActivityBase.onGenericMotionEvent = (event) =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MotionEvent'))
-java_overload(MidletActivityBase, 'onGenericMotionEvent', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MotionEvent'))
+  java_overload(MidletActivityBase, 'onGenericMotionEvent', 1, jm_fn_11)
 return MidletActivityBase
 

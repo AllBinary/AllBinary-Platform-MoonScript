@@ -174,8 +174,9 @@ java_overload(CapitalEvent, 'getValue', 0)
 CapitalEvent.setValue = (value) =>
   self.value = value
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(CapitalEvent, 'setValue', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(CapitalEvent, 'setValue', 1, jm_fn_3)
 return CapitalEvent
 

@@ -203,8 +203,9 @@ XYOscillateVelocityMovement.process = (layer) =>
     self.oscillate = self.oscillate - 1
     self\getVelocityProperties()\getVelocityXBasicDecimalP()\subtractint(5000)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayer'))
-java_overload(XYOscillateVelocityMovement, 'process', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayer'))
+  java_overload(XYOscillateVelocityMovement, 'process', 1, jm_fn_3)
 return XYOscillateVelocityMovement
 

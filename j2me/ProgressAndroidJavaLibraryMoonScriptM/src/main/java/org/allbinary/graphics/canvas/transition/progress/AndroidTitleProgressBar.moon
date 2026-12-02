@@ -341,9 +341,10 @@ AndroidTitleProgressBar.new = (...) ->
 AndroidTitleProgressBar.init = (activity) =>
   self.progressActivity = activity
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ProgressActivityInterface'))
-java_overload(AndroidTitleProgressBar, 'init', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ProgressActivityInterface'))
+  java_overload(AndroidTitleProgressBar, 'init', 1, jm_fn_7)
 AndroidTitleProgressBar.isInitialized = =>
   if not rawequal(self.progressActivity, NullProgressActivity.NULL_PROGRESS_ACTIVITY)
     return true
@@ -392,9 +393,10 @@ AndroidTitleProgressBar.addPortion = (value, text, index) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, self.ADD_PORTION, e)
   return
-jm_fn_11 = (java_a1, java_a2, java_a3) ->
-  return true and type(java_a1) == 'number' and (java_a2 == nil or type(java_a2) == 'string') and type(java_a3) == 'number'
-java_overload(AndroidTitleProgressBar, 'addPortion', 3, jm_fn_11)
+do
+  jm_fn_11 = (java_a1, java_a2, java_a3) ->
+    return true and type(java_a1) == 'number' and (java_a2 == nil or type(java_a2) == 'string') and type(java_a3) == 'number'
+  java_overload(AndroidTitleProgressBar, 'addPortion', 3, jm_fn_11)
 AndroidTitleProgressBar.addNormalPortion = (value, text) =>
   jm_fn_12 = ->
     java_super(ProgressCanvas, 'addNormalPortion', 2)(self, value, text)
@@ -408,9 +410,10 @@ AndroidTitleProgressBar.addNormalPortion = (value, text) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, self.ADD_PORTION, e)
   return
-jm_fn_13 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and (java_a2 == nil or type(java_a2) == 'string')
-java_overload(AndroidTitleProgressBar, 'addNormalPortion', 2, jm_fn_13)
+do
+  jm_fn_13 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and (java_a2 == nil or type(java_a2) == 'string')
+  java_overload(AndroidTitleProgressBar, 'addNormalPortion', 2, jm_fn_13)
 AndroidTitleProgressBar.setValue = (value) =>
   jm_fn_14 = ->
     java_super(ProgressCanvas, 'setValue', 1)(self, value)
@@ -423,16 +426,18 @@ AndroidTitleProgressBar.setValue = (value) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'setValue', e)
   return
-jm_fn_15 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AndroidTitleProgressBar, 'setValue', 1, jm_fn_15)
+do
+  jm_fn_15 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AndroidTitleProgressBar, 'setValue', 1, jm_fn_15)
 AndroidTitleProgressBar.waitUntilDisplayed = =>
   return
 java_overload(AndroidTitleProgressBar, 'waitUntilDisplayed', 0)
 AndroidTitleProgressBar.paint = (graphics) =>
   return
-jm_fn_16 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(AndroidTitleProgressBar, 'paint', 1, jm_fn_16)
+do
+  jm_fn_16 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(AndroidTitleProgressBar, 'paint', 1, jm_fn_16)
 return AndroidTitleProgressBar
 

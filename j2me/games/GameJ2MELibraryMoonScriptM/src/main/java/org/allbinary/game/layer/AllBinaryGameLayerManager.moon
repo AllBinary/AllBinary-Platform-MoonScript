@@ -211,9 +211,10 @@ AllBinaryGameLayerManager.setBackgroundBasicColor = (backgroundBasicColor) =>
   self.backgroundBasicColor = backgroundBasicColor
   ItemColorFactory.getInstance().INVERT_PAINT = require('allbinary_java').number_value(self.backgroundBasicColor, 'intValue')
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(AllBinaryGameLayerManager, 'setBackgroundBasicColor', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(AllBinaryGameLayerManager, 'setBackgroundBasicColor', 1, jm_fn_3)
 AllBinaryGameLayerManager.getForegroundBasicColor = =>
   return self.foregroundBasicColor
 java_overload(AllBinaryGameLayerManager, 'getForegroundBasicColor', 0)
@@ -221,18 +222,20 @@ AllBinaryGameLayerManager.setForegroundBasicColor = (foregroundBasicColor) =>
   self.foregroundBasicColor = foregroundBasicColor
   ItemColorFactory.getInstance().PAINT = require('allbinary_java').number_value(self.foregroundBasicColor, 'intValue')
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(AllBinaryGameLayerManager, 'setForegroundBasicColor', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(AllBinaryGameLayerManager, 'setForegroundBasicColor', 1, jm_fn_4)
 AllBinaryGameLayerManager.getGameInfo = =>
   return self.gameInfo
 java_overload(AllBinaryGameLayerManager, 'getGameInfo', 0)
 AllBinaryGameLayerManager.setGameInfo = (gameInfo) =>
   self.gameInfo = gameInfo
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameInfo'))
-java_overload(AllBinaryGameLayerManager, 'setGameInfo', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameInfo'))
+  java_overload(AllBinaryGameLayerManager, 'setGameInfo', 1, jm_fn_5)
 AllBinaryGameLayerManager.setLayerProcessorList = (list) =>
   layerProcessorInterfaceArray = java_new_array(nil, list\size())
   size = (layerProcessorInterfaceArray.n or (#layerProcessorInterfaceArray))
@@ -240,15 +243,17 @@ AllBinaryGameLayerManager.setLayerProcessorList = (list) =>
     layerProcessorInterfaceArray[index + 1] = list.objectArray[index + 1]
   self\setLayerProcessorArray(layerProcessorInterfaceArray)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(AllBinaryGameLayerManager, 'setLayerProcessorList', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(AllBinaryGameLayerManager, 'setLayerProcessorList', 1, jm_fn_6)
 AllBinaryGameLayerManager.setPlayerGameInputCompositeInterface = (playerGameInputCompositeInterface) =>
   self.playerGameInputCompositeInterface = playerGameInputCompositeInterface
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PlayerGameInputCompositeInterface'))
-java_overload(AllBinaryGameLayerManager, 'setPlayerGameInputCompositeInterface', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PlayerGameInputCompositeInterface'))
+  java_overload(AllBinaryGameLayerManager, 'setPlayerGameInputCompositeInterface', 1, jm_fn_7)
 AllBinaryGameLayerManager.getPlayerGameInputCompositeInterface = =>
   return self.playerGameInputCompositeInterface
 java_overload(AllBinaryGameLayerManager, 'getPlayerGameInputCompositeInterface', 0)

@@ -213,9 +213,10 @@ AdvertisementCampaignInternalEntity.delete = (value) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, self.commonStrings.delete, e)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(AdvertisementCampaignInternalEntity, 'delete', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(AdvertisementCampaignInternalEntity, 'delete', 1, jm_fn_4)
 AdvertisementCampaignInternalEntity.getCampaignsInStore = (storeName) =>
   keysAndValues = StdUtil.getInstance()\createHashMap()
   keysAndValues\put(StoreFrontData.getInstance().NAME, storeName)
@@ -227,9 +228,10 @@ AdvertisementCampaignInternalEntity.getCampaignsInStore = (storeName) =>
     if not rawequal(hashMap, nil)
       vector\add(AdvertisementCampaign.new(hashMap))
   return AdvertisementCampaigns.new(vector)
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(AdvertisementCampaignInternalEntity, 'getCampaignsInStore', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(AdvertisementCampaignInternalEntity, 'getCampaignsInStore', 1, jm_fn_5)
 AdvertisementCampaignInternalEntity.get = (storeName, name) =>
   keysAndValues = StdUtil.getInstance()\createHashMap()
   keysAndValues\put(StoreFrontData.getInstance().NAME, storeName)
@@ -240,15 +242,17 @@ AdvertisementCampaignInternalEntity.get = (storeName, name) =>
   else
     return nil
   return
-jm_fn_6 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string')
-java_overload(AdvertisementCampaignInternalEntity, 'get', 2, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string')
+  java_overload(AdvertisementCampaignInternalEntity, 'get', 2, jm_fn_6)
 AdvertisementCampaignInternalEntity.update = (updatedValues) =>
   java_super(AbSqlBean, 'updateWhere', 3)(self, EntryData.getInstance()\getInstance().ID, updatedValues\get(EntryData.getInstance()\getInstance().ID), updatedValues)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
-java_overload(AdvertisementCampaignInternalEntity, 'update', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
+  java_overload(AdvertisementCampaignInternalEntity, 'update', 1, jm_fn_7)
 AdvertisementCampaignInternalEntity.createTableStatement = =>
   entryData = EntryData.getInstance()\getInstance()
   advertisementCampaignData = AdvertisementCampaignData.getInstance()
@@ -269,8 +273,9 @@ java_overload(AdvertisementCampaignInternalEntity, 'dropTable', 0)
 AdvertisementCampaignInternalEntity.insert = (values) =>
   java_super(AbSqlBean, 'insert', 1)(self, values)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(AdvertisementCampaignInternalEntity, 'insert', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(AdvertisementCampaignInternalEntity, 'insert', 1, jm_fn_8)
 return AdvertisementCampaignInternalEntity
 

@@ -212,14 +212,16 @@ java_overload(PathFindingNodeCost, 'getPathFindingNodeCostInfo', 0)
 PathFindingNodeCost.setPathFindingNodeCostInfo = (pathFindingNodeCostInfo) =>
   self.pathFindingNodeCostInfoP = pathFindingNodeCostInfo
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingNodeCostInfo'))
-java_overload(PathFindingNodeCost, 'setPathFindingNodeCostInfo', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingNodeCostInfo'))
+  java_overload(PathFindingNodeCost, 'setPathFindingNodeCostInfo', 1, jm_fn_4)
 PathFindingNodeCost.compareTo = (pathFindingNodeCost) =>
   return self.pathFindingNodeCostInfoP\compareTo(pathFindingNodeCost.pathFindingNodeCostInfoP)
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingNodeCost'))
-java_overload(PathFindingNodeCost, 'compareTo', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingNodeCost'))
+  java_overload(PathFindingNodeCost, 'compareTo', 1, jm_fn_5)
 PathFindingNodeCost.toString = =>
   stringBuffer = StringMaker.new()
   stringBuffer\append((getmetatable(self).javaClassName or getmetatable(self).className))

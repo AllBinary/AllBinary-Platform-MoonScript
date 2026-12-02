@@ -223,22 +223,25 @@ NoCacheWaypoint.new = (...) ->
 NoCacheWaypoint.setAllBinaryGameLayerManager = (allBinaryGameLayerManager) =>
   java_super(WaypointBase, 'setAllBinaryGameLayerManager', 1)(self, allBinaryGameLayerManager)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager'))
-java_overload(NoCacheWaypoint, 'setAllBinaryGameLayerManager', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager'))
+  java_overload(NoCacheWaypoint, 'setAllBinaryGameLayerManager', 1, jm_fn_4)
 NoCacheWaypoint.releaseCachedPaths = =>
   return
 java_overload(NoCacheWaypoint, 'releaseCachedPaths', 0)
 NoCacheWaypoint.getPathsListFromCacheOnly = (geographicMapCellPosition) =>
   return BasicArrayListUtil.getInstance()\getImmutableInstance()
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
-java_overload(NoCacheWaypoint, 'getPathsListFromCacheOnly', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
+  java_overload(NoCacheWaypoint, 'getPathsListFromCacheOnly', 1, jm_fn_5)
 NoCacheWaypoint.getPathsListRunnable = (geographicMapCellPosition) =>
   return self\createPaths(geographicMapCellPosition)
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
-java_overload(NoCacheWaypoint, 'getPathsListRunnable', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
+  java_overload(NoCacheWaypoint, 'getPathsListRunnable', 1, jm_fn_6)
 NoCacheWaypoint.getEndGeographicMapCellPosition = (startGeographicMapCellPosition) =>
   endList = self.ownerLayer\getEndGeographicMapCellPositionList()
   endGeographicMapCellPosition = BasicArrayListUtil.getInstance()\getRandom(endList)
@@ -248,9 +251,10 @@ NoCacheWaypoint.getEndGeographicMapCellPosition = (startGeographicMapCellPositio
       if not rawequal(startGeographicMapCellPosition, endGeographicMapCellPosition)
         break
   return endGeographicMapCellPosition
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
-java_overload(NoCacheWaypoint, 'getEndGeographicMapCellPosition', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
+  java_overload(NoCacheWaypoint, 'getEndGeographicMapCellPosition', 1, jm_fn_7)
 NoCacheWaypoint.createPaths = (startGeographicMapCellPosition) =>
   endGeographicMapCellPosition = self\getEndGeographicMapCellPosition(startGeographicMapCellPosition)
   if rawequal(endGeographicMapCellPosition, nil)
@@ -274,20 +278,23 @@ NoCacheWaypoint.createPaths = (startGeographicMapCellPosition) =>
   if list\size() < 1
     error(require('java.lang.Exception').new('Path may have been cleared by clearing caching'), 0)
   return list
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
-java_overload(NoCacheWaypoint, 'createPaths', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
+  java_overload(NoCacheWaypoint, 'createPaths', 1, jm_fn_8)
 NoCacheWaypoint.onEvent = (eventObject) =>
   ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(NoCacheWaypoint, 'onEvent', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(NoCacheWaypoint, 'onEvent', 1, jm_fn_9)
 NoCacheWaypoint.onBuildingEvent = (event) =>
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSLayerEvent'))
-java_overload(NoCacheWaypoint, 'onBuildingEvent', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSLayerEvent'))
+  java_overload(NoCacheWaypoint, 'onBuildingEvent', 1, jm_fn_10)
 NoCacheWaypoint.reset = =>
   self\getConnectedWaypointList()\clear()
   return
@@ -307,8 +314,9 @@ NoCacheWaypoint.visit = (unitLayer) =>
         unitWaypointBehavior\insertWaypoint(0, rtsLayer)
         break
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
-java_overload(NoCacheWaypoint, 'visit', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
+  java_overload(NoCacheWaypoint, 'visit', 1, jm_fn_11)
 return NoCacheWaypoint
 

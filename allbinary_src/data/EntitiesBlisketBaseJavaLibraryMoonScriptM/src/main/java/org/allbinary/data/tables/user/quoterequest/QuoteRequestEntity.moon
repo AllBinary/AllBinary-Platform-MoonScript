@@ -209,9 +209,10 @@ QuoteRequestEntity.insert = (values) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, self.INSERT, e)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(QuoteRequestEntity, 'insert', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(QuoteRequestEntity, 'insert', 1, jm_fn_4)
 QuoteRequestEntity.get = (userName, id) =>
   row = StdUtil.getInstance()\createHashMap()
   row\put(UserData.USERNAME, userName)
@@ -222,14 +223,16 @@ QuoteRequestEntity.get = (userName, id) =>
   else
     return nil
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and type(java_a2) == 'number'
-java_overload(QuoteRequestEntity, 'get', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and type(java_a2) == 'number'
+  java_overload(QuoteRequestEntity, 'get', 2, jm_fn_5)
 QuoteRequestEntity.getIds = (userName) =>
   return java_super(AbSqlBean, 'getColumnWhere', 3)(self, QuoteRequestData.getInstance().ID, UserData.USERNAME, userName)
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(QuoteRequestEntity, 'getIds', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(QuoteRequestEntity, 'getIds', 1, jm_fn_6)
 QuoteRequestEntity.deleteWhere = (key, value) =>
   jm_fn_7 = ->
     java_super(AbSqlBean, 'deleteWhere', 2)(self, key, value)
@@ -244,9 +247,10 @@ QuoteRequestEntity.deleteWhere = (key, value) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, 'deleteWhere', e)
   return
-jm_fn_8 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string')
-java_overload(QuoteRequestEntity, 'deleteWhere', 2, jm_fn_8)
+do
+  jm_fn_8 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string')
+  java_overload(QuoteRequestEntity, 'deleteWhere', 2, jm_fn_8)
 QuoteRequestEntity.createTableStatement = =>
   quoteRequestData = QuoteRequestData.getInstance()
   stringBuffer = StringMaker.new()
@@ -283,8 +287,9 @@ java_overload(QuoteRequestEntity, 'dropTable', 0)
 QuoteRequestEntity.update = (userName, updatedValues) =>
   java_super(AbSqlBean, 'updateWhere', 3)(self, UserData.USERNAME, userName, updatedValues)
   return
-jm_fn_9 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or java_is(java_a2, 'HashMap'))
-java_overload(QuoteRequestEntity, 'update', 2, jm_fn_9)
+do
+  jm_fn_9 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or java_is(java_a2, 'HashMap'))
+  java_overload(QuoteRequestEntity, 'update', 2, jm_fn_9)
 return QuoteRequestEntity
 

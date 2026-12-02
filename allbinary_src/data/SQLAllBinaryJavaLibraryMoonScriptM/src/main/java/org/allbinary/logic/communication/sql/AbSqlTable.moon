@@ -172,9 +172,10 @@ AbSqlTable.new = (...) ->
 AbSqlTable.setTableName = (tableName) =>
   self.tableName = tableName
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(AbSqlTable, 'setTableName', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(AbSqlTable, 'setTableName', 1, jm_fn_3)
 AbSqlTable.getTableName = =>
   return self.tableName
 java_overload(AbSqlTable, 'getTableName', 0)
@@ -197,9 +198,10 @@ AbSqlTable.createTable = (data) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(AbSqlTable, 'createTable', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(AbSqlTable, 'createTable', 1, jm_fn_5)
 AbSqlTable.dropTable = =>
   sqlStatement = require('allbinary_java').to_string(self.sqlStrings.DROP_TABLE) .. require('allbinary_java').to_string(self.tableName)
   jm_fn_6 = ->

@@ -190,70 +190,79 @@ AdvancedPlayerOwnedRTSLayers.addUnit = (rtsLayer) =>
   self.unitsList\add(rtsLayer)
   self.rtsLayerList\add(rtsLayer)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
-java_overload(AdvancedPlayerOwnedRTSLayers, 'addUnit', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
+  java_overload(AdvancedPlayerOwnedRTSLayers, 'addUnit', 1, jm_fn_3)
 AdvancedPlayerOwnedRTSLayers.addWaypoint = (rtsLayer) =>
   self.waypointsList\add(rtsLayer)
   self.rtsLayerList\add(rtsLayer)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
-java_overload(AdvancedPlayerOwnedRTSLayers, 'addWaypoint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
+  java_overload(AdvancedPlayerOwnedRTSLayers, 'addWaypoint', 1, jm_fn_4)
 AdvancedPlayerOwnedRTSLayers.addBase = (rtsLayer) =>
   self.baseList\add(rtsLayer)
   self.buildingList\add(rtsLayer)
   self.rtsLayerList\add(rtsLayer)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
-java_overload(AdvancedPlayerOwnedRTSLayers, 'addBase', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
+  java_overload(AdvancedPlayerOwnedRTSLayers, 'addBase', 1, jm_fn_5)
 AdvancedPlayerOwnedRTSLayers.addGarrison = (rtsLayer) =>
   self.garrisonList\add(rtsLayer)
   self.buildingList\add(rtsLayer)
   self.rtsLayerList\add(rtsLayer)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
-java_overload(AdvancedPlayerOwnedRTSLayers, 'addGarrison', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
+  java_overload(AdvancedPlayerOwnedRTSLayers, 'addGarrison', 1, jm_fn_6)
 AdvancedPlayerOwnedRTSLayers.addHouse = (rtsLayer) =>
   self.houseList\add(rtsLayer)
   self.buildingList\add(rtsLayer)
   self.rtsLayerList\add(rtsLayer)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
-java_overload(AdvancedPlayerOwnedRTSLayers, 'addHouse', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
+  java_overload(AdvancedPlayerOwnedRTSLayers, 'addHouse', 1, jm_fn_7)
 AdvancedPlayerOwnedRTSLayers.addLab = (rtsLayer) =>
   self.labList\add(rtsLayer)
   self.buildingList\add(rtsLayer)
   self.rtsLayerList\add(rtsLayer)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
-java_overload(AdvancedPlayerOwnedRTSLayers, 'addLab', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
+  java_overload(AdvancedPlayerOwnedRTSLayers, 'addLab', 1, jm_fn_8)
 AdvancedPlayerOwnedRTSLayers.addFactory = (rtsLayer) =>
   self.factoryList\add(rtsLayer)
   self.buildingList\add(rtsLayer)
   self.rtsLayerList\add(rtsLayer)
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
-java_overload(AdvancedPlayerOwnedRTSLayers, 'addFactory', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
+  java_overload(AdvancedPlayerOwnedRTSLayers, 'addFactory', 1, jm_fn_9)
 AdvancedPlayerOwnedRTSLayers.removeUnit = (gameLayer) =>
   self.unitsList\remove(gameLayer)
   self.rtsLayerList\remove(gameLayer)
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayer'))
-java_overload(AdvancedPlayerOwnedRTSLayers, 'removeUnit', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayer'))
+  java_overload(AdvancedPlayerOwnedRTSLayers, 'removeUnit', 1, jm_fn_10)
 AdvancedPlayerOwnedRTSLayers.removeWaypoint = (gameLayer) =>
   self.waypointsList\remove(gameLayer)
   self.rtsLayerList\remove(gameLayer)
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayer'))
-java_overload(AdvancedPlayerOwnedRTSLayers, 'removeWaypoint', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayer'))
+  java_overload(AdvancedPlayerOwnedRTSLayers, 'removeWaypoint', 1, jm_fn_11)
 AdvancedPlayerOwnedRTSLayers.getUnitsList = =>
   return self.unitsList
 java_overload(AdvancedPlayerOwnedRTSLayers, 'getUnitsList', 0)
@@ -291,9 +300,10 @@ AdvancedPlayerOwnedRTSLayers.removeBuilding = (layerInterface) =>
   elseif self\getHouseList()\remove(layerInterface)
     self.rtsLayerList\remove(layerInterface)
   return
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayer'))
-java_overload(AdvancedPlayerOwnedRTSLayers, 'removeBuilding', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayer'))
+  java_overload(AdvancedPlayerOwnedRTSLayers, 'removeBuilding', 1, jm_fn_12)
 AdvancedPlayerOwnedRTSLayers.toString = =>
   stringBuffer = StringMaker.new()
   stringBuffer\append(tostring(PlayerOwnedRTSLayers))

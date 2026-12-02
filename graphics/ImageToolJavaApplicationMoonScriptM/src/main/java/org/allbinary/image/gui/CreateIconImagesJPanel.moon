@@ -266,9 +266,10 @@ java_overload(CreateIconImagesJPanel, 'getImageProcessorInput', 0)
 CreateIconImagesJPanel.setImageProcessorInput = (imageProcessorInput) =>
   self.imageProcessorInput = imageProcessorInput
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ImageProcessorInput'))
-java_overload(CreateIconImagesJPanel, 'setImageProcessorInput', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ImageProcessorInput'))
+  java_overload(CreateIconImagesJPanel, 'setImageProcessorInput', 1, jm_fn_5)
 CreateIconImagesJPanel.initComponents = =>
   self.aboveJButton = JButton.new()
   self.aboveJButton\setText('Process')
@@ -292,8 +293,9 @@ java_overload(CreateIconImagesJPanel, 'initComponents', 0)
 CreateIconImagesJPanel.aboveJButtonActionPerformed = (evt) =>
   self\process()
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(CreateIconImagesJPanel, 'aboveJButtonActionPerformed', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(CreateIconImagesJPanel, 'aboveJButtonActionPerformed', 1, jm_fn_8)
 return CreateIconImagesJPanel
 

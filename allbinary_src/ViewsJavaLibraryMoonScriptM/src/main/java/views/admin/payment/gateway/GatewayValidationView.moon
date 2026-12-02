@@ -206,9 +206,10 @@ GatewayValidationView.toValidationInfoDoc = =>
 java_overload(GatewayValidationView, 'toValidationInfoDoc', 0)
 GatewayValidationView.toValidationInfoNode = (document) =>
   return nil
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(GatewayValidationView, 'toValidationInfoNode', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(GatewayValidationView, 'toValidationInfoNode', 1, jm_fn_4)
 GatewayValidationView.validationInfo = =>
   error(require('java.lang.Exception').new('validationInfo'), 0)
   return
@@ -218,9 +219,10 @@ GatewayValidationView.toXmlDoc = =>
 java_overload(GatewayValidationView, 'toXmlDoc', 0)
 GatewayValidationView.toXmlNode = (document) =>
   return nil
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(GatewayValidationView, 'toXmlNode', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(GatewayValidationView, 'toXmlNode', 1, jm_fn_5)
 GatewayValidationView.view = =>
   return GatewayView.new(self\getTransformInfoInterface())\view()
 java_overload(GatewayValidationView, 'view', 0)

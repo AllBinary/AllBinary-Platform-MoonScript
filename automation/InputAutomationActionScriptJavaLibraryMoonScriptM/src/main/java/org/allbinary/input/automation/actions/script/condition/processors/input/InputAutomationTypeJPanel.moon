@@ -187,9 +187,10 @@ java_overload(InputAutomationTypeJPanel, 'getInputAutomationTypeJComboBox', 0)
 InputAutomationTypeJPanel.setInputAutomationTypeJComboBox = (inputAutomationTypeJComboBox) =>
   self.inputAutomationTypeJComboBox = inputAutomationTypeJComboBox
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JComboBox'))
-java_overload(InputAutomationTypeJPanel, 'setInputAutomationTypeJComboBox', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JComboBox'))
+  java_overload(InputAutomationTypeJPanel, 'setInputAutomationTypeJComboBox', 1, jm_fn_3)
 InputAutomationTypeJPanel.initComponents = =>
   self.inputAutomationTypeJComboBox = JComboBox.new()
   self.jLabel1 = JLabel.new()

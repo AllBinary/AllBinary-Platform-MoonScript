@@ -240,9 +240,10 @@ HorizontalScreenPatrolAI.processAI = (allBinaryLayerManager) =>
         self.firingX = require('java.lang.Integer').MIN_VALUE
       self.firedIndex = self.firedIndex + 1
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(HorizontalScreenPatrolAI, 'processAI', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(HorizontalScreenPatrolAI, 'processAI', 1, jm_fn_4)
 HorizontalScreenPatrolAI.nextDirection = =>
   return
 java_overload(HorizontalScreenPatrolAI, 'nextDirection', 0)

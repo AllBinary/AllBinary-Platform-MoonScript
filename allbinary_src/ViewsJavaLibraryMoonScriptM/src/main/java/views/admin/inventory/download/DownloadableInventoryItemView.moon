@@ -279,9 +279,10 @@ DownloadableInventoryItemView.processFile = (fileItem) =>
   byteArray = fileItem\get()
   FileUtil.getInstance()\write(ByteArrayInputStream.new(byteArray), file)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'FileItem'))
-java_overload(DownloadableInventoryItemView, 'processFile', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'FileItem'))
+  java_overload(DownloadableInventoryItemView, 'processFile', 1, jm_fn_4)
 DownloadableInventoryItemView.unzip = (fileItem) =>
   fileName = fileItem\getName()
   fullPath = self\getItemFilePath()
@@ -293,9 +294,10 @@ DownloadableInventoryItemView.unzip = (fileItem) =>
   self.logUtil\putF(file\getPath(), self, 'unzip()')
   ZipFileUtil.getInstance()\unzip(fullPath, file, fileName)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'FileItem'))
-java_overload(DownloadableInventoryItemView, 'unzip', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'FileItem'))
+  java_overload(DownloadableInventoryItemView, 'unzip', 1, jm_fn_5)
 DownloadableInventoryItemView.getItemFilePath = =>
   storeFrontInterface = StoreFrontFactory.getInstance(self\getWeblisketSession()\getStoreName())
   filePathData = FilePathData.getInstance()
@@ -313,9 +315,10 @@ java_overload(DownloadableInventoryItemView, 'getItemFilePath', 0)
 DownloadableInventoryItemView.setRequestHashMap = (requestHashMap) =>
   self.requestHashMap = requestHashMap
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
-java_overload(DownloadableInventoryItemView, 'setRequestHashMap', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
+  java_overload(DownloadableInventoryItemView, 'setRequestHashMap', 1, jm_fn_6)
 DownloadableInventoryItemView.getRequestHashMap = =>
   return self.requestHashMap
 java_overload(DownloadableInventoryItemView, 'getRequestHashMap', 0)

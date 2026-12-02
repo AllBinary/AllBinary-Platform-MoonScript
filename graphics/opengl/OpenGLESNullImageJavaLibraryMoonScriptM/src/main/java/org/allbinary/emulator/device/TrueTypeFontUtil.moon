@@ -186,36 +186,41 @@ TrueTypeFontUtil.new = (...) ->
 TrueTypeFontUtil.getAsTextureSize = (textureSize) =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(TrueTypeFontUtil, 'getAsTextureSize', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(TrueTypeFontUtil, 'getAsTextureSize', 1, jm_fn_4)
 TrueTypeFontUtil.getCellSize = (cellSize) =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(TrueTypeFontUtil, 'getCellSize', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(TrueTypeFontUtil, 'getCellSize', 1, jm_fn_5)
 TrueTypeFontUtil.getFontBitmap = (filename, fontSize, cellSize, basicColor) =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
-jm_fn_6 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and type(java_a2) == 'number' and type(java_a3) == 'number' and (java_a4 == nil or java_is(java_a4, 'BasicColor'))
-java_overload(TrueTypeFontUtil, 'getFontBitmap', 4, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and type(java_a2) == 'number' and type(java_a3) == 'number' and (java_a4 == nil or java_is(java_a4, 'BasicColor'))
+  java_overload(TrueTypeFontUtil, 'getFontBitmap', 4, jm_fn_6)
 TrueTypeFontUtil.saveFontAtlasAsFile = =>
   return
 java_overload(TrueTypeFontUtil, 'saveFontAtlasAsFile', 0)
 TrueTypeFontUtil.getFontBitmapGL = (gl, filename, cellSize, basicColor) =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
-jm_fn_7 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL10')) and (java_a2 == nil or type(java_a2) == 'string') and type(java_a3) == 'number' and (java_a4 == nil or java_is(java_a4, 'BasicColor'))
-java_overload(TrueTypeFontUtil, 'getFontBitmapGL', 4, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL10')) and (java_a2 == nil or type(java_a2) == 'string') and type(java_a3) == 'number' and (java_a4 == nil or java_is(java_a4, 'BasicColor'))
+  java_overload(TrueTypeFontUtil, 'getFontBitmapGL', 4, jm_fn_7)
 TrueTypeFontUtil.getFontWidths = (filename, fontSize) =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
-jm_fn_8 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and type(java_a2) == 'number'
-java_overload(TrueTypeFontUtil, 'getFontWidths', 2, jm_fn_8)
+do
+  jm_fn_8 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and type(java_a2) == 'number'
+  java_overload(TrueTypeFontUtil, 'getFontWidths', 2, jm_fn_8)
 TrueTypeFontUtil.instance_f = TrueTypeFontUtil.new()
 return TrueTypeFontUtil
 

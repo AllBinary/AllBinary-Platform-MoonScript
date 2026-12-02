@@ -161,8 +161,9 @@ SourceCollisionHelper.isCollidable = (layerInterface) =>
   if not rawequal(self.sourceLayerInterface, layerInterface)
     return true
   return false
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer'))
-java_overload(SourceCollisionHelper, 'isCollidable', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer'))
+  java_overload(SourceCollisionHelper, 'isCollidable', 1, jm_fn_3)
 return SourceCollisionHelper
 

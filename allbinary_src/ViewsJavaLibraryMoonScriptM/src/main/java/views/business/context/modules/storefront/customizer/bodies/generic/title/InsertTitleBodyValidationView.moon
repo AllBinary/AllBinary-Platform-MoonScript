@@ -244,9 +244,10 @@ InsertTitleBodyValidationView.toValidationInfoDoc = =>
 java_overload(InsertTitleBodyValidationView, 'toValidationInfoDoc', 0)
 InsertTitleBodyValidationView.toValidationInfoNode = (document) =>
   return nil
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(InsertTitleBodyValidationView, 'toValidationInfoNode', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(InsertTitleBodyValidationView, 'toValidationInfoNode', 1, jm_fn_5)
 InsertTitleBodyValidationView.view = =>
   jm_fn_6 = ->
     do

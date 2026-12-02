@@ -173,15 +173,17 @@ OpenGLBitmap.getPixels = (pixels, offset, stride, x, y, width, height) =>
     immutableImage = self.image
     immutableImage\getRGB(pixels, offset, stride, x, y, width, height)
   return
-jm_fn_3 = (java_a1, java_a2, java_a3, java_a4, java_a5, java_a6, java_a7) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer'))) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number' and type(java_a5) == 'number' and type(java_a6) == 'number' and type(java_a7) == 'number'
-java_overload(OpenGLBitmap, 'getPixels', 7, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3, java_a4, java_a5, java_a6, java_a7) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer'))) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number' and type(java_a5) == 'number' and type(java_a6) == 'number' and type(java_a7) == 'number'
+  java_overload(OpenGLBitmap, 'getPixels', 7, jm_fn_3)
 OpenGLBitmap.setPixels = (pixels, offset, stride, x, y, width, height) =>
   self.image\setRGB2(pixels, offset, height, x, y, width, height)
   return
-jm_fn_4 = (java_a1, java_a2, java_a3, java_a4, java_a5, java_a6, java_a7) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer'))) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number' and type(java_a5) == 'number' and type(java_a6) == 'number' and type(java_a7) == 'number'
-java_overload(OpenGLBitmap, 'setPixels', 7, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3, java_a4, java_a5, java_a6, java_a7) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer'))) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number' and type(java_a5) == 'number' and type(java_a6) == 'number' and type(java_a7) == 'number'
+  java_overload(OpenGLBitmap, 'setPixels', 7, jm_fn_4)
 OpenGLBitmap.getWidth = =>
   return self.image\getWidth()
 java_overload(OpenGLBitmap, 'getWidth', 0)

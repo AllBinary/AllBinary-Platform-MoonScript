@@ -177,27 +177,30 @@ GestureOnlyMotionRecognizer.processStartMotionEvent = (x, y, deviceId, modifiers
   point\setY(y)
   self.motionGestureRecognizer\processPressedMotionEvent(point, deviceId, modifiers)
   return
-jm_fn_4 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(GestureOnlyMotionRecognizer, 'processStartMotionEvent', 4, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(GestureOnlyMotionRecognizer, 'processStartMotionEvent', 4, jm_fn_4)
 GestureOnlyMotionRecognizer.processEndMotionEvent = (x, y, deviceId, modifiers) =>
   point = GestureOnlyMotionRecognizer.pointCircularPool\getNextInstance()
   point\setX(x)
   point\setY(y)
   self.motionGestureRecognizer\processReleasedMotionEvent(point, deviceId, modifiers)
   return
-jm_fn_5 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(GestureOnlyMotionRecognizer, 'processEndMotionEvent', 4, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(GestureOnlyMotionRecognizer, 'processEndMotionEvent', 4, jm_fn_5)
 GestureOnlyMotionRecognizer.processDraggedMotionEvent = (x, y, deviceId, modifiers) =>
   point = GestureOnlyMotionRecognizer.pointCircularPool\getNextInstance()
   point\setX(x)
   point\setY(y)
   self.motionGestureRecognizer\processDraggedMotionEvent(point, deviceId, modifiers)
   return
-jm_fn_6 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(GestureOnlyMotionRecognizer, 'processDraggedMotionEvent', 4, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(GestureOnlyMotionRecognizer, 'processDraggedMotionEvent', 4, jm_fn_6)
 GestureOnlyMotionRecognizer.index = 0
 GestureOnlyMotionRecognizer.pointCircularPool = GPointCircularPool.new(40)
 return GestureOnlyMotionRecognizer

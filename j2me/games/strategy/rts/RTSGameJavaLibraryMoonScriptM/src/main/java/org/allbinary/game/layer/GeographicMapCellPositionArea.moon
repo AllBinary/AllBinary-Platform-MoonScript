@@ -183,9 +183,10 @@ GeographicMapCellPositionArea.update = (geographicMapInterface) =>
   self.surroundingGeographicMapCellPositionList = self.cellPositionsUtil\getAllSurrounding(geographicMapInterface, self.occupyingGeographicMapCellPositionList, self.reusableSurroundingGeographicMapCellPositionList)
   self.surroundingCircularIndexUtil\setSize(self.surroundingGeographicMapCellPositionList\size())
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap'))
-java_overload(GeographicMapCellPositionArea, 'update', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap'))
+  java_overload(GeographicMapCellPositionArea, 'update', 1, jm_fn_3)
 GeographicMapCellPositionArea.getOccupyingGeographicMapCellPositionList = =>
   return self.occupyingGeographicMapCellPositionList
 java_overload(GeographicMapCellPositionArea, 'getOccupyingGeographicMapCellPositionList', 0)

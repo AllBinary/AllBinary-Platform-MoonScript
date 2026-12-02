@@ -210,23 +210,26 @@ java_overload(ImageComparisonWorker, 'isRunning', 0)
 ImageComparisonWorker.setRunning = (running) =>
   self.running = running
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(ImageComparisonWorker, 'setRunning', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(ImageComparisonWorker, 'setRunning', 1, jm_fn_3)
 ImageComparisonWorker.onCaptureEvent = (capturedImageWorkerResultsEvent) =>
   self.bufferedImageVector\add(capturedImageWorkerResultsEvent)
   if self.bufferedImageVector\size() > 1
     self\run()
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CapturedImageWorkerResultsEvent'))
-java_overload(ImageComparisonWorker, 'onCaptureEvent', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CapturedImageWorkerResultsEvent'))
+  java_overload(ImageComparisonWorker, 'onCaptureEvent', 1, jm_fn_4)
 ImageComparisonWorker.onEvent = (allBinaryEventObject) =>
   self\onCaptureEvent(allBinaryEventObject)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(ImageComparisonWorker, 'onEvent', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(ImageComparisonWorker, 'onEvent', 1, jm_fn_5)
 ImageComparisonWorker.run = =>
   jm_fn_6 = ->
     self.logUtil\putF(self.commonStrings.START, self, self.commonStrings.RUN)

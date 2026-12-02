@@ -555,9 +555,10 @@ ImageToolJFrame.createStripImageJMenuItemActionPerformed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'createStripImageJMenuItemActionPerformed', e)
   return
-jm_fn_33 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ImageToolJFrame, 'createStripImageJMenuItemActionPerformed', 1, jm_fn_33)
+do
+  jm_fn_33 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ImageToolJFrame, 'createStripImageJMenuItemActionPerformed', 1, jm_fn_33)
 ImageToolJFrame.okJButtonActionPerformed = (evt) =>
   jm_fn_34 = ->
     self.logUtil\putF('Starting', self, 'okJButtonActionPerformed')
@@ -575,14 +576,16 @@ ImageToolJFrame.okJButtonActionPerformed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'okJButtonActionPerformed', e)
   return
-jm_fn_35 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ImageToolJFrame, 'okJButtonActionPerformed', 1, jm_fn_35)
+do
+  jm_fn_35 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ImageToolJFrame, 'okJButtonActionPerformed', 1, jm_fn_35)
 ImageToolJFrame.processingJMenuActionPerformed = (evt) =>
   return
-jm_fn_36 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ImageToolJFrame, 'processingJMenuActionPerformed', 1, jm_fn_36)
+do
+  jm_fn_36 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ImageToolJFrame, 'processingJMenuActionPerformed', 1, jm_fn_36)
 ImageToolJFrame.openImageJMenuItemActionPerformed = (evt) =>
   jm_fn_37 = ->
     self.logUtil\putF('Starting', self, 'openImageJMenuItemActionPerformed')
@@ -595,9 +598,10 @@ ImageToolJFrame.openImageJMenuItemActionPerformed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'openImageJMenuItemActionPerformed', e)
   return
-jm_fn_38 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ImageToolJFrame, 'openImageJMenuItemActionPerformed', 1, jm_fn_38)
+do
+  jm_fn_38 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ImageToolJFrame, 'openImageJMenuItemActionPerformed', 1, jm_fn_38)
 ImageToolJFrame.onFiles = (files) =>
   jm_fn_39 = ->
     self.logUtil\putF(require('allbinary_java').to_string(require('allbinary_java').to_string('Reading ') .. require('allbinary_java').to_string((files.n or (#files)))) .. require('allbinary_java').to_string(' files.'), self, 'onFiles')
@@ -647,14 +651,16 @@ ImageToolJFrame.onFiles = (files) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'onFiles', e)
   return
-jm_fn_44 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
-java_overload(ImageToolJFrame, 'onFiles', 1, jm_fn_44)
+do
+  jm_fn_44 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
+  java_overload(ImageToolJFrame, 'onFiles', 1, jm_fn_44)
 ImageToolJFrame.fileJMenuActionPerformed = (evt) =>
   return
-jm_fn_45 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ImageToolJFrame, 'fileJMenuActionPerformed', 1, jm_fn_45)
+do
+  jm_fn_45 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ImageToolJFrame, 'fileJMenuActionPerformed', 1, jm_fn_45)
 ImageToolJFrame.analyzeJMenuItemActionPerformed = (evt) =>
   jm_fn_46 = ->
     self.logUtil\putF('Starting', self, 'analyzeJMenuItemActionPerformed')
@@ -667,9 +673,10 @@ ImageToolJFrame.analyzeJMenuItemActionPerformed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'analyzeJMenuItemActionPerformed', e)
   return
-jm_fn_47 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ImageToolJFrame, 'analyzeJMenuItemActionPerformed', 1, jm_fn_47)
+do
+  jm_fn_47 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ImageToolJFrame, 'analyzeJMenuItemActionPerformed', 1, jm_fn_47)
 ImageToolJFrame.generateRotationSpriteJMenuItemActionPerformed = (evt) =>
   jm_fn_48 = ->
     self.logUtil\putF('Starting', self, 'generateRotationSpriteJMenuItemActionPerformed')
@@ -686,9 +693,10 @@ ImageToolJFrame.generateRotationSpriteJMenuItemActionPerformed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'generateRotationSpriteJMenuItemActionPerformed', e)
   return
-jm_fn_49 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ImageToolJFrame, 'generateRotationSpriteJMenuItemActionPerformed', 1, jm_fn_49)
+do
+  jm_fn_49 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ImageToolJFrame, 'generateRotationSpriteJMenuItemActionPerformed', 1, jm_fn_49)
 ImageToolJFrame.generateSpriteSplitterMenuItemActionPerformed = (evt) =>
   jm_fn_50 = ->
     self.logUtil\putF('Starting', self, 'generateRotationSpriteJMenuItemActionPerformed')
@@ -705,9 +713,10 @@ ImageToolJFrame.generateSpriteSplitterMenuItemActionPerformed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'generateRotationMenuItemActionPerformed', e)
   return
-jm_fn_51 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ImageToolJFrame, 'generateSpriteSplitterMenuItemActionPerformed', 1, jm_fn_51)
+do
+  jm_fn_51 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ImageToolJFrame, 'generateSpriteSplitterMenuItemActionPerformed', 1, jm_fn_51)
 ImageToolJFrame.generateRotationMenuItemActionPerformed = (evt) =>
   jm_fn_52 = ->
     self.logUtil\putF('Starting', self, 'generateRotationSpriteJMenuItemActionPerformed')
@@ -724,9 +733,10 @@ ImageToolJFrame.generateRotationMenuItemActionPerformed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'generateRotationMenuItemActionPerformed', e)
   return
-jm_fn_53 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ImageToolJFrame, 'generateRotationMenuItemActionPerformed', 1, jm_fn_53)
+do
+  jm_fn_53 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ImageToolJFrame, 'generateRotationMenuItemActionPerformed', 1, jm_fn_53)
 ImageToolJFrame.scaleImagesJMenuItemActionPerformed = (evt) =>
   jm_fn_54 = ->
     self.logUtil\putF(self.commonStrings.START, self, 'scaleImagesJMenuItemActionPerformed')
@@ -743,9 +753,10 @@ ImageToolJFrame.scaleImagesJMenuItemActionPerformed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'scaleImagesJMenuItemActionPerformed', e)
   return
-jm_fn_55 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ImageToolJFrame, 'scaleImagesJMenuItemActionPerformed', 1, jm_fn_55)
+do
+  jm_fn_55 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ImageToolJFrame, 'scaleImagesJMenuItemActionPerformed', 1, jm_fn_55)
 ImageToolJFrame.createIconsJMenuItemActionPerformed = (evt) =>
   jm_fn_56 = ->
     self.logUtil\putF(self.commonStrings.START, self, 'createIconsJMenuItemActionPerformed')
@@ -762,9 +773,10 @@ ImageToolJFrame.createIconsJMenuItemActionPerformed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'scaleImagesJMenuItemActionPerformed', e)
   return
-jm_fn_57 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ImageToolJFrame, 'createIconsJMenuItemActionPerformed', 1, jm_fn_57)
+do
+  jm_fn_57 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ImageToolJFrame, 'createIconsJMenuItemActionPerformed', 1, jm_fn_57)
 ImageToolJFrame.canvasImagesJMenuItemActionPerformed = (evt) =>
   jm_fn_58 = ->
     self.logUtil\putF(self.commonStrings.START, self, 'canvasImagesJMenuItemActionPerformed')
@@ -781,9 +793,10 @@ ImageToolJFrame.canvasImagesJMenuItemActionPerformed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'scaleImagesJMenuItemActionPerformed', e)
   return
-jm_fn_59 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ImageToolJFrame, 'canvasImagesJMenuItemActionPerformed', 1, jm_fn_59)
+do
+  jm_fn_59 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ImageToolJFrame, 'canvasImagesJMenuItemActionPerformed', 1, jm_fn_59)
 ImageToolJFrame.generateMirrorSpriteMenuItemActionPerformed = (evt) =>
   jm_fn_60 = ->
     self.logUtil\putF('Starting', self, 'generateMirrorSpriteJMenuItemActionPerformed')
@@ -800,9 +813,10 @@ ImageToolJFrame.generateMirrorSpriteMenuItemActionPerformed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'generateMirrorSpriteJMenuItemActionPerformed', e)
   return
-jm_fn_61 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ImageToolJFrame, 'generateMirrorSpriteMenuItemActionPerformed', 1, jm_fn_61)
+do
+  jm_fn_61 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ImageToolJFrame, 'generateMirrorSpriteMenuItemActionPerformed', 1, jm_fn_61)
 ImageToolJFrame.mirrorJMenuItemActionPerformed = (evt) =>
   jm_fn_62 = ->
     self.logUtil\putF('Starting', self, 'generateMirrorJMenuItemActionPerformed')
@@ -819,9 +833,10 @@ ImageToolJFrame.mirrorJMenuItemActionPerformed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'generateMirrorJMenuItemActionPerformed', e)
   return
-jm_fn_63 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ImageToolJFrame, 'mirrorJMenuItemActionPerformed', 1, jm_fn_63)
+do
+  jm_fn_63 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ImageToolJFrame, 'mirrorJMenuItemActionPerformed', 1, jm_fn_63)
 ImageToolJFrame.getColorRangeInterface = =>
   colorRangeInterface = ColorRange.new()
   colorRangeInterface\setMinRed(require('allbinary_java').number_value(self\getMinRedJTextField()\getText(), 'intValue'))
@@ -838,54 +853,60 @@ java_overload(ImageToolJFrame, 'getMaxBlueJTextField', 0)
 ImageToolJFrame.setMaxBlueJTextField = (maxBlueJTextField) =>
   self.maxBlueJTextField = self.maxBlueJTextField
   return
-jm_fn_64 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JTextField'))
-java_overload(ImageToolJFrame, 'setMaxBlueJTextField', 1, jm_fn_64)
+do
+  jm_fn_64 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JTextField'))
+  java_overload(ImageToolJFrame, 'setMaxBlueJTextField', 1, jm_fn_64)
 ImageToolJFrame.getMaxGreenJTextField = =>
   return self.maxGreenJTextField
 java_overload(ImageToolJFrame, 'getMaxGreenJTextField', 0)
 ImageToolJFrame.setMaxGreenJTextField = (maxGreenJTextField) =>
   self.maxGreenJTextField = self.maxGreenJTextField
   return
-jm_fn_65 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JTextField'))
-java_overload(ImageToolJFrame, 'setMaxGreenJTextField', 1, jm_fn_65)
+do
+  jm_fn_65 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JTextField'))
+  java_overload(ImageToolJFrame, 'setMaxGreenJTextField', 1, jm_fn_65)
 ImageToolJFrame.getMaxRedJTextField = =>
   return self.maxRedJTextField
 java_overload(ImageToolJFrame, 'getMaxRedJTextField', 0)
 ImageToolJFrame.setMaxRedJTextField = (maxRedJTextField) =>
   self.maxRedJTextField = self.maxRedJTextField
   return
-jm_fn_66 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JTextField'))
-java_overload(ImageToolJFrame, 'setMaxRedJTextField', 1, jm_fn_66)
+do
+  jm_fn_66 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JTextField'))
+  java_overload(ImageToolJFrame, 'setMaxRedJTextField', 1, jm_fn_66)
 ImageToolJFrame.getMinBlueJTextField = =>
   return self.minBlueJTextField
 java_overload(ImageToolJFrame, 'getMinBlueJTextField', 0)
 ImageToolJFrame.setMinBlueJTextField = (minBlueJTextField) =>
   self.minBlueJTextField = self.minBlueJTextField
   return
-jm_fn_67 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JTextField'))
-java_overload(ImageToolJFrame, 'setMinBlueJTextField', 1, jm_fn_67)
+do
+  jm_fn_67 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JTextField'))
+  java_overload(ImageToolJFrame, 'setMinBlueJTextField', 1, jm_fn_67)
 ImageToolJFrame.getMinGreenJTextField = =>
   return self.minGreenJTextField
 java_overload(ImageToolJFrame, 'getMinGreenJTextField', 0)
 ImageToolJFrame.setMinGreenJTextField = (minGreenJTextField) =>
   self.minGreenJTextField = self.minGreenJTextField
   return
-jm_fn_68 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JTextField'))
-java_overload(ImageToolJFrame, 'setMinGreenJTextField', 1, jm_fn_68)
+do
+  jm_fn_68 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JTextField'))
+  java_overload(ImageToolJFrame, 'setMinGreenJTextField', 1, jm_fn_68)
 ImageToolJFrame.getMinRedJTextField = =>
   return self.minRedJTextField
 java_overload(ImageToolJFrame, 'getMinRedJTextField', 0)
 ImageToolJFrame.setMinRedJTextField = (minRedJTextField) =>
   self.minRedJTextField = self.minRedJTextField
   return
-jm_fn_69 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JTextField'))
-java_overload(ImageToolJFrame, 'setMinRedJTextField', 1, jm_fn_69)
+do
+  jm_fn_69 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JTextField'))
+  java_overload(ImageToolJFrame, 'setMinRedJTextField', 1, jm_fn_69)
 ImageToolJFrame.imageProcessorInputCompositeInterface = nil
 return ImageToolJFrame
 

@@ -197,17 +197,19 @@ RTSLayerTextAnimation.updateMeasurement = (graphics) =>
   self.fontHeight = font\getHeight()
   self.myFontProcessor = MyFontProcessor.getInstance()
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(RTSLayerTextAnimation, 'updateMeasurement', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(RTSLayerTextAnimation, 'updateMeasurement', 1, jm_fn_3)
 RTSLayerTextAnimation.paintXY = (graphics, x, y) =>
   self.myFontProcessor\process(graphics)
   java_super(Animation, 'paintXY', 3)(self, graphics, x, y)
   adjustedCostY = self.image\getHeight() - self.fontHeight
   graphics\drawString(self.text, x, y + adjustedCostY, 0)
   return
-jm_fn_4 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(RTSLayerTextAnimation, 'paintXY', 3, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(RTSLayerTextAnimation, 'paintXY', 3, jm_fn_4)
 return RTSLayerTextAnimation
 

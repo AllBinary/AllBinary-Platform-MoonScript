@@ -189,33 +189,37 @@ PickupLayer.init = (pickedUpLayerInterfaceFactoryInterface, animationInterface) 
   self.animationInterface = animationInterface
   self\setDestroyed(false)
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PickedUpLayerInterfaceFactoryInterface')) and (java_a2 == nil or java_is(java_a2, 'Animation'))
-java_overload(PickupLayer, 'init', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PickedUpLayerInterfaceFactoryInterface')) and (java_a2 == nil or java_is(java_a2, 'Animation'))
+  java_overload(PickupLayer, 'init', 2, jm_fn_3)
 PickupLayer.initXYZ = (x, y, z) =>
   self\setPosition(x, y, z)
   return
-jm_fn_4 = (java_a1, java_a2, java_a3) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(PickupLayer, 'initXYZ', 3, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(PickupLayer, 'initXYZ', 3, jm_fn_4)
 PickupLayer.paint = (graphics) =>
   viewPosition = self\getViewPosition()
   viewX = viewPosition\getX()
   viewY = viewPosition\getY()
   self.animationInterface\paintXY(graphics, viewX, viewY)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(PickupLayer, 'paint', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(PickupLayer, 'paint', 1, jm_fn_5)
 PickupLayer.paintThreed = (graphics) =>
   viewPosition = self\getViewPosition()
   viewX = viewPosition\getX()
   viewY = viewPosition\getY()
   self.animationInterface\paintThreedXYZ(graphics, viewX, viewY, 3)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(PickupLayer, 'paintThreed', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(PickupLayer, 'paintThreed', 1, jm_fn_6)
 PickupLayer.getPickedUpLayerInterfaceFactoryInterface = =>
   return self.pickedUpLayerInterfaceFactoryInterface
 java_overload(PickupLayer, 'getPickedUpLayerInterfaceFactoryInterface', 0)
@@ -231,25 +235,29 @@ PickupLayer.setDestroyed = (destroyed) =>
   if self\isDestroyed()
     DestroyedLayerProcessor.getInstance()\add(self)
   return
-jm_fn_7 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(PickupLayer, 'setDestroyed', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(PickupLayer, 'setDestroyed', 1, jm_fn_7)
 PickupLayer.damage = (damage, damageType) =>
   return
-jm_fn_8 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(PickupLayer, 'damage', 2, jm_fn_8)
+do
+  jm_fn_8 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(PickupLayer, 'damage', 2, jm_fn_8)
 PickupLayer.getDamage = (damageType) =>
   return 0
-jm_fn_9 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(PickupLayer, 'getDamage', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(PickupLayer, 'getDamage', 1, jm_fn_9)
 PickupLayer.set = (gl) =>
   openGLSurfaceChangedInterface = self.animationInterface
   openGLSurfaceChangedInterface\set(gl)
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL'))
-java_overload(PickupLayer, 'set', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL'))
+  java_overload(PickupLayer, 'set', 1, jm_fn_10)
 return PickupLayer
 

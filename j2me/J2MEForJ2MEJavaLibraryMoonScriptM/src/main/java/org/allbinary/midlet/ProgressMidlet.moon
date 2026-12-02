@@ -195,8 +195,9 @@ ProgressMidlet.exitProgress = (isProgress) =>
         e2 = require('java.lang.RuntimeException').new(tostring(e2))
       self.logUtil\put(self.commonStrings.EXCEPTION, self, 'exit', e)
   return
-jm_fn_8 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(ProgressMidlet, 'exitProgress', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(ProgressMidlet, 'exitProgress', 1, jm_fn_8)
 return ProgressMidlet
 

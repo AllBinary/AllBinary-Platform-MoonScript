@@ -229,9 +229,10 @@ AllBinaryHTMLImageRotationAnimation.getCanvasSurface = (image) =>
   canvas = htmlGraphics\get(canvasImage)
   canvas\translate(self.originalImage\getWidth() / 2, self.originalImage\getHeight() / 2)
   return canvas
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Image'))
-java_overload(AllBinaryHTMLImageRotationAnimation, 'getCanvasSurface', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Image'))
+  java_overload(AllBinaryHTMLImageRotationAnimation, 'getCanvasSurface', 1, jm_fn_3)
 AllBinaryHTMLImageRotationAnimation.setBasicColorP = (basicColor) =>
   changed = false
   if rawequal(self\getBasicColorP(), nil) or (not rawequal(require('allbinary_java').number_value(self\getBasicColorP(), 'intValue'), require('allbinary_java').number_value(basicColor, 'intValue')))
@@ -240,9 +241,10 @@ AllBinaryHTMLImageRotationAnimation.setBasicColorP = (basicColor) =>
   if changed
     self\updateImage()
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(AllBinaryHTMLImageRotationAnimation, 'setBasicColorP', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(AllBinaryHTMLImageRotationAnimation, 'setBasicColorP', 1, jm_fn_4)
 AllBinaryHTMLImageRotationAnimation.setAlpha = (alpha) =>
   changed = false
   if not rawequal(self.alphaP, alpha)
@@ -252,9 +254,10 @@ AllBinaryHTMLImageRotationAnimation.setAlpha = (alpha) =>
     self.alphaProcessor = AlphaProcessor.getInstance()
     self\updateImage()
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AllBinaryHTMLImageRotationAnimation, 'setAlpha', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AllBinaryHTMLImageRotationAnimation, 'setAlpha', 1, jm_fn_5)
 AllBinaryHTMLImageRotationAnimation.nextRotation = =>
   java_super(ImageBaseRotationAnimation, 'nextRotation', 0)(self)
   self\updateImage()
@@ -279,9 +282,10 @@ AllBinaryHTMLImageRotationAnimation.setFrame = (index) =>
   java_super(ImageBaseRotationAnimation, 'setFrame', 1)(self, index)
   self\updateImage()
   return
-jm_fn_6 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AllBinaryHTMLImageRotationAnimation, 'setFrame', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AllBinaryHTMLImageRotationAnimation, 'setFrame', 1, jm_fn_6)
 AllBinaryHTMLImageRotationAnimation.swap = =>
   self.imageToShow = self.twoImages[self.bufferedImageIndex + 1]
   if rawequal(self.bufferedImageIndex, 0)
@@ -293,8 +297,9 @@ java_overload(AllBinaryHTMLImageRotationAnimation, 'swap', 0)
 AllBinaryHTMLImageRotationAnimation.paintXY = (graphics, x, y) =>
   graphics\drawImage(self.imageToShow, x, y, self.anchor)
   return
-jm_fn_7 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(AllBinaryHTMLImageRotationAnimation, 'paintXY', 3, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(AllBinaryHTMLImageRotationAnimation, 'paintXY', 3, jm_fn_7)
 return AllBinaryHTMLImageRotationAnimation
 

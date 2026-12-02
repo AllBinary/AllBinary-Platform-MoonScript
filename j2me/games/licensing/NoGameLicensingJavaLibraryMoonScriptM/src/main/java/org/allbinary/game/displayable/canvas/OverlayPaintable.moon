@@ -176,8 +176,9 @@ OverlayPaintable.update = =>
 java_overload(OverlayPaintable, 'update', 0)
 OverlayPaintable.paint = (graphics) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(OverlayPaintable, 'paint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(OverlayPaintable, 'paint', 1, jm_fn_4)
 return OverlayPaintable
 

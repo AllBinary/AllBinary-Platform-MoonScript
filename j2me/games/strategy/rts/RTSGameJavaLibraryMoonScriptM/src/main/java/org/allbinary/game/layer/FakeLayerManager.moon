@@ -187,9 +187,10 @@ FakeLayerManager.setGeographicMapInterface = (geographicMapInterfaceArray) =>
   self.geographicMapInterfaceArray = geographicMapInterfaceArray
   self.cachedGeographicMapCellTypes = java_new_array(nil, (self.geographicMapInterfaceArray.n or (#self.geographicMapInterfaceArray)))
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
-java_overload(FakeLayerManager, 'setGeographicMapInterface', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
+  java_overload(FakeLayerManager, 'setGeographicMapInterface', 1, jm_fn_3)
 FakeLayerManager.geographicMapCellTypeArray = =>
   return self.cachedGeographicMapCellTypes
 java_overload(FakeLayerManager, 'geographicMapCellTypeArray', 0)

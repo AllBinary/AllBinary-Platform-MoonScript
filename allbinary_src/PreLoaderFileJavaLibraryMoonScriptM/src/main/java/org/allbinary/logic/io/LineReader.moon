@@ -104,7 +104,12 @@ LineReader._jinit = (self, fileName) ->
     self.fileName = fileName
     self.idFile = AbFileInputStream.new(fileName)
     self.idFile\read(bytes)
-    self.string_ = string.char(table.unpack(bytes))
+    jm_fn_5 = (value) ->
+      parts = {}
+      for index = 1, value.n or (#value)
+        parts[index] = string.char(value[index] & 0xFF)
+      return table.concat(parts)
+    self.string_ = (jm_fn_5)(bytes)
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
@@ -120,7 +125,7 @@ LineReader.new = (...) ->
   LineReader._jinit(self, ...)
   return self
 LineReader.hasNext = =>
-  jm_fn_5 = ->
+  jm_fn_6 = ->
     nextIndex = ((string.find(self.string_, CommonSeps.getInstance().NEW_LINE, (self.index) + 1, true) or 0) - 1)
     if rawequal(nextIndex, -1)
       do
@@ -128,7 +133,7 @@ LineReader.hasNext = =>
     do
       return '__jreturn', true
     return
-  try_ok, try_error, try_value = pcall(jm_fn_5)
+  try_ok, try_error, try_value = pcall(jm_fn_6)
   if not try_ok
     e = try_error
     if type(e) != 'table'
@@ -141,7 +146,7 @@ LineReader.hasNext = =>
     return try_value
   return
 LineReader.next = =>
-  jm_fn_6 = ->
+  jm_fn_7 = ->
     nextIndex = ((string.find(self.string_, CommonSeps.getInstance().NEW_LINE, (self.index) + 1, true) or 0) - 1)
     if rawequal(nextIndex, -1)
       error(require('java.lang.Exception').new('next() should have been called first'), 0)
@@ -150,7 +155,7 @@ LineReader.next = =>
     do
       return '__jreturn', temp
     return
-  try_ok, try_error, try_value = pcall(jm_fn_6)
+  try_ok, try_error, try_value = pcall(jm_fn_7)
   if not try_ok
     e = try_error
     if type(e) != 'table'

@@ -183,14 +183,16 @@ GameAdState.new = (...) ->
   return self
 GameAdState.onVirtualKeyboardEvent = (virtualKeyboardEvent) =>
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'VirtualKeyboardEvent'))
-java_overload(GameAdState, 'onVirtualKeyboardEvent', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'VirtualKeyboardEvent'))
+  java_overload(GameAdState, 'onVirtualKeyboardEvent', 1, jm_fn_3)
 GameAdState.onEvent = (eventObject) =>
   java_super(GameAdStateBase, 'onEvent', 1)(self, eventObject)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(GameAdState, 'onEvent', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(GameAdState, 'onEvent', 1, jm_fn_4)
 return GameAdState
 

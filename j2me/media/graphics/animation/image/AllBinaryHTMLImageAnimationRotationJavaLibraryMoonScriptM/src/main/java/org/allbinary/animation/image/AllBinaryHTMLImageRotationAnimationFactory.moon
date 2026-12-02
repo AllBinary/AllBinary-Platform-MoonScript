@@ -181,9 +181,10 @@ AllBinaryHTMLImageRotationAnimationFactory.init = (dx, dy) =>
   self.animationFactoryInitializationVisitor.originalDx = dx
   self.animationFactoryInitializationVisitor.originalDy = dy
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(AllBinaryHTMLImageRotationAnimationFactory, 'init', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(AllBinaryHTMLImageRotationAnimationFactory, 'init', 2, jm_fn_3)
 AllBinaryHTMLImageRotationAnimationFactory.getInstance = (instanceId) =>
   scaledImage = self.animationFactoryImageScaleUtil\createImage(self\getImage(), self.animationFactoryInitializationVisitor.width, self.animationFactoryInitializationVisitor.height, self.scaleProperties.scaleWidth, self.scaleProperties.scaleHeight)
   copyOfScaledImage = ImageCopyUtil.getInstance()\createImage(scaledImage)
@@ -193,9 +194,10 @@ AllBinaryHTMLImageRotationAnimationFactory.getInstance = (instanceId) =>
   else
     return AllBinaryHTMLImageRotationAnimation.new(scaledImage, copyOfScaledImage, AngleInfo.getInstance(self.angleIncrement), AngleFactory.getInstance().TOTAL_ANGLE, self.animationBehaviorFactory\getOrCreateInstance())
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AllBinaryHTMLImageRotationAnimationFactory, 'getInstance', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AllBinaryHTMLImageRotationAnimationFactory, 'getInstance', 1, jm_fn_4)
 AllBinaryHTMLImageRotationAnimationFactory.getAngleIncrement = =>
   return self.angleIncrement
 java_overload(AllBinaryHTMLImageRotationAnimationFactory, 'getAngleIncrement', 0)

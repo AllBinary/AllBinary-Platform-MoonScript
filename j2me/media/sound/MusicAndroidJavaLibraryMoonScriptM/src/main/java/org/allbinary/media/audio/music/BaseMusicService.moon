@@ -233,9 +233,10 @@ BaseMusicService.new = ->
 BaseMusicService.onBind = (intent) =>
   self.logUtil\putF(self.commonStrings.START, self, self.commonStateStrings.BIND)
   return nil
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Intent'))
-java_overload(BaseMusicService, 'onBind', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Intent'))
+  java_overload(BaseMusicService, 'onBind', 1, jm_fn_5)
 BaseMusicService.onCreate = =>
   self.logUtil\putF(self.commonStrings.START, self, self.commonStateStrings.CREATE)
   return
@@ -272,15 +273,17 @@ BaseMusicService.onStart = (intent, startid) =>
   self\onStartCommandIntent(intent)
   self.logUtil\putF(self.commonStrings.START, self, self.commonStateStrings.START)
   return
-jm_fn_6 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Intent')) and type(java_a2) == 'number'
-java_overload(BaseMusicService, 'onStart', 2, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Intent')) and type(java_a2) == 'number'
+  java_overload(BaseMusicService, 'onStart', 2, jm_fn_6)
 BaseMusicService.onStartCommand = (intent, flags, startId) =>
   self\onStartCommandIntent(intent)
   return Service.START_STICKY
-jm_fn_7 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Intent')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(BaseMusicService, 'onStartCommand', 3, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Intent')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(BaseMusicService, 'onStartCommand', 3, jm_fn_7)
 BaseMusicService.onStartCommandIntent = (intent) =>
   self.logUtil\putF(self.commonStrings.START, self, self.commonStateStrings.ON_START_COMMAND)
   musicStrings = MusicStrings.getInstance()
@@ -310,8 +313,9 @@ BaseMusicService.onStartCommandIntent = (intent) =>
       return
     self\start()
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Intent'))
-java_overload(BaseMusicService, 'onStartCommandIntent', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Intent'))
+  java_overload(BaseMusicService, 'onStartCommandIntent', 1, jm_fn_8)
 return BaseMusicService
 

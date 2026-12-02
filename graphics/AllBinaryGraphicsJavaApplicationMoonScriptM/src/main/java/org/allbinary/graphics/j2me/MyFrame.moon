@@ -731,9 +731,10 @@ MyFrame.explodeAllJMenuItemMousePressed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'explodeAllJMenuItemMousePressed', e)
   return
-jm_fn_49 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(MyFrame, 'explodeAllJMenuItemMousePressed', 1, jm_fn_49)
+do
+  jm_fn_49 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(MyFrame, 'explodeAllJMenuItemMousePressed', 1, jm_fn_49)
 MyFrame.autoExplodeJMenuItemMousePressed = (evt) =>
   jm_fn_50 = ->
     MyCanvasEventService.fire(MyCanvasEvent.new(MyCanvasEventSource.new(MyCanvasEventService.AUTOEXPLODE, nil)))
@@ -745,103 +746,120 @@ MyFrame.autoExplodeJMenuItemMousePressed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'autoExplodeJMenuItemMousePressed', e)
   return
-jm_fn_51 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(MyFrame, 'autoExplodeJMenuItemMousePressed', 1, jm_fn_51)
+do
+  jm_fn_51 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(MyFrame, 'autoExplodeJMenuItemMousePressed', 1, jm_fn_51)
 MyFrame.stopJjButtonMousePressed = (evt) =>
   self\getSelectedWorkArea()\stop()
   return
-jm_fn_52 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(MyFrame, 'stopJjButtonMousePressed', 1, jm_fn_52)
+do
+  jm_fn_52 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(MyFrame, 'stopJjButtonMousePressed', 1, jm_fn_52)
 MyFrame.playJButtonMousePressed = (evt) =>
   self\getSelectedWorkArea()\play()
   return
-jm_fn_53 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(MyFrame, 'playJButtonMousePressed', 1, jm_fn_53)
+do
+  jm_fn_53 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(MyFrame, 'playJButtonMousePressed', 1, jm_fn_53)
 MyFrame.autoRotateGenerationJMenuItemMousePressed = (evt) =>
   self.rotateJDialog\setVisible(true)
   return
-jm_fn_54 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(MyFrame, 'autoRotateGenerationJMenuItemMousePressed', 1, jm_fn_54)
+do
+  jm_fn_54 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(MyFrame, 'autoRotateGenerationJMenuItemMousePressed', 1, jm_fn_54)
 MyFrame.zoomOutJMenuItemMousePressed = (evt) =>
   self\getSelectedWorkArea()\changeZoom(-1)
   return
-jm_fn_55 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(MyFrame, 'zoomOutJMenuItemMousePressed', 1, jm_fn_55)
+do
+  jm_fn_55 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(MyFrame, 'zoomOutJMenuItemMousePressed', 1, jm_fn_55)
 MyFrame.zoomInJMenuItemMousePressed = (evt) =>
   self\getSelectedWorkArea()\changeZoom(1)
   return
-jm_fn_56 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(MyFrame, 'zoomInJMenuItemMousePressed', 1, jm_fn_56)
+do
+  jm_fn_56 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(MyFrame, 'zoomInJMenuItemMousePressed', 1, jm_fn_56)
 MyFrame.openJMenuItemActionPerformed = (evt) =>
   self\openGraphics()
   return
-jm_fn_57 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(MyFrame, 'openJMenuItemActionPerformed', 1, jm_fn_57)
+do
+  jm_fn_57 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(MyFrame, 'openJMenuItemActionPerformed', 1, jm_fn_57)
 MyFrame.exportJMenuItem1ActionPerformed = (evt) =>
   self\export()
   return
-jm_fn_58 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(MyFrame, 'exportJMenuItem1ActionPerformed', 1, jm_fn_58)
+do
+  jm_fn_58 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(MyFrame, 'exportJMenuItem1ActionPerformed', 1, jm_fn_58)
 MyFrame.saveJMenuItemMousePressed = (evt) =>
   self\save()
   return
-jm_fn_59 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(MyFrame, 'saveJMenuItemMousePressed', 1, jm_fn_59)
+do
+  jm_fn_59 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(MyFrame, 'saveJMenuItemMousePressed', 1, jm_fn_59)
 MyFrame.jTabbedPaneStateChanged = (evt) =>
   self\updateSelectedWorkArea()
   return
-jm_fn_60 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ChangeEvent'))
-java_overload(MyFrame, 'jTabbedPaneStateChanged', 1, jm_fn_60)
+do
+  jm_fn_60 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ChangeEvent'))
+  java_overload(MyFrame, 'jTabbedPaneStateChanged', 1, jm_fn_60)
 MyFrame.frameJMenuActionPerformed = (evt) =>
   return
-jm_fn_61 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(MyFrame, 'frameJMenuActionPerformed', 1, jm_fn_61)
+do
+  jm_fn_61 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(MyFrame, 'frameJMenuActionPerformed', 1, jm_fn_61)
 MyFrame.exitJMenuItemActionPerformed = (evt) =>
   os.exit(0)
   return
-jm_fn_62 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(MyFrame, 'exitJMenuItemActionPerformed', 1, jm_fn_62)
+do
+  jm_fn_62 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(MyFrame, 'exitJMenuItemActionPerformed', 1, jm_fn_62)
 MyFrame.newJMenuItemActionPerformed = (evt) =>
   self\newGraphics()
   return
-jm_fn_63 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(MyFrame, 'newJMenuItemActionPerformed', 1, jm_fn_63)
+do
+  jm_fn_63 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(MyFrame, 'newJMenuItemActionPerformed', 1, jm_fn_63)
 MyFrame.fileJMenuActionPerformed = (evt) =>
   return
-jm_fn_64 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(MyFrame, 'fileJMenuActionPerformed', 1, jm_fn_64)
+do
+  jm_fn_64 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(MyFrame, 'fileJMenuActionPerformed', 1, jm_fn_64)
 MyFrame.exitForm = (evt) =>
   os.exit(0)
   return
-jm_fn_65 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'WindowEvent'))
-java_overload(MyFrame, 'exitForm', 1, jm_fn_65)
+do
+  jm_fn_65 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'WindowEvent'))
+  java_overload(MyFrame, 'exitForm', 1, jm_fn_65)
 MyFrame.openJButtonActionPerformed = (evt) =>
   self\openGraphics()
   return
-jm_fn_66 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(MyFrame, 'openJButtonActionPerformed', 1, jm_fn_66)
+do
+  jm_fn_66 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(MyFrame, 'openJButtonActionPerformed', 1, jm_fn_66)
 MyFrame.jButton2ActionPerformed = (evt) =>
   self\newGraphics()
   return
-jm_fn_67 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(MyFrame, 'jButton2ActionPerformed', 1, jm_fn_67)
+do
+  jm_fn_67 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(MyFrame, 'jButton2ActionPerformed', 1, jm_fn_67)
 MyFrame.centerJMenuItemActionPerformed = (evt) =>
   jm_fn_68 = ->
     MyCanvasEventService.fire(MyCanvasEvent.new(MyCanvasEventSource.new(MyCanvasEventService.CENTER, nil)))
@@ -853,21 +871,24 @@ MyFrame.centerJMenuItemActionPerformed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'centerJMenuItemActionPerformed', e)
   return
-jm_fn_69 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(MyFrame, 'centerJMenuItemActionPerformed', 1, jm_fn_69)
+do
+  jm_fn_69 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(MyFrame, 'centerJMenuItemActionPerformed', 1, jm_fn_69)
 MyFrame.saveJButtonActionPerformed = (evt) =>
   self\save()
   return
-jm_fn_70 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(MyFrame, 'saveJButtonActionPerformed', 1, jm_fn_70)
+do
+  jm_fn_70 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(MyFrame, 'saveJButtonActionPerformed', 1, jm_fn_70)
 MyFrame.jButton1ActionPerformed = (evt) =>
   self\export()
   return
-jm_fn_71 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(MyFrame, 'jButton1ActionPerformed', 1, jm_fn_71)
+do
+  jm_fn_71 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(MyFrame, 'jButton1ActionPerformed', 1, jm_fn_71)
 MyFrame.jMenuItem1ActionPerformed = (evt) =>
   jm_fn_72 = ->
     self\getSelectedWorkArea()\autoMirror()
@@ -879,9 +900,10 @@ MyFrame.jMenuItem1ActionPerformed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'centerJMenuItemActionPerformed', e)
   return
-jm_fn_73 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(MyFrame, 'jMenuItem1ActionPerformed', 1, jm_fn_73)
+do
+  jm_fn_73 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(MyFrame, 'jMenuItem1ActionPerformed', 1, jm_fn_73)
 MyFrame.onFiles = (files) =>
   jm_fn_74 = ->
     self.logUtil\putF(require('allbinary_java').to_string('Reading: ') .. require('allbinary_java').to_string(files), self, 'onFiles')
@@ -899,9 +921,10 @@ MyFrame.onFiles = (files) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'onFiles', e)
   return
-jm_fn_75 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
-java_overload(MyFrame, 'onFiles', 1, jm_fn_75)
+do
+  jm_fn_75 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
+  java_overload(MyFrame, 'onFiles', 1, jm_fn_75)
 MyFrame.newGraphics = =>
   jm_fn_76 = ->
     newName = require('allbinary_java').to_string('graphic') .. require('allbinary_java').to_string(MyFrame.numberOfWorkAreas)
@@ -967,9 +990,10 @@ MyFrame.onHashMap = (hashMap) =>
   totalRotationInteger = hashMap\get(tostring(1))
   self\getSelectedWorkArea()\autoRotate(require('allbinary_java').number_value(angleIncrementInteger, 'intValue'), require('allbinary_java').number_value(totalRotationInteger, 'intValue'))
   return
-jm_fn_80 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
-java_overload(MyFrame, 'onHashMap', 1, jm_fn_80)
+do
+  jm_fn_80 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
+  java_overload(MyFrame, 'onHashMap', 1, jm_fn_80)
 MyFrame.getSelectedWorkArea = =>
   return self.jTabbedPane\getSelectedComponent()
 java_overload(MyFrame, 'getSelectedWorkArea', 0)
@@ -1002,25 +1026,29 @@ MyFrame.add = (newCanvasInterface) =>
     if LOGGING.contains(LOGGING.GRAPHICSCREATION)
       self.guiLog\put(self.commonStrings.EXCEPTION, self, 'addNewCanvas', e)
   return
-jm_fn_82 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'WorkAreaJPanelInterface'))
-java_overload(MyFrame, 'add', 1, jm_fn_82)
+do
+  jm_fn_82 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'WorkAreaJPanelInterface'))
+  java_overload(MyFrame, 'add', 1, jm_fn_82)
 MyFrame.keyPressed = (keyEvent) =>
   self\getSelectedWorkArea()\keyPressed(keyEvent)
   return
-jm_fn_83 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
-java_overload(MyFrame, 'keyPressed', 1, jm_fn_83)
+do
+  jm_fn_83 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
+  java_overload(MyFrame, 'keyPressed', 1, jm_fn_83)
 MyFrame.keyReleased = (keyEvent) =>
   return
-jm_fn_84 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
-java_overload(MyFrame, 'keyReleased', 1, jm_fn_84)
+do
+  jm_fn_84 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
+  java_overload(MyFrame, 'keyReleased', 1, jm_fn_84)
 MyFrame.keyTyped = (keyEvent) =>
   return
-jm_fn_85 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
-java_overload(MyFrame, 'keyTyped', 1, jm_fn_85)
+do
+  jm_fn_85 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
+  java_overload(MyFrame, 'keyTyped', 1, jm_fn_85)
 MyFrame.main = (args) ->
   jm_fn_86 = ->
     AngleFactory.getInstance()

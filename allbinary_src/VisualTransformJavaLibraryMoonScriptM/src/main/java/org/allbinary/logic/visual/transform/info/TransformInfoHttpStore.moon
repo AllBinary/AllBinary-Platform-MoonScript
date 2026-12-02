@@ -246,9 +246,10 @@ java_overload(TransformInfoHttpStore, 'getDataFilePath', 0)
 TransformInfoHttpStore.setStoreName = (value) =>
   java_super(TransformInfoHttp, 'setStoreName', 1)(self, value)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TransformInfoHttpStore, 'setStoreName', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TransformInfoHttpStore, 'setStoreName', 1, jm_fn_3)
 TransformInfoHttpStore.getStoreName = =>
   return java_super(TransformInfoHttp, 'getStoreName', 0)(self)
 java_overload(TransformInfoHttpStore, 'getStoreName', 0)

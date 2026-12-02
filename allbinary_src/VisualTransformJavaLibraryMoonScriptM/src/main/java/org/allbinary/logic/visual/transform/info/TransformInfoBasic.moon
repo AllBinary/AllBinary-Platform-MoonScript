@@ -217,9 +217,10 @@ TransformInfoBasic.log = =>
 java_overload(TransformInfoBasic, 'log', 0)
 TransformInfoBasic.override = (hashMap) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
-java_overload(TransformInfoBasic, 'override', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
+  java_overload(TransformInfoBasic, 'override', 1, jm_fn_4)
 TransformInfoBasic.getName = =>
   return nil
 java_overload(TransformInfoBasic, 'getName', 0)
@@ -234,9 +235,10 @@ TransformInfoBasic.getObjectConfigInterface = =>
 java_overload(TransformInfoBasic, 'getObjectConfigInterface', 0)
 TransformInfoBasic.setObjectConfigInterface = (transformInfoObjectConfigInterface) =>
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'TransformInfoObjectConfigInterface'))
-java_overload(TransformInfoBasic, 'setObjectConfigInterface', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'TransformInfoObjectConfigInterface'))
+  java_overload(TransformInfoBasic, 'setObjectConfigInterface', 1, jm_fn_5)
 TransformInfoBasic.getTemplateFilePath = =>
   return nil
 java_overload(TransformInfoBasic, 'getTemplateFilePath', 0)
@@ -258,47 +260,55 @@ TransformInfoBasic.getDataDocument = =>
 java_overload(TransformInfoBasic, 'getDataDocument', 0)
 TransformInfoBasic.setName = (value) =>
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TransformInfoBasic, 'setName', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TransformInfoBasic, 'setName', 1, jm_fn_6)
 TransformInfoBasic.setStoreName = (value) =>
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TransformInfoBasic, 'setStoreName', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TransformInfoBasic, 'setStoreName', 1, jm_fn_7)
 TransformInfoBasic.setObjectFile = (value) =>
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TransformInfoBasic, 'setObjectFile', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TransformInfoBasic, 'setObjectFile', 1, jm_fn_8)
 TransformInfoBasic.setObject = (anyType) =>
   return
 java_overload(TransformInfoBasic, 'setObject', 1)
 TransformInfoBasic.setObjectConfigFile = (value) =>
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TransformInfoBasic, 'setObjectConfigFile', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TransformInfoBasic, 'setObjectConfigFile', 1, jm_fn_9)
 TransformInfoBasic.setTemplateFile = (value) =>
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TransformInfoBasic, 'setTemplateFile', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TransformInfoBasic, 'setTemplateFile', 1, jm_fn_10)
 TransformInfoBasic.setTemplate = (value) =>
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TransformInfoBasic, 'setTemplate', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TransformInfoBasic, 'setTemplate', 1, jm_fn_11)
 TransformInfoBasic.setDataFile = (value) =>
   return
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TransformInfoBasic, 'setDataFile', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TransformInfoBasic, 'setDataFile', 1, jm_fn_12)
 TransformInfoBasic.setData = (value) =>
   return
-jm_fn_13 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TransformInfoBasic, 'setData', 1, jm_fn_13)
+do
+  jm_fn_13 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TransformInfoBasic, 'setData', 1, jm_fn_13)
 TransformInfoBasic.setChild = =>
   return
 java_overload(TransformInfoBasic, 'setChild', 0)
@@ -310,9 +320,10 @@ TransformInfoBasic.getImportUriPath = =>
 java_overload(TransformInfoBasic, 'getImportUriPath', 0)
 TransformInfoBasic.setImportUriPath = (importUriPath) =>
   return
-jm_fn_14 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TransformInfoBasic, 'setImportUriPath', 1, jm_fn_14)
+do
+  jm_fn_14 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TransformInfoBasic, 'setImportUriPath', 1, jm_fn_14)
 TransformInfoBasic.getKey = =>
   return nil
 java_overload(TransformInfoBasic, 'getKey', 0)

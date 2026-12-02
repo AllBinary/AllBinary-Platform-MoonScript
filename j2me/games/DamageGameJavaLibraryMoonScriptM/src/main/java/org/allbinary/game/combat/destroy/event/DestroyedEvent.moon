@@ -176,15 +176,17 @@ java_overload(DestroyedEvent, 'getLayerInterface', 0)
 DestroyedEvent.setAllBinaryGameCanvas = (allBinaryGameCanvas) =>
   self.allBinaryGameCanvas = allBinaryGameCanvas
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameCanvas'))
-java_overload(DestroyedEvent, 'setAllBinaryGameCanvas', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameCanvas'))
+  java_overload(DestroyedEvent, 'setAllBinaryGameCanvas', 1, jm_fn_3)
 DestroyedEvent.setLayerInterfaceForCircularStaticPool = (allBinaryLayerInterface) =>
   self.allBinaryLayerInterface = allBinaryLayerInterface
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
-java_overload(DestroyedEvent, 'setLayerInterfaceForCircularStaticPool', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
+  java_overload(DestroyedEvent, 'setLayerInterfaceForCircularStaticPool', 1, jm_fn_4)
 DestroyedEvent.toString = =>
   stringBuffer = StringMaker.new()
   stringBuffer\append('DestroyedEvent: \n')

@@ -239,9 +239,10 @@ CategoryEntity.delete = (value) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, self.commonStrings.delete, e)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(CategoryEntity, 'delete', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(CategoryEntity, 'delete', 1, jm_fn_5)
 CategoryEntity.createTableStatement = =>
   stringBuffer = StringMaker.new()
   stringBuffer\append(self.sqlStrings.CREATE_TABLE)
@@ -262,9 +263,10 @@ java_overload(CategoryEntity, 'createTable', 0)
 CategoryEntity.update = (updatedValues) =>
   java_super(AbSqlBean, 'updateWhere', 3)(self, CategoryData.getInstance().NAME, updatedValues\get(CategoryData.getInstance().NAME), updatedValues)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
-java_overload(CategoryEntity, 'update', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
+  java_overload(CategoryEntity, 'update', 1, jm_fn_6)
 CategoryEntity.dropTable = =>
   return java_super(AbSqlBean, 'dropTable', 0)(self)
 java_overload(CategoryEntity, 'dropTable', 0)

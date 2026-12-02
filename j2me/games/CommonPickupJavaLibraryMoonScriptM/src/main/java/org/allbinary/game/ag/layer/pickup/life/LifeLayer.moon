@@ -167,14 +167,16 @@ LifeLayer.new = (...) ->
   return self
 LifeLayer.paint = (graphics) =>
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(LifeLayer, 'paint', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(LifeLayer, 'paint', 1, jm_fn_3)
 LifeLayer.visit = (lifeInterface) =>
   lifeInterface\add(1)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Life'))
-java_overload(LifeLayer, 'visit', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Life'))
+  java_overload(LifeLayer, 'visit', 1, jm_fn_4)
 return LifeLayer
 

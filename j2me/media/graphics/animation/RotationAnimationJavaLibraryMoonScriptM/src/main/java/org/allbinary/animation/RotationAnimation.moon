@@ -220,34 +220,39 @@ RotationAnimation.setFrame = (index) =>
   newFrame = self.circularIndexUtil\getIndex()
   self.angleInfo\adjustAngle(newFrame)
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(RotationAnimation, 'setFrame', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(RotationAnimation, 'setFrame', 1, jm_fn_3)
 RotationAnimation.setFrameByDirection = (direction) =>
   angle = self.directionUtil\getFrameAngle(direction)
   self\adjustFrameToAngle(angle)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Direction'))
-java_overload(RotationAnimation, 'setFrameByDirection', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Direction'))
+  java_overload(RotationAnimation, 'setFrameByDirection', 1, jm_fn_4)
 RotationAnimation.setFrameToAngle = (angle) =>
   self\adjustFrameToAngle(angle)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Angle'))
-java_overload(RotationAnimation, 'setFrameToAngle', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Angle'))
+  java_overload(RotationAnimation, 'setFrameToAngle', 1, jm_fn_5)
 RotationAnimation.adjustFrameToAngle = (angle) =>
   self\adjustFrame(angle\getValue())
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Angle'))
-java_overload(RotationAnimation, 'adjustFrameToAngle', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Angle'))
+  java_overload(RotationAnimation, 'adjustFrameToAngle', 1, jm_fn_6)
 RotationAnimation.adjustFrame = (angle) =>
   self\setFrame(self.frameUtil\getFrameForAngle(angle, java_int(self.angleInfo\getAngleIncrementInfo()\getAngleIncrement())))
   return
-jm_fn_7 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(RotationAnimation, 'adjustFrame', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(RotationAnimation, 'adjustFrame', 1, jm_fn_7)
 RotationAnimation.getFrame = =>
   return self.circularIndexUtil\getIndex()
 java_overload(RotationAnimation, 'getFrame', 0)

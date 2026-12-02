@@ -455,98 +455,114 @@ java_overload(ToolJPanel, 'initComponents', 0)
 ToolJPanel.dottedFillRountRectJButtonMousePressed = (evt) =>
   ToolFactory.getInstance()\setSelectedTool(self.dottedFillRountRectJButton\getText())
   return
-jm_fn_35 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(ToolJPanel, 'dottedFillRountRectJButtonMousePressed', 1, jm_fn_35)
+do
+  jm_fn_35 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(ToolJPanel, 'dottedFillRountRectJButtonMousePressed', 1, jm_fn_35)
 ToolJPanel.dottedFillArcJButtonMousePressed = (evt) =>
   ToolFactory.getInstance()\setSelectedTool(self.dottedFillArcJButton\getText())
   return
-jm_fn_36 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(ToolJPanel, 'dottedFillArcJButtonMousePressed', 1, jm_fn_36)
+do
+  jm_fn_36 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(ToolJPanel, 'dottedFillArcJButtonMousePressed', 1, jm_fn_36)
 ToolJPanel.dottedFillRectJButtonMousePressed = (evt) =>
   ToolFactory.getInstance()\setSelectedTool(self.dottedFillRectJButton\getText())
   return
-jm_fn_37 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(ToolJPanel, 'dottedFillRectJButtonMousePressed', 1, jm_fn_37)
+do
+  jm_fn_37 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(ToolJPanel, 'dottedFillRectJButtonMousePressed', 1, jm_fn_37)
 ToolJPanel.dottedArcJButtonMousePressed = (evt) =>
   ToolFactory.getInstance()\setSelectedTool(self.dottedArcJButton\getText())
   return
-jm_fn_38 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(ToolJPanel, 'dottedArcJButtonMousePressed', 1, jm_fn_38)
+do
+  jm_fn_38 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(ToolJPanel, 'dottedArcJButtonMousePressed', 1, jm_fn_38)
 ToolJPanel.dottedRectButtonMousePressed = (evt) =>
   ToolFactory.getInstance()\setSelectedTool(self.dottedRectButton\getText())
   return
-jm_fn_39 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(ToolJPanel, 'dottedRectButtonMousePressed', 1, jm_fn_39)
+do
+  jm_fn_39 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(ToolJPanel, 'dottedRectButtonMousePressed', 1, jm_fn_39)
 ToolJPanel.dottedLineJButtonMousePressed = (evt) =>
   ToolFactory.getInstance()\setSelectedTool(self.dottedLineJButton\getText())
   return
-jm_fn_40 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(ToolJPanel, 'dottedLineJButtonMousePressed', 1, jm_fn_40)
+do
+  jm_fn_40 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(ToolJPanel, 'dottedLineJButtonMousePressed', 1, jm_fn_40)
 ToolJPanel.fillRoundRectJButtonMousePressed = (evt) =>
   ToolFactory.getInstance()\setSelectedTool(self.fillRoundRectJButton\getText())
   return
-jm_fn_41 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(ToolJPanel, 'fillRoundRectJButtonMousePressed', 1, jm_fn_41)
+do
+  jm_fn_41 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(ToolJPanel, 'fillRoundRectJButtonMousePressed', 1, jm_fn_41)
 ToolJPanel.fillRectJButtonMousePressed = (evt) =>
   ToolFactory.getInstance()\setSelectedTool(self.fillRectJButton\getText())
   return
-jm_fn_42 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(ToolJPanel, 'fillRectJButtonMousePressed', 1, jm_fn_42)
+do
+  jm_fn_42 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(ToolJPanel, 'fillRectJButtonMousePressed', 1, jm_fn_42)
 ToolJPanel.fillArcJButtonMousePressed = (evt) =>
   ToolFactory.getInstance()\setSelectedTool(self.fillArcJButton\getText())
   return
-jm_fn_43 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(ToolJPanel, 'fillArcJButtonMousePressed', 1, jm_fn_43)
+do
+  jm_fn_43 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(ToolJPanel, 'fillArcJButtonMousePressed', 1, jm_fn_43)
 ToolJPanel.imageJButtonMousePressed = (evt) =>
   ToolFactory.getInstance()\setSelectedTool(self.imageJButton\getText())
   return
-jm_fn_44 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(ToolJPanel, 'imageJButtonMousePressed', 1, jm_fn_44)
+do
+  jm_fn_44 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(ToolJPanel, 'imageJButtonMousePressed', 1, jm_fn_44)
 ToolJPanel.roundRectJButtonMousePressed = (evt) =>
   ToolFactory.getInstance()\setSelectedTool(self.roundRectJButton\getText())
   return
-jm_fn_45 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(ToolJPanel, 'roundRectJButtonMousePressed', 1, jm_fn_45)
+do
+  jm_fn_45 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(ToolJPanel, 'roundRectJButtonMousePressed', 1, jm_fn_45)
 ToolJPanel.charJButtonMousePressed = (evt) =>
   ToolFactory.getInstance()\setSelectedTool(self.charJButton\getText())
   return
-jm_fn_46 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(ToolJPanel, 'charJButtonMousePressed', 1, jm_fn_46)
+do
+  jm_fn_46 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(ToolJPanel, 'charJButtonMousePressed', 1, jm_fn_46)
 ToolJPanel.stringJButtonMousePressed = (evt) =>
   ToolFactory.getInstance()\setSelectedTool(self.stringJButton\getText())
   return
-jm_fn_47 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(ToolJPanel, 'stringJButtonMousePressed', 1, jm_fn_47)
+do
+  jm_fn_47 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(ToolJPanel, 'stringJButtonMousePressed', 1, jm_fn_47)
 ToolJPanel.arcJButtonMousePressed = (evt) =>
   ToolFactory.getInstance()\setSelectedTool(self.arcJButton\getText())
   return
-jm_fn_48 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(ToolJPanel, 'arcJButtonMousePressed', 1, jm_fn_48)
+do
+  jm_fn_48 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(ToolJPanel, 'arcJButtonMousePressed', 1, jm_fn_48)
 ToolJPanel.rectJButtonMouseClicked = (evt) =>
   ToolFactory.getInstance()\setSelectedTool(self.rectJButton\getText())
   return
-jm_fn_49 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(ToolJPanel, 'rectJButtonMouseClicked', 1, jm_fn_49)
+do
+  jm_fn_49 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(ToolJPanel, 'rectJButtonMouseClicked', 1, jm_fn_49)
 ToolJPanel.lineJButtonMouseClicked = (evt) =>
   ToolFactory.getInstance()\setSelectedTool(self.lineJButton\getText())
   return
-jm_fn_50 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-java_overload(ToolJPanel, 'lineJButtonMouseClicked', 1, jm_fn_50)
+do
+  jm_fn_50 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
+  java_overload(ToolJPanel, 'lineJButtonMouseClicked', 1, jm_fn_50)
 return ToolJPanel
 

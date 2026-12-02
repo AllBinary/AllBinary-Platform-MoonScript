@@ -160,7 +160,12 @@ InputAutomationModuleConfigurations._new2_1 = (self, abeClientInformation, file)
   bytes = java_typed_array('B', java_new_array(0, 100000))
   idFile = FileInputStream.new(file)
   length = idFile\read(bytes)
-  data = string.char(table.unpack(bytes))
+  jm_fn_3 = (value) ->
+    parts = {}
+    for index = 1, value.n or (#value)
+      parts[index] = string.char(value[index] & 0xFF)
+    return table.concat(parts)
+  data = (jm_fn_3)(bytes)
   endIndex = data\lastIndexOf('>')
   document = DomDocumentHelper.create(string.sub(data, (0) + 1, endIndex + 1))
   nodeList = document\getElementsByTagName(NewInputAutomationModulesData.NAME)

@@ -215,9 +215,10 @@ RemoteHighScores.getInstancePreload = (abeClientInformation, softwareInformation
 RemoteHighScores.addHighScore = (newHighScore) =>
   RemoteHighScoresSubmissionProcessorFactory.getInstance()\process(self, self.abeClientInformation, newHighScore)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HighScore'))
-java_overload(RemoteHighScores, 'addHighScore', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HighScore'))
+  java_overload(RemoteHighScores, 'addHighScore', 1, jm_fn_4)
 RemoteHighScores.update = (hashtable) =>
   self\getList()\clear()
   vector = hashtable\get(RemoteHighScoresData.getInstance().HIGH_SCORES)
@@ -239,15 +240,17 @@ RemoteHighScores.update = (hashtable) =>
       nextElement = self.enumerationUtil\nextElement(enumeration)
       self.logUtil\putF(require('allbinary_java').to_string(NEXT_ELEMENT) .. require('allbinary_java').to_string(nextElement), self, commonStrings.PROCESS)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ABHashtable'))
-java_overload(RemoteHighScores, 'update', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ABHashtable'))
+  java_overload(RemoteHighScores, 'update', 1, jm_fn_5)
 RemoteHighScores.setAscending = (ascending) =>
   self.ascending = ascending
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'boolean')
-java_overload(RemoteHighScores, 'setAscending', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'boolean')
+  java_overload(RemoteHighScores, 'setAscending', 1, jm_fn_6)
 RemoteHighScores.getAscending = =>
   return self.ascending
 java_overload(RemoteHighScores, 'getAscending', 0)

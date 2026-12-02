@@ -189,8 +189,9 @@ ImageHealthGraphic.new = (...) ->
 ImageHealthGraphic.paint = (graphics) =>
   graphics\drawImage(self.image[self.max + 1], self.x, self.y, Anchor.TOP_LEFT)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(ImageHealthGraphic, 'paint', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(ImageHealthGraphic, 'paint', 1, jm_fn_3)
 return ImageHealthGraphic
 

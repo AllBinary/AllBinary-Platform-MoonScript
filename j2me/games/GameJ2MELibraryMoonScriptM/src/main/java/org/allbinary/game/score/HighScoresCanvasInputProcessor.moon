@@ -193,28 +193,32 @@ HighScoresCanvasInputProcessor.onPressGameKeyEvent = (gameKeyEvent) =>
   java_super(PlayerGameInput, 'onPressGameKeyEvent', 1)(self, gameKeyEvent)
   self\update()
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
-java_overload(HighScoresCanvasInputProcessor, 'onPressGameKeyEvent', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
+  java_overload(HighScoresCanvasInputProcessor, 'onPressGameKeyEvent', 1, jm_fn_3)
 HighScoresCanvasInputProcessor.onDownGameKeyEvent = (gameKeyEvent) =>
   java_super(PlayerGameInput, 'onDownGameKeyEvent', 1)(self, gameKeyEvent)
   self\update()
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
-java_overload(HighScoresCanvasInputProcessor, 'onDownGameKeyEvent', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
+  java_overload(HighScoresCanvasInputProcessor, 'onDownGameKeyEvent', 1, jm_fn_4)
 HighScoresCanvasInputProcessor.onUpGameKeyEvent = (gameKeyEvent) =>
   java_super(PlayerGameInput, 'onUpGameKeyEvent', 1)(self, gameKeyEvent)
   self\update()
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
-java_overload(HighScoresCanvasInputProcessor, 'onUpGameKeyEvent', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
+  java_overload(HighScoresCanvasInputProcessor, 'onUpGameKeyEvent', 1, jm_fn_5)
 HighScoresCanvasInputProcessor.paint = (graphics) =>
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(HighScoresCanvasInputProcessor, 'paint', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(HighScoresCanvasInputProcessor, 'paint', 1, jm_fn_6)
 HighScoresCanvasInputProcessor.getHighScoresCanvas = =>
   return self.highScoresCanvas
 java_overload(HighScoresCanvasInputProcessor, 'getHighScoresCanvas', 0)

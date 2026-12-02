@@ -246,8 +246,9 @@ StoreCategoryFactory.getRootInstanceFromNode = (node) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Node'))
-java_overload(StoreCategoryFactory, 'getRootInstanceFromNode', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Node'))
+  java_overload(StoreCategoryFactory, 'getRootInstanceFromNode', 1, jm_fn_6)
 return StoreCategoryFactory
 

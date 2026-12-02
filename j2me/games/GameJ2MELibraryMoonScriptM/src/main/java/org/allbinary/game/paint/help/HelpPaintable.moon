@@ -209,17 +209,19 @@ HelpPaintable.updateMeasurement = (graphics) =>
     self.beginWidthArray[index + 1] = (((font\stringWidth(self.inputInfo[index + 1])) // (1 << (1))))
   self.myFontProcessor = MyFontProcessor.getInstance()
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(HelpPaintable, 'updateMeasurement', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(HelpPaintable, 'updateMeasurement', 1, jm_fn_3)
 HelpPaintable.setInputInfoP = (inputInfo) =>
   self.inputInfo = inputInfo
   self.beginWidthArray = java_typed_array('I', java_new_array(0, (self.inputInfo.n or (#self.inputInfo))))
   self.myFontProcessor = self.updateMyFontProcessor
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'string')))
-java_overload(HelpPaintable, 'setInputInfoP', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'string')))
+  java_overload(HelpPaintable, 'setInputInfoP', 1, jm_fn_4)
 HelpPaintable.paint = (graphics) =>
   self.myFontProcessor\process(graphics)
   halfWidth = self.displayInfo\getLastHalfWidth()
@@ -229,8 +231,9 @@ HelpPaintable.paint = (graphics) =>
   for index = 0, size - 1
     graphics\drawString(self.inputInfo[index + 1], halfWidth - self.beginWidthArray[index + 1], (index + 3) * self.charHeight, self.anchor)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(HelpPaintable, 'paint', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(HelpPaintable, 'paint', 1, jm_fn_5)
 return HelpPaintable
 

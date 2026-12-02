@@ -197,9 +197,10 @@ TouchButtonsPaintableComposite.new = (...) ->
 TouchButtonsPaintableComposite.onEvent = (eventObject) =>
   ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(TouchButtonsPaintableComposite, 'onEvent', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(TouchButtonsPaintableComposite, 'onEvent', 1, jm_fn_3)
 TouchButtonsPaintableComposite.onCompleteMotionGestureInputEvent = (completeMotionGestureInputEvent) =>
   jm_fn_4 = ->
     self.logUtil\putF(self.commonStrings.START, self, 'onCompleteMotionGestureInputEvent')
@@ -233,9 +234,10 @@ TouchButtonsPaintableComposite.onCompleteMotionGestureInputEvent = (completeMoti
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CompleteMotionGestureInputEvent'))
-java_overload(TouchButtonsPaintableComposite, 'onCompleteMotionGestureInputEvent', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CompleteMotionGestureInputEvent'))
+  java_overload(TouchButtonsPaintableComposite, 'onCompleteMotionGestureInputEvent', 1, jm_fn_5)
 TouchButtonsPaintableComposite.process = =>
   CompleteMotionGestureInputEventHandler.getInstance()\removeListener(self)
   return

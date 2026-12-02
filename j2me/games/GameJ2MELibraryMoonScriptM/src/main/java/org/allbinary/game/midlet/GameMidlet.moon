@@ -370,9 +370,10 @@ GameMidlet.pauseAppBackground = (background) =>
     self.logUtil\putF('<<<<<< Null', self, self.PAUSE_APP_BACKGROUND)
   AllBinarySensorManager.getInstance()\shutdown()
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(GameMidlet, 'pauseAppBackground', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(GameMidlet, 'pauseAppBackground', 1, jm_fn_4)
 GameMidlet.unPauseApp = =>
   self\unPauseAppBackground(true)
   gameAdState = self.gameAdStateFactory\getCurrentInstance()
@@ -388,9 +389,10 @@ GameMidlet.unPauseAppBackground = (background) =>
   else
     self.logUtil\putF('<<<<<< Null', self, self.UN_PAUSE_APP_BACKGROUND)
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(GameMidlet, 'unPauseAppBackground', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(GameMidlet, 'unPauseAppBackground', 1, jm_fn_5)
 GameMidlet.destroyAppInRunnable = (unconditional, isProgress) =>
   progressCanvas = ProgressCanvasFactory.getInstance()
   if isProgress
@@ -400,9 +402,10 @@ GameMidlet.destroyAppInRunnable = (unconditional, isProgress) =>
   if isProgress
     progressCanvas\end_()
   return
-jm_fn_6 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'boolean' and type(java_a2) == 'boolean'
-java_overload(GameMidlet, 'destroyAppInRunnable', 2, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'boolean' and type(java_a2) == 'boolean'
+  java_overload(GameMidlet, 'destroyAppInRunnable', 2, jm_fn_6)
 GameMidlet.destroyApp = (unconditional) =>
   METHOD_NAME = 'GameMidlet::destroyApp'
   jm_fn_7 = ->
@@ -426,9 +429,10 @@ GameMidlet.destroyApp = (unconditional) =>
     self.logUtil\put(self.commonStrings.EXCEPTION, self, METHOD_NAME, e)
   self.logUtil\putF(self.commonStrings.END, self, METHOD_NAME)
   return
-jm_fn_8 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(GameMidlet, 'destroyApp', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(GameMidlet, 'destroyApp', 1, jm_fn_8)
 GameMidlet.startApp = =>
   jm_fn_9 = ->
     gameAdState = self.gameAdStateFactory\getCurrentInstance()
@@ -668,9 +672,10 @@ GameMidlet.commandAction = (command, displayable) =>
     if not rawequal(command, GameCommandsFactory.getInstance().EXIT_COMMAND)
       self\exitProgress(false)
   return
-jm_fn_11 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Command')) and (java_a2 == nil or java_is(java_a2, 'Displayable'))
-java_overload(GameMidlet, 'commandAction', 2, jm_fn_11)
+do
+  jm_fn_11 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Command')) and (java_a2 == nil or java_is(java_a2, 'Displayable'))
+  java_overload(GameMidlet, 'commandAction', 2, jm_fn_11)
 GameMidlet.updateFullScreen = =>
   mainFeatureFactory = MainFeatureFactory.getInstance()
   isFullScreen = self.features\isFeature(mainFeatureFactory.FULL_SCREEN)
@@ -683,9 +688,10 @@ java_overload(GameMidlet, 'updateFullScreen', 0)
 GameMidlet.onEvent = (eventObject) =>
   ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
   return
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(GameMidlet, 'onEvent', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(GameMidlet, 'onEvent', 1, jm_fn_12)
 GameMidlet.getInputMappingInstructionsCanvas = =>
   return GameInputMappingInstructionsCanvas.new(self, self\createGameLayerManager())
 java_overload(GameMidlet, 'getInputMappingInstructionsCanvas', 0)
@@ -737,9 +743,10 @@ java_overload(GameMidlet, 'getGameCanvasRunnableInterface', 0)
 GameMidlet.setGameCanvasRunnableInterface = (gameCanvasRunnableInterface) =>
   self.allbinaryGameCanvasRunnableInterface = gameCanvasRunnableInterface
   return
-jm_fn_13 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameCanvasRunnableInterface'))
-java_overload(GameMidlet, 'setGameCanvasRunnableInterface', 1, jm_fn_13)
+do
+  jm_fn_13 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameCanvasRunnableInterface'))
+  java_overload(GameMidlet, 'setGameCanvasRunnableInterface', 1, jm_fn_13)
 GameMidlet.createGameLayerManager = =>
   gameInfo = GameInfo.new(GameTypeFactory.getInstance().SINGLE_PLAYER, GameMode.SERVER, PlayerTypesFactory.getInstance().PLAYER_TYPE_ONE, 1, 1)
   return AllBinaryGameLayerManager.new(self.basicColorFactory.BLACK, self.basicColorFactory.WHITE, gameInfo)
@@ -769,18 +776,20 @@ java_overload(GameMidlet, 'getCurrentStateHashtable', 0)
 GameMidlet.setLoadGameForm = (loadGameForm) =>
   self.loadGameForm = loadGameForm
   return
-jm_fn_14 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'LoadGameForm'))
-java_overload(GameMidlet, 'setLoadGameForm', 1, jm_fn_14)
+do
+  jm_fn_14 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'LoadGameForm'))
+  java_overload(GameMidlet, 'setLoadGameForm', 1, jm_fn_14)
 GameMidlet.getLoadGameForm = =>
   return self.loadGameForm
 java_overload(GameMidlet, 'getLoadGameForm', 0)
 GameMidlet.setResized = (resized) =>
   self.resized = resized
   return
-jm_fn_15 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(GameMidlet, 'setResized', 1, jm_fn_15)
+do
+  jm_fn_15 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(GameMidlet, 'setResized', 1, jm_fn_15)
 GameMidlet.isResized = =>
   return self.resized
 java_overload(GameMidlet, 'isResized', 0)

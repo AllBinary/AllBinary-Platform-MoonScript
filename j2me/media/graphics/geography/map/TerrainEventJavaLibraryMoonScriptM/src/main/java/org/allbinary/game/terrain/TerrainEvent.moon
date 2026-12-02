@@ -178,14 +178,16 @@ java_overload(TerrainEvent, 'getBasicTerrainInfo', 0)
 TerrainEvent.setBasicTerrainInfo = (basicTerrainInfo) =>
   self.basicTerrainInfo = basicTerrainInfo
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicTerrainInfo'))
-java_overload(TerrainEvent, 'setBasicTerrainInfo', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicTerrainInfo'))
+  java_overload(TerrainEvent, 'setBasicTerrainInfo', 1, jm_fn_3)
 TerrainEvent.setBasicTerrainInfoForCircularStaticPool = (basicTerrainInfo) =>
   self.basicTerrainInfo = basicTerrainInfo
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicTerrainInfo'))
-java_overload(TerrainEvent, 'setBasicTerrainInfoForCircularStaticPool', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicTerrainInfo'))
+  java_overload(TerrainEvent, 'setBasicTerrainInfoForCircularStaticPool', 1, jm_fn_4)
 return TerrainEvent
 

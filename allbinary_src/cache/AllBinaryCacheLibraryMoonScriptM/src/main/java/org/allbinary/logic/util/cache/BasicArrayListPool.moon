@@ -182,9 +182,10 @@ BasicArrayListPool.addAll = (usedList) =>
       self\add(anyType)
   usedList\clear()
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(BasicArrayListPool, 'addAll', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(BasicArrayListPool, 'addAll', 1, jm_fn_4)
 BasicArrayListPool.releaseUsedBackToPool = (usedList) =>
   do
     index = usedList\size()
@@ -197,8 +198,9 @@ BasicArrayListPool.releaseUsedBackToPool = (usedList) =>
         usedList\removeAt(index)
         self\add(list)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(BasicArrayListPool, 'releaseUsedBackToPool', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(BasicArrayListPool, 'releaseUsedBackToPool', 1, jm_fn_6)
 return BasicArrayListPool
 

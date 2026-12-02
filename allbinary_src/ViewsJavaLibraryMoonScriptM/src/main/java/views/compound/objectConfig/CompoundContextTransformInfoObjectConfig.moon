@@ -245,7 +245,12 @@ CompoundContextTransformInfoObjectConfig.createInputStream = =>
   completeTemplateViewBytes = self\get()\getBytes()
   bais = ByteArrayInputStream.new(completeTemplateViewBytes)
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-    self.logUtil\putF(require('allbinary_java').to_string('Template: ') .. require('allbinary_java').to_string(tostring(string.char(table.unpack(completeTemplateViewBytes)))), self, 'createInputStream()')
+    jm_fn_3 = (value) ->
+      parts = {}
+      for index = 1, value.n or (#value)
+        parts[index] = string.char(value[index] & 0xFF)
+      return table.concat(parts)
+    self.logUtil\putF(require('allbinary_java').to_string('Template: ') .. require('allbinary_java').to_string(tostring((jm_fn_3)(completeTemplateViewBytes))), self, 'createInputStream()')
   return bais
 java_overload(CompoundContextTransformInfoObjectConfig, 'createInputStream', 0)
 return CompoundContextTransformInfoObjectConfig

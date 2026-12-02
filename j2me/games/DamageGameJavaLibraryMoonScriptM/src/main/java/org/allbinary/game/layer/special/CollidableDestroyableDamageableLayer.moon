@@ -258,27 +258,31 @@ CollidableDestroyableDamageableLayer.initPositionXYZ = (x, y, z) =>
   self.initY = y
   self.initZ = z
   return
-jm_fn_4 = (java_a1, java_a2, java_a3) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(CollidableDestroyableDamageableLayer, 'initPositionXYZ', 3, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(CollidableDestroyableDamageableLayer, 'initPositionXYZ', 3, jm_fn_4)
 CollidableDestroyableDamageableLayer.paint = (graphics) =>
   java_super(CollidableCompositeLayer, 'paint', 1)(self, graphics)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(CollidableDestroyableDamageableLayer, 'paint', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(CollidableDestroyableDamageableLayer, 'paint', 1, jm_fn_5)
 CollidableDestroyableDamageableLayer.damage = (damage, damageType) =>
   error(require('java.lang.Exception').new(self.commonStrings.NOT_IMPLEMENTED), 0)
   return
-jm_fn_6 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(CollidableDestroyableDamageableLayer, 'damage', 2, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(CollidableDestroyableDamageableLayer, 'damage', 2, jm_fn_6)
 CollidableDestroyableDamageableLayer.getDamage = (damageType) =>
   error(require('java.lang.Exception').new(self.commonStrings.NOT_IMPLEMENTED), 0)
   return
-jm_fn_7 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(CollidableDestroyableDamageableLayer, 'getDamage', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(CollidableDestroyableDamageableLayer, 'getDamage', 1, jm_fn_7)
 CollidableDestroyableDamageableLayer.isDestroyed = =>
   error(require('java.lang.Exception').new(self.commonStrings.NOT_IMPLEMENTED), 0)
   return
@@ -289,26 +293,29 @@ java_overload(CollidableDestroyableDamageableLayer, 'getGroupInterface', 0)
 CollidableDestroyableDamageableLayer.setGroupInterface = (teamInterface) =>
   self.groupInterface = teamInterface
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
-java_overload(CollidableDestroyableDamageableLayer, 'setGroupInterface', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
+  java_overload(CollidableDestroyableDamageableLayer, 'setGroupInterface', 1, jm_fn_8)
 CollidableDestroyableDamageableLayer.setAllBinaryGameLayerManager = (allBinaryGameLayerManager) =>
   self.allBinaryGameLayerManagerP = allBinaryGameLayerManager
   if rawequal(self.allBinaryGameLayerManagerP, nil)
     error(require('java.lang.RuntimeException').new(), 0)
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager'))
-java_overload(CollidableDestroyableDamageableLayer, 'setAllBinaryGameLayerManager', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager'))
+  java_overload(CollidableDestroyableDamageableLayer, 'setAllBinaryGameLayerManager', 1, jm_fn_9)
 CollidableDestroyableDamageableLayer.isReadyForExplosion = =>
   return self.readyForExplosion
 java_overload(CollidableDestroyableDamageableLayer, 'isReadyForExplosion', 0)
 CollidableDestroyableDamageableLayer.setReadyForExplosion = (isReadyForExplosion) =>
   self.readyForExplosion = isReadyForExplosion
   return
-jm_fn_10 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(CollidableDestroyableDamageableLayer, 'setReadyForExplosion', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(CollidableDestroyableDamageableLayer, 'setReadyForExplosion', 1, jm_fn_10)
 CollidableDestroyableDamageableLayer.getInitWidth = =>
   return self.initWidth
 java_overload(CollidableDestroyableDamageableLayer, 'getInitWidth', 0)
@@ -341,89 +348,105 @@ CollidableDestroyableDamageableLayer.strafeRight = =>
 java_overload(CollidableDestroyableDamageableLayer, 'strafeRight', 0)
 CollidableDestroyableDamageableLayer.fire = (layerManager, gameKeyEvent) =>
   return
-jm_fn_11 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and (java_a2 == nil or java_is(java_a2, 'GameKeyEvent'))
-java_overload(CollidableDestroyableDamageableLayer, 'fire', 2, jm_fn_11)
+do
+  jm_fn_11 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and (java_a2 == nil or java_is(java_a2, 'GameKeyEvent'))
+  java_overload(CollidableDestroyableDamageableLayer, 'fire', 2, jm_fn_11)
 CollidableDestroyableDamageableLayer.special1 = (layerManager, gameKeyEvent) =>
   return
-jm_fn_12 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and (java_a2 == nil or java_is(java_a2, 'GameKeyEvent'))
-java_overload(CollidableDestroyableDamageableLayer, 'special1', 2, jm_fn_12)
+do
+  jm_fn_12 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and (java_a2 == nil or java_is(java_a2, 'GameKeyEvent'))
+  java_overload(CollidableDestroyableDamageableLayer, 'special1', 2, jm_fn_12)
 CollidableDestroyableDamageableLayer.special2 = (layerManager, gameKeyEvent) =>
   return
-jm_fn_13 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and (java_a2 == nil or java_is(java_a2, 'GameKeyEvent'))
-java_overload(CollidableDestroyableDamageableLayer, 'special2', 2, jm_fn_13)
+do
+  jm_fn_13 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and (java_a2 == nil or java_is(java_a2, 'GameKeyEvent'))
+  java_overload(CollidableDestroyableDamageableLayer, 'special2', 2, jm_fn_13)
 CollidableDestroyableDamageableLayer.special3 = (layerManager, gameKeyEvent) =>
   return
-jm_fn_14 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and (java_a2 == nil or java_is(java_a2, 'GameKeyEvent'))
-java_overload(CollidableDestroyableDamageableLayer, 'special3', 2, jm_fn_14)
+do
+  jm_fn_14 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and (java_a2 == nil or java_is(java_a2, 'GameKeyEvent'))
+  java_overload(CollidableDestroyableDamageableLayer, 'special3', 2, jm_fn_14)
 CollidableDestroyableDamageableLayer.special4 = (layerManager, gameKeyEvent) =>
   return
-jm_fn_15 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and (java_a2 == nil or java_is(java_a2, 'GameKeyEvent'))
-java_overload(CollidableDestroyableDamageableLayer, 'special4', 2, jm_fn_15)
+do
+  jm_fn_15 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and (java_a2 == nil or java_is(java_a2, 'GameKeyEvent'))
+  java_overload(CollidableDestroyableDamageableLayer, 'special4', 2, jm_fn_15)
 CollidableDestroyableDamageableLayer.special5 = (layerManager, gameKeyEvent) =>
   return
-jm_fn_16 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and (java_a2 == nil or java_is(java_a2, 'GameKeyEvent'))
-java_overload(CollidableDestroyableDamageableLayer, 'special5', 2, jm_fn_16)
+do
+  jm_fn_16 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and (java_a2 == nil or java_is(java_a2, 'GameKeyEvent'))
+  java_overload(CollidableDestroyableDamageableLayer, 'special5', 2, jm_fn_16)
 CollidableDestroyableDamageableLayer.upAnalog = (yAnalogValue) =>
   return
-jm_fn_17 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(CollidableDestroyableDamageableLayer, 'upAnalog', 1, jm_fn_17)
+do
+  jm_fn_17 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(CollidableDestroyableDamageableLayer, 'upAnalog', 1, jm_fn_17)
 CollidableDestroyableDamageableLayer.downAnalog = (yAnalogValue) =>
   return
-jm_fn_18 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(CollidableDestroyableDamageableLayer, 'downAnalog', 1, jm_fn_18)
+do
+  jm_fn_18 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(CollidableDestroyableDamageableLayer, 'downAnalog', 1, jm_fn_18)
 CollidableDestroyableDamageableLayer.rightAnalog = (xAnalogValue) =>
   return
-jm_fn_19 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(CollidableDestroyableDamageableLayer, 'rightAnalog', 1, jm_fn_19)
+do
+  jm_fn_19 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(CollidableDestroyableDamageableLayer, 'rightAnalog', 1, jm_fn_19)
 CollidableDestroyableDamageableLayer.leftAnalog = (xAnalogValue) =>
   return
-jm_fn_20 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(CollidableDestroyableDamageableLayer, 'leftAnalog', 1, jm_fn_20)
+do
+  jm_fn_20 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(CollidableDestroyableDamageableLayer, 'leftAnalog', 1, jm_fn_20)
 CollidableDestroyableDamageableLayer.rightTrigger = (layerManager, gameKeyEvent, xAnalogValue) =>
   return
-jm_fn_21 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and (java_a2 == nil or java_is(java_a2, 'GameKeyEvent')) and type(java_a3) == 'number'
-java_overload(CollidableDestroyableDamageableLayer, 'rightTrigger', 3, jm_fn_21)
+do
+  jm_fn_21 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and (java_a2 == nil or java_is(java_a2, 'GameKeyEvent')) and type(java_a3) == 'number'
+  java_overload(CollidableDestroyableDamageableLayer, 'rightTrigger', 3, jm_fn_21)
 CollidableDestroyableDamageableLayer.leftTrigger = (layerManager, gameKeyEvent, xAnalogValue) =>
   return
-jm_fn_22 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and (java_a2 == nil or java_is(java_a2, 'GameKeyEvent')) and type(java_a3) == 'number'
-java_overload(CollidableDestroyableDamageableLayer, 'leftTrigger', 3, jm_fn_22)
+do
+  jm_fn_22 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and (java_a2 == nil or java_is(java_a2, 'GameKeyEvent')) and type(java_a3) == 'number'
+  java_overload(CollidableDestroyableDamageableLayer, 'leftTrigger', 3, jm_fn_22)
 CollidableDestroyableDamageableLayer.onDestroyed = (destroyedEvent) =>
   return
-jm_fn_23 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'DestroyedEvent'))
-java_overload(CollidableDestroyableDamageableLayer, 'onDestroyed', 1, jm_fn_23)
+do
+  jm_fn_23 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'DestroyedEvent'))
+  java_overload(CollidableDestroyableDamageableLayer, 'onDestroyed', 1, jm_fn_23)
 CollidableDestroyableDamageableLayer.getPickupBehavior = =>
   return self.pickupBehavior
 java_overload(CollidableDestroyableDamageableLayer, 'getPickupBehavior', 0)
 CollidableDestroyableDamageableLayer.setPickupBehavior = (pickupBehavior) =>
   self.pickupBehavior = pickupBehavior
   return
-jm_fn_24 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PickupBehavior'))
-java_overload(CollidableDestroyableDamageableLayer, 'setPickupBehavior', 1, jm_fn_24)
+do
+  jm_fn_24 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PickupBehavior'))
+  java_overload(CollidableDestroyableDamageableLayer, 'setPickupBehavior', 1, jm_fn_24)
 CollidableDestroyableDamageableLayer.addPart = (pickedUpLayerInterfaceFactoryInterface) =>
   return
-jm_fn_25 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PickedUpLayerInterfaceFactoryInterface'))
-java_overload(CollidableDestroyableDamageableLayer, 'addPart', 1, jm_fn_25)
+do
+  jm_fn_25 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PickedUpLayerInterfaceFactoryInterface'))
+  java_overload(CollidableDestroyableDamageableLayer, 'addPart', 1, jm_fn_25)
 CollidableDestroyableDamageableLayer.setPartInterfaceArray = (partInterfaceArray) =>
   self.partInterfaceArrayP = partInterfaceArray
   return
-jm_fn_26 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
-java_overload(CollidableDestroyableDamageableLayer, 'setPartInterfaceArray', 1, jm_fn_26)
+do
+  jm_fn_26 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
+  java_overload(CollidableDestroyableDamageableLayer, 'setPartInterfaceArray', 1, jm_fn_26)
 CollidableDestroyableDamageableLayer.getPartInterfaceArray = =>
   return self.partInterfaceArrayP
 java_overload(CollidableDestroyableDamageableLayer, 'getPartInterfaceArray', 0)
@@ -454,9 +477,10 @@ CollidableDestroyableDamageableLayer.toStringAppend = (stringBuffer) =>
   stringBuffer\append(positionStrings.Z_LABEL)
   stringBuffer\appendint(self.initZ)
   return
-jm_fn_27 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'StringMaker'))
-java_overload(CollidableDestroyableDamageableLayer, 'toStringAppend', 1, jm_fn_27)
+do
+  jm_fn_27 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'StringMaker'))
+  java_overload(CollidableDestroyableDamageableLayer, 'toStringAppend', 1, jm_fn_27)
 CollidableDestroyableDamageableLayer.toString = =>
   stringBuffer = StringMaker.new()
   self\toStringAppend(stringBuffer)

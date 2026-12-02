@@ -161,8 +161,9 @@ RTSPlayerLeftGameInputProcessor.new = (...) ->
 RTSPlayerLeftGameInputProcessor.processEvent = (allbinaryLayerManager, gameKeyEvent) =>
   self.rtsPlayerGameInput\left()
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and (java_a2 == nil or java_is(java_a2, 'GameKeyEvent'))
-java_overload(RTSPlayerLeftGameInputProcessor, 'processEvent', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and (java_a2 == nil or java_is(java_a2, 'GameKeyEvent'))
+  java_overload(RTSPlayerLeftGameInputProcessor, 'processEvent', 2, jm_fn_3)
 return RTSPlayerLeftGameInputProcessor
 

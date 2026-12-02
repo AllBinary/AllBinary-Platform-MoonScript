@@ -192,9 +192,10 @@ WaypointInfoHudPaintable.updateMeasurement = (graphics) =>
   font = graphics\getFont()
   self.textLine2Y = (self.y + font\getHeight())
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(WaypointInfoHudPaintable, 'updateMeasurement', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(WaypointInfoHudPaintable, 'updateMeasurement', 1, jm_fn_3)
 WaypointInfoHudPaintable.updateSelectionInfo = =>
   rtsLayer = self.rtsLayerP
   self\setName(rtsLayer\getName())
@@ -205,9 +206,10 @@ java_overload(WaypointInfoHudPaintable, 'updateSelectionInfo', 0)
 WaypointInfoHudPaintable.setRtsLayer = (rtsLayer) =>
   self.rtsLayerP = rtsLayer
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
-java_overload(WaypointInfoHudPaintable, 'setRtsLayer', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
+  java_overload(WaypointInfoHudPaintable, 'setRtsLayer', 1, jm_fn_4)
 WaypointInfoHudPaintable.getRtsLayer = =>
   return self.rtsLayerP
 java_overload(WaypointInfoHudPaintable, 'getRtsLayer', 0)
@@ -216,8 +218,9 @@ WaypointInfoHudPaintable.paint = (graphics) =>
   self.keyvalueDrawString\paint(graphics, self.textLine2Y)
   self\getAnimationInterface()\paintXY(graphics, self.imageX, self.y)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(WaypointInfoHudPaintable, 'paint', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(WaypointInfoHudPaintable, 'paint', 1, jm_fn_5)
 return WaypointInfoHudPaintable
 

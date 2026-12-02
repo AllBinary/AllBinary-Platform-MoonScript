@@ -192,9 +192,10 @@ ProfilingRefreshHelper.initView = (view) =>
   self.bestFrameProcessingTime = require('java.lang.Integer').MAX_VALUE
   self.worstFrameProcessingTime = 0
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'View'))
-java_overload(ProfilingRefreshHelper, 'initView', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'View'))
+  java_overload(ProfilingRefreshHelper, 'initView', 1, jm_fn_3)
 ProfilingRefreshHelper.nextFrame = =>
   self.frameProcessingTimeElapsed = require('java.lang.System').currentTimeMillis() - self.frameProcessingTimeElapsed
   if not rawequal(self.firstTime, true)

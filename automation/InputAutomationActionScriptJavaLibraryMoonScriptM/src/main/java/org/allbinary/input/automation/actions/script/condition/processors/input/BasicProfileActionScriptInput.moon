@@ -235,9 +235,10 @@ java_overload(BasicProfileActionScriptInput, 'getTime', 0)
 BasicProfileActionScriptInput.setTime = (time) =>
   self.time = time
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(BasicProfileActionScriptInput, 'setTime', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(BasicProfileActionScriptInput, 'setTime', 1, jm_fn_3)
 BasicProfileActionScriptInput.BasicProfileActionScriptInput_toHashMap = =>
   hashMap = StdUtil.getInstance()\createHashMap()
   hashMap\put(GenericProfileActionScriptInputData.TYPE, self\getInputRobotInterface()\getName())
@@ -248,15 +249,17 @@ java_overload(BasicProfileActionScriptInput, 'BasicProfileActionScriptInput_toHa
 BasicProfileActionScriptInput.toXmlNode = (document) =>
   node = ModDomHelper.createNodeWithValueNodes(document, GenericProfileActionScriptInputData.NAME, self\BasicProfileActionScriptInput_toHashMap())
   return node
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(BasicProfileActionScriptInput, 'toXmlNode', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(BasicProfileActionScriptInput, 'toXmlNode', 1, jm_fn_4)
 BasicProfileActionScriptInput.setInputRobotInterface = (inputRobotInterface) =>
   self.inputRobotInterface = inputRobotInterface
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'InputRobotInterface'))
-java_overload(BasicProfileActionScriptInput, 'setInputRobotInterface', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'InputRobotInterface'))
+  java_overload(BasicProfileActionScriptInput, 'setInputRobotInterface', 1, jm_fn_5)
 BasicProfileActionScriptInput.getInputRobotInterface = =>
   return self.inputRobotInterface
 java_overload(BasicProfileActionScriptInput, 'getInputRobotInterface', 0)

@@ -209,9 +209,10 @@ LineAnimation.init = (x, y) =>
   self.line = self.newLine
   self.newLine = self.tempLine
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(LineAnimation, 'init', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(LineAnimation, 'init', 2, jm_fn_3)
 LineAnimation.setPosition = (x, y, z) =>
   self.newLine[1][1] = self.line[2][1]
   self.newLine[1][2] = self.line[2][2]
@@ -221,17 +222,19 @@ LineAnimation.setPosition = (x, y, z) =>
   self.line = self.newLine
   self.newLine = self.tempLine
   return
-jm_fn_4 = (java_a1, java_a2, java_a3) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(LineAnimation, 'setPosition', 3, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(LineAnimation, 'setPosition', 3, jm_fn_4)
 LineAnimation.paintXY = (graphics, x, y) =>
   currentLine = self.line
   self.basicSetColorUtil\setBasicColorP3(graphics, self\getBasicColorP(), self\getColor())
   graphics\drawLine(currentLine[1][1], currentLine[1][2], currentLine[2][1], currentLine[2][2])
   return
-jm_fn_5 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(LineAnimation, 'paintXY', 3, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(LineAnimation, 'paintXY', 3, jm_fn_5)
 LineAnimation.nextFrame = =>
   return
 java_overload(LineAnimation, 'nextFrame', 0)
@@ -241,8 +244,9 @@ java_overload(LineAnimation, 'getBasicColorP', 0)
 LineAnimation.setBasicColorP = (basicColor) =>
   java_super(Animation, 'setBasicColorP', 1)(self, basicColor)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(LineAnimation, 'setBasicColorP', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(LineAnimation, 'setBasicColorP', 1, jm_fn_6)
 return LineAnimation
 

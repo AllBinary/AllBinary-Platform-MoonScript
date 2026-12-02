@@ -184,13 +184,15 @@ PlayerGameInputGameLayer.initInputProcessors = =>
 java_overload(PlayerGameInputGameLayer, 'initInputProcessors', 0)
 PlayerGameInputGameLayer.processInput = (myManager) =>
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(PlayerGameInputGameLayer, 'processInput', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(PlayerGameInputGameLayer, 'processInput', 1, jm_fn_3)
 PlayerGameInputGameLayer.paint = (graphics) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(PlayerGameInputGameLayer, 'paint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(PlayerGameInputGameLayer, 'paint', 1, jm_fn_4)
 return PlayerGameInputGameLayer
 

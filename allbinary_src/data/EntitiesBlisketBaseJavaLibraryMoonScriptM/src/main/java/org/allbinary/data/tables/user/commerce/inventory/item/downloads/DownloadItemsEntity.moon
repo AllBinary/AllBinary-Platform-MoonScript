@@ -210,9 +210,10 @@ DownloadItemsEntity.insert = (values) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, self.INSERT, e)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(DownloadItemsEntity, 'insert', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(DownloadItemsEntity, 'insert', 1, jm_fn_4)
 DownloadItemsEntity.delete = (value) =>
   jm_fn_5 = ->
     java_super(AbSqlBean, 'deleteWhere', 2)(self, DownloadItemData.ID, value)
@@ -227,15 +228,17 @@ DownloadItemsEntity.delete = (value) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, self.commonStrings.delete, e)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(DownloadItemsEntity, 'delete', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(DownloadItemsEntity, 'delete', 1, jm_fn_6)
 DownloadItemsEntity.update = (updatedValues) =>
   java_super(AbSqlBean, 'updateWhere', 3)(self, DownloadItemData.ID, updatedValues\get(DownloadItemData.ID), updatedValues)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
-java_overload(DownloadItemsEntity, 'update', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
+  java_overload(DownloadItemsEntity, 'update', 1, jm_fn_7)
 DownloadItemsEntity.getForItem_j1 = (id) =>
   returnVector = BasicArrayListD.new()
   keysAndValues = StdUtil.getInstance()\createHashMap()

@@ -208,9 +208,10 @@ PermissionItemsEntity.insert = (values) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, self.INSERT, e)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(PermissionItemsEntity, 'insert', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(PermissionItemsEntity, 'insert', 1, jm_fn_4)
 PermissionItemsEntity.delete = (value) =>
   jm_fn_5 = ->
     java_super(AbSqlBean, 'deleteWhere', 2)(self, self.basicItemData.ID, value)
@@ -225,9 +226,10 @@ PermissionItemsEntity.delete = (value) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, self.commonStrings.delete, e)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(PermissionItemsEntity, 'delete', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(PermissionItemsEntity, 'delete', 1, jm_fn_6)
 PermissionItemsEntity.createTableStatement = =>
   stringBuffer = StringMaker.new()
   stringBuffer\append(self.sqlStrings.CREATE_TABLE)\append(self.tableName)\append(self.sqlStrings.START)\append(self.basicItemData.ID)\append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)\append(self.basicItemData.NUMBER)\append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)\append(EntryData.getInstance().ENABLE)\append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
@@ -240,9 +242,10 @@ java_overload(PermissionItemsEntity, 'createTable', 0)
 PermissionItemsEntity.update = (updatedValues) =>
   java_super(AbSqlBean, 'updateWhere', 3)(self, self.basicItemData.ID, updatedValues\get(self.basicItemData.ID), updatedValues)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
-java_overload(PermissionItemsEntity, 'update', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
+  java_overload(PermissionItemsEntity, 'update', 1, jm_fn_7)
 PermissionItemsEntity.dropTable = =>
   return java_super(AbSqlBean, 'dropTable', 0)(self)
 java_overload(PermissionItemsEntity, 'dropTable', 0)

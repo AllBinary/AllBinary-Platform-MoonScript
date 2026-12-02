@@ -166,17 +166,19 @@ CollidableInterfaceLayerProcessor.processAt = (allBinaryLayerManager, layerInter
   if collidableInterfaceCompositeInterface\getCollidableInferface()\isCollidable(collidableInterfaceCompositeInterface)
     AllBinaryCollisionManager.getInstance()\process(self\getLayerManager(), collidableInterfaceCompositeInterface, index)
   return
-jm_fn_3 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayer')) and type(java_a3) == 'number'
-java_overload(CollidableInterfaceLayerProcessor, 'processAt', 3, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayer')) and type(java_a3) == 'number'
+  java_overload(CollidableInterfaceLayerProcessor, 'processAt', 3, jm_fn_3)
 CollidableInterfaceLayerProcessor.isProcessorLayer = (layerInterface) =>
   if layerInterface\implmentsCollidableInterface()
     return true
   else
     return false
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
-java_overload(CollidableInterfaceLayerProcessor, 'isProcessorLayer', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
+  java_overload(CollidableInterfaceLayerProcessor, 'isProcessorLayer', 1, jm_fn_4)
 return CollidableInterfaceLayerProcessor
 

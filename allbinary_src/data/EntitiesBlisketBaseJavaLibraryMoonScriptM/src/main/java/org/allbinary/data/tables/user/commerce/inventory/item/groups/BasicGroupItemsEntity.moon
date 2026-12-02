@@ -208,9 +208,10 @@ BasicGroupItemsEntity.insert = (values) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, self.INSERT, e)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(BasicGroupItemsEntity, 'insert', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(BasicGroupItemsEntity, 'insert', 1, jm_fn_4)
 BasicGroupItemsEntity.delete = (value) =>
   jm_fn_5 = ->
     java_super(AbSqlBean, 'deleteWhere', 2)(self, self.basicItemData.ID, value)
@@ -225,9 +226,10 @@ BasicGroupItemsEntity.delete = (value) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, self.commonStrings.delete, e)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(BasicGroupItemsEntity, 'delete', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(BasicGroupItemsEntity, 'delete', 1, jm_fn_6)
 BasicGroupItemsEntity.createTableStatement = =>
   stringBuffer = StringMaker.new()
   stringBuffer\append(self.sqlStrings.CREATE_TABLE)\append(self.tableName)\append(self.sqlStrings.START)\append(self.basicItemData.ID)\append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)\append(BasicGroupItemData.ITEM_ONE)\append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)\append(BasicGroupItemData.ITEM_TWO)\append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)\append(BasicGroupItemData.ITEM_THREE)\append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)\append(BasicGroupItemData.ITEM_FOUR)\append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)\append(BasicGroupItemData.ITEM_FIVE)\append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)\append(BasicGroupItemData.ITEM_SIX)\append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)\append(BasicGroupItemData.ITEM_SEVEN)\append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)\append(BasicGroupItemData.ITEM_EIGHT)\append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)\append(BasicGroupItemData.ITEM_NINE)\append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)\append(BasicGroupItemData.ITEM_TEN)\append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)\append(EntryData.getInstance().TIMECREATED)\append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)\append(EntryData.getInstance().LASTMODIFIED)\append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)\append(self.sqlStrings.PRIMARY_KEY)\append(self.basicItemData.ID)\append(self.sqlStrings.END)
@@ -239,9 +241,10 @@ java_overload(BasicGroupItemsEntity, 'createTable', 0)
 BasicGroupItemsEntity.update = (updatedValues) =>
   java_super(AbSqlBean, 'updateWhere', 3)(self, self.basicItemData.ID, updatedValues\get(self.basicItemData.ID), updatedValues)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
-java_overload(BasicGroupItemsEntity, 'update', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
+  java_overload(BasicGroupItemsEntity, 'update', 1, jm_fn_7)
 BasicGroupItemsEntity.dropTable = =>
   return java_super(AbSqlBean, 'dropTable', 0)(self)
 java_overload(BasicGroupItemsEntity, 'dropTable', 0)

@@ -179,17 +179,19 @@ java_overload(JListSwingWorker, 'getJList', 0)
 JListSwingWorker.setJList = (jList) =>
   self.jList = jList
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JList'))
-java_overload(JListSwingWorker, 'setJList', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JList'))
+  java_overload(JListSwingWorker, 'setJList', 1, jm_fn_3)
 JListSwingWorker.getListModel = =>
   return self.listModel
 java_overload(JListSwingWorker, 'getListModel', 0)
 JListSwingWorker.setListModel = (listModel) =>
   self.listModel = listModel
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ListModel'))
-java_overload(JListSwingWorker, 'setListModel', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ListModel'))
+  java_overload(JListSwingWorker, 'setListModel', 1, jm_fn_4)
 return JListSwingWorker
 

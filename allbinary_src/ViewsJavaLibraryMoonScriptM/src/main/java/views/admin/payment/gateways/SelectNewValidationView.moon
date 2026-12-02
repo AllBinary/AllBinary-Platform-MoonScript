@@ -206,9 +206,10 @@ SelectNewValidationView.toValidationInfoDoc = =>
 java_overload(SelectNewValidationView, 'toValidationInfoDoc', 0)
 SelectNewValidationView.toValidationInfoNode = (document) =>
   return nil
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(SelectNewValidationView, 'toValidationInfoNode', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(SelectNewValidationView, 'toValidationInfoNode', 1, jm_fn_4)
 SelectNewValidationView.validationInfo = =>
   error(require('java.lang.Exception').new('validationInfo'), 0)
   return
@@ -218,9 +219,10 @@ SelectNewValidationView.toXmlDoc = =>
 java_overload(SelectNewValidationView, 'toXmlDoc', 0)
 SelectNewValidationView.toXmlNode = (document) =>
   return nil
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(SelectNewValidationView, 'toXmlNode', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(SelectNewValidationView, 'toXmlNode', 1, jm_fn_5)
 SelectNewValidationView.view = =>
   return SelectNewView.new(self\getTransformInfoInterface())\view()
 java_overload(SelectNewValidationView, 'view', 0)

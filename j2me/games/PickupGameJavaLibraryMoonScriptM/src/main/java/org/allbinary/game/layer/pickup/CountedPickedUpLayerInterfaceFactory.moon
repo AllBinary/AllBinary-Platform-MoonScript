@@ -198,9 +198,10 @@ CountedPickedUpLayerInterfaceFactory.new = (...) ->
 CountedPickedUpLayerInterfaceFactory.getNextInstance = (hashtable, x, y, z) =>
   error(require('java.lang.Exception').new(CommonStrings.getInstance().NOT_IMPLEMENTED), 0)
   return
-jm_fn_4 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ABHashtable')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(CountedPickedUpLayerInterfaceFactory, 'getNextInstance', 4, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ABHashtable')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(CountedPickedUpLayerInterfaceFactory, 'getNextInstance', 4, jm_fn_4)
 CountedPickedUpLayerInterfaceFactory.getTotal = =>
   return -1
 java_overload(CountedPickedUpLayerInterfaceFactory, 'getTotal', 0)

@@ -161,17 +161,19 @@ PathFindingNodeCostInfoFactory.new = (...) ->
   return self
 PathFindingNodeCostInfoFactory.create = (geographicMapInterface, goingToGeographicMapCellPosition, geographicMapCellPosition, costFromStart, costToEnd) =>
   return
-jm_fn_3 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap')) and (java_a2 == nil or java_is(java_a2, 'GeographicMapCellPosition')) and (java_a3 == nil or java_is(java_a3, 'GeographicMapCellPosition')) and type(java_a4) == 'number' and type(java_a5) == 'number'
-java_overload(PathFindingNodeCostInfoFactory, 'create', 5, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap')) and (java_a2 == nil or java_is(java_a2, 'GeographicMapCellPosition')) and (java_a3 == nil or java_is(java_a3, 'GeographicMapCellPosition')) and type(java_a4) == 'number' and type(java_a5) == 'number'
+  java_overload(PathFindingNodeCostInfoFactory, 'create', 5, jm_fn_3)
 PathFindingNodeCostInfoFactory.getTotalCost = (geographicMapInterface, comingFromGeographicMapCellPosition, geographicMapCellPosition) =>
   geographicMapCellType = geographicMapInterface\getCellTypeAt(comingFromGeographicMapCellPosition)
   geographicMapCellType2 = geographicMapInterface\getCellTypeAt(geographicMapCellPosition)
   raceTrackGeographicMapCellType = geographicMapCellType
   raceTrackGeographicMapCellType2 = geographicMapCellType2
   return java_int(raceTrackGeographicMapCellType\getTravelCost()) + raceTrackGeographicMapCellType2\getTravelCost()
-jm_fn_4 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap')) and (java_a2 == nil or java_is(java_a2, 'GeographicMapCellPosition')) and (java_a3 == nil or java_is(java_a3, 'GeographicMapCellPosition'))
-java_overload(PathFindingNodeCostInfoFactory, 'getTotalCost', 3, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap')) and (java_a2 == nil or java_is(java_a2, 'GeographicMapCellPosition')) and (java_a3 == nil or java_is(java_a3, 'GeographicMapCellPosition'))
+  java_overload(PathFindingNodeCostInfoFactory, 'getTotalCost', 3, jm_fn_4)
 return PathFindingNodeCostInfoFactory
 

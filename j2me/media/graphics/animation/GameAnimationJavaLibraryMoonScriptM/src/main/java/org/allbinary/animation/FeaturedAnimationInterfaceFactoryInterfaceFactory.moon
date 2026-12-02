@@ -191,9 +191,10 @@ FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance = ->
   return FeaturedAnimationInterfaceFactoryInterfaceFactory.INSTANCE
 FeaturedAnimationInterfaceFactoryInterfaceFactory.getRectangle = (resource) =>
   return self\getRectangleXY(resource, 0, 0)
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(FeaturedAnimationInterfaceFactoryInterfaceFactory, 'getRectangle', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(FeaturedAnimationInterfaceFactoryInterfaceFactory, 'getRectangle', 1, jm_fn_4)
 FeaturedAnimationInterfaceFactoryInterfaceFactory.getRectangleXY = (resource, x, y) =>
   pointFactory = PointFactory.getInstance()
   list = self\getList()
@@ -207,19 +208,22 @@ FeaturedAnimationInterfaceFactoryInterfaceFactory.getRectangleXY = (resource, x,
         return Rectangle.new(pointFactory\createXY(x, y), ((((rectangle\getWidth() * scale)) // (1 << (1)))), ((((rectangle\getHeight() * scale)) // (1 << (1)))))
   error(require('java.lang.Exception').new(tostring(StringMaker.new()\append('No rectangle available for current feature selection or Resource: ')\append(resource))), 0)
   return
-jm_fn_5 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(FeaturedAnimationInterfaceFactoryInterfaceFactory, 'getRectangleXY', 3, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(FeaturedAnimationInterfaceFactoryInterfaceFactory, 'getRectangleXY', 3, jm_fn_5)
 FeaturedAnimationInterfaceFactoryInterfaceFactory.getProcedural = (resource) =>
   return self\getBasicAnimationInterfaceFactoryInstance(resource)
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(FeaturedAnimationInterfaceFactoryInterfaceFactory, 'getProcedural', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(FeaturedAnimationInterfaceFactoryInterfaceFactory, 'getProcedural', 1, jm_fn_6)
 FeaturedAnimationInterfaceFactoryInterfaceFactory.get = (resource) =>
   return self\getBasicAnimationInterfaceFactoryInstance(resource)
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(FeaturedAnimationInterfaceFactoryInterfaceFactory, 'get', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(FeaturedAnimationInterfaceFactoryInterfaceFactory, 'get', 1, jm_fn_7)
 FeaturedAnimationInterfaceFactoryInterfaceFactory.getBasicAnimationInterfaceFactoryInstance = (resource) =>
   list = self\getList()
   resourceTypeAvailableList = BasicArrayListD.new()
@@ -270,9 +274,10 @@ FeaturedAnimationInterfaceFactoryInterfaceFactory.getBasicAnimationInterfaceFact
     stringBuffer\delete(0, stringBuffer\length())
     error(require('java.lang.Exception').new(tostring(stringBuffer\append('No feature resource type available for Resource: ')\append(resource)\append(' Resource Factories Available: ')\append(result))), 0)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(FeaturedAnimationInterfaceFactoryInterfaceFactory, 'getBasicAnimationInterfaceFactoryInstance', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(FeaturedAnimationInterfaceFactoryInterfaceFactory, 'getBasicAnimationInterfaceFactoryInstance', 1, jm_fn_8)
 FeaturedAnimationInterfaceFactoryInterfaceFactory.INSTANCE = FeaturedAnimationInterfaceFactoryInterfaceFactory.new()
 return FeaturedAnimationInterfaceFactoryInterfaceFactory
 

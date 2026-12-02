@@ -209,15 +209,17 @@ TouchButton.new = (...) ->
 TouchButton.paintHint = (graphics) =>
   self.hintAnimationInterface\paintXY(graphics, self.animationX, self.hintAnimationY)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(TouchButton, 'paintHint', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(TouchButton, 'paintHint', 1, jm_fn_3)
 TouchButton.paint = (graphics) =>
   self.animationInterface\paintXY(graphics, self.animationX, self.animationY)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(TouchButton, 'paint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(TouchButton, 'paint', 1, jm_fn_4)
 TouchButton.updateRectangle = =>
   jm_fn_5 = ->
     pointFactory = PointFactory.getInstance()

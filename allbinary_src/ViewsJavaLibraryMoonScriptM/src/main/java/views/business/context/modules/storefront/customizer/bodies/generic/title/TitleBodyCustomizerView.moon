@@ -189,9 +189,10 @@ TitleBodyCustomizerView.toXmlNode = (document) =>
   if StringValidationUtil.getInstance()\isEmpty(pageName)
     pageName = TitleBodyCustomizerView.NAME
   return ModDomHelper.createNameValueNodes(document, PageData.getInstance().NAME, pageName)
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(TitleBodyCustomizerView, 'toXmlNode', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(TitleBodyCustomizerView, 'toXmlNode', 1, jm_fn_3)
 TitleBodyCustomizerView.view = =>
   jm_fn_4 = ->
     success = XmlDocumentHelper.toString(self\getDoc())

@@ -173,9 +173,10 @@ ABStack.new = ->
   return ABStack._jinit(setmetatable({}, ABStack))
 ABStack.push = (item) =>
   return java_super(Stack, 'push', 1)(self, item)
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'E'))
-java_overload(ABStack, 'push', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'E'))
+  java_overload(ABStack, 'push', 1, jm_fn_3)
 ABStack.pop = =>
   return java_super(Stack, 'pop', 0)(self)
 java_overload(ABStack, 'pop', 0)

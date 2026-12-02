@@ -198,9 +198,10 @@ PressStartMenuPaintable.updateMeasurement = (graphics) =>
   self.line = (4 * MyFontProcessor.defaultCharWidth(font)) + (((font\getHeight()) // (1 << (1))))
   self.myFontProcessor = MyFontProcessor.getInstance()
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(PressStartMenuPaintable, 'updateMeasurement', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(PressStartMenuPaintable, 'updateMeasurement', 1, jm_fn_3)
 PressStartMenuPaintable.paint = (graphics) =>
   if self.timeDelayHelper\isTimeTNT()
     if self\isFlash()
@@ -211,15 +212,17 @@ PressStartMenuPaintable.paint = (graphics) =>
     self.myFontProcessor\process(graphics)
     graphics\drawString(self.startString, self.displayInfo\getLastHalfWidth() - self.beginWidth, self.displayInfo\getLastHeight() - self.line, self.anchor)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(PressStartMenuPaintable, 'paint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(PressStartMenuPaintable, 'paint', 1, jm_fn_4)
 PressStartMenuPaintable.setFlash = (flash) =>
   self.flash = flash
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(PressStartMenuPaintable, 'setFlash', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(PressStartMenuPaintable, 'setFlash', 1, jm_fn_5)
 PressStartMenuPaintable.isFlash = =>
   return self.flash
 java_overload(PressStartMenuPaintable, 'isFlash', 0)

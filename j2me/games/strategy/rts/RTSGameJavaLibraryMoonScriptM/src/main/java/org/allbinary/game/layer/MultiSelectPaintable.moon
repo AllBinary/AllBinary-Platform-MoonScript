@@ -200,9 +200,10 @@ MultiSelectPaintable.updateMeasurement = (graphics) =>
   self.totalWidth = font\stringWidth(self.TOTAL)
   self.textLine2Y = (self.y + font\getHeight())
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(MultiSelectPaintable, 'updateMeasurement', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(MultiSelectPaintable, 'updateMeasurement', 1, jm_fn_3)
 MultiSelectPaintable.update = (list) =>
   self\clear()
   size = list\size()
@@ -220,9 +221,10 @@ MultiSelectPaintable.update = (list) =>
       stringBuffer\append(COMMA_SEP)
   self.rootNamesString = tostring(stringBuffer)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(MultiSelectPaintable, 'update', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(MultiSelectPaintable, 'update', 1, jm_fn_4)
 MultiSelectPaintable.clear = =>
   self.rootNameList\clear()
   return
@@ -235,8 +237,9 @@ MultiSelectPaintable.paint = (graphics) =>
   graphics\drawChars(self.totalCharArray, 0, self\getPrimitiveLongUtil()\getCurrentTotalDigits(), self.textX + self.totalWidth, self.y, 0)
   graphics\drawString(self.rootNamesString, self.textX, self.textLine2Y, 0)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(MultiSelectPaintable, 'paint', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(MultiSelectPaintable, 'paint', 1, jm_fn_5)
 return MultiSelectPaintable
 

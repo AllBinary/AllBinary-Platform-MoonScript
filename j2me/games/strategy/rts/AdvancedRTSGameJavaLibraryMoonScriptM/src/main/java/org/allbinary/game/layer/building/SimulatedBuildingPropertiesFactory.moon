@@ -165,29 +165,33 @@ SimulatedBuildingPropertiesFactory.getInstance = ->
   return SimulatedBuildingPropertiesFactory.instanceC
 SimulatedBuildingPropertiesFactory.getEfficiencyPerLevel = (buildingLayer) =>
   return 0
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BuildingLayer'))
-java_overload(SimulatedBuildingPropertiesFactory, 'getEfficiencyPerLevel', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BuildingLayer'))
+  java_overload(SimulatedBuildingPropertiesFactory, 'getEfficiencyPerLevel', 1, jm_fn_3)
 SimulatedBuildingPropertiesFactory.getDamageFloaters = (buildingLayer) =>
   damageFloaters = DamageFloaters.getInstance()
   self.damageFloatersPaintableInterface = damageFloaters
   return damageFloaters
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BuildingLayer'))
-java_overload(SimulatedBuildingPropertiesFactory, 'getDamageFloaters', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BuildingLayer'))
+  java_overload(SimulatedBuildingPropertiesFactory, 'getDamageFloaters', 1, jm_fn_4)
 SimulatedBuildingPropertiesFactory.getHealthBar = (buildingLayer) =>
   return NullPaintable.getInstance()
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BuildingLayer'))
-java_overload(SimulatedBuildingPropertiesFactory, 'getHealthBar', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BuildingLayer'))
+  java_overload(SimulatedBuildingPropertiesFactory, 'getHealthBar', 1, jm_fn_5)
 SimulatedBuildingPropertiesFactory.getHashtable = =>
   return StdUtil.getInstance().NULL_TABLE
 java_overload(SimulatedBuildingPropertiesFactory, 'getHashtable', 0)
 SimulatedBuildingPropertiesFactory.getTrackingEvent = (buildingLayer) =>
   return TrackingEvent.new(TrackingEventHandler.getInstance())
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BuildingLayer'))
-java_overload(SimulatedBuildingPropertiesFactory, 'getTrackingEvent', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BuildingLayer'))
+  java_overload(SimulatedBuildingPropertiesFactory, 'getTrackingEvent', 1, jm_fn_6)
 SimulatedBuildingPropertiesFactory.instanceC = SimulatedBuildingPropertiesFactory.new()
 return SimulatedBuildingPropertiesFactory
 

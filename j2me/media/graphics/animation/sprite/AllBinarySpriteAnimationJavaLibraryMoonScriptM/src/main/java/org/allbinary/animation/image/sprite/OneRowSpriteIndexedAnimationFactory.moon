@@ -184,16 +184,18 @@ OneRowSpriteIndexedAnimationFactory.init = (dx, dy) =>
   self.animationFactoryInitializationVisitor.dx = dx
   self.animationFactoryInitializationVisitor.dy = dy
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(OneRowSpriteIndexedAnimationFactory, 'init', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(OneRowSpriteIndexedAnimationFactory, 'init', 2, jm_fn_3)
 OneRowSpriteIndexedAnimationFactory.initW = (dx) =>
   self\init(dx, 0)
   self.animationFactoryInitializationVisitor.dx = self.animationFactoryInitializationVisitor.dx + (-((self.animationFactoryInitializationVisitor.width) // (1 << (2))))
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(OneRowSpriteIndexedAnimationFactory, 'initW', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(OneRowSpriteIndexedAnimationFactory, 'initW', 1, jm_fn_4)
 OneRowSpriteIndexedAnimationFactory.getInstance = (instanceId) =>
   sprite = self.animationFactorySpriteScaleUtil\createImage(self\getImage(), self.animationFactoryInitializationVisitor.width, self.animationFactoryInitializationVisitor.height, self.scaleProperties.scaleWidth, self.scaleProperties.scaleHeight)
   if (not rawequal(self.animationFactoryInitializationVisitor.dx, 0)) or (not rawequal(self.animationFactoryInitializationVisitor.dy, 0))
@@ -201,8 +203,9 @@ OneRowSpriteIndexedAnimationFactory.getInstance = (instanceId) =>
   else
     return SpriteIndexedAnimation.new(sprite, self\getImage(), BasicColorUtil.getInstance().ZERO_ARRAY, self.animationBehaviorFactory\getOrCreateInstance())
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(OneRowSpriteIndexedAnimationFactory, 'getInstance', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(OneRowSpriteIndexedAnimationFactory, 'getInstance', 1, jm_fn_5)
 return OneRowSpriteIndexedAnimationFactory
 

@@ -194,30 +194,34 @@ AdjustedImageArrayRotationAnimation.init = (dx, dy) =>
   self\setDx(dx)
   self\setDy(dy)
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(AdjustedImageArrayRotationAnimation, 'init', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(AdjustedImageArrayRotationAnimation, 'init', 2, jm_fn_3)
 AdjustedImageArrayRotationAnimation.paintXY = (graphics, x, y) =>
   java_super(ImageArrayRotationAnimation, 'paintXY', 3)(self, graphics, x + self.dx, y + self.dy)
   return
-jm_fn_4 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(AdjustedImageArrayRotationAnimation, 'paintXY', 3, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(AdjustedImageArrayRotationAnimation, 'paintXY', 3, jm_fn_4)
 AdjustedImageArrayRotationAnimation.setDx = (dx) =>
   self.dx = dx
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AdjustedImageArrayRotationAnimation, 'setDx', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AdjustedImageArrayRotationAnimation, 'setDx', 1, jm_fn_5)
 AdjustedImageArrayRotationAnimation.getDx = =>
   return self.dx
 java_overload(AdjustedImageArrayRotationAnimation, 'getDx', 0)
 AdjustedImageArrayRotationAnimation.setDy = (dy) =>
   self.dy = dy
   return
-jm_fn_6 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AdjustedImageArrayRotationAnimation, 'setDy', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AdjustedImageArrayRotationAnimation, 'setDy', 1, jm_fn_6)
 AdjustedImageArrayRotationAnimation.getDy = =>
   return self.dy
 java_overload(AdjustedImageArrayRotationAnimation, 'getDy', 0)

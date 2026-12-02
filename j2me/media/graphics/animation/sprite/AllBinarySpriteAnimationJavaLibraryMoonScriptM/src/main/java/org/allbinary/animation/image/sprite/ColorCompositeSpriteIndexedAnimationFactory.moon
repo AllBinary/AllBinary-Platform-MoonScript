@@ -177,13 +177,15 @@ ColorCompositeSpriteIndexedAnimationFactory.new = (...) ->
 ColorCompositeSpriteIndexedAnimationFactory.getInstance = (instanceId) =>
   sprite = self.animationFactorySpriteScaleUtil\createImage(self\getImage(), self.animationFactoryInitializationVisitor.width, self.animationFactoryInitializationVisitor.height, self.scaleProperties.scaleWidth, self.scaleProperties.scaleHeight)
   return SpriteIndexedAnimation.new(sprite, self\getImage(), self.basicColorArray, self.animationBehaviorFactory\getOrCreateInstance())
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ColorCompositeSpriteIndexedAnimationFactory, 'getInstance', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ColorCompositeSpriteIndexedAnimationFactory, 'getInstance', 1, jm_fn_3)
 ColorCompositeSpriteIndexedAnimationFactory.getInstanceAnimation = (animationInterface) =>
   return self\getInstance(0)
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Animation'))
-java_overload(ColorCompositeSpriteIndexedAnimationFactory, 'getInstanceAnimation', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Animation'))
+  java_overload(ColorCompositeSpriteIndexedAnimationFactory, 'getInstanceAnimation', 1, jm_fn_4)
 return ColorCompositeSpriteIndexedAnimationFactory
 

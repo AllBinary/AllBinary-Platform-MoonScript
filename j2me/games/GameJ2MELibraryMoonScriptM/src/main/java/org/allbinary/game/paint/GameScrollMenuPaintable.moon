@@ -173,14 +173,16 @@ GameScrollMenuPaintable.new = (...) ->
 GameScrollMenuPaintable.setState = (state) =>
   self\setCurrentStatePaintable(self\getMainDemoStatePaintable())
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(GameScrollMenuPaintable, 'setState', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(GameScrollMenuPaintable, 'setState', 1, jm_fn_3)
 GameScrollMenuPaintable.onEvent = (eventObject) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(GameScrollMenuPaintable, 'onEvent', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(GameScrollMenuPaintable, 'onEvent', 1, jm_fn_4)
 GameScrollMenuPaintable.setColor = (basicColor) =>
   mainGameDemoStatePaintable = self\getMainDemoStatePaintable()
   formPaintable = mainGameDemoStatePaintable\getMenuPaintableInterface()
@@ -195,8 +197,9 @@ GameScrollMenuPaintable.setColor = (basicColor) =>
     if not rawequal(stringComponent, nil)
       stringComponent\setForegroundBasicColor(basicColor)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(GameScrollMenuPaintable, 'setColor', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(GameScrollMenuPaintable, 'setColor', 1, jm_fn_5)
 return GameScrollMenuPaintable
 

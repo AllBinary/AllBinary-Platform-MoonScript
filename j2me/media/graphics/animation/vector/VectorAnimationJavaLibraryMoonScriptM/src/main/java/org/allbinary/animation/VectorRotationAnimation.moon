@@ -183,33 +183,38 @@ VectorRotationAnimation.setFrameByDirection = (direction) =>
   angle = self.directionUtil\getFrameAngle(direction)
   self\adjustFrameToAngle(angle)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Direction'))
-java_overload(VectorRotationAnimation, 'setFrameByDirection', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Direction'))
+  java_overload(VectorRotationAnimation, 'setFrameByDirection', 1, jm_fn_3)
 VectorRotationAnimation.setFrameToAngle = (angle) =>
   self\adjustFrameToAngle(angle)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Angle'))
-java_overload(VectorRotationAnimation, 'setFrameToAngle', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Angle'))
+  java_overload(VectorRotationAnimation, 'setFrameToAngle', 1, jm_fn_4)
 VectorRotationAnimation.setFrame = (index) =>
   java_super(VectorBaseRotationAnimation, 'setFrame', 1)(self, index)
   self.angleInfo\adjustAngle(self\getFrame())
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(VectorRotationAnimation, 'setFrame', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(VectorRotationAnimation, 'setFrame', 1, jm_fn_5)
 VectorRotationAnimation.adjustFrame = (newAngle) =>
   self\setFrame(self.frameUtil\getFrameForAngle(newAngle, java_int(self.angleInfo\getAngleIncrementInfo()\getAngleIncrement())))
   return
-jm_fn_6 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(VectorRotationAnimation, 'adjustFrame', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(VectorRotationAnimation, 'adjustFrame', 1, jm_fn_6)
 VectorRotationAnimation.adjustFrameToAngle = (newAngle) =>
   self\adjustFrame(newAngle\getValue())
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Angle'))
-java_overload(VectorRotationAnimation, 'adjustFrameToAngle', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Angle'))
+  java_overload(VectorRotationAnimation, 'adjustFrameToAngle', 1, jm_fn_7)
 return VectorRotationAnimation
 

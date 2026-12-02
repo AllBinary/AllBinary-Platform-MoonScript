@@ -177,21 +177,24 @@ MultipartRequestParamForwardTag.new = ->
 MultipartRequestParamForwardTag.setPage = (page) =>
   self.page = page
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(MultipartRequestParamForwardTag, 'setPage', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(MultipartRequestParamForwardTag, 'setPage', 1, jm_fn_3)
 MultipartRequestParamForwardTag.setCommand = (command) =>
   self.command = command
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(MultipartRequestParamForwardTag, 'setCommand', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(MultipartRequestParamForwardTag, 'setCommand', 1, jm_fn_4)
 MultipartRequestParamForwardTag.setParamVector = (paramVector) =>
   self.paramVector = paramVector
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(MultipartRequestParamForwardTag, 'setParamVector', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(MultipartRequestParamForwardTag, 'setParamVector', 1, jm_fn_5)
 MultipartRequestParamForwardTag.doStartTag = =>
   jm_fn_6 = ->
     parentTag = self\getParent()

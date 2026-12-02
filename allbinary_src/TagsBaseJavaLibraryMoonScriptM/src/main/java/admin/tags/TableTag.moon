@@ -190,9 +190,10 @@ TableTag.new = (...) ->
 TableTag.setIsSelected = (enabled) =>
   self.enabled = enabled
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TableTag, 'setIsSelected', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TableTag, 'setIsSelected', 1, jm_fn_3)
 TableTag.isEnabled = =>
   if not (StringValidationUtil.getInstance()\isEmpty(self.enabled))
     if BooleanUtil.getInstance()\getFromString(self.enabled) or rawequal(((self.enabled < 'on' and (-1)) or (self.enabled > 'on' and 1) or 0), 0)
@@ -202,36 +203,40 @@ java_overload(TableTag, 'isEnabled', 0)
 TableTag.setTagHelperFactory = (tagHelperFactoryInterface) =>
   self.tagHelperFactoryInterface = tagHelperFactoryInterface
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'TagHelperFactoryInterface'))
-java_overload(TableTag, 'setTagHelperFactory', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'TagHelperFactoryInterface'))
+  java_overload(TableTag, 'setTagHelperFactory', 1, jm_fn_4)
 TableTag.getTagHelperFactoryInterface = =>
   return self.tagHelperFactoryInterface
 java_overload(TableTag, 'getTagHelperFactoryInterface', 0)
 TableTag.setTagRequestHelperFactory = (tagHelperFactoryInterface) =>
   self.tagRequestHelperFactoryInterface = tagHelperFactoryInterface
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'TagHelperFactoryInterface'))
-java_overload(TableTag, 'setTagRequestHelperFactory', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'TagHelperFactoryInterface'))
+  java_overload(TableTag, 'setTagRequestHelperFactory', 1, jm_fn_5)
 TableTag.getTagRequestHelperFactoryInterface = =>
   return self.tagRequestHelperFactoryInterface
 java_overload(TableTag, 'getTagRequestHelperFactoryInterface', 0)
 TableTag.setCurrent = (current) =>
   self.current = current
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or math.type(java_a1) == 'integer')
-java_overload(TableTag, 'setCurrent', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or math.type(java_a1) == 'integer')
+  java_overload(TableTag, 'setCurrent', 1, jm_fn_6)
 TableTag.getCurrent = =>
   return self.current
 java_overload(TableTag, 'getCurrent', 0)
 TableTag.setTotal = (total) =>
   self.total = total
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or math.type(java_a1) == 'integer')
-java_overload(TableTag, 'setTotal', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or math.type(java_a1) == 'integer')
+  java_overload(TableTag, 'setTotal', 1, jm_fn_7)
 TableTag.getTotal = =>
   return self.total
 java_overload(TableTag, 'getTotal', 0)

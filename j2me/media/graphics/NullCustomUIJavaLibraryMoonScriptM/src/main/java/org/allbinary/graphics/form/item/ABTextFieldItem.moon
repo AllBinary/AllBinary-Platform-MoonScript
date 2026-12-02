@@ -159,34 +159,39 @@ ABTextFieldItem.getLabel = =>
 java_overload(ABTextFieldItem, 'getLabel', 0)
 ABTextFieldItem.setLabel = (label) =>
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(ABTextFieldItem, 'setLabel', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(ABTextFieldItem, 'setLabel', 1, jm_fn_3)
 ABTextFieldItem.getString = =>
   return StringUtil.getInstance().EMPTY_STRING
 java_overload(ABTextFieldItem, 'getString', 0)
 ABTextFieldItem.setString = (string_) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(ABTextFieldItem, 'setString', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(ABTextFieldItem, 'setString', 1, jm_fn_4)
 ABTextFieldItem.setFocus = (state) =>
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(ABTextFieldItem, 'setFocus', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(ABTextFieldItem, 'setFocus', 1, jm_fn_5)
 ABTextFieldItem.getFontHeight = =>
   return self.font\getHeight()
 java_overload(ABTextFieldItem, 'getFontHeight', 0)
 ABTextFieldItem.setBackgroundBasicColorP = (basicColor) =>
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(ABTextFieldItem, 'setBackgroundBasicColorP', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(ABTextFieldItem, 'setBackgroundBasicColorP', 1, jm_fn_6)
 ABTextFieldItem.setForegroundBasicColorP = (basicColor) =>
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(ABTextFieldItem, 'setForegroundBasicColorP', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(ABTextFieldItem, 'setForegroundBasicColorP', 1, jm_fn_7)
 return ABTextFieldItem
 

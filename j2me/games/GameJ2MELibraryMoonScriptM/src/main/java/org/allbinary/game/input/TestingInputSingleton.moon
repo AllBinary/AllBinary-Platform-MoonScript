@@ -262,9 +262,10 @@ TestingInputSingleton.initInputProcessorsForTestInput = (aTestInputInterface) =>
   self.inputProcessorArray[Canvas.KEY_NUM9 + 1] = (jm_fn_13)()
   GameInputProcessorUtil.init(self.inputProcessorArray)
   return
-jm_fn_15 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'TestInputInterface'))
-java_overload(TestingInputSingleton, 'initInputProcessorsForTestInput', 1, jm_fn_15)
+do
+  jm_fn_15 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'TestInputInterface'))
+  java_overload(TestingInputSingleton, 'initInputProcessorsForTestInput', 1, jm_fn_15)
 TestingInputSingleton.processInputList = (allbinaryLayerManager, list) =>
   key = 0
   gameKeyEvent = nil
@@ -274,22 +275,25 @@ TestingInputSingleton.processInputList = (allbinaryLayerManager, list) =>
     key = gameKeyEvent\getKey()
     self.inputProcessorArray[key + 1]\processEvent(allbinaryLayerManager, GameKeyEvent.NONE)
   return
-jm_fn_16 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and (java_a2 == nil or java_is(java_a2, 'BasicArrayList'))
-java_overload(TestingInputSingleton, 'processInputList', 2, jm_fn_16)
+do
+  jm_fn_16 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and (java_a2 == nil or java_is(java_a2, 'BasicArrayList'))
+  java_overload(TestingInputSingleton, 'processInputList', 2, jm_fn_16)
 TestingInputSingleton.processInput = (allbinaryLayerManager) =>
   self\processInputList(allbinaryLayerManager, self\getGameKeyEventList())
   self\getGameKeyEventList()\clear()
   return
-jm_fn_17 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(TestingInputSingleton, 'processInput', 1, jm_fn_17)
+do
+  jm_fn_17 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(TestingInputSingleton, 'processInput', 1, jm_fn_17)
 TestingInputSingleton.paint = (graphics) =>
   self.testInputPaintable\paint(graphics)
   return
-jm_fn_18 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(TestingInputSingleton, 'paint', 1, jm_fn_18)
+do
+  jm_fn_18 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(TestingInputSingleton, 'paint', 1, jm_fn_18)
 TestingInputSingleton.implmentsGameInputInterface = =>
   return true
 java_overload(TestingInputSingleton, 'implmentsGameInputInterface', 0)

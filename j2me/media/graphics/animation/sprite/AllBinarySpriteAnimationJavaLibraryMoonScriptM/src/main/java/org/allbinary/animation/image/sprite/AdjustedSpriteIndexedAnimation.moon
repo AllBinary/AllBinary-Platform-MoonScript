@@ -192,22 +192,25 @@ AdjustedSpriteIndexedAnimation.paintFrame = (graphics, frame, x, y) =>
   self.sprite\setPosition(x + self.dx, y + self.dy)
   java_super(SpriteIndexedAnimation, 'paint', 1)(self, graphics)
   return
-jm_fn_3 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(AdjustedSpriteIndexedAnimation, 'paintFrame', 4, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(AdjustedSpriteIndexedAnimation, 'paintFrame', 4, jm_fn_3)
 AdjustedSpriteIndexedAnimation.paintXY = (g, x, y) =>
   self.sprite\setPosition(x + self.dx, y + self.dy)
   java_super(SpriteIndexedAnimation, 'paint', 1)(self, g)
   return
-jm_fn_4 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(AdjustedSpriteIndexedAnimation, 'paintXY', 3, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(AdjustedSpriteIndexedAnimation, 'paintXY', 3, jm_fn_4)
 AdjustedSpriteIndexedAnimation.paint = (g) =>
   self.sprite\setPosition(self.dx, self.dy)
   java_super(SpriteIndexedAnimation, 'paint', 1)(self, g)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(AdjustedSpriteIndexedAnimation, 'paint', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(AdjustedSpriteIndexedAnimation, 'paint', 1, jm_fn_5)
 return AdjustedSpriteIndexedAnimation
 

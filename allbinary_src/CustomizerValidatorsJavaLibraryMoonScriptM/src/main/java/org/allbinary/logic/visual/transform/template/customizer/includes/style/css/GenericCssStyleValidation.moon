@@ -200,9 +200,10 @@ GenericCssStyleValidation._new1_2 = (self, hashMap) ->
   return self
 GenericCssStyleValidation.getFormData = (hashMap) =>
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
-java_overload(GenericCssStyleValidation, 'getFormData', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
+  java_overload(GenericCssStyleValidation, 'getFormData', 1, jm_fn_3)
 GenericCssStyleValidation.isValid = =>
   jm_fn_4 = ->
     isValid = true
@@ -248,14 +249,16 @@ GenericCssStyleValidation.toValidationInfoDoc = =>
 java_overload(GenericCssStyleValidation, 'toValidationInfoDoc', 0)
 GenericCssStyleValidation.toValidationInfoNode = (document) =>
   return nil
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(GenericCssStyleValidation, 'toValidationInfoNode', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(GenericCssStyleValidation, 'toValidationInfoNode', 1, jm_fn_6)
 GenericCssStyleValidation.toXmlNode = (document) =>
   node = ModDomHelper.createNameValueNodes(document, BodyData.getInstance().NAME, StringUtil.getInstance().EMPTY_STRING)
   return node
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(GenericCssStyleValidation, 'toXmlNode', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(GenericCssStyleValidation, 'toXmlNode', 1, jm_fn_7)
 return GenericCssStyleValidation
 

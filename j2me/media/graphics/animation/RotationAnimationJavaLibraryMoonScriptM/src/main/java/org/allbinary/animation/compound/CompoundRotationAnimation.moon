@@ -179,9 +179,10 @@ CompoundRotationAnimation.new = (...) ->
 CompoundRotationAnimation.setFrame = (index) =>
   self.animationInterfaceArray[self.circularIndexUtil\getIndex() + 1]\setFrame(index)
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(CompoundRotationAnimation, 'setFrame', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(CompoundRotationAnimation, 'setFrame', 1, jm_fn_3)
 CompoundRotationAnimation.getFrame = =>
   return self.animationInterfaceArray[self.circularIndexUtil\getIndex() + 1]\getFrame()
 java_overload(CompoundRotationAnimation, 'getFrame', 0)
@@ -209,24 +210,27 @@ CompoundRotationAnimation.nextRotation = =>
 java_overload(CompoundRotationAnimation, 'nextRotation', 0)
 CompoundRotationAnimation.setSequence = (sequence) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
-java_overload(CompoundRotationAnimation, 'setSequence', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
+  java_overload(CompoundRotationAnimation, 'setSequence', 1, jm_fn_4)
 CompoundRotationAnimation.getSequence = =>
   return PrimitiveIntUtil.getArrayInstance()
 java_overload(CompoundRotationAnimation, 'getSequence', 0)
 CompoundRotationAnimation.paintXY = (graphics, x, y) =>
   self.animationInterfaceArray[self.circularIndexUtil\getIndex() + 1]\paintXY(graphics, x, y)
   return
-jm_fn_5 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(CompoundRotationAnimation, 'paintXY', 3, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(CompoundRotationAnimation, 'paintXY', 3, jm_fn_5)
 CompoundRotationAnimation.paintThreedXYZ = (graphics, x, y, z) =>
   self.animationInterfaceArray[self.circularIndexUtil\getIndex() + 1]\paintThreedXYZ(graphics, x, y, z)
   return
-jm_fn_6 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(CompoundRotationAnimation, 'paintThreedXYZ', 4, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(CompoundRotationAnimation, 'paintThreedXYZ', 4, jm_fn_6)
 CompoundRotationAnimation.getCurrentAnimation = =>
   return self.animationInterfaceArray[self.circularIndexUtil\getIndex() + 1]
 java_overload(CompoundRotationAnimation, 'getCurrentAnimation', 0)
@@ -247,33 +251,38 @@ CompoundRotationAnimation.setAnimation = (index) =>
   self.circularIndexUtil\setIndex(index)
   self\setFrame(frame)
   return
-jm_fn_7 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(CompoundRotationAnimation, 'setAnimation', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(CompoundRotationAnimation, 'setAnimation', 1, jm_fn_7)
 CompoundRotationAnimation.setFrameByDirection = (direction) =>
   self.animationInterfaceArray[self.circularIndexUtil\getIndex() + 1]\setFrameByDirection(direction)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Direction'))
-java_overload(CompoundRotationAnimation, 'setFrameByDirection', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Direction'))
+  java_overload(CompoundRotationAnimation, 'setFrameByDirection', 1, jm_fn_8)
 CompoundRotationAnimation.setFrameToAngle = (angle) =>
   self.animationInterfaceArray[self.circularIndexUtil\getIndex() + 1]\setFrameToAngle(angle)
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Angle'))
-java_overload(CompoundRotationAnimation, 'setFrameToAngle', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Angle'))
+  java_overload(CompoundRotationAnimation, 'setFrameToAngle', 1, jm_fn_9)
 CompoundRotationAnimation.adjustFrameToAngle = (newAngle) =>
   self\adjustFrame(newAngle\getValue())
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Angle'))
-java_overload(CompoundRotationAnimation, 'adjustFrameToAngle', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Angle'))
+  java_overload(CompoundRotationAnimation, 'adjustFrameToAngle', 1, jm_fn_10)
 CompoundRotationAnimation.adjustFrame = (angle) =>
   self.animationInterfaceArray[self.circularIndexUtil\getIndex() + 1]\adjustFrame(angle)
   return
-jm_fn_11 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(CompoundRotationAnimation, 'adjustFrame', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(CompoundRotationAnimation, 'adjustFrame', 1, jm_fn_11)
 CompoundRotationAnimation.getAngleInfoP = =>
   return self.animationInterfaceArray[self.circularIndexUtil\getIndex() + 1]\getAngleInfoP()
 java_overload(CompoundRotationAnimation, 'getAngleInfoP', 0)
@@ -283,9 +292,10 @@ java_overload(CompoundRotationAnimation, 'getAnimationInterfaceArray', 0)
 CompoundRotationAnimation.setAnimationInterfaceArray = (animationInterfaceArray) =>
   self.animationInterfaceArray = animationInterfaceArray
   return
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
-java_overload(CompoundRotationAnimation, 'setAnimationInterfaceArray', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
+  java_overload(CompoundRotationAnimation, 'setAnimationInterfaceArray', 1, jm_fn_12)
 CompoundRotationAnimation.set = (gl) =>
   do
     index = (self.animationInterfaceArray.n or (#self.animationInterfaceArray))
@@ -295,8 +305,9 @@ CompoundRotationAnimation.set = (gl) =>
     while (jm_fn_13)() >= 0
       self.animationInterfaceArray[index + 1]\set(gl)
   return
-jm_fn_14 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL'))
-java_overload(CompoundRotationAnimation, 'set', 1, jm_fn_14)
+do
+  jm_fn_14 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL'))
+  java_overload(CompoundRotationAnimation, 'set', 1, jm_fn_14)
 return CompoundRotationAnimation
 

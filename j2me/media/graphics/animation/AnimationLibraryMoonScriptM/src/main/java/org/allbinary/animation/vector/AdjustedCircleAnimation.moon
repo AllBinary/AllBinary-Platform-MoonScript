@@ -177,9 +177,10 @@ AdjustedCircleAnimation.initXY = (xAdjustment, yAdjustment) =>
   self.xAdjustment = xAdjustment
   self.yAdjustment = yAdjustment
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(AdjustedCircleAnimation, 'initXY', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(AdjustedCircleAnimation, 'initXY', 2, jm_fn_3)
 AdjustedCircleAnimation.init = (innerWidth) =>
   if AndroidUtil.isAndroid()
     widthPortion = (java_idiv(((java_idiv(innerWidth, 3)) * 10), 7))
@@ -189,15 +190,17 @@ AdjustedCircleAnimation.init = (innerWidth) =>
     self.xAdjustment = (-(((self.width) // (1 << (1))))) - innerWidth
     self.yAdjustment = self.xAdjustment
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AdjustedCircleAnimation, 'init', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AdjustedCircleAnimation, 'init', 1, jm_fn_4)
 AdjustedCircleAnimation.paintXY = (graphics, x, y) =>
   self.basicSetColorUtil\setBasicColorP3(graphics, self\getBasicColorP(), self\getColor())
   graphics\drawArc(x + self.xAdjustment, y + self.yAdjustment, self.width, self.height, 0, self.TOTAL_ANGLE)
   return
-jm_fn_5 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(AdjustedCircleAnimation, 'paintXY', 3, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(AdjustedCircleAnimation, 'paintXY', 3, jm_fn_5)
 return AdjustedCircleAnimation
 

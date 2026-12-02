@@ -179,14 +179,15 @@ NullShaderComposite.new = (...) ->
   self = setmetatable({}, NullShaderComposite)
   NullShaderComposite._jinit(self, ...)
   return self
-jm_fn_3 = ->
-  o = NullShaderComposite.new and NullShaderComposite.new(OpenGLCapabilities.getInstance().VERSION_2_0, {Shader.new(), Shader.new()}, CompositeShaderUpdater.getInstance(), ShaderInitializer.getInstance(), ModelViewProjection.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance()) or setmetatable({}, {__index: NullShaderComposite})
-  o.init = (gl) =>
-    return
-  jm_fn_4 = (java_a1) ->
-    return true and (java_a1 == nil or java_is(java_a1, 'GL10'))
-  java_overload(o, 'init', 1, jm_fn_4)
-  return o
-NullShaderComposite.instance_f = (jm_fn_3)()
+do
+  jm_fn_3 = ->
+    o = NullShaderComposite.new and NullShaderComposite.new(OpenGLCapabilities.getInstance().VERSION_2_0, {Shader.new(), Shader.new()}, CompositeShaderUpdater.getInstance(), ShaderInitializer.getInstance(), ModelViewProjection.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance()) or setmetatable({}, {__index: NullShaderComposite})
+    o.init = (gl) =>
+      return
+    jm_fn_4 = (java_a1) ->
+      return true and (java_a1 == nil or java_is(java_a1, 'GL10'))
+    java_overload(o, 'init', 1, jm_fn_4)
+    return o
+  NullShaderComposite.instance_f = (jm_fn_3)()
 return NullShaderComposite
 

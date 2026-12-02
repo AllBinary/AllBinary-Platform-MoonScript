@@ -238,9 +238,10 @@ UsersValidationView.toValidationInfoDoc = =>
 java_overload(UsersValidationView, 'toValidationInfoDoc', 0)
 UsersValidationView.toValidationInfoNode = (document) =>
   return nil
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(UsersValidationView, 'toValidationInfoNode', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(UsersValidationView, 'toValidationInfoNode', 1, jm_fn_5)
 UsersValidationView.getTransformInfoInterface = =>
   return java_super(UsersView, 'getTransformInfoInterface', 0)(self)
 java_overload(UsersValidationView, 'getTransformInfoInterface', 0)

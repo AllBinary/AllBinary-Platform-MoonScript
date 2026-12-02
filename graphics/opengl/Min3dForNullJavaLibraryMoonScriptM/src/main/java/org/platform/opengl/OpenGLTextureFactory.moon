@@ -173,9 +173,10 @@ OpenGLTextureFactory.new = (...) ->
 OpenGLTextureFactory.load = (gl, target, level, image, border, flip) =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
-jm_fn_4 = (java_a1, java_a2, java_a3, java_a4, java_a5, java_a6) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL10')) and type(java_a2) == 'number' and type(java_a3) == 'number' and (java_a4 == nil or java_is(java_a4, 'Image')) and type(java_a5) == 'number' and type(java_a6) == 'boolean'
-java_overload(OpenGLTextureFactory, 'load', 6, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3, java_a4, java_a5, java_a6) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL10')) and type(java_a2) == 'number' and type(java_a3) == 'number' and (java_a4 == nil or java_is(java_a4, 'Image')) and type(java_a5) == 'number' and type(java_a6) == 'boolean'
+  java_overload(OpenGLTextureFactory, 'load', 6, jm_fn_4)
 OpenGLTextureFactory.instance_f = OpenGLTextureFactory.new()
 return OpenGLTextureFactory
 

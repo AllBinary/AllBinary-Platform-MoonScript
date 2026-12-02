@@ -163,8 +163,9 @@ BottomToTopImageAnimationFactory.new = (...) ->
 BottomToTopImageAnimationFactory.getInstance = (instanceId) =>
   scaledImage = self.animationFactoryImageScaleUtil\createImage(self\getImage(), self.animationFactoryInitializationVisitor.width, self.animationFactoryInitializationVisitor.height, self.scaleProperties.scaleWidth, self.scaleProperties.scaleHeight)
   return BottomToTopImageAnimation.new(scaledImage, self.animationBehaviorFactory\getOrCreateInstance())
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(BottomToTopImageAnimationFactory, 'getInstance', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(BottomToTopImageAnimationFactory, 'getInstance', 1, jm_fn_3)
 return BottomToTopImageAnimationFactory
 

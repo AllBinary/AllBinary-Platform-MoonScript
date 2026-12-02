@@ -240,9 +240,10 @@ AllBinaryJ2SEImageRotationAnimation.setBasicColorP = (basicColor) =>
     self.setColorProcessor = SetColorProcessor.getInstance()
     self\updateImage()
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(AllBinaryJ2SEImageRotationAnimation, 'setBasicColorP', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(AllBinaryJ2SEImageRotationAnimation, 'setBasicColorP', 1, jm_fn_3)
 AllBinaryJ2SEImageRotationAnimation.changeBasicColor = (basicColor) =>
   changed = false
   if rawequal(self\getChangeBasicColor(), nil) or (not rawequal(require('allbinary_java').number_value(self\getChangeBasicColor(), 'intValue'), require('allbinary_java').number_value(basicColor, 'intValue')))
@@ -252,9 +253,10 @@ AllBinaryJ2SEImageRotationAnimation.changeBasicColor = (basicColor) =>
     self.changeColorProcessor = ChangeColorProcessor.getInstance()
     self\updateImage()
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(AllBinaryJ2SEImageRotationAnimation, 'changeBasicColor', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(AllBinaryJ2SEImageRotationAnimation, 'changeBasicColor', 1, jm_fn_4)
 AllBinaryJ2SEImageRotationAnimation.setAlpha = (alpha) =>
   changed = false
   if not rawequal(self.alphaP, alpha)
@@ -264,9 +266,10 @@ AllBinaryJ2SEImageRotationAnimation.setAlpha = (alpha) =>
     self.alphaProcessor = AlphaProcessor.getInstance()
     self\updateImage()
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AllBinaryJ2SEImageRotationAnimation, 'setAlpha', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AllBinaryJ2SEImageRotationAnimation, 'setAlpha', 1, jm_fn_5)
 AllBinaryJ2SEImageRotationAnimation.setScale = (scaleX, scaleY) =>
   self.scaleX = scaleX
   self.scaleY = scaleY
@@ -276,18 +279,20 @@ AllBinaryJ2SEImageRotationAnimation.setScale = (scaleX, scaleY) =>
   self.lastScaleX = self.scaleX
   self.lastScaleY = self.scaleY
   return
-jm_fn_6 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(AllBinaryJ2SEImageRotationAnimation, 'setScale', 2, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(AllBinaryJ2SEImageRotationAnimation, 'setScale', 2, jm_fn_6)
 AllBinaryJ2SEImageRotationAnimation.setMaxScale = (maxScaleX, maxScaleY) =>
   self.maxScaleX = maxScaleX
   self.maxScaleY = maxScaleY
   self.scaleProcessor\update(self.realOriginalImage, self.originalImageArray, self.twoImages, self.bufferedImageIndex, self.scaleX, self.scaleY, self.maxScaleX, self.maxScaleY)
   self\updateImage()
   return
-jm_fn_7 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(AllBinaryJ2SEImageRotationAnimation, 'setMaxScale', 2, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(AllBinaryJ2SEImageRotationAnimation, 'setMaxScale', 2, jm_fn_7)
 AllBinaryJ2SEImageRotationAnimation.nextRotation = =>
   java_super(ImageBaseRotationAnimation, 'nextRotation', 0)(self)
   self\updateImage()
@@ -310,9 +315,10 @@ AllBinaryJ2SEImageRotationAnimation.setFrame = (index) =>
   java_super(ImageBaseRotationAnimation, 'setFrame', 1)(self, index)
   self\updateImage()
   return
-jm_fn_8 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AllBinaryJ2SEImageRotationAnimation, 'setFrame', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AllBinaryJ2SEImageRotationAnimation, 'setFrame', 1, jm_fn_8)
 AllBinaryJ2SEImageRotationAnimation.swap = =>
   self.imageToShow = self.twoImages[self.bufferedImageIndex + 1]
   if rawequal(self.bufferedImageIndex, 0)
@@ -324,9 +330,10 @@ java_overload(AllBinaryJ2SEImageRotationAnimation, 'swap', 0)
 AllBinaryJ2SEImageRotationAnimation.paintXY = (graphics, x, y) =>
   graphics\drawImage(self.imageToShow, x, y, self.anchor)
   return
-jm_fn_9 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(AllBinaryJ2SEImageRotationAnimation, 'paintXY', 3, jm_fn_9)
+do
+  jm_fn_9 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(AllBinaryJ2SEImageRotationAnimation, 'paintXY', 3, jm_fn_9)
 AllBinaryJ2SEImageRotationAnimation.close = =>
   java_super(ImageBaseRotationAnimation, 'close', 0)(self)
   disposalUtil = DisposalUtil.getInstance()

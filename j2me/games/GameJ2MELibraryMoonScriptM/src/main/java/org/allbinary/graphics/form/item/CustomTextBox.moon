@@ -207,27 +207,31 @@ CustomTextBox.onEventRaw = (keyCode, deviceId, repeated) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(self.commonStrings.START)\appendint(keyCode)), self, 'onEvent')
   self\keyPressedByDevice(keyCode, deviceId)
   return
-jm_fn_3 = (java_a1, java_a2, java_a3) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'boolean'
-java_overload(CustomTextBox, 'onEventRaw', 3, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'boolean'
+  java_overload(CustomTextBox, 'onEventRaw', 3, jm_fn_3)
 CustomTextBox.keyPressed = (keyCode) =>
   self\keyPressedByDevice(keyCode, 0)
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(CustomTextBox, 'keyPressed', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(CustomTextBox, 'keyPressed', 1, jm_fn_4)
 CustomTextBox.keyReleased = (keyCode) =>
   self\keyReleasedByDevice(keyCode, 0)
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(CustomTextBox, 'keyReleased', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(CustomTextBox, 'keyReleased', 1, jm_fn_5)
 CustomTextBox.keyRepeated = (keyCode) =>
   self\keyRepeatedByDevice(keyCode, 0)
   return
-jm_fn_6 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(CustomTextBox, 'keyRepeated', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(CustomTextBox, 'keyRepeated', 1, jm_fn_6)
 CustomTextBox.keyPressedByDevice = (keyCode, deviceId) =>
   jm_fn_7 = ->
     self.logUtil\putF(tostring(StringMaker.new()\append(CommonSeps.getInstance().SPACE)\appendint(keyCode)), self, self.gameInputStrings.KEY_PRESSED)
@@ -245,14 +249,16 @@ CustomTextBox.keyPressedByDevice = (keyCode, deviceId) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.KEY_PRESSED, e)
   return
-jm_fn_8 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(CustomTextBox, 'keyPressedByDevice', 2, jm_fn_8)
+do
+  jm_fn_8 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(CustomTextBox, 'keyPressedByDevice', 2, jm_fn_8)
 CustomTextBox.keyReleasedByDevice = (keyCode, deviceId) =>
   return
-jm_fn_9 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(CustomTextBox, 'keyReleasedByDevice', 2, jm_fn_9)
+do
+  jm_fn_9 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(CustomTextBox, 'keyReleasedByDevice', 2, jm_fn_9)
 CustomTextBox.paint = (graphics) =>
   graphics\setColor(self.backgroundColor)
   graphics\fillRect(0, 0, self.displayInfo\getLastWidth(), self.displayInfo\getLastHeight())
@@ -262,15 +268,17 @@ CustomTextBox.paint = (graphics) =>
   self\paintXY(graphics, 8, graphics\getFont()\getHeight() + 2)
   java_super(GameCommandCanvas, 'paint', 1)(self, graphics)
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(CustomTextBox, 'paint', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(CustomTextBox, 'paint', 1, jm_fn_10)
 CustomTextBox.paintXY = (graphics, x, y) =>
   self.textFieldItem\paintXY(graphics, x, y)
   return
-jm_fn_11 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(CustomTextBox, 'paintXY', 3, jm_fn_11)
+do
+  jm_fn_11 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(CustomTextBox, 'paintXY', 3, jm_fn_11)
 CustomTextBox.getTextFieldItem = =>
   return self.textFieldItem
 java_overload(CustomTextBox, 'getTextFieldItem', 0)

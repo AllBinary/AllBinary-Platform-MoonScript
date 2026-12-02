@@ -179,45 +179,52 @@ PlayerGameInput.onPressGameKeyEvent = (gameKeyEvent) =>
   self\add(gameKeyEvent)
   self\addForRemoval(gameKeyEvent)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
-java_overload(PlayerGameInput, 'onPressGameKeyEvent', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
+  java_overload(PlayerGameInput, 'onPressGameKeyEvent', 1, jm_fn_3)
 PlayerGameInput.onDownGameKeyEvent = (gameKeyEvent) =>
   self\add(gameKeyEvent)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
-java_overload(PlayerGameInput, 'onDownGameKeyEvent', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
+  java_overload(PlayerGameInput, 'onDownGameKeyEvent', 1, jm_fn_4)
 PlayerGameInput.onDownKeyEvent = (gameKeyEvent) =>
   self\add(gameKeyEvent)
   self\addForRemoval(gameKeyEvent)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
-java_overload(PlayerGameInput, 'onDownKeyEvent', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
+  java_overload(PlayerGameInput, 'onDownKeyEvent', 1, jm_fn_5)
 PlayerGameInput.onDownKey = (gameKeyEvent) =>
   PreLogUtil.put(tostring(StringMaker.new()\append(CommonLabels.getInstance().START_LABEL)\append(tostring(gameKeyEvent))), self, self.gameInputStrings.ON_DOWN_GAME_KEY)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or math.type(java_a1) == 'integer')
-java_overload(PlayerGameInput, 'onDownKey', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or math.type(java_a1) == 'integer')
+  java_overload(PlayerGameInput, 'onDownKey', 1, jm_fn_6)
 PlayerGameInput.onUpGameKeyEvent = (gameKeyEvent) =>
   self\addForRemoval(gameKeyEvent)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
-java_overload(PlayerGameInput, 'onUpGameKeyEvent', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
+  java_overload(PlayerGameInput, 'onUpGameKeyEvent', 1, jm_fn_7)
 PlayerGameInput.onUpKeyEvent = (gameKeyEvent) =>
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or math.type(java_a1) == 'integer')
-java_overload(PlayerGameInput, 'onUpKeyEvent', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or math.type(java_a1) == 'integer')
+  java_overload(PlayerGameInput, 'onUpKeyEvent', 1, jm_fn_8)
 PlayerGameInput.onEvent = (eventObject) =>
   ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(PlayerGameInput, 'onEvent', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(PlayerGameInput, 'onEvent', 1, jm_fn_9)
 PlayerGameInput.getPlayerInputId = =>
   return self.playerInputId
 java_overload(PlayerGameInput, 'getPlayerInputId', 0)

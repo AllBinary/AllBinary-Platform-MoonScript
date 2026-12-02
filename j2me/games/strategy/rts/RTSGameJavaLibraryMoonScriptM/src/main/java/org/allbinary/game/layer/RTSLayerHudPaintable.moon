@@ -206,9 +206,10 @@ RTSLayerHudPaintable.updateMeasurement = (graphics) =>
   else
     self.costY = (self.y + (((self.weaponProperties.n or (#self.weaponProperties)) + 2) * self.fontHeight))
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(RTSLayerHudPaintable, 'updateMeasurement', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(RTSLayerHudPaintable, 'updateMeasurement', 1, jm_fn_3)
 RTSLayerHudPaintable.updateSelectionInfo = =>
   self\setName(self\getRtsLayer()\getName())
   partInterface = self\getRtsLayer()\getPartInterfaceArray()[1]
@@ -222,15 +223,17 @@ RTSLayerHudPaintable.paint = (graphics) =>
   for index = 0, size - 1
     graphics\drawString(self.weaponProperties[index + 1], self.textX, self.y + ((index + 1) * self.fontHeight), 0)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(RTSLayerHudPaintable, 'paint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(RTSLayerHudPaintable, 'paint', 1, jm_fn_4)
 RTSLayerHudPaintable.setRtsLayer = (rtsLayer) =>
   self.rtsLayer = rtsLayer
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
-java_overload(RTSLayerHudPaintable, 'setRtsLayer', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
+  java_overload(RTSLayerHudPaintable, 'setRtsLayer', 1, jm_fn_5)
 RTSLayerHudPaintable.getRtsLayer = =>
   return self.rtsLayer
 java_overload(RTSLayerHudPaintable, 'getRtsLayer', 0)

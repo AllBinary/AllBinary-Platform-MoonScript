@@ -158,9 +158,10 @@ SWTRunnableProcessor.getInstance = ->
   return SWTRunnableProcessor.instanceR
 SWTRunnableProcessor.process = (display) =>
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Display'))
-java_overload(SWTRunnableProcessor, 'process', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Display'))
+  java_overload(SWTRunnableProcessor, 'process', 1, jm_fn_3)
 SWTRunnableProcessor.instanceR = SWTRunnableProcessor.new()
 return SWTRunnableProcessor
 

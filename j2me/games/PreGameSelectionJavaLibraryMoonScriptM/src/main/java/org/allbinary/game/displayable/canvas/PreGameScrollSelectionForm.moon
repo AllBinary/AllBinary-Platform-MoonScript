@@ -180,8 +180,9 @@ PreGameScrollSelectionForm.new = (...) ->
 PreGameScrollSelectionForm.init = (rectangle) =>
   java_super(ScrollCurrentSelectionForm, 'init', 2)(self, rectangle, FormTypeFactory.getInstance().TEMP_HORIZONTAL_FORM)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Rectangle'))
-java_overload(PreGameScrollSelectionForm, 'init', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Rectangle'))
+  java_overload(PreGameScrollSelectionForm, 'init', 1, jm_fn_3)
 return PreGameScrollSelectionForm
 

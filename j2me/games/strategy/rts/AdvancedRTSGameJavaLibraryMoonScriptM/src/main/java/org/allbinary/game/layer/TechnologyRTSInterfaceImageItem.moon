@@ -228,9 +228,10 @@ TechnologyRTSInterfaceImageItem.updateMeasurement = (graphics) =>
   self.adjustedLevelX = 2 + ((#self.LEVEL) * (fontHeight - 1))
   self.myFontProcessor = MyFontProcessor.getInstance()
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(TechnologyRTSInterfaceImageItem, 'updateMeasurement', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(TechnologyRTSInterfaceImageItem, 'updateMeasurement', 1, jm_fn_3)
 TechnologyRTSInterfaceImageItem.getRtsInterface = =>
   return self.rtsInterface
 java_overload(TechnologyRTSInterfaceImageItem, 'getRtsInterface', 0)
@@ -249,8 +250,9 @@ TechnologyRTSInterfaceImageItem.paintXY = (graphics, x, y) =>
   graphics\drawString(self.LEVEL, xa, y + self.adjustedLevelY, 0)
   graphics\drawChars(self.levelString, 0, self.levelLength, x + self.adjustedLevelX, y + self.adjustedLevelY, 0)
   return
-jm_fn_4 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(TechnologyRTSInterfaceImageItem, 'paintXY', 3, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(TechnologyRTSInterfaceImageItem, 'paintXY', 3, jm_fn_4)
 return TechnologyRTSInterfaceImageItem
 

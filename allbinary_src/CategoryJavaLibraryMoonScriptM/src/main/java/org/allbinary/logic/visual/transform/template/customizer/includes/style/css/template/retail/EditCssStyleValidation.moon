@@ -213,9 +213,10 @@ EditCssStyleValidation.toValidationInfoDoc = =>
 java_overload(EditCssStyleValidation, 'toValidationInfoDoc', 0)
 EditCssStyleValidation.toValidationInfoNode = (document) =>
   return nil
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(EditCssStyleValidation, 'toValidationInfoNode', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(EditCssStyleValidation, 'toValidationInfoNode', 1, jm_fn_3)
 EditCssStyleValidation.toXmlNode = (document) =>
   node = document\createElement(StylesData.getInstance().NAME)
   styleNode = document\createElement(StyleData.getInstance().NAME)
@@ -226,8 +227,9 @@ EditCssStyleValidation.toXmlNode = (document) =>
     styleDomNodeInterface = self.cssStyleElementVector\get(i)
     styleNode\appendChild(styleDomNodeInterface\toXmlNode(document))
   return node
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(EditCssStyleValidation, 'toXmlNode', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(EditCssStyleValidation, 'toXmlNode', 1, jm_fn_4)
 return EditCssStyleValidation
 

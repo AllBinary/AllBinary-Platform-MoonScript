@@ -241,9 +241,10 @@ HighScoresCanvas.initCommands = (cmdListener) =>
   self\addCommand(GameCommandsFactory.getInstance().CLOSE_AND_SHOW_GAME_CANVAS)
   self\setCommandListener(cmdListener)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
-java_overload(HighScoresCanvas, 'initCommands', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
+  java_overload(HighScoresCanvas, 'initCommands', 1, jm_fn_3)
 HighScoresCanvas.open = =>
   java_super(GameCommandCanvas, 'open', 0)(self)
   self.highScoresCanvasInputProcessor\open()
@@ -262,9 +263,10 @@ HighScoresCanvas.paint = (graphics) =>
   java_super(GameCommandCanvas, 'paint', 1)(self, graphics)
   self.hasPainted = true
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(HighScoresCanvas, 'paint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(HighScoresCanvas, 'paint', 1, jm_fn_4)
 HighScoresCanvas.executeUpdate = =>
   jm_fn_5 = ->
     self.highScoresFactoryInterface\fetchHighScores(self\getGameInfo(), self)
@@ -297,9 +299,10 @@ HighScoresCanvas.setHighScoresArray = (highScoresArray) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, self.commonStrings.UPDATE, e)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
-java_overload(HighScoresCanvas, 'setHighScoresArray', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
+  java_overload(HighScoresCanvas, 'setHighScoresArray', 1, jm_fn_7)
 HighScoresCanvas.updateCommand = (command) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(self.commonStrings.START)\append(self.stringUtil\toString(command))), self, self.commonStrings.UPDATE)
   gameCommandsFactory = GameCommandsFactory.getInstance()
@@ -323,9 +326,10 @@ HighScoresCanvas.updateCommand = (command) =>
   self\open()
   self.repaintBehavior\onChangeRepaint(self)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Command'))
-java_overload(HighScoresCanvas, 'updateCommand', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Command'))
+  java_overload(HighScoresCanvas, 'updateCommand', 1, jm_fn_8)
 HighScoresCanvas.getGameInfo = =>
   return self.gameInfo
 java_overload(HighScoresCanvas, 'getGameInfo', 0)
@@ -333,9 +337,10 @@ HighScoresCanvas.setPaintable = (paintable) =>
   self.paintable = paintable
   self.repaintBehavior\onChangeRepaint(self)
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Paintable'))
-java_overload(HighScoresCanvas, 'setPaintable', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Paintable'))
+  java_overload(HighScoresCanvas, 'setPaintable', 1, jm_fn_9)
 HighScoresCanvas.NAME = 'HighScoresCanvas'
 return HighScoresCanvas
 

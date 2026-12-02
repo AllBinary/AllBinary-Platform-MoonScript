@@ -198,9 +198,10 @@ java_overload(VectorBaseRotationAnimation, 'getFrame', 0)
 VectorBaseRotationAnimation.setFrame = (index) =>
   self.circularIndexUtil\setIndex(index)
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(VectorBaseRotationAnimation, 'setFrame', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(VectorBaseRotationAnimation, 'setFrame', 1, jm_fn_3)
 VectorBaseRotationAnimation.nextFrame = =>
   self.circularIndexUtil\next()
   return
@@ -214,9 +215,10 @@ VectorBaseRotationAnimation.getSize = =>
 java_overload(VectorBaseRotationAnimation, 'getSize', 0)
 VectorBaseRotationAnimation.setSequence = (sequence) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
-java_overload(VectorBaseRotationAnimation, 'setSequence', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
+  java_overload(VectorBaseRotationAnimation, 'setSequence', 1, jm_fn_4)
 VectorBaseRotationAnimation.getSequence = =>
   return PrimitiveIntUtil.getArrayInstance()
 java_overload(VectorBaseRotationAnimation, 'getSequence', 0)
@@ -250,29 +252,33 @@ VectorBaseRotationAnimation.paintXY = (graphics, x, y) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'paintVectors', e)
   return
-jm_fn_7 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(VectorBaseRotationAnimation, 'paintXY', 3, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(VectorBaseRotationAnimation, 'paintXY', 3, jm_fn_7)
 VectorBaseRotationAnimation.getPoints = (frame) =>
   return self.currentPoints[frame + 1]
-jm_fn_8 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(VectorBaseRotationAnimation, 'getPoints', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(VectorBaseRotationAnimation, 'getPoints', 1, jm_fn_8)
 VectorBaseRotationAnimation.setPoints = (currentPoints) =>
   self.currentPoints = currentPoints
   self.circularIndexUtil = CircularIndexUtil.createInstance((self.currentPoints.n or (#self.currentPoints)))
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
-java_overload(VectorBaseRotationAnimation, 'setPoints', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
+  java_overload(VectorBaseRotationAnimation, 'setPoints', 1, jm_fn_9)
 VectorBaseRotationAnimation.getBasicColorP = =>
   return java_super(RotationAnimation, 'getBasicColorP', 0)(self)
 java_overload(VectorBaseRotationAnimation, 'getBasicColorP', 0)
 VectorBaseRotationAnimation.setBasicColorP = (basicColor) =>
   java_super(RotationAnimation, 'setBasicColorP', 1)(self, basicColor)
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(VectorBaseRotationAnimation, 'setBasicColorP', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(VectorBaseRotationAnimation, 'setBasicColorP', 1, jm_fn_10)
 return VectorBaseRotationAnimation
 

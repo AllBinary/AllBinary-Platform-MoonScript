@@ -187,9 +187,10 @@ VirtualKeyboardAPI3.new = (...) ->
 VirtualKeyboardAPI3.onEvent = (eventObject) =>
   ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(VirtualKeyboardAPI3, 'onEvent', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(VirtualKeyboardAPI3, 'onEvent', 1, jm_fn_3)
 VirtualKeyboardAPI3.onVirtualKeyboardEvent = (virtualKeyboardEvent) =>
   isShow = virtualKeyboardEvent\getSource()
   if isShow
@@ -197,9 +198,10 @@ VirtualKeyboardAPI3.onVirtualKeyboardEvent = (virtualKeyboardEvent) =>
   else
     self\hideVirtualKeyboard()
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'VirtualKeyboardEvent'))
-java_overload(VirtualKeyboardAPI3, 'onVirtualKeyboardEvent', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'VirtualKeyboardEvent'))
+  java_overload(VirtualKeyboardAPI3, 'onVirtualKeyboardEvent', 1, jm_fn_4)
 VirtualKeyboardAPI3.forceHide = =>
   self\hideVirtualKeyboard()
   return

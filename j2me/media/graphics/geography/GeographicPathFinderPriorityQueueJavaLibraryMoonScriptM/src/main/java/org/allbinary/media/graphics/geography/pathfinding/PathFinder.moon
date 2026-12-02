@@ -228,9 +228,10 @@ PathFinder.init = (geographicMapInterface) =>
       node = PathFindingNodeCost.new(NullUtil.getInstance().NULL_OBJECT, basicGeographicMapCellPositionFactory\getAt(column, row), PathFindingNodeCostInfo.new(java_int(raceTrackGeographicMapCellType\getTravelCost()), -1))
       self.costArray[column + 1][row + 1] = node
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap'))
-java_overload(PathFinder, 'init', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap'))
+  java_overload(PathFinder, 'init', 1, jm_fn_4)
 PathFinder.searchTotalPath = (startPathFindingNodeList, endPathFindingNodeList, totalPaths) =>
   jm_fn_5 = ->
     do
@@ -247,9 +248,10 @@ PathFinder.searchTotalPath = (startPathFindingNodeList, endPathFindingNodeList, 
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_6 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList')) and (java_a2 == nil or java_is(java_a2, 'BasicArrayList')) and type(java_a3) == 'number'
-java_overload(PathFinder, 'searchTotalPath', 3, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList')) and (java_a2 == nil or java_is(java_a2, 'BasicArrayList')) and type(java_a3) == 'number'
+  java_overload(PathFinder, 'searchTotalPath', 3, jm_fn_6)
 PathFinder.searchTotalPathN = (startPathFindingNodeList, endPathFindingNodeList, totalPaths, multipassState) =>
   if rawequal(multipassState.step, 0)
     multipassState.step = multipassState.step + 1
@@ -258,23 +260,26 @@ PathFinder.searchTotalPathN = (startPathFindingNodeList, endPathFindingNodeList,
   elseif rawequal(multipassState.step, 2)
     return self\searchN(startPathFindingNodeList\get(0), endPathFindingNodeList\get(0), multipassState)
   return self.basicArrayListUtil\getImmutableInstance()
-jm_fn_7 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList')) and (java_a2 == nil or java_is(java_a2, 'BasicArrayList')) and type(java_a3) == 'number' and (java_a4 == nil or java_is(java_a4, 'MultipassState'))
-java_overload(PathFinder, 'searchTotalPathN', 4, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList')) and (java_a2 == nil or java_is(java_a2, 'BasicArrayList')) and type(java_a3) == 'number' and (java_a4 == nil or java_is(java_a4, 'MultipassState'))
+  java_overload(PathFinder, 'searchTotalPathN', 4, jm_fn_7)
 PathFinder.search = (startPathFindingNode, endPathFindingNode) =>
   list = self\findPath(startPathFindingNode.geographicMapCellPosition, endPathFindingNode.geographicMapCellPosition)
   pathList = BasicArrayListD.new()
   pathList\add(list)
   return pathList
-jm_fn_8 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingNode')) and (java_a2 == nil or java_is(java_a2, 'PathFindingNode'))
-java_overload(PathFinder, 'search', 2, jm_fn_8)
+do
+  jm_fn_8 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingNode')) and (java_a2 == nil or java_is(java_a2, 'PathFindingNode'))
+  java_overload(PathFinder, 'search', 2, jm_fn_8)
 PathFinder.searchStart = (startPathFindingNode, endPathFindingNode, multipassState) =>
   self\findPathStart(startPathFindingNode.geographicMapCellPosition, endPathFindingNode.geographicMapCellPosition, multipassState)
   return
-jm_fn_9 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingNode')) and (java_a2 == nil or java_is(java_a2, 'PathFindingNode')) and (java_a3 == nil or java_is(java_a3, 'MultipassState'))
-java_overload(PathFinder, 'searchStart', 3, jm_fn_9)
+do
+  jm_fn_9 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingNode')) and (java_a2 == nil or java_is(java_a2, 'PathFindingNode')) and (java_a3 == nil or java_is(java_a3, 'MultipassState'))
+  java_overload(PathFinder, 'searchStart', 3, jm_fn_9)
 PathFinder.searchN = (startPathFindingNode, endPathFindingNode, multipassState) =>
   list = self\findPathEnd(startPathFindingNode.geographicMapCellPosition, endPathFindingNode.geographicMapCellPosition, multipassState)
   if rawequal(list, nil)
@@ -284,9 +289,10 @@ PathFinder.searchN = (startPathFindingNode, endPathFindingNode, multipassState) 
   multipassState.iteration = 0
   multipassState.step = 0
   return pathList
-jm_fn_10 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingNode')) and (java_a2 == nil or java_is(java_a2, 'PathFindingNode')) and (java_a3 == nil or java_is(java_a3, 'MultipassState'))
-java_overload(PathFinder, 'searchN', 3, jm_fn_10)
+do
+  jm_fn_10 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingNode')) and (java_a2 == nil or java_is(java_a2, 'PathFindingNode')) and (java_a3 == nil or java_is(java_a3, 'MultipassState'))
+  java_overload(PathFinder, 'searchN', 3, jm_fn_10)
 PathFinder.findPath = (start, target) =>
   self.openPriorityQueue\clear()
   self.closedSet\clear()
@@ -337,9 +343,10 @@ PathFinder.findPath = (start, target) =>
       break
   error(require('java.lang.RuntimeException').new(), 0)
   return
-jm_fn_11 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition')) and (java_a2 == nil or java_is(java_a2, 'GeographicMapCellPosition'))
-java_overload(PathFinder, 'findPath', 2, jm_fn_11)
+do
+  jm_fn_11 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition')) and (java_a2 == nil or java_is(java_a2, 'GeographicMapCellPosition'))
+  java_overload(PathFinder, 'findPath', 2, jm_fn_11)
 PathFinder.findPathStart = (start, target, multipassState) =>
   self.openPriorityQueue\clear()
   self.closedSet\clear()
@@ -359,9 +366,10 @@ PathFinder.findPathStart = (start, target, multipassState) =>
   self.openPriorityQueue\add(startNode)
   multipassState.step = multipassState.step + 1
   return
-jm_fn_12 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition')) and (java_a2 == nil or java_is(java_a2, 'GeographicMapCellPosition')) and (java_a3 == nil or java_is(java_a3, 'MultipassState'))
-java_overload(PathFinder, 'findPathStart', 3, jm_fn_12)
+do
+  jm_fn_12 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition')) and (java_a2 == nil or java_is(java_a2, 'GeographicMapCellPosition')) and (java_a3 == nil or java_is(java_a3, 'MultipassState'))
+  java_overload(PathFinder, 'findPathStart', 3, jm_fn_12)
 PathFinder.findPathEnd = (start, target, multipassState) =>
   geographicMapInterface = self.geographicMapInterface
   basicGeographicMapCellPositionFactory = geographicMapInterface\getGeographicMapCellPositionFactory()
@@ -400,9 +408,10 @@ PathFinder.findPathEnd = (start, target, multipassState) =>
       break
   error(require('java.lang.RuntimeException').new(), 0)
   return
-jm_fn_13 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition')) and (java_a2 == nil or java_is(java_a2, 'GeographicMapCellPosition')) and (java_a3 == nil or java_is(java_a3, 'MultipassState'))
-java_overload(PathFinder, 'findPathEnd', 3, jm_fn_13)
+do
+  jm_fn_13 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition')) and (java_a2 == nil or java_is(java_a2, 'GeographicMapCellPosition')) and (java_a3 == nil or java_is(java_a3, 'MultipassState'))
+  java_overload(PathFinder, 'findPathEnd', 3, jm_fn_13)
 PathFinder.extractPath = (start, current) =>
   path = BasicArrayListD.new()
   while not rawequal(current.parent, NullUtil.getInstance().NULL_OBJECT)
@@ -411,8 +420,9 @@ PathFinder.extractPath = (start, current) =>
   path\add(start)
   self.basicArrayListUtil\reverse(path)
   return path
-jm_fn_14 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition')) and (java_a2 == nil or java_is(java_a2, 'PathFindingNodeCost'))
-java_overload(PathFinder, 'extractPath', 2, jm_fn_14)
+do
+  jm_fn_14 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition')) and (java_a2 == nil or java_is(java_a2, 'PathFindingNodeCost'))
+  java_overload(PathFinder, 'extractPath', 2, jm_fn_14)
 return PathFinder
 

@@ -220,9 +220,10 @@ java_overload(ProfileActionScriptItem, 'init', 0)
 ProfileActionScriptItem.process = (frame) =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or math.type(java_a1) == 'integer')
-java_overload(ProfileActionScriptItem, 'process', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or math.type(java_a1) == 'integer')
+  java_overload(ProfileActionScriptItem, 'process', 1, jm_fn_4)
 ProfileActionScriptItem.getJPopupMenu = =>
   return self.jPopupMenu
 java_overload(ProfileActionScriptItem, 'getJPopupMenu', 0)
@@ -234,15 +235,17 @@ ProfileActionScriptItem.actionPerformed = (actionEvent) =>
   if rawequal(actionEvent\getActionCommand()\compareTo(ProfileActionScriptItem.EDIT), 0)
     self\showDialog()
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ProfileActionScriptItem, 'actionPerformed', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ProfileActionScriptItem, 'actionPerformed', 1, jm_fn_5)
 ProfileActionScriptItem.setJPopupMenu = (jPopupMenu) =>
   self.jPopupMenu = jPopupMenu
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JPopupMenu'))
-java_overload(ProfileActionScriptItem, 'setJPopupMenu', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JPopupMenu'))
+  java_overload(ProfileActionScriptItem, 'setJPopupMenu', 1, jm_fn_6)
 ProfileActionScriptItem.EDIT = 'Edit'
 ProfileActionScriptItem.DELETE = 'Delete'
 ProfileActionScriptItem.NEW_CONDITION = 'New Condition'

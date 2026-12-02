@@ -192,14 +192,16 @@ CaptionAnimationHelper.update = (message, basicColor) =>
   self.animation = self.captionAnimation
   self.timeHelper\setStartTimeTNT()
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or java_is(java_a2, 'BasicColor'))
-java_overload(CaptionAnimationHelper, 'update', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or java_is(java_a2, 'BasicColor'))
+  java_overload(CaptionAnimationHelper, 'update', 2, jm_fn_3)
 CaptionAnimationHelper.paintXY = (graphics, x, y) =>
   self.animation\paintXY(graphics, x, y)
   return
-jm_fn_4 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(CaptionAnimationHelper, 'paintXY', 3, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(CaptionAnimationHelper, 'paintXY', 3, jm_fn_4)
 return CaptionAnimationHelper
 

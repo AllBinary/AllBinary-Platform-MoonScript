@@ -253,9 +253,10 @@ CssStyleValidation.toValidationInfoDoc = =>
 java_overload(CssStyleValidation, 'toValidationInfoDoc', 0)
 CssStyleValidation.toValidationInfoNode = (document) =>
   return nil
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(CssStyleValidation, 'toValidationInfoNode', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(CssStyleValidation, 'toValidationInfoNode', 1, jm_fn_5)
 CssStyleValidation.toXmlNode = (document) =>
   node = document\createElement(StylesData.getInstance().NAME)
   styleNode = document\createElement(StyleData.getInstance().NAME)
@@ -265,8 +266,9 @@ CssStyleValidation.toXmlNode = (document) =>
     styleDomNodeInterface = self.cssStyleElementVector\get(i)
     styleNode\appendChild(styleDomNodeInterface\toXmlNode(document))
   return node
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(CssStyleValidation, 'toXmlNode', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(CssStyleValidation, 'toXmlNode', 1, jm_fn_6)
 return CssStyleValidation
 

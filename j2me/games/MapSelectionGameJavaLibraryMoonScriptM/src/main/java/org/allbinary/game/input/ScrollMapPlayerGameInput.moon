@@ -232,9 +232,10 @@ ScrollMapPlayerGameInput.move = (dx, dy) =>
   self.scrollMapEvent\setDxDy(-dx, -dy)
   ScrollMapEventHandler.getInstance()\fireEvent(self.scrollMapEvent)
   return
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(ScrollMapPlayerGameInput, 'move', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(ScrollMapPlayerGameInput, 'move', 2, jm_fn_4)
 ScrollMapPlayerGameInput.init = =>
   self.maxBottom = self\getSpecialHeight()
   self.maxRight = self\getSpecialWidth()
@@ -268,9 +269,10 @@ ScrollMapPlayerGameInput.scrollY = (anchor) =>
   else
     error(require('java.lang.Exception').new('No Such Anchor Supported'), 0)
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ScrollMapPlayerGameInput, 'scrollY', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ScrollMapPlayerGameInput, 'scrollY', 1, jm_fn_5)
 ScrollMapPlayerGameInput.up = =>
   y = self.geographicMapInterface\getAllBinaryTiledLayer()\getYP() - 10
   if self\keepOnMapMinY(y)
@@ -306,9 +308,10 @@ java_overload(ScrollMapPlayerGameInput, 'initInputProcessors', 0)
 ScrollMapPlayerGameInput.processInputKey = (key) =>
   self.inputProcessorArray[key + 1]\processEvent(AllBinaryGameLayerManager.getNullInstance(), GameKeyEvent.NONE)
   return
-jm_fn_6 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ScrollMapPlayerGameInput, 'processInputKey', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ScrollMapPlayerGameInput, 'processInputKey', 1, jm_fn_6)
 ScrollMapPlayerGameInput.processInput = (layerManager) =>
   jm_fn_7 = ->
     size = self.inputList\size()
@@ -329,9 +332,10 @@ ScrollMapPlayerGameInput.processInput = (layerManager) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.PROCESS_INPUT, e)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(ScrollMapPlayerGameInput, 'processInput', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(ScrollMapPlayerGameInput, 'processInput', 1, jm_fn_8)
 ScrollMapPlayerGameInput.getSpecialHeight = =>
   terrainTiledLayer = self.geographicMapInterface\getAllBinaryTiledLayer()
   displayInfo = DisplayInfoSingleton.getInstance()
@@ -357,9 +361,10 @@ ScrollMapPlayerGameInput.keepOnMapMaxY = (newY) =>
   else
     return true
   return
-jm_fn_9 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ScrollMapPlayerGameInput, 'keepOnMapMaxY', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ScrollMapPlayerGameInput, 'keepOnMapMaxY', 1, jm_fn_9)
 ScrollMapPlayerGameInput.keepOnMapMinY = (newY) =>
   y = self.geographicMapInterface\getAllBinaryTiledLayer()\getYP()
   if y < (-self.border)
@@ -367,9 +372,10 @@ ScrollMapPlayerGameInput.keepOnMapMinY = (newY) =>
   else
     return true
   return
-jm_fn_10 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ScrollMapPlayerGameInput, 'keepOnMapMinY', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ScrollMapPlayerGameInput, 'keepOnMapMinY', 1, jm_fn_10)
 ScrollMapPlayerGameInput.keepOnMapMaxX = (newX) =>
   x = self.geographicMapInterface\getAllBinaryTiledLayer()\getXP()
   if x < (-self.maxRight) - self.border
@@ -377,9 +383,10 @@ ScrollMapPlayerGameInput.keepOnMapMaxX = (newX) =>
   else
     return true
   return
-jm_fn_11 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ScrollMapPlayerGameInput, 'keepOnMapMaxX', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ScrollMapPlayerGameInput, 'keepOnMapMaxX', 1, jm_fn_11)
 ScrollMapPlayerGameInput.keepOnMapMinX = (newX) =>
   x = self.geographicMapInterface\getAllBinaryTiledLayer()\getXP()
   if x > self.border
@@ -387,8 +394,9 @@ ScrollMapPlayerGameInput.keepOnMapMinX = (newX) =>
   else
     return true
   return
-jm_fn_12 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ScrollMapPlayerGameInput, 'keepOnMapMinX', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ScrollMapPlayerGameInput, 'keepOnMapMinX', 1, jm_fn_12)
 return ScrollMapPlayerGameInput
 

@@ -210,9 +210,10 @@ java_overload(MiniMapLayer, 'init', 0)
 MiniMapLayer.onEvent = (eventObject) =>
   ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(MiniMapLayer, 'onEvent', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(MiniMapLayer, 'onEvent', 1, jm_fn_3)
 MiniMapLayer.onRemoveGeographicMapCellPositionEvent = (geographicMapCellPositionEvent) =>
   colorCompositeInterface = geographicMapCellPositionEvent\getSource()
   index = self.list\indexOf(colorCompositeInterface)
@@ -221,9 +222,10 @@ MiniMapLayer.onRemoveGeographicMapCellPositionEvent = (geographicMapCellPosition
     self.basicColorList\removeAt(index)
     self.positionList\removeAt(index)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPositionEvent'))
-java_overload(MiniMapLayer, 'onRemoveGeographicMapCellPositionEvent', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPositionEvent'))
+  java_overload(MiniMapLayer, 'onRemoveGeographicMapCellPositionEvent', 1, jm_fn_4)
 MiniMapLayer.onGeographicMapCellPositionEvent = (geographicMapCellPositionEvent) =>
   colorCompositeInterface = geographicMapCellPositionEvent\getSource()
   layerIndex = -1
@@ -245,9 +247,10 @@ MiniMapLayer.onGeographicMapCellPositionEvent = (geographicMapCellPositionEvent)
   else
     self.positionList\set(layerIndex, point)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPositionEvent'))
-java_overload(MiniMapLayer, 'onGeographicMapCellPositionEvent', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPositionEvent'))
+  java_overload(MiniMapLayer, 'onGeographicMapCellPositionEvent', 1, jm_fn_5)
 MiniMapLayer.paintDots = (graphics) =>
   localPositionList = self.positionList
   localBasicColorList = self.basicColorList
@@ -266,15 +269,17 @@ MiniMapLayer.paintDots = (graphics) =>
       self.animationInterface\setBasicColorP(basicColor)
       self.animationInterface\paintXY(graphics, point\getX() + self.x, point\getY() + self.y)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(MiniMapLayer, 'paintDots', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(MiniMapLayer, 'paintDots', 1, jm_fn_7)
 MiniMapLayer.paint = (graphics) =>
   self.allBinaryTiledLayer\paint(graphics)
   self\paintDots(graphics)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(MiniMapLayer, 'paint', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(MiniMapLayer, 'paint', 1, jm_fn_8)
 return MiniMapLayer
 

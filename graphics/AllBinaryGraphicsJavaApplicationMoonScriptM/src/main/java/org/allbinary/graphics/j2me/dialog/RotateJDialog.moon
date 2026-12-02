@@ -243,9 +243,10 @@ RotateJDialog.jButton1ActionPerformed = (evt) =>
     commonStrings = CommonStrings.getInstance()
     self.logUtil\putF(commonStrings.EXCEPTION, self, 'jButton1ActionPerformed')
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(RotateJDialog, 'jButton1ActionPerformed', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(RotateJDialog, 'jButton1ActionPerformed', 1, jm_fn_6)
 RotateJDialog.main = (args) ->
   jm_fn_7 = ->
     o = ARunnable.new and ARunnable.new() or setmetatable({}, {__index: ARunnable})

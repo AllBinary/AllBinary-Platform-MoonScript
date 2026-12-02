@@ -189,9 +189,10 @@ PaintableForm.init = (rectangle, formType) =>
   self.y = point\getY()
   self.formType = formType
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Rectangle')) and (java_a2 == nil or java_is(java_a2, 'FormType'))
-java_overload(PaintableForm, 'init', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Rectangle')) and (java_a2 == nil or java_is(java_a2, 'FormType'))
+  java_overload(PaintableForm, 'init', 2, jm_fn_3)
 PaintableForm.getWidth = =>
   return self.rectangle\getWidth()
 java_overload(PaintableForm, 'getWidth', 0)

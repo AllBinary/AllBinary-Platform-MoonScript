@@ -188,51 +188,58 @@ GeographicMapTopViewGameLayerBehavior2.gravity = (velocityProperties, geographic
     else
       nil
   return
-jm_fn_3 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'VelocityProperties')) and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == 'table'))) and (java_a3 == nil or (type(java_a3) == 'table' and getmetatable(java_a3) == nil and java_a3.jt == nil and (java_a3[1] == nil or type(java_a3[1]) == 'table'))) and (java_a4 == nil or java_is(java_a4, 'GeographicMapCellPosition'))
-java_overload(GeographicMapTopViewGameLayerBehavior2, 'gravity', 4, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'VelocityProperties')) and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == 'table'))) and (java_a3 == nil or (type(java_a3) == 'table' and getmetatable(java_a3) == nil and java_a3.jt == nil and (java_a3[1] == nil or type(java_a3[1]) == 'table'))) and (java_a4 == nil or java_is(java_a4, 'GeographicMapCellPosition'))
+  java_overload(GeographicMapTopViewGameLayerBehavior2, 'gravity', 4, jm_fn_3)
 GeographicMapTopViewGameLayerBehavior2.getPositionTopLeft = (geographicMapInterfaceArray, layer, x, y) =>
   xCellPosition = layer\getXP() + (-x)
   yCellPosition = layer\getYP() + (-y)
   return geographicMapInterfaceArray[1]\getCellPositionAtXYNoThrow(xCellPosition, yCellPosition)
-jm_fn_4 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayer')) and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(GeographicMapTopViewGameLayerBehavior2, 'getPositionTopLeft', 4, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayer')) and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(GeographicMapTopViewGameLayerBehavior2, 'getPositionTopLeft', 4, jm_fn_4)
 GeographicMapTopViewGameLayerBehavior2.getPositionTopRight = (geographicMapInterfaceArray, layer, x, y) =>
   xCellPosition = layer\getXP() + (-x) + layer\getWidth()
   yCellPosition = layer\getYP() + (-y)
   return geographicMapInterfaceArray[1]\getCellPositionAtXYNoThrow(xCellPosition, yCellPosition)
-jm_fn_5 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayer')) and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(GeographicMapTopViewGameLayerBehavior2, 'getPositionTopRight', 4, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayer')) and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(GeographicMapTopViewGameLayerBehavior2, 'getPositionTopRight', 4, jm_fn_5)
 GeographicMapTopViewGameLayerBehavior2.getPositionBottomLeft = (geographicMapInterfaceArray, layer, x, y) =>
   xCellPosition = layer\getXP() + (-x)
   yCellPosition = layer\getYP() + (-y) + layer\getHeight()
   return geographicMapInterfaceArray[1]\getCellPositionAtXYNoThrow(xCellPosition, yCellPosition)
-jm_fn_6 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayer')) and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(GeographicMapTopViewGameLayerBehavior2, 'getPositionBottomLeft', 4, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayer')) and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(GeographicMapTopViewGameLayerBehavior2, 'getPositionBottomLeft', 4, jm_fn_6)
 GeographicMapTopViewGameLayerBehavior2.getPositionBottomRight = (geographicMapInterfaceArray, layer, x, y) =>
   xCellPosition = layer\getXP() + (-x) + layer\getWidth()
   yCellPosition = layer\getYP() + (-y) + layer\getHeight()
   return geographicMapInterfaceArray[1]\getCellPositionAtXYNoThrow(xCellPosition, yCellPosition)
-jm_fn_7 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayer')) and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(GeographicMapTopViewGameLayerBehavior2, 'getPositionBottomRight', 4, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayer')) and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(GeographicMapTopViewGameLayerBehavior2, 'getPositionBottomRight', 4, jm_fn_7)
 GeographicMapTopViewGameLayerBehavior2.getLeftPosition = (geographicMapInterfaceArray, layer) =>
   xCellPosition = layer\getXP()
   yCellPosition = layer\getYP() + layer\getHeight()
   return geographicMapInterfaceArray[1]\getCellPositionAtXYNoThrow(xCellPosition, yCellPosition)
-jm_fn_8 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayer'))
-java_overload(GeographicMapTopViewGameLayerBehavior2, 'getLeftPosition', 2, jm_fn_8)
+do
+  jm_fn_8 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayer'))
+  java_overload(GeographicMapTopViewGameLayerBehavior2, 'getLeftPosition', 2, jm_fn_8)
 GeographicMapTopViewGameLayerBehavior2.getRightPosition = (geographicMapInterfaceArray, layer) =>
   xCellPosition = layer\getXP() + layer\getWidth()
   yCellPosition = layer\getYP() + layer\getHeight()
   return geographicMapInterfaceArray[1]\getCellPositionAtXYNoThrow(xCellPosition, yCellPosition)
-jm_fn_9 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayer'))
-java_overload(GeographicMapTopViewGameLayerBehavior2, 'getRightPosition', 2, jm_fn_9)
+do
+  jm_fn_9 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayer'))
+  java_overload(GeographicMapTopViewGameLayerBehavior2, 'getRightPosition', 2, jm_fn_9)
 GeographicMapTopViewGameLayerBehavior2.getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation = (geographicMapInterfaceArray, geographicMapCellTypeArray, velocityProperties, layer, x, y) =>
   geographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
   topLeftGeographicMapCellPosition = self\getPositionTopLeft(geographicMapInterfaceArray, layer, x, y)
@@ -254,9 +261,10 @@ GeographicMapTopViewGameLayerBehavior2.getGeographicMapCellPositionIfNotSolidBlo
   else
     nil
   return geographicMapCellPosition
-jm_fn_10 = (java_a1, java_a2, java_a3, java_a4, java_a5, java_a6) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == 'table'))) and (java_a3 == nil or java_is(java_a3, 'VelocityProperties')) and (java_a4 == nil or java_is(java_a4, 'AllBinaryLayer')) and type(java_a5) == 'number' and type(java_a6) == 'number'
-java_overload(GeographicMapTopViewGameLayerBehavior2, 'getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation', 6, jm_fn_10)
+do
+  jm_fn_10 = (java_a1, java_a2, java_a3, java_a4, java_a5, java_a6) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == 'table'))) and (java_a3 == nil or java_is(java_a3, 'VelocityProperties')) and (java_a4 == nil or java_is(java_a4, 'AllBinaryLayer')) and type(java_a5) == 'number' and type(java_a6) == 'number'
+  java_overload(GeographicMapTopViewGameLayerBehavior2, 'getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation', 6, jm_fn_10)
 GeographicMapTopViewGameLayerBehavior2.getGeographicMapCellPositionIfNotSolidBlockOrOffMap = (geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition, velocityProperties, layer) =>
   if not rawequal(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
     possibleStepGeographicMapCellPosition = geographicMapCellPosition
@@ -275,9 +283,10 @@ GeographicMapTopViewGameLayerBehavior2.getGeographicMapCellPositionIfNotSolidBlo
     nil
   self.previousGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
   return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-jm_fn_11 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == 'table'))) and (java_a3 == nil or java_is(java_a3, 'GeographicMapCellPosition')) and (java_a4 == nil or java_is(java_a4, 'VelocityProperties')) and (java_a5 == nil or java_is(java_a5, 'AllBinaryLayer'))
-java_overload(GeographicMapTopViewGameLayerBehavior2, 'getGeographicMapCellPositionIfNotSolidBlockOrOffMap', 5, jm_fn_11)
+do
+  jm_fn_11 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == 'table'))) and (java_a3 == nil or java_is(java_a3, 'GeographicMapCellPosition')) and (java_a4 == nil or java_is(java_a4, 'VelocityProperties')) and (java_a5 == nil or java_is(java_a5, 'AllBinaryLayer'))
+  java_overload(GeographicMapTopViewGameLayerBehavior2, 'getGeographicMapCellPositionIfNotSolidBlockOrOffMap', 5, jm_fn_11)
 GeographicMapTopViewGameLayerBehavior2.moveAndLand = (geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition, velocityProperties, layer, x, y) =>
   if not rawequal(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
     topViewCharacterInterface = (layer)
@@ -285,9 +294,10 @@ GeographicMapTopViewGameLayerBehavior2.moveAndLand = (geographicMapInterfaceArra
   else
     nil
   return
-jm_fn_12 = (java_a1, java_a2, java_a3, java_a4, java_a5, java_a6, java_a7) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == 'table'))) and (java_a3 == nil or java_is(java_a3, 'GeographicMapCellPosition')) and (java_a4 == nil or java_is(java_a4, 'VelocityProperties')) and (java_a5 == nil or java_is(java_a5, 'AllBinaryLayer')) and type(java_a6) == 'number' and type(java_a7) == 'number'
-java_overload(GeographicMapTopViewGameLayerBehavior2, 'moveAndLand', 7, jm_fn_12)
+do
+  jm_fn_12 = (java_a1, java_a2, java_a3, java_a4, java_a5, java_a6, java_a7) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == 'table'))) and (java_a3 == nil or java_is(java_a3, 'GeographicMapCellPosition')) and (java_a4 == nil or java_is(java_a4, 'VelocityProperties')) and (java_a5 == nil or java_is(java_a5, 'AllBinaryLayer')) and type(java_a6) == 'number' and type(java_a7) == 'number'
+  java_overload(GeographicMapTopViewGameLayerBehavior2, 'moveAndLand', 7, jm_fn_12)
 GeographicMapTopViewGameLayerBehavior2.move = (geographicMapInterfaceArray, geographicMapCellTypeArray, velocityProperties, layer, x, y) =>
   geographicMapCellPosition = self\getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(geographicMapInterfaceArray, geographicMapCellTypeArray, velocityProperties, layer, x, y)
   self\moveAndLand(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition, velocityProperties, layer, x, y)
@@ -296,9 +306,10 @@ GeographicMapTopViewGameLayerBehavior2.move = (geographicMapInterfaceArray, geog
   else
     return true
   return
-jm_fn_13 = (java_a1, java_a2, java_a3, java_a4, java_a5, java_a6) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == 'table'))) and (java_a3 == nil or java_is(java_a3, 'VelocityProperties')) and (java_a4 == nil or java_is(java_a4, 'AllBinaryLayer')) and type(java_a5) == 'number' and type(java_a6) == 'number'
-java_overload(GeographicMapTopViewGameLayerBehavior2, 'move', 6, jm_fn_13)
+do
+  jm_fn_13 = (java_a1, java_a2, java_a3, java_a4, java_a5, java_a6) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == 'table'))) and (java_a3 == nil or java_is(java_a3, 'VelocityProperties')) and (java_a4 == nil or java_is(java_a4, 'AllBinaryLayer')) and type(java_a5) == 'number' and type(java_a6) == 'number'
+  java_overload(GeographicMapTopViewGameLayerBehavior2, 'move', 6, jm_fn_13)
 GeographicMapTopViewGameLayerBehavior2.left = (geographicMapInterfaceArray, geographicMapCellTypeArray, velocityProperties, layer) =>
   geographicMapCellPosition = self\getLeftPosition(geographicMapInterfaceArray, layer)
   if not rawequal(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
@@ -315,9 +326,10 @@ GeographicMapTopViewGameLayerBehavior2.left = (geographicMapInterfaceArray, geog
       topViewCharacterInterface = (layer)
       topViewCharacterInterface\leftp()
   return
-jm_fn_14 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == 'table'))) and (java_a3 == nil or java_is(java_a3, 'VelocityProperties')) and (java_a4 == nil or java_is(java_a4, 'AllBinaryLayer'))
-java_overload(GeographicMapTopViewGameLayerBehavior2, 'left', 4, jm_fn_14)
+do
+  jm_fn_14 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == 'table'))) and (java_a3 == nil or java_is(java_a3, 'VelocityProperties')) and (java_a4 == nil or java_is(java_a4, 'AllBinaryLayer'))
+  java_overload(GeographicMapTopViewGameLayerBehavior2, 'left', 4, jm_fn_14)
 GeographicMapTopViewGameLayerBehavior2.right = (geographicMapInterfaceArray, geographicMapCellTypeArray, velocityProperties, layer) =>
   geographicMapCellPosition = self\getRightPosition(geographicMapInterfaceArray, layer)
   if not rawequal(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
@@ -334,8 +346,9 @@ GeographicMapTopViewGameLayerBehavior2.right = (geographicMapInterfaceArray, geo
       topViewCharacterInterface = (layer)
       topViewCharacterInterface\rightp()
   return
-jm_fn_15 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == 'table'))) and (java_a3 == nil or java_is(java_a3, 'VelocityProperties')) and (java_a4 == nil or java_is(java_a4, 'AllBinaryLayer'))
-java_overload(GeographicMapTopViewGameLayerBehavior2, 'right', 4, jm_fn_15)
+do
+  jm_fn_15 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == 'table'))) and (java_a3 == nil or java_is(java_a3, 'VelocityProperties')) and (java_a4 == nil or java_is(java_a4, 'AllBinaryLayer'))
+  java_overload(GeographicMapTopViewGameLayerBehavior2, 'right', 4, jm_fn_15)
 return GeographicMapTopViewGameLayerBehavior2
 

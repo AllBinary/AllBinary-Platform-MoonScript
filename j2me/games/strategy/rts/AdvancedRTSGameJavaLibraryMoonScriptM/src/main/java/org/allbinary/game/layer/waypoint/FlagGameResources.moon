@@ -208,9 +208,10 @@ FlagGameResources.append = (ROOT, sizeString) =>
   BasicGameResources.stringBuffer\append(self.ICON_SIZE)
   self.RESOURCE_ICON_BUILD = tostring(BasicGameResources.stringBuffer)
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string')
-java_overload(FlagGameResources, 'append', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string')
+  java_overload(FlagGameResources, 'append', 2, jm_fn_3)
 FlagGameResources.ICON = '_icon'
 FlagGameResources.BUILD = '_build'
 FlagGameResources.DESTROY = '_destroy'

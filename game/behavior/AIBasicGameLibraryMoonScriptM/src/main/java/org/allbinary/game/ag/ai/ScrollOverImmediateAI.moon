@@ -177,8 +177,9 @@ ScrollOverImmediateAI.processAI = (allBinaryLayerManager) =>
   if y < 0
     ownerLayerInterface\setPosition(x, displayInfo\getLastHeight() - height, ownerLayerInterface\getZP())
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(ScrollOverImmediateAI, 'processAI', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(ScrollOverImmediateAI, 'processAI', 1, jm_fn_3)
 return ScrollOverImmediateAI
 

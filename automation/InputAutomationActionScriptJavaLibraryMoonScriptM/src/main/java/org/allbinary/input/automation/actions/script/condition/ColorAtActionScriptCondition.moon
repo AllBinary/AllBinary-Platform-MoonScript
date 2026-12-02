@@ -283,9 +283,10 @@ java_overload(ColorAtActionScriptCondition, 'getPoint', 0)
 ColorAtActionScriptCondition.setPoint = (point) =>
   self.point = point
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Point'))
-java_overload(ColorAtActionScriptCondition, 'setPoint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Point'))
+  java_overload(ColorAtActionScriptCondition, 'setPoint', 1, jm_fn_4)
 ColorAtActionScriptCondition.showDialog = =>
   self.colorAtActionScriptConditionJPanel\getColorAtActionJDialog()\setVisible(true)
   return
@@ -307,9 +308,10 @@ ColorAtActionScriptCondition.toXmlNode = (document) =>
   node = java_super(BasicProfileActionScriptCondition, 'toXmlNode', 1)(self, document)
   node\appendChild(ModDomHelper.createNodeWithValueNodes(document, ColorAtActionScriptConditionData.NAME, self\toHashMap()))
   return node
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(ColorAtActionScriptCondition, 'toXmlNode', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(ColorAtActionScriptCondition, 'toXmlNode', 1, jm_fn_5)
 ColorAtActionScriptCondition.shouldProcess = (frame) =>
   capturedBufferedImageCacheable = (CapturedBufferedImagesCacheSingleton.getInstance())\get(tostring(frame))
   bufferedImage = capturedBufferedImageCacheable\getBufferedImage()
@@ -320,9 +322,10 @@ ColorAtActionScriptCondition.shouldProcess = (frame) =>
   if self.colorRangeInterface\isInRange(color)
     return java_super(BasicProfileActionScriptCondition, 'shouldProcess', 1)(self, frame)
   return false
-jm_fn_6 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ColorAtActionScriptCondition, 'shouldProcess', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ColorAtActionScriptCondition, 'shouldProcess', 1, jm_fn_6)
 ColorAtActionScriptCondition.log = =>
   message = tostring(StringMaker.new()\append('getPoint(): ')\append(tostring(self\getPoint()))\append(CommonSeps.getInstance().NEW_LINE)\append(tostring(self\getColorRangeInterface())))
   self.logUtil\putF(message, self, 'log')
@@ -334,9 +337,10 @@ java_overload(ColorAtActionScriptCondition, 'getColorRangeInterface', 0)
 ColorAtActionScriptCondition.setColorRangeInterface = (colorRangeInterface) =>
   self.colorRangeInterface = colorRangeInterface
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ColorRangeInterface'))
-java_overload(ColorAtActionScriptCondition, 'setColorRangeInterface', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ColorRangeInterface'))
+  java_overload(ColorAtActionScriptCondition, 'setColorRangeInterface', 1, jm_fn_7)
 ColorAtActionScriptCondition.NAME = 'If Color At'
 return ColorAtActionScriptCondition
 

@@ -230,9 +230,10 @@ TitleBodyValidation.getFormData = (hashMap) =>
   self.body = hashMap\get(BodyData.getInstance().NAME)
   self.titleValidation = TitleNotRequiredValidation.new(hashMap)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
-java_overload(TitleBodyValidation, 'getFormData', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
+  java_overload(TitleBodyValidation, 'getFormData', 1, jm_fn_3)
 TitleBodyValidation.isValid = =>
   jm_fn_4 = ->
     isValid = true
@@ -287,17 +288,19 @@ TitleBodyValidation.toValidationInfoDoc = =>
 java_overload(TitleBodyValidation, 'toValidationInfoDoc', 0)
 TitleBodyValidation.toValidationInfoNode = (document) =>
   return nil
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(TitleBodyValidation, 'toValidationInfoNode', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(TitleBodyValidation, 'toValidationInfoNode', 1, jm_fn_6)
 TitleBodyValidation.toXmlNode = (document) =>
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
     self.logUtil\putF(require('allbinary_java').to_string('Title Body: ') .. require('allbinary_java').to_string(self.body), self, 'toXmlNode(document)')
   node = ModDomHelper.createNameValueNodes(document, BodyData.getInstance().NAME, self.body)
   node\appendChild(self.titleValidation\toXmlNode(document))
   return node
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(TitleBodyValidation, 'toXmlNode', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(TitleBodyValidation, 'toXmlNode', 1, jm_fn_7)
 return TitleBodyValidation
 

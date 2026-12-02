@@ -184,9 +184,10 @@ RTSLayerSelectedLogHelper.setClosestGeographicMapCellHistory = (associatedAdvanc
   stringBuffer\append(StringUtil.getInstance()\toString(pathsList))
   self.logUtil\putF(tostring(stringBuffer), self, 'selected: setClosestGeographicMapCellHistory')
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface')) and (java_a2 == nil or java_is(java_a2, 'BasicArrayList'))
-java_overload(RTSLayerSelectedLogHelper, 'setClosestGeographicMapCellHistory', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface')) and (java_a2 == nil or java_is(java_a2, 'BasicArrayList'))
+  java_overload(RTSLayerSelectedLogHelper, 'setClosestGeographicMapCellHistory', 2, jm_fn_3)
 RTSLayerSelectedLogHelper.trackTo = (associatedAdvancedRTSGameLayer, nextUnvisitedPathGeographicMapCellPosition, dx, dy, reason) =>
   stringBuffer = StringMaker.new()
   stringBuffer\append(associatedAdvancedRTSGameLayer\getName())
@@ -201,9 +202,10 @@ RTSLayerSelectedLogHelper.trackTo = (associatedAdvancedRTSGameLayer, nextUnvisit
   stringBuffer\append(reason)
   self.logUtil\putF(tostring(stringBuffer), self, 'selected: trackTo')
   return
-jm_fn_4 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface')) and (java_a2 == nil or java_is(java_a2, 'GeographicMapCellPosition')) and type(java_a3) == 'number' and type(java_a4) == 'number' and (java_a5 == nil or type(java_a5) == 'string')
-java_overload(RTSLayerSelectedLogHelper, 'trackTo', 5, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface')) and (java_a2 == nil or java_is(java_a2, 'GeographicMapCellPosition')) and type(java_a3) == 'number' and type(java_a4) == 'number' and (java_a5 == nil or type(java_a5) == 'string')
+  java_overload(RTSLayerSelectedLogHelper, 'trackTo', 5, jm_fn_4)
 RTSLayerSelectedLogHelper.turnTo = (associatedAdvancedRTSGameLayer, dx, dy, angleInfo, angle, movementAngle, evading, targetAngle) =>
   stringBuffer = StringMaker.new()
   stringBuffer\append(associatedAdvancedRTSGameLayer\getName())
@@ -227,88 +229,102 @@ RTSLayerSelectedLogHelper.turnTo = (associatedAdvancedRTSGameLayer, dx, dy, angl
   stringBuffer\appendboolean(evading)
   self.logUtil\putF(tostring(stringBuffer), self, self.TRACKTO_TURNTO)
   return
-jm_fn_5 = (java_a1, java_a2, java_a3, java_a4, java_a5, java_a6, java_a7, java_a8) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface')) and type(java_a2) == 'number' and type(java_a3) == 'number' and (java_a4 == nil or java_is(java_a4, 'AngleInfo')) and type(java_a5) == 'number' and (java_a6 == nil or java_is(java_a6, 'NamedAngle')) and type(java_a7) == 'boolean' and type(java_a8) == 'number'
-java_overload(RTSLayerSelectedLogHelper, 'turnTo', 8, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3, java_a4, java_a5, java_a6, java_a7, java_a8) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface')) and type(java_a2) == 'number' and type(java_a3) == 'number' and (java_a4 == nil or java_is(java_a4, 'AngleInfo')) and type(java_a5) == 'number' and (java_a6 == nil or java_is(java_a6, 'NamedAngle')) and type(java_a7) == 'boolean' and type(java_a8) == 'number'
+  java_overload(RTSLayerSelectedLogHelper, 'turnTo', 8, jm_fn_5)
 RTSLayerSelectedLogHelper.doneMoving = (associatedAdvancedRTSGameLayer) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(associatedAdvancedRTSGameLayer\getName())\append(' steering - done moving 0,0')), self, self.TRACKTO_TURNTO)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
-java_overload(RTSLayerSelectedLogHelper, 'doneMoving', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
+  java_overload(RTSLayerSelectedLogHelper, 'doneMoving', 1, jm_fn_6)
 RTSLayerSelectedLogHelper.closeEnough = (associatedAdvancedRTSGameLayer) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(associatedAdvancedRTSGameLayer\getName())\append(' steering - close enough')), self, self.TRACKTO_TURNTO)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
-java_overload(RTSLayerSelectedLogHelper, 'closeEnough', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
+  java_overload(RTSLayerSelectedLogHelper, 'closeEnough', 1, jm_fn_7)
 RTSLayerSelectedLogHelper.movingLeft = (associatedAdvancedRTSGameLayer) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(associatedAdvancedRTSGameLayer\getName())\append(' steering - allow movingLeft')), self, self.TRACKTO_TURNTO)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
-java_overload(RTSLayerSelectedLogHelper, 'movingLeft', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
+  java_overload(RTSLayerSelectedLogHelper, 'movingLeft', 1, jm_fn_8)
 RTSLayerSelectedLogHelper.movingRight = (associatedAdvancedRTSGameLayer) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(associatedAdvancedRTSGameLayer\getName())\append(' steering - allow movingRight')), self, self.TRACKTO_TURNTO)
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
-java_overload(RTSLayerSelectedLogHelper, 'movingRight', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
+  java_overload(RTSLayerSelectedLogHelper, 'movingRight', 1, jm_fn_9)
 RTSLayerSelectedLogHelper.movingUp = (associatedAdvancedRTSGameLayer) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(associatedAdvancedRTSGameLayer\getName())\append(' steering - allow movingUp')), self, self.TRACKTO_TURNTO)
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
-java_overload(RTSLayerSelectedLogHelper, 'movingUp', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
+  java_overload(RTSLayerSelectedLogHelper, 'movingUp', 1, jm_fn_10)
 RTSLayerSelectedLogHelper.movingDown = (associatedAdvancedRTSGameLayer) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(associatedAdvancedRTSGameLayer\getName())\append(' steering - allow movingDown')), self, self.TRACKTO_TURNTO)
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
-java_overload(RTSLayerSelectedLogHelper, 'movingDown', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
+  java_overload(RTSLayerSelectedLogHelper, 'movingDown', 1, jm_fn_11)
 RTSLayerSelectedLogHelper.currentMoveEnded = (associatedAdvancedRTSGameLayer) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(associatedAdvancedRTSGameLayer\getName())\append(' steering - correct angle, but movement not needed for current deltas so reseting movement angle')), self, self.TRACKTO_TURNTO)
   return
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
-java_overload(RTSLayerSelectedLogHelper, 'currentMoveEnded', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
+  java_overload(RTSLayerSelectedLogHelper, 'currentMoveEnded', 1, jm_fn_12)
 RTSLayerSelectedLogHelper.evade = (associatedAdvancedRTSGameLayer) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(associatedAdvancedRTSGameLayer\getName())\append(' steering - evade')), self, self.TRACKTO_TURNTO)
   return
-jm_fn_13 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
-java_overload(RTSLayerSelectedLogHelper, 'evade', 1, jm_fn_13)
+do
+  jm_fn_13 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
+  java_overload(RTSLayerSelectedLogHelper, 'evade', 1, jm_fn_13)
 RTSLayerSelectedLogHelper.rotateLeft = (associatedAdvancedRTSGameLayer) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(associatedAdvancedRTSGameLayer\getName())\append(' steering - rotating left')), self, self.TRACKTO_TURNTO)
   return
-jm_fn_14 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
-java_overload(RTSLayerSelectedLogHelper, 'rotateLeft', 1, jm_fn_14)
+do
+  jm_fn_14 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
+  java_overload(RTSLayerSelectedLogHelper, 'rotateLeft', 1, jm_fn_14)
 RTSLayerSelectedLogHelper.rotateRight = (associatedAdvancedRTSGameLayer) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(associatedAdvancedRTSGameLayer\getName())\append(' steering - rotating right')), self, self.TRACKTO_TURNTO)
   return
-jm_fn_15 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
-java_overload(RTSLayerSelectedLogHelper, 'rotateRight', 1, jm_fn_15)
+do
+  jm_fn_15 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
+  java_overload(RTSLayerSelectedLogHelper, 'rotateRight', 1, jm_fn_15)
 RTSLayerSelectedLogHelper.handle = (associatedAdvancedRTSGameLayer, movementAngle) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(associatedAdvancedRTSGameLayer\getName())\append(' steering - movementAngle: ')\append(movementAngle.name_f)\append(self.commonSeps.FORWARD_SLASH)\appendshort(java_int(movementAngle\getValue()))), self, self.TRACKTO_TURNTO)
   return
-jm_fn_16 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface')) and (java_a2 == nil or java_is(java_a2, 'NamedAngle'))
-java_overload(RTSLayerSelectedLogHelper, 'handle', 2, jm_fn_16)
+do
+  jm_fn_16 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface')) and (java_a2 == nil or java_is(java_a2, 'NamedAngle'))
+  java_overload(RTSLayerSelectedLogHelper, 'handle', 2, jm_fn_16)
 RTSLayerSelectedLogHelper.noRotation = (associatedAdvancedRTSGameLayer) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(associatedAdvancedRTSGameLayer\getName())\append(' steering - Do not rotate')), self, self.TRACKTO_TURNTO)
   return
-jm_fn_17 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
-java_overload(RTSLayerSelectedLogHelper, 'noRotation', 1, jm_fn_17)
+do
+  jm_fn_17 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
+  java_overload(RTSLayerSelectedLogHelper, 'noRotation', 1, jm_fn_17)
 RTSLayerSelectedLogHelper.notOnPath = (associatedAdvancedRTSGameLayer, geographicMapCellHistory, currentGeographicMapCellPosition, pathList) =>
   stringUtil = StringUtil.getInstance()
   self.logUtil\putF(tostring(StringMaker.new()\append(associatedAdvancedRTSGameLayer\getName())\append(CommonSeps.getInstance().SPACE)\appendint(java_int(geographicMapCellHistory\getTotalVisited()))\append(CommonSeps.getInstance().SPACE)\append(stringUtil\toString(currentGeographicMapCellPosition))\append(' - trying to move but not on path: ')\append(stringUtil\toString(pathList))), self, 'turnTo')
   return
-jm_fn_18 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface')) and (java_a2 == nil or java_is(java_a2, 'GeographicMapCellHistory')) and (java_a3 == nil or java_is(java_a3, 'GeographicMapCellPosition')) and (java_a4 == nil or java_is(java_a4, 'BasicArrayList'))
-java_overload(RTSLayerSelectedLogHelper, 'notOnPath', 4, jm_fn_18)
+do
+  jm_fn_18 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface')) and (java_a2 == nil or java_is(java_a2, 'GeographicMapCellHistory')) and (java_a3 == nil or java_is(java_a3, 'GeographicMapCellPosition')) and (java_a4 == nil or java_is(java_a4, 'BasicArrayList'))
+  java_overload(RTSLayerSelectedLogHelper, 'notOnPath', 4, jm_fn_18)
 RTSLayerSelectedLogHelper.instanceC = RTSLayerSelectedLogHelper.new()
 return RTSLayerSelectedLogHelper
 

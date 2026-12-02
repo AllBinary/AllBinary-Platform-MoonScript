@@ -195,29 +195,33 @@ RectangleFilledAnimation.paintXY = (graphics, x, y) =>
   self.basicSetColorUtil\setBasicColorP3(graphics, self\getBasicColorP(), self\getColor())
   graphics\fillRect(x, y, self.widthP, self.heightP)
   return
-jm_fn_3 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(RectangleFilledAnimation, 'paintXY', 3, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(RectangleFilledAnimation, 'paintXY', 3, jm_fn_3)
 RectangleFilledAnimation.setWidth = (width) =>
   self.widthP = width
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(RectangleFilledAnimation, 'setWidth', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(RectangleFilledAnimation, 'setWidth', 1, jm_fn_4)
 RectangleFilledAnimation.setHeight = (height) =>
   self.heightP = height
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(RectangleFilledAnimation, 'setHeight', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(RectangleFilledAnimation, 'setHeight', 1, jm_fn_5)
 RectangleFilledAnimation.getBasicColorP = =>
   return java_super(Animation, 'getBasicColorP', 0)(self)
 java_overload(RectangleFilledAnimation, 'getBasicColorP', 0)
 RectangleFilledAnimation.setBasicColorP = (basicColor) =>
   java_super(Animation, 'setBasicColorP', 1)(self, basicColor)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(RectangleFilledAnimation, 'setBasicColorP', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(RectangleFilledAnimation, 'setBasicColorP', 1, jm_fn_6)
 return RectangleFilledAnimation
 

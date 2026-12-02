@@ -250,9 +250,10 @@ AdvancedRTSGameLayer.updateWaypointBehavior = (geographicMapInterface) =>
   java_super(RTSLayer, 'updateWaypointBehavior', 1)(self, geographicMapInterface)
   self\getWaypointBehavior()\getWaypoint()\setAllBinaryGameLayerManager(self.allBinaryGameLayerManagerP)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap'))
-java_overload(AdvancedRTSGameLayer, 'updateWaypointBehavior', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicGeographicMap'))
+  java_overload(AdvancedRTSGameLayer, 'updateWaypointBehavior', 1, jm_fn_3)
 AdvancedRTSGameLayer.initVisibility = (rtsPlayerLayerInterface) =>
   advancedRTSPlayerLayerInterface = rtsPlayerLayerInterface
   if advancedRTSPlayerLayerInterface\isLocalPlayer() or rawequal(advancedRTSPlayerLayerInterface\getGameType(), GameTypeFactory.getInstance().BOT)
@@ -260,17 +261,19 @@ AdvancedRTSGameLayer.initVisibility = (rtsPlayerLayerInterface) =>
   else
     self\setVisible(false)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSPlayerLayerInterface'))
-java_overload(AdvancedRTSGameLayer, 'initVisibility', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSPlayerLayerInterface'))
+  java_overload(AdvancedRTSGameLayer, 'initVisibility', 1, jm_fn_4)
 AdvancedRTSGameLayer.construct = (rtsPlayerLayerInterface) =>
   java_super(RTSLayer, 'construct', 1)(self, rtsPlayerLayerInterface)
   self\initVisibility(rtsPlayerLayerInterface)
   BuildingEventHandler.getInstance()\addListenerInterface(self\getWaypointBehavior()\getWaypoint())
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSPlayerLayerInterface'))
-java_overload(AdvancedRTSGameLayer, 'construct', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSPlayerLayerInterface'))
+  java_overload(AdvancedRTSGameLayer, 'construct', 1, jm_fn_5)
 AdvancedRTSGameLayer.setDestroyed = (destroyed) =>
   java_super(RTSLayer, 'setDestroyed', 1)(self, destroyed)
   if self\isDestroyed()
@@ -279,27 +282,30 @@ AdvancedRTSGameLayer.setDestroyed = (destroyed) =>
     DestroyedEventHandler.getInstance()\addListener(self)
     RTSLayerUtil.getInstance()\destroyAndClear(self\getWaypointBehavior()\getOwnedWaypointList())
   return
-jm_fn_6 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(AdvancedRTSGameLayer, 'setDestroyed', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(AdvancedRTSGameLayer, 'setDestroyed', 1, jm_fn_6)
 AdvancedRTSGameLayer.getParentLayer = =>
   return self.parentLayer
 java_overload(AdvancedRTSGameLayer, 'getParentLayer', 0)
 AdvancedRTSGameLayer.setParentLayer = (parentLayer) =>
   self.parentLayer = parentLayer
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
-java_overload(AdvancedRTSGameLayer, 'setParentLayer', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
+  java_overload(AdvancedRTSGameLayer, 'setParentLayer', 1, jm_fn_7)
 AdvancedRTSGameLayer.getWaypointBehavior = =>
   return self.waypointBehaviorBase
 java_overload(AdvancedRTSGameLayer, 'getWaypointBehavior', 0)
 AdvancedRTSGameLayer.setWaypointBehavior = (unitWaypointHelper) =>
   self.waypointBehaviorBase = unitWaypointHelper
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'WaypointBehaviorBase'))
-java_overload(AdvancedRTSGameLayer, 'setWaypointBehavior', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'WaypointBehaviorBase'))
+  java_overload(AdvancedRTSGameLayer, 'setWaypointBehavior', 1, jm_fn_8)
 AdvancedRTSGameLayer.getWaypointLogHelper = =>
   return self.waypointLogHelperP
 java_overload(AdvancedRTSGameLayer, 'getWaypointLogHelper', 0)
@@ -378,9 +384,10 @@ AdvancedRTSGameLayer.buildingChase = (allbinaryLayer, cellPosition) =>
   else
     return true
   return false
-jm_fn_9 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and (java_a2 == nil or java_is(java_a2, 'GeographicMapCellPosition'))
-java_overload(AdvancedRTSGameLayer, 'buildingChase', 2, jm_fn_9)
+do
+  jm_fn_9 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and (java_a2 == nil or java_is(java_a2, 'GeographicMapCellPosition'))
+  java_overload(AdvancedRTSGameLayer, 'buildingChase', 2, jm_fn_9)
 AdvancedRTSGameLayer.getSurroundingGeographicMapCellPositionList = =>
   geographicMapCompositeInterface = self.allBinaryGameLayerManagerP
   geographicMapInterface = geographicMapCompositeInterface\getGeographicMapInterface()[1]
@@ -399,9 +406,10 @@ AdvancedRTSGameLayer.setSelected = (selected) =>
       self.waypoint2LogHelperP = Waypoint2LogHelper.getInstance()
       self.waypointRunnableLogHelperP = WaypointRunnableLogHelper.getInstance()
   return
-jm_fn_10 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(AdvancedRTSGameLayer, 'setSelected', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(AdvancedRTSGameLayer, 'setSelected', 1, jm_fn_10)
 AdvancedRTSGameLayer.onDestroyed = (destroyedEvent) =>
   jm_fn_11 = ->
     layerInterface = destroyedEvent\getLayerInterface()
@@ -417,8 +425,9 @@ AdvancedRTSGameLayer.onDestroyed = (destroyedEvent) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'onDestroyed', e)
   return
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'DestroyedEvent'))
-java_overload(AdvancedRTSGameLayer, 'onDestroyed', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'DestroyedEvent'))
+  java_overload(AdvancedRTSGameLayer, 'onDestroyed', 1, jm_fn_12)
 return AdvancedRTSGameLayer
 

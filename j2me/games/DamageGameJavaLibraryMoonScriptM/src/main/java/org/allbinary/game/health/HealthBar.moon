@@ -185,14 +185,16 @@ java_overload(HealthBar, 'onHealthChange', 0)
 HealthBar.paint = (graphics) =>
   self.animationInterface\paintXY(graphics, 0, 0)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(HealthBar, 'paint', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(HealthBar, 'paint', 1, jm_fn_3)
 HealthBar.paintThreed = (graphics) =>
   self.animationInterface\paintThreedXYZ(graphics, 0, 0, 0)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(HealthBar, 'paintThreed', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(HealthBar, 'paintThreed', 1, jm_fn_4)
 return HealthBar
 

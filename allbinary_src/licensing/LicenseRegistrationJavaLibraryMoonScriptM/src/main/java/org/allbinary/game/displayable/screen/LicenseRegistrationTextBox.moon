@@ -200,9 +200,10 @@ LicenseRegistrationTextBox.initCommands = (cmdListener) =>
   self\addCommand(LicenseRegistrationTextBox.SUBMIT_COMMAND)
   self\setCommandListener(cmdListener)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
-java_overload(LicenseRegistrationTextBox, 'initCommands', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
+  java_overload(LicenseRegistrationTextBox, 'initCommands', 1, jm_fn_3)
 LicenseRegistrationTextBox.open = =>
   jm_fn_4 = ->
     virtualKeyboardEventHandler = VirtualKeyboardEventHandler.getInstance()
@@ -239,9 +240,10 @@ LicenseRegistrationTextBox.paint = (graphics) =>
   java_super(CustomTextBox, 'paint', 1)(self, graphics)
   self.paintable\paint(graphics)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(LicenseRegistrationTextBox, 'paint', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(LicenseRegistrationTextBox, 'paint', 1, jm_fn_6)
 LicenseRegistrationTextBox.submit = =>
   commandListener = self\getCustomCommandListener()
   commandListener\commandAction(LicenseRegistrationTextBox.SUBMIT_COMMAND, self)

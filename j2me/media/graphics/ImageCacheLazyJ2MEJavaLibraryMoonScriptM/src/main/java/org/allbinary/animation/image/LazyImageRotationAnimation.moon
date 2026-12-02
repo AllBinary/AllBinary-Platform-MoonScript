@@ -295,42 +295,48 @@ java_overload(LazyImageRotationAnimation, 'setRealAnimation', 0)
 LazyImageRotationAnimation.setScale = (scaleX, scaleY) =>
   self.animation\setScale(scaleX, scaleY)
   return
-jm_fn_11 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(LazyImageRotationAnimation, 'setScale', 2, jm_fn_11)
+do
+  jm_fn_11 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(LazyImageRotationAnimation, 'setScale', 2, jm_fn_11)
 LazyImageRotationAnimation.getAnimationBehavior = =>
   return self.animation\getAnimationBehavior()
 java_overload(LazyImageRotationAnimation, 'getAnimationBehavior', 0)
 LazyImageRotationAnimation.set = (gl) =>
   self.animation\set(gl)
   return
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL'))
-java_overload(LazyImageRotationAnimation, 'set', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL'))
+  java_overload(LazyImageRotationAnimation, 'set', 1, jm_fn_12)
 LazyImageRotationAnimation.setAlpha = (alpha) =>
   self.animation\setAlpha(alpha)
   return
-jm_fn_13 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(LazyImageRotationAnimation, 'setAlpha', 1, jm_fn_13)
+do
+  jm_fn_13 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(LazyImageRotationAnimation, 'setAlpha', 1, jm_fn_13)
 LazyImageRotationAnimation.setDx = (dx) =>
   self.animation\setDx(dx)
   return
-jm_fn_14 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(LazyImageRotationAnimation, 'setDx', 1, jm_fn_14)
+do
+  jm_fn_14 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(LazyImageRotationAnimation, 'setDx', 1, jm_fn_14)
 LazyImageRotationAnimation.setDy = (dy) =>
   self.animation\setDy(dy)
   return
-jm_fn_15 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(LazyImageRotationAnimation, 'setDy', 1, jm_fn_15)
+do
+  jm_fn_15 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(LazyImageRotationAnimation, 'setDy', 1, jm_fn_15)
 LazyImageRotationAnimation.setMaxScale = (maxScaleX, maxScaleY) =>
   self.animation\setMaxScale(maxScaleX, maxScaleY)
   return
-jm_fn_16 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(LazyImageRotationAnimation, 'setMaxScale', 2, jm_fn_16)
+do
+  jm_fn_16 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(LazyImageRotationAnimation, 'setMaxScale', 2, jm_fn_16)
 LazyImageRotationAnimation.nextRotation = =>
   rotationAnimation = (self.animation)
   rotationAnimation\nextRotation()
@@ -364,9 +370,10 @@ java_overload(LazyImageRotationAnimation, 'previousRotationZ', 0)
 LazyImageRotationAnimation.changeBasicColor = (basicColor) =>
   self.animation\changeBasicColor(basicColor)
   return
-jm_fn_17 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(LazyImageRotationAnimation, 'changeBasicColor', 1, jm_fn_17)
+do
+  jm_fn_17 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(LazyImageRotationAnimation, 'changeBasicColor', 1, jm_fn_17)
 LazyImageRotationAnimation.getBasicColorP = =>
   return self.animation\getBasicColorP()
 java_overload(LazyImageRotationAnimation, 'getBasicColorP', 0)
@@ -399,9 +406,10 @@ java_overload(LazyImageRotationAnimation, 'reset', 0)
 LazyImageRotationAnimation.setFrame = (index) =>
   self.animation\setFrame(index)
   return
-jm_fn_18 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(LazyImageRotationAnimation, 'setFrame', 1, jm_fn_18)
+do
+  jm_fn_18 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(LazyImageRotationAnimation, 'setFrame', 1, jm_fn_18)
 LazyImageRotationAnimation.getFrame = =>
   return self.animation\getFrame()
 java_overload(LazyImageRotationAnimation, 'getFrame', 0)
@@ -421,9 +429,10 @@ java_overload(LazyImageRotationAnimation, 'isLastFrame', 0)
 LazyImageRotationAnimation.setSequence = (sequence) =>
   self.animation\setSequence(sequence)
   return
-jm_fn_19 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
-java_overload(LazyImageRotationAnimation, 'setSequence', 1, jm_fn_19)
+do
+  jm_fn_19 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
+  java_overload(LazyImageRotationAnimation, 'setSequence', 1, jm_fn_19)
 LazyImageRotationAnimation.getSequence = =>
   return self.animation\getSequence()
 java_overload(LazyImageRotationAnimation, 'getSequence', 0)
@@ -441,9 +450,10 @@ LazyImageRotationAnimation.paintXY = (graphics, x, y) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
   return
-jm_fn_21 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(LazyImageRotationAnimation, 'paintXY', 3, jm_fn_21)
+do
+  jm_fn_21 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(LazyImageRotationAnimation, 'paintXY', 3, jm_fn_21)
 LazyImageRotationAnimation.paintThreedXYZ = (graphics, x, y, z) =>
   jm_fn_22 = ->
     self.animation\paintThreedXYZ(graphics, x, y, z)
@@ -455,9 +465,10 @@ LazyImageRotationAnimation.paintThreedXYZ = (graphics, x, y, z) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
   return
-jm_fn_23 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(LazyImageRotationAnimation, 'paintThreedXYZ', 4, jm_fn_23)
+do
+  jm_fn_23 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(LazyImageRotationAnimation, 'paintThreedXYZ', 4, jm_fn_23)
 LazyImageRotationAnimation.toString = =>
   commonSeps = CommonSeps.getInstance()
   image = self.animationInterfaceFactoryInterface\getImage()

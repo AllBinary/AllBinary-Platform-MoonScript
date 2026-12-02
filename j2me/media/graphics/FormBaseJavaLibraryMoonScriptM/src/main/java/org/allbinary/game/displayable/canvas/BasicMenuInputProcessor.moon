@@ -174,20 +174,23 @@ BasicMenuInputProcessor.new = (...) ->
 BasicMenuInputProcessor.onMotionGestureEvent = (motionGestureEvent) =>
   self.motionGestureEventList\add(motionGestureEvent)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MotionGestureEvent'))
-java_overload(BasicMenuInputProcessor, 'onMotionGestureEvent', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MotionGestureEvent'))
+  java_overload(BasicMenuInputProcessor, 'onMotionGestureEvent', 1, jm_fn_3)
 BasicMenuInputProcessor.onScrolledMotionGestureEvent = (motionGestureEvent) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MotionGestureEvent'))
-java_overload(BasicMenuInputProcessor, 'onScrolledMotionGestureEvent', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MotionGestureEvent'))
+  java_overload(BasicMenuInputProcessor, 'onScrolledMotionGestureEvent', 1, jm_fn_4)
 BasicMenuInputProcessor.setCanvas = (canvas) =>
   self.canvas = canvas
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MyCanvas'))
-java_overload(BasicMenuInputProcessor, 'setCanvas', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MyCanvas'))
+  java_overload(BasicMenuInputProcessor, 'setCanvas', 1, jm_fn_5)
 BasicMenuInputProcessor.getCanvas = =>
   return self.canvas
 java_overload(BasicMenuInputProcessor, 'getCanvas', 0)

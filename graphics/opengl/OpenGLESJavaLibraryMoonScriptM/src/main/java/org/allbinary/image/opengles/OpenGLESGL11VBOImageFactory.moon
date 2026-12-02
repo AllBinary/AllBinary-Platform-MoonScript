@@ -159,8 +159,9 @@ OpenGLESGL11VBOImageFactory.new = ->
   return OpenGLESGL11VBOImageFactory._jinit(setmetatable({}, OpenGLESGL11VBOImageFactory))
 OpenGLESGL11VBOImageFactory.getInstance = (image, bitmapFactory, textureFactory) =>
   return OpenGLESGL10Image.new(image, bitmapFactory, textureFactory)
-jm_fn_3 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Image')) and (java_a2 == nil or java_is(java_a2, 'PlatformBitmapBaseFactory')) and (java_a3 == nil or java_is(java_a3, 'PlatformTextureBaseFactory'))
-java_overload(OpenGLESGL11VBOImageFactory, 'getInstance', 3, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Image')) and (java_a2 == nil or java_is(java_a2, 'PlatformBitmapBaseFactory')) and (java_a3 == nil or java_is(java_a3, 'PlatformTextureBaseFactory'))
+  java_overload(OpenGLESGL11VBOImageFactory, 'getInstance', 3, jm_fn_3)
 return OpenGLESGL11VBOImageFactory
 

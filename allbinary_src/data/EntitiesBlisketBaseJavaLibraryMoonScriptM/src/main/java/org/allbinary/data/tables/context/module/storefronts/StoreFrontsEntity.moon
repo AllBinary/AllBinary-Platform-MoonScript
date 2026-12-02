@@ -208,9 +208,10 @@ StoreFrontsEntity.insert = (values) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, self.INSERT, e)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(StoreFrontsEntity, 'insert', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(StoreFrontsEntity, 'insert', 1, jm_fn_4)
 StoreFrontsEntity.delete = (value) =>
   jm_fn_5 = ->
     java_super(AbSqlBean, 'deleteWhere', 2)(self, StoreFrontData.getInstance().NAME, value)
@@ -225,9 +226,10 @@ StoreFrontsEntity.delete = (value) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, self.commonStrings.delete, e)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(StoreFrontsEntity, 'delete', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(StoreFrontsEntity, 'delete', 1, jm_fn_6)
 StoreFrontsEntity.getStoreFrontInterface = (name) =>
   keysAndValues = StdUtil.getInstance()\createHashMap()
   keysAndValues\put(StoreFrontData.getInstance().NAME, name)
@@ -237,9 +239,10 @@ StoreFrontsEntity.getStoreFrontInterface = (name) =>
   else
     return StoreFront.new()
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(StoreFrontsEntity, 'getStoreFrontInterface', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(StoreFrontsEntity, 'getStoreFrontInterface', 1, jm_fn_7)
 StoreFrontsEntity.getStoreFrontNames = =>
   storeFrontNames = java_super(AbSqlBean, 'getColumn', 1)(self, StoreFrontData.getInstance().NAME)
   return storeFrontNames
@@ -247,9 +250,10 @@ java_overload(StoreFrontsEntity, 'getStoreFrontNames', 0)
 StoreFrontsEntity.update = (updatedValues) =>
   java_super(AbSqlBean, 'updateWhere', 3)(self, StoreFrontData.getInstance().NAME, updatedValues\get(StoreFrontData.getInstance().NAME), updatedValues)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
-java_overload(StoreFrontsEntity, 'update', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
+  java_overload(StoreFrontsEntity, 'update', 1, jm_fn_8)
 StoreFrontsEntity.createTableStatement = =>
   storeFrontData = StoreFrontData.getInstance()
   stringBuffer = StringMaker.new()

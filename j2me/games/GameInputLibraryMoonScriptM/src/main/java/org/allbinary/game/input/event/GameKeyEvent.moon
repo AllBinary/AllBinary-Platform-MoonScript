@@ -184,9 +184,10 @@ java_overload(GameKeyEvent, 'init', 1)
 GameKeyEvent.setRepeatEvents = (repeated) =>
   self.repeated = repeated
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(GameKeyEvent, 'setRepeatEvents', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(GameKeyEvent, 'setRepeatEvents', 1, jm_fn_3)
 GameKeyEvent.hasRepeatEvents = =>
   return self.repeated
 java_overload(GameKeyEvent, 'hasRepeatEvents', 0)
@@ -207,18 +208,20 @@ java_overload(GameKeyEvent, 'getOriginalKey', 0)
 GameKeyEvent.setOriginalKey = (originalKey) =>
   self.originalKey = originalKey
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(GameKeyEvent, 'setOriginalKey', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(GameKeyEvent, 'setOriginalKey', 1, jm_fn_4)
 GameKeyEvent.getGameActionKey = =>
   return self.gameActionKey
 java_overload(GameKeyEvent, 'getGameActionKey', 0)
 GameKeyEvent.setGameActionKey = (gameActionKey) =>
   self.gameActionKey = gameActionKey
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(GameKeyEvent, 'setGameActionKey', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(GameKeyEvent, 'setGameActionKey', 1, jm_fn_5)
 GameKeyEvent.getSourceId = =>
   return self.sourceId
 java_overload(GameKeyEvent, 'getSourceId', 0)

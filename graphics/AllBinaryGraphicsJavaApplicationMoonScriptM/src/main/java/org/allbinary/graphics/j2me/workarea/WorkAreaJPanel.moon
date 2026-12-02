@@ -322,9 +322,10 @@ WorkAreaJPanel.initMyComponents = (dimension) =>
   self.innerJPanel\add(self.propertiesJPanel)
   MyCanvasEventService.addListener(self)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Dimension'))
-java_overload(WorkAreaJPanel, 'initMyComponents', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Dimension'))
+  java_overload(WorkAreaJPanel, 'initMyComponents', 1, jm_fn_5)
 WorkAreaJPanel.getCanvasHashMap = =>
   canvasJPanelHashMap = StdUtil.getInstance()\createHashMap()
   size = self.canvasJPanelList\size()
@@ -350,9 +351,10 @@ java_overload(WorkAreaJPanel, 'getName', 0)
 WorkAreaJPanel.setName = (value) =>
   self.name_f = value
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(WorkAreaJPanel, 'setName', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(WorkAreaJPanel, 'setName', 1, jm_fn_6)
 WorkAreaJPanel.disableCanvas = =>
   self.canvasHolderJPanel\removeAll()
   return
@@ -378,9 +380,10 @@ WorkAreaJPanel.changeZoom = (factor) =>
     canvasJPanel = self.canvasJPanelList\get(index)
     canvasJPanel\getGrid()\setZoom(canvasJPanel\getGrid()\getZoom() + factor)
   return
-jm_fn_7 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(WorkAreaJPanel, 'changeZoom', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(WorkAreaJPanel, 'changeZoom', 1, jm_fn_7)
 WorkAreaJPanel.getCurrentFrame = =>
   return self.canvasJPanelList\get(self.selectedFrame)
 java_overload(WorkAreaJPanel, 'getCurrentFrame', 0)
@@ -389,9 +392,10 @@ WorkAreaJPanel.initDuplicate = (newCanvasJPanel) =>
     self.canvasJPanelList\add(newCanvasJPanel)
     self\select(self.canvasJPanelList\size() - 1)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CanvasJPanel'))
-java_overload(WorkAreaJPanel, 'initDuplicate', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CanvasJPanel'))
+  java_overload(WorkAreaJPanel, 'initDuplicate', 1, jm_fn_8)
 WorkAreaJPanel.duplicate_j1_1 = (treeNode) =>
   canvasJPanelHashMap = self\getCanvasHashMap()
   if canvasJPanelHashMap\containsKey(treeNode)
@@ -407,9 +411,10 @@ WorkAreaJPanel.autoRotate = (increments, totalAngle) =>
     newCanvasJPanel\setAngle(incrementAngle * index)
     self\initDuplicate(newCanvasJPanel)
   return
-jm_fn_9 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(WorkAreaJPanel, 'autoRotate', 2, jm_fn_9)
+do
+  jm_fn_9 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(WorkAreaJPanel, 'autoRotate', 2, jm_fn_9)
 WorkAreaJPanel.explodeAll = =>
   canvasJPanel = self\getCurrentFrame()
   canvasJPanel\explodeAll()
@@ -496,37 +501,43 @@ java_overload(WorkAreaJPanel, 'initComponents', 0)
 WorkAreaJPanel.innerJPanelKeyReleased = (evt) =>
   StatusFactory.getInstance()\setStatus('Key Pressed1')
   return
-jm_fn_14 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
-java_overload(WorkAreaJPanel, 'innerJPanelKeyReleased', 1, jm_fn_14)
+do
+  jm_fn_14 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
+  java_overload(WorkAreaJPanel, 'innerJPanelKeyReleased', 1, jm_fn_14)
 WorkAreaJPanel.innerJPanelKeyPressed = (evt) =>
   StatusFactory.getInstance()\setStatus('Key Pressed2')
   return
-jm_fn_15 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
-java_overload(WorkAreaJPanel, 'innerJPanelKeyPressed', 1, jm_fn_15)
+do
+  jm_fn_15 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
+  java_overload(WorkAreaJPanel, 'innerJPanelKeyPressed', 1, jm_fn_15)
 WorkAreaJPanel.innerJPanelKeyTyped = (evt) =>
   StatusFactory.getInstance()\setStatus('Key Pressed3')
   return
-jm_fn_16 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
-java_overload(WorkAreaJPanel, 'innerJPanelKeyTyped', 1, jm_fn_16)
+do
+  jm_fn_16 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
+  java_overload(WorkAreaJPanel, 'innerJPanelKeyTyped', 1, jm_fn_16)
 WorkAreaJPanel.keyPressed = (keyEvent) =>
   self\getCurrentFrame()\keyPressed(keyEvent)
   return
-jm_fn_17 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
-java_overload(WorkAreaJPanel, 'keyPressed', 1, jm_fn_17)
+do
+  jm_fn_17 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
+  java_overload(WorkAreaJPanel, 'keyPressed', 1, jm_fn_17)
 WorkAreaJPanel.keyReleased = (keyEvent) =>
   return
-jm_fn_18 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
-java_overload(WorkAreaJPanel, 'keyReleased', 1, jm_fn_18)
+do
+  jm_fn_18 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
+  java_overload(WorkAreaJPanel, 'keyReleased', 1, jm_fn_18)
 WorkAreaJPanel.keyTyped = (keyEvent) =>
   return
-jm_fn_19 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
-java_overload(WorkAreaJPanel, 'keyTyped', 1, jm_fn_19)
+do
+  jm_fn_19 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
+  java_overload(WorkAreaJPanel, 'keyTyped', 1, jm_fn_19)
 WorkAreaJPanel.delete = (evt) =>
   canvasJPanelHashMap = self\getCanvasHashMap()
   if canvasJPanelHashMap\containsKey(evt\getTreeNode())
@@ -535,9 +546,10 @@ WorkAreaJPanel.delete = (evt) =>
     self.canvasJPanelList\remove(require('allbinary_java').number_value(frameInt, 'intValue'))
     self\select(require('allbinary_java').number_value(frameInt, 'intValue'))
   return
-jm_fn_20 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MyCanvasEvent'))
-java_overload(WorkAreaJPanel, 'delete', 1, jm_fn_20)
+do
+  jm_fn_20 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MyCanvasEvent'))
+  java_overload(WorkAreaJPanel, 'delete', 1, jm_fn_20)
 WorkAreaJPanel.duplicate_j1_2 = (evt) =>
   self\duplicate(evt\getTreeNode())
   return
@@ -589,15 +601,17 @@ WorkAreaJPanel.rotate = (evt) =>
     self\select(require('allbinary_java').number_value(frameInt, 'intValue'))
   StatusFactory.getInstance()\setStatus('Canvas Rotated')
   return
-jm_fn_21 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MyCanvasEvent'))
-java_overload(WorkAreaJPanel, 'rotate', 1, jm_fn_21)
+do
+  jm_fn_21 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MyCanvasEvent'))
+  java_overload(WorkAreaJPanel, 'rotate', 1, jm_fn_21)
 WorkAreaJPanel.explode = (evt) =>
   self\explodeAll()
   return
-jm_fn_22 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MyCanvasEvent'))
-java_overload(WorkAreaJPanel, 'explode', 1, jm_fn_22)
+do
+  jm_fn_22 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MyCanvasEvent'))
+  java_overload(WorkAreaJPanel, 'explode', 1, jm_fn_22)
 WorkAreaJPanel.autoExplode_j1 = (evt) =>
   self\autoExplode(10, 0)
   return

@@ -176,31 +176,35 @@ GameNotificationHud.new = (...) ->
 GameNotificationHud.onEvent = (eventObject) =>
   ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(GameNotificationHud, 'onEvent', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(GameNotificationHud, 'onEvent', 1, jm_fn_3)
 GameNotificationHud.onGameNotificationEvent = (gameNotificationEvent) =>
   if not rawequal(self.lastGameNotificationEvent, gameNotificationEvent)
     self.lastGameNotificationEvent = gameNotificationEvent
     self.logUtil\putF(gameNotificationEvent\getString(), self, self.METHOD_NAME)
   self\add(gameNotificationEvent\getString(), gameNotificationEvent\getSeconds(), gameNotificationEvent\getBasicColorP(), gameNotificationEvent\getPermanent())
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameNotificationEvent'))
-java_overload(GameNotificationHud, 'onGameNotificationEvent', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameNotificationEvent'))
+  java_overload(GameNotificationHud, 'onGameNotificationEvent', 1, jm_fn_4)
 GameNotificationHud.add = (string_, seconds, basicColor, permanent) =>
   return
-jm_fn_5 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or math.type(java_a2) == 'integer') and (java_a3 == nil or java_is(java_a3, 'BasicColor')) and (java_a4 == nil or type(java_a4) == 'boolean')
-java_overload(GameNotificationHud, 'add', 4, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or math.type(java_a2) == 'integer') and (java_a3 == nil or java_is(java_a3, 'BasicColor')) and (java_a4 == nil or type(java_a4) == 'boolean')
+  java_overload(GameNotificationHud, 'add', 4, jm_fn_5)
 GameNotificationHud.processTick = =>
   return
 java_overload(GameNotificationHud, 'processTick', 0)
 GameNotificationHud.paint = (graphics) =>
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(GameNotificationHud, 'paint', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(GameNotificationHud, 'paint', 1, jm_fn_6)
 GameNotificationHud.clear = =>
   return
 java_overload(GameNotificationHud, 'clear', 0)

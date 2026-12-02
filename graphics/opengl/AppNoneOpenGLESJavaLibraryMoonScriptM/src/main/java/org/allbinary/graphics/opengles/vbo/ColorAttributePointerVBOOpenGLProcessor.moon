@@ -179,9 +179,10 @@ ColorAttributePointerVBOOpenGLProcessor.new = (...) ->
 ColorAttributePointerVBOOpenGLProcessor.process = (gl, anyType) =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL10'))
-java_overload(ColorAttributePointerVBOOpenGLProcessor, 'process', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL10'))
+  java_overload(ColorAttributePointerVBOOpenGLProcessor, 'process', 2, jm_fn_4)
 ColorAttributePointerVBOOpenGLProcessor.instance_f = ColorAttributePointerVBOOpenGLProcessor.new()
 return ColorAttributePointerVBOOpenGLProcessor
 

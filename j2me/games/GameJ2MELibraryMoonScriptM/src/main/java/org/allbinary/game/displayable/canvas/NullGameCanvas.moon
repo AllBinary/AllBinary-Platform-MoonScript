@@ -234,9 +234,10 @@ java_overload(NullGameCanvas, 'isGameOver', 0)
 NullGameCanvas.setRunning = (running) =>
   self.runningNull = running
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(NullGameCanvas, 'setRunning', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(NullGameCanvas, 'setRunning', 1, jm_fn_5)
 NullGameCanvas.isRunning = =>
   return self.runningNull
 java_overload(NullGameCanvas, 'isRunning', 0)
@@ -252,19 +253,22 @@ NullGameCanvas.initCommands = (cmdListener) =>
   self\removeAllCommands()
   self\setCommandListener(cmdListener)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
-java_overload(NullGameCanvas, 'initCommands', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
+  java_overload(NullGameCanvas, 'initCommands', 1, jm_fn_6)
 NullGameCanvas.buildGameInit = (isProgress) =>
   return
-jm_fn_7 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(NullGameCanvas, 'buildGameInit', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(NullGameCanvas, 'buildGameInit', 1, jm_fn_7)
 NullGameCanvas.draw = (graphics) =>
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(NullGameCanvas, 'draw', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(NullGameCanvas, 'draw', 1, jm_fn_8)
 NullGameCanvas.run = =>
   jm_fn_9 = ->
     self.logUtil\putF(self.commonStrings.START_RUNNABLE, self, self.commonStrings.RUN)

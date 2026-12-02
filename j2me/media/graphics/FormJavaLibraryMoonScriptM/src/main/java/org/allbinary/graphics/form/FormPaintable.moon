@@ -166,9 +166,10 @@ FormPaintable.new = (...) ->
 FormPaintable.paint = (graphics) =>
   self.form\paint(graphics)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(FormPaintable, 'paint', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(FormPaintable, 'paint', 1, jm_fn_3)
 FormPaintable.getForm = =>
   return self.form
 java_overload(FormPaintable, 'getForm', 0)

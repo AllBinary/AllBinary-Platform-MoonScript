@@ -184,22 +184,25 @@ PCGameInputMapping.init = (abeClientInformation) =>
     self\getInputMapping()\addMapping(self\getDefault())
     self\save(abeClientInformation)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface'))
-java_overload(PCGameInputMapping, 'init', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface'))
+  java_overload(PCGameInputMapping, 'init', 1, jm_fn_3)
 PCGameInputMapping.isDelete = (input) =>
   if rawequal(input, PCKeyFactory.getInstance().DEL)
     return true
   else
     return false
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Input'))
-java_overload(PCGameInputMapping, 'isDelete', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Input'))
+  java_overload(PCGameInputMapping, 'isDelete', 1, jm_fn_4)
 PCGameInputMapping.isSystemInput = (input) =>
   return false
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Input'))
-java_overload(PCGameInputMapping, 'isSystemInput', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Input'))
+  java_overload(PCGameInputMapping, 'isSystemInput', 1, jm_fn_5)
 return PCGameInputMapping
 

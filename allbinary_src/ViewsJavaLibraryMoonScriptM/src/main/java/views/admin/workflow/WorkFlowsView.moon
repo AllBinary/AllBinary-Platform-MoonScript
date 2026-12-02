@@ -237,8 +237,9 @@ WorkFlowsView.toXmlNode = (document) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(WorkFlowsView, 'toXmlNode', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(WorkFlowsView, 'toXmlNode', 1, jm_fn_5)
 return WorkFlowsView
 

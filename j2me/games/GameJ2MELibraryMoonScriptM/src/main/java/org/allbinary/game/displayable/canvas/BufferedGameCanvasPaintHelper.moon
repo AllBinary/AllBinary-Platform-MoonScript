@@ -216,9 +216,10 @@ BufferedGameCanvasPaintHelper.paint = (graphics) =>
   self.previousImage = self.offScreenImage[self.drawCircularIndexUtil\getIndex() + 1]
   graphics\drawImage(self.previousImage, 0, 0, self.anchor)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(BufferedGameCanvasPaintHelper, 'paint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(BufferedGameCanvasPaintHelper, 'paint', 1, jm_fn_4)
 BufferedGameCanvasPaintHelper.MAX_IMAGES = 4
 return BufferedGameCanvasPaintHelper
 

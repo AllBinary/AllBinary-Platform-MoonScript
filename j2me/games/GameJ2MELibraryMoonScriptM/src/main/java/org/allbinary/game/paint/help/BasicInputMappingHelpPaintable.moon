@@ -221,9 +221,10 @@ BasicInputMappingHelpPaintable.update = (selectedGameKey, selectedInput) =>
     keyInfo[index + 1] = tostring(stringMaker\append(gameInputMapping\getName())\append(EQUAL)\append(self\get(list)))
   java_super(HelpPaintable, 'setInputInfoP', 1)(self, keyInfo)
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameKey')) and (java_a2 == nil or java_is(java_a2, 'Input'))
-java_overload(BasicInputMappingHelpPaintable, 'update', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameKey')) and (java_a2 == nil or java_is(java_a2, 'Input'))
+  java_overload(BasicInputMappingHelpPaintable, 'update', 2, jm_fn_3)
 BasicInputMappingHelpPaintable.get = (keyList) =>
   commonSeps = CommonSeps.getInstance()
   stringBuffer = StringMaker.new()
@@ -243,8 +244,9 @@ BasicInputMappingHelpPaintable.get = (keyList) =>
         else
           stringBuffer\append(commonSeps.COMMA_SEP)
   return tostring(stringBuffer)
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(BasicInputMappingHelpPaintable, 'get', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(BasicInputMappingHelpPaintable, 'get', 1, jm_fn_4)
 return BasicInputMappingHelpPaintable
 

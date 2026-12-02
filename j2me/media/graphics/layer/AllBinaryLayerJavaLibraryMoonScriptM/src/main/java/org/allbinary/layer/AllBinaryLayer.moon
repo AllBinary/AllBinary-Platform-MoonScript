@@ -214,15 +214,17 @@ AllBinaryLayer.new = (...) ->
 AllBinaryLayer.setPosition = (x, y, z) =>
   java_super(Layer, 'setPosition', 3)(self, x, y, z)
   return
-jm_fn_3 = (java_a1, java_a2, java_a3) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(AllBinaryLayer, 'setPosition', 3, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(AllBinaryLayer, 'setPosition', 3, jm_fn_3)
 AllBinaryLayer.moveDXYZ = (dx, dy, dz) =>
   java_super(Layer, 'moveDXYZ', 3)(self, dx, dy, dz)
   return
-jm_fn_4 = (java_a1, java_a2, java_a3) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(AllBinaryLayer, 'moveDXYZ', 3, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(AllBinaryLayer, 'moveDXYZ', 3, jm_fn_4)
 AllBinaryLayer.getXP = =>
   return java_super(Layer, 'getXP', 0)(self)
 java_overload(AllBinaryLayer, 'getXP', 0)
@@ -241,28 +243,32 @@ java_overload(AllBinaryLayer, 'getHeight', 0)
 AllBinaryLayer.setVisible = (visible) =>
   java_super(Layer, 'setVisible', 1)(self, visible)
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(AllBinaryLayer, 'setVisible', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(AllBinaryLayer, 'setVisible', 1, jm_fn_5)
 AllBinaryLayer.isVisible = =>
   return java_super(Layer, 'isVisible', 0)(self)
 java_overload(AllBinaryLayer, 'isVisible', 0)
 AllBinaryLayer.paint = (graphics) =>
   java_super(Layer, 'paint', 1)(self, graphics)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(AllBinaryLayer, 'paint', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(AllBinaryLayer, 'paint', 1, jm_fn_6)
 AllBinaryLayer.onChangeEvent = (layerManagerEvent) =>
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ViewPositionEvent'))
-java_overload(AllBinaryLayer, 'onChangeEvent', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ViewPositionEvent'))
+  java_overload(AllBinaryLayer, 'onChangeEvent', 1, jm_fn_7)
 AllBinaryLayer.paintThreed = (graphics) =>
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(AllBinaryLayer, 'paintThreed', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(AllBinaryLayer, 'paintThreed', 1, jm_fn_8)
 AllBinaryLayer.getX2 = =>
   return self\getXP() + self\getWidth()
 java_overload(AllBinaryLayer, 'getX2', 0)
@@ -278,18 +284,20 @@ java_overload(AllBinaryLayer, 'getName', 0)
 AllBinaryLayer.setHalfWidth = (halfWidth) =>
   self.halfWidth = halfWidth
   return
-jm_fn_9 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AllBinaryLayer, 'setHalfWidth', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AllBinaryLayer, 'setHalfWidth', 1, jm_fn_9)
 AllBinaryLayer.getHalfWidth = =>
   return self.halfWidth
 java_overload(AllBinaryLayer, 'getHalfWidth', 0)
 AllBinaryLayer.setHalfHeight = (halfHeight) =>
   self.halfHeight = halfHeight
   return
-jm_fn_10 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AllBinaryLayer, 'setHalfHeight', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AllBinaryLayer, 'setHalfHeight', 1, jm_fn_10)
 AllBinaryLayer.getHalfHeight = =>
   return self.halfHeight
 java_overload(AllBinaryLayer, 'getHalfHeight', 0)
@@ -302,9 +310,10 @@ java_overload(AllBinaryLayer, 'getViewPosition', 0)
 AllBinaryLayer.setViewPosition = (viewPosition) =>
   self.viewPosition = viewPosition
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ViewPositionBase'))
-java_overload(AllBinaryLayer, 'setViewPosition', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ViewPositionBase'))
+  java_overload(AllBinaryLayer, 'setViewPosition', 1, jm_fn_11)
 AllBinaryLayer.getGroupInterface = =>
   return BasicGroupFactory.getInstance().NONE_ARRAY
 java_overload(AllBinaryLayer, 'getGroupInterface', 0)
@@ -353,9 +362,10 @@ AllBinaryLayer.toStringAppend = (stringBuffer) =>
   stringBuffer\append(commonLabels.HEIGHT_LABEL)
   stringBuffer\appendint(self\getHeight())
   return
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'StringMaker'))
-java_overload(AllBinaryLayer, 'toStringAppend', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'StringMaker'))
+  java_overload(AllBinaryLayer, 'toStringAppend', 1, jm_fn_12)
 AllBinaryLayer.toString = =>
   stringBuffer = StringMaker.new()
   self\toStringAppend(stringBuffer)

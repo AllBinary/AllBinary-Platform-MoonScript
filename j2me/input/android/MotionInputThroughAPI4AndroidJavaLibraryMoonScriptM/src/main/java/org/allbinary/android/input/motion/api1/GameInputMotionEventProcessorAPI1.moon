@@ -188,9 +188,10 @@ GameInputMotionEventProcessorAPI1.process = (motionEvent) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MotionEvent'))
-java_overload(GameInputMotionEventProcessorAPI1, 'process', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MotionEvent'))
+  java_overload(GameInputMotionEventProcessorAPI1, 'process', 1, jm_fn_4)
 GameInputMotionEventProcessorAPI1.instance_f = NullUtil.getInstance().NULL_OBJECT
 return GameInputMotionEventProcessorAPI1
 

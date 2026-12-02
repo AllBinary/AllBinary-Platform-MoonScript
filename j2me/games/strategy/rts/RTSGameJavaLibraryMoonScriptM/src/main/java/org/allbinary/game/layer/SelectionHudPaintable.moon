@@ -204,9 +204,10 @@ SelectionHudPaintable.updateMeasurement = (graphics) =>
   self\setHeight(commonButtons.STANDARD_BUTTON_SIZE + font\getHeight())
   self.myFontProcessor = MyFontProcessor.getInstance()
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(SelectionHudPaintable, 'updateMeasurement', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(SelectionHudPaintable, 'updateMeasurement', 1, jm_fn_3)
 SelectionHudPaintable.update = =>
   commonButtons = CommonButtons.getInstance()
   touchButtonLocationHelper = TouchButtonLocationHelper.new()
@@ -230,18 +231,20 @@ java_overload(SelectionHudPaintable, 'getPrimitiveLongUtil', 0)
 SelectionHudPaintable.setAnimationInterface = (animationInterface) =>
   self.animationInterface = animationInterface
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Animation'))
-java_overload(SelectionHudPaintable, 'setAnimationInterface', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Animation'))
+  java_overload(SelectionHudPaintable, 'setAnimationInterface', 1, jm_fn_4)
 SelectionHudPaintable.getAnimationInterface = =>
   return self.animationInterface
 java_overload(SelectionHudPaintable, 'getAnimationInterface', 0)
 SelectionHudPaintable.setName = (name) =>
   self.name_f = name
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(SelectionHudPaintable, 'setName', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(SelectionHudPaintable, 'setName', 1, jm_fn_5)
 SelectionHudPaintable.getName = =>
   return self.name_f
 java_overload(SelectionHudPaintable, 'getName', 0)
@@ -249,18 +252,20 @@ SelectionHudPaintable.setBasicColorP = (basicColor) =>
   self.basicColor = basicColor
   self\setColor(require('allbinary_java').number_value(basicColor, 'intValue'))
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(SelectionHudPaintable, 'setBasicColorP', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(SelectionHudPaintable, 'setBasicColorP', 1, jm_fn_6)
 SelectionHudPaintable.getBasicColorP = =>
   return self.basicColor
 java_overload(SelectionHudPaintable, 'getBasicColorP', 0)
 SelectionHudPaintable.setColor = (color) =>
   self.color = color
   return
-jm_fn_7 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(SelectionHudPaintable, 'setColor', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(SelectionHudPaintable, 'setColor', 1, jm_fn_7)
 SelectionHudPaintable.getColor = =>
   return self.color
 java_overload(SelectionHudPaintable, 'getColor', 0)
@@ -270,9 +275,10 @@ java_overload(SelectionHudPaintable, 'getWidth', 0)
 SelectionHudPaintable.setHeight = (height) =>
   self.height = height
   return
-jm_fn_8 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(SelectionHudPaintable, 'setHeight', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(SelectionHudPaintable, 'setHeight', 1, jm_fn_8)
 SelectionHudPaintable.getHeight = =>
   return self.height
 java_overload(SelectionHudPaintable, 'getHeight', 0)
@@ -286,8 +292,9 @@ SelectionHudPaintable.paint = (graphics) =>
   graphics\setColor(self\getColor())
   graphics\drawString(self\getName(), self.textX, self.y, 0)
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(SelectionHudPaintable, 'paint', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(SelectionHudPaintable, 'paint', 1, jm_fn_9)
 return SelectionHudPaintable
 

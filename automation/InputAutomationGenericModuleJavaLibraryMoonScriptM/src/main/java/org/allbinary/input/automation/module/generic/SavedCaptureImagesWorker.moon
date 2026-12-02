@@ -191,18 +191,20 @@ SavedCaptureImagesWorker.new = (...) ->
   return self
 SavedCaptureImagesWorker.setThread = (thread) =>
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Thread'))
-java_overload(SavedCaptureImagesWorker, 'setThread', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Thread'))
+  java_overload(SavedCaptureImagesWorker, 'setThread', 1, jm_fn_3)
 SavedCaptureImagesWorker.isRunning = =>
   return self.running
 java_overload(SavedCaptureImagesWorker, 'isRunning', 0)
 SavedCaptureImagesWorker.setRunning = (running) =>
   self.running = running
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(SavedCaptureImagesWorker, 'setRunning', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(SavedCaptureImagesWorker, 'setRunning', 1, jm_fn_4)
 SavedCaptureImagesWorker.run = =>
   jm_fn_5 = ->
     self.logUtil\putF(self.commonStrings.START, self, self.commonStrings.RUN)

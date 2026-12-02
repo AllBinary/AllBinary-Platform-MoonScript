@@ -170,9 +170,10 @@ java_overload(ImmutableBasicArrayList, 'add', 1)
 ImmutableBasicArrayList.addAt = (index, element) =>
   ForcedLogUtil.log(self.name_f, self)
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number'
-java_overload(ImmutableBasicArrayList, 'addAt', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ImmutableBasicArrayList, 'addAt', 2, jm_fn_3)
 ImmutableBasicArrayList.toString = =>
   return self.name_f
 java_overload(ImmutableBasicArrayList, 'toString', 0)

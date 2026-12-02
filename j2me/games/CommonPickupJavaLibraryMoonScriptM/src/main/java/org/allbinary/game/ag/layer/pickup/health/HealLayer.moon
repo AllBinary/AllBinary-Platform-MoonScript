@@ -167,17 +167,19 @@ HealLayer.new = (...) ->
   return self
 HealLayer.paint = (graphics) =>
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(HealLayer, 'paint', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(HealLayer, 'paint', 1, jm_fn_3)
 HealLayer.visit = (healthInterface) =>
   if healthInterface\isAlive()
     healthInterface\healMax()
   else
     self.logUtil\putF('Heal attempt on dead: Does not currently occur', self, 'visit')
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HealthInterface'))
-java_overload(HealLayer, 'visit', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HealthInterface'))
+  java_overload(HealLayer, 'visit', 1, jm_fn_4)
 return HealLayer
 

@@ -259,9 +259,10 @@ TimeIntervalActionScriptCondition.toXmlNode = (document) =>
   node = java_super(BasicProfileActionScriptCondition, 'toXmlNode', 1)(self, document)
   node\appendChild(ModDomHelper.createNodeWithValueNodes(document, TimeIntervalActionScriptConditionData.NAME, self\toHashMap()))
   return node
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(TimeIntervalActionScriptCondition, 'toXmlNode', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(TimeIntervalActionScriptCondition, 'toXmlNode', 1, jm_fn_4)
 TimeIntervalActionScriptCondition.log = =>
   self.logUtil\putF(require('allbinary_java').to_string('Time Interval: ') .. require('allbinary_java').to_string(self.timeHelper.delay), self, 'log')
   return
@@ -272,18 +273,20 @@ java_overload(TimeIntervalActionScriptCondition, 'getTimeDelayHelper', 0)
 TimeIntervalActionScriptCondition.setTimeDelayHelper = (timeHelper) =>
   self.timeHelper = timeHelper
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'TimeDelayHelper'))
-java_overload(TimeIntervalActionScriptCondition, 'setTimeDelayHelper', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'TimeDelayHelper'))
+  java_overload(TimeIntervalActionScriptCondition, 'setTimeDelayHelper', 1, jm_fn_5)
 TimeIntervalActionScriptCondition.shouldProcess = (frame) =>
   timeHelper = self\getTimeDelayHelper()
   if timeHelper\isTimeTNT()
     timeHelper\setStartTimeTNT()
     return java_super(BasicProfileActionScriptCondition, 'shouldProcess', 1)(self, frame)
   return false
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or math.type(java_a1) == 'integer')
-java_overload(TimeIntervalActionScriptCondition, 'shouldProcess', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or math.type(java_a1) == 'integer')
+  java_overload(TimeIntervalActionScriptCondition, 'shouldProcess', 1, jm_fn_6)
 TimeIntervalActionScriptCondition.NAME = 'Time Interval'
 return TimeIntervalActionScriptCondition
 

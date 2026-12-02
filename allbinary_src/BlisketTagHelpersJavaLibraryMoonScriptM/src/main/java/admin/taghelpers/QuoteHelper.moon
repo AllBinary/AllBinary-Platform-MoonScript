@@ -234,9 +234,10 @@ QuoteHelper.emailUser = (quoteRequest) =>
   userEmailEventHandler = UserEmailEventHandlerSingletons.getInstance()\getInstance(self.abeClientInformation, UserEmailEventNameData.QUOTEREQUEST, user)
   userEmailEventHandler\receiveEmailInfo(UserEmailEventNameData.QUOTEREQUEST, emailInfo)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'QuoteRequest'))
-java_overload(QuoteHelper, 'emailUser', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'QuoteRequest'))
+  java_overload(QuoteHelper, 'emailUser', 1, jm_fn_4)
 QuoteHelper.emailAdmins = (quoteRequest) =>
   adminEmailSubject = 'Quote Request'
   stringBuffer = StringMaker.new()
@@ -260,9 +261,10 @@ QuoteHelper.emailAdmins = (quoteRequest) =>
   storeAdminUserEmailEventHandler\receiveEmailInfo(UserEmailEventNameData.QUOTEREQUEST, emailInfo)
   adminUserEmailEventHandler\receiveEmailInfo(UserEmailEventNameData.QUOTEREQUEST, emailInfo)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'QuoteRequest'))
-java_overload(QuoteHelper, 'emailAdmins', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'QuoteRequest'))
+  java_overload(QuoteHelper, 'emailAdmins', 1, jm_fn_5)
 QuoteHelper.email = =>
   jm_fn_6 = ->
     quoteRequestEntity = QuoteRequestEntityFactory.getInstance()\getQuoteRequestEntityInstance()

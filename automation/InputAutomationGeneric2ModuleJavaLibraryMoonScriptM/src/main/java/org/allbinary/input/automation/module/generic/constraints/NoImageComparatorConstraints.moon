@@ -161,13 +161,15 @@ NoImageComparatorConstraints.new = (...) ->
   return self
 NoImageComparatorConstraints.isColorAllowed = (frame, point, color) =>
   return true
-jm_fn_3 = (java_a1, java_a2, java_a3) ->
-  return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'GPoint')) and (java_a3 == nil or java_is(java_a3, 'Color'))
-java_overload(NoImageComparatorConstraints, 'isColorAllowed', 3, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3) ->
+    return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'GPoint')) and (java_a3 == nil or java_is(java_a3, 'Color'))
+  java_overload(NoImageComparatorConstraints, 'isColorAllowed', 3, jm_fn_3)
 NoImageComparatorConstraints.isImageValid = (bufferedImage) =>
   return true
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BufferedImage'))
-java_overload(NoImageComparatorConstraints, 'isImageValid', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BufferedImage'))
+  java_overload(NoImageComparatorConstraints, 'isImageValid', 1, jm_fn_4)
 return NoImageComparatorConstraints
 

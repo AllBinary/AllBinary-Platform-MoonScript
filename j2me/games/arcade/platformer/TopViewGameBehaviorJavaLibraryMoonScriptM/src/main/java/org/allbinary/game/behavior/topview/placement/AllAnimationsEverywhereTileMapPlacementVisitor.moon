@@ -167,8 +167,9 @@ AllAnimationsEverywhereTileMapPlacementVisitor.visit = (lastMap, mapData) =>
       mapData[index + 1][index2 + 5 + 1] = 81
       mapData[index + 1][index2 + 6 + 1] = 97
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'TiledMap')) and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == 'table')))
-java_overload(AllAnimationsEverywhereTileMapPlacementVisitor, 'visit', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'TiledMap')) and (java_a2 == nil or (type(java_a2) == 'table' and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == 'table')))
+  java_overload(AllAnimationsEverywhereTileMapPlacementVisitor, 'visit', 2, jm_fn_3)
 return AllAnimationsEverywhereTileMapPlacementVisitor
 

@@ -205,15 +205,17 @@ GameCanvasInputProcessor.keyPressedByDevice = (keyCode, deviceId) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put('Key Event Error', self, self.gameInputStrings.ADD_KEY_EVENT, e)
   return
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(GameCanvasInputProcessor, 'keyPressedByDevice', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(GameCanvasInputProcessor, 'keyPressedByDevice', 2, jm_fn_4)
 GameCanvasInputProcessor.keyReleasedByDevice = (canvas, keyCode, deviceId) =>
   self\removeGameKeyEvent(canvas, keyCode, deviceId, false)
   return
-jm_fn_5 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Canvas')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(GameCanvasInputProcessor, 'keyReleasedByDevice', 3, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Canvas')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(GameCanvasInputProcessor, 'keyReleasedByDevice', 3, jm_fn_5)
 GameCanvasInputProcessor.removeGameKeyEvent = (canvas, keyCode, deviceId, repeated) =>
   jm_fn_6 = ->
     gameKey = self.inputToGameKeyMapping\getInstanceForCanvas(canvas, keyCode)
@@ -232,8 +234,9 @@ GameCanvasInputProcessor.removeGameKeyEvent = (canvas, keyCode, deviceId, repeat
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put('Key Event Error', self, self.gameInputStrings.REMOVE_KEY_EVENT, e)
   return
-jm_fn_7 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Canvas')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'boolean'
-java_overload(GameCanvasInputProcessor, 'removeGameKeyEvent', 4, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Canvas')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'boolean'
+  java_overload(GameCanvasInputProcessor, 'removeGameKeyEvent', 4, jm_fn_7)
 return GameCanvasInputProcessor
 

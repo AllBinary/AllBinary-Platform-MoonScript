@@ -193,9 +193,10 @@ java_overload(NullRTSLayer, 'getName', 0)
 NullRTSLayer.processInput = (layerManager) =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(NullRTSLayer, 'processInput', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(NullRTSLayer, 'processInput', 1, jm_fn_4)
 NullRTSLayer.initInputProcessors = =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
@@ -211,9 +212,10 @@ java_overload(NullRTSLayer, 'getCurrentScrollSelectionForm', 0)
 NullRTSLayer.setCurrentScrollSelectionForm = (currentScrollSelectionForm) =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ScrollSelectionForm'))
-java_overload(NullRTSLayer, 'setCurrentScrollSelectionForm', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ScrollSelectionForm'))
+  java_overload(NullRTSLayer, 'setCurrentScrollSelectionForm', 1, jm_fn_5)
 NullRTSLayer.getBuildingScrollSelectionForm = =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
@@ -225,21 +227,24 @@ java_overload(NullRTSLayer, 'getPlayerGameInput', 0)
 NullRTSLayer.onEvent = (eventObject) =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(NullRTSLayer, 'onEvent', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(NullRTSLayer, 'onEvent', 1, jm_fn_6)
 NullRTSLayer.onDestroyed = (destroyedEvent) =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'DestroyedEvent'))
-java_overload(NullRTSLayer, 'onDestroyed', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'DestroyedEvent'))
+  java_overload(NullRTSLayer, 'onDestroyed', 1, jm_fn_7)
 NullRTSLayer.processTick = (allBinaryLayerManager) =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(NullRTSLayer, 'processTick', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(NullRTSLayer, 'processTick', 1, jm_fn_8)
 NullRTSLayer.getCapital = =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
@@ -250,9 +255,10 @@ java_overload(NullRTSLayer, 'getRTSFormInput', 0)
 NullRTSLayer.add = (sound) =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Sound'))
-java_overload(NullRTSLayer, 'add', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Sound'))
+  java_overload(NullRTSLayer, 'add', 1, jm_fn_9)
 NullRTSLayer.getPlayerOwnedRTSLayers = =>
   error(require('java.lang.RuntimeException').new(), 0)
   return

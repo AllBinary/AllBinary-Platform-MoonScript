@@ -196,33 +196,38 @@ AuthenticationTag.new = (...) ->
 AuthenticationTag.setCommand = (command) =>
   self.command = command
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(AuthenticationTag, 'setCommand', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(AuthenticationTag, 'setCommand', 1, jm_fn_3)
 AuthenticationTag.setUserName = (userName) =>
   self.userName = userName
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(AuthenticationTag, 'setUserName', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(AuthenticationTag, 'setUserName', 1, jm_fn_4)
 AuthenticationTag.setPassword = (value) =>
   self.password = value
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(AuthenticationTag, 'setPassword', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(AuthenticationTag, 'setPassword', 1, jm_fn_5)
 AuthenticationTag.setNewPassword = (value) =>
   self.newPassword_f = value
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(AuthenticationTag, 'setNewPassword', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(AuthenticationTag, 'setNewPassword', 1, jm_fn_6)
 AuthenticationTag.setRoles = (values) =>
   self.roles = values
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(AuthenticationTag, 'setRoles', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(AuthenticationTag, 'setRoles', 1, jm_fn_7)
 AuthenticationTag.changePassword = =>
   jm_fn_8 = ->
     anyType = AuthenticationRequestHelperFactory.new()\getInstance(self.propertiesHashMap, self.pageContext)

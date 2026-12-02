@@ -168,8 +168,9 @@ LeftToRightImageAnimationFactory.getInstance = (instanceId) =>
   else
     return LeftToRightImageAnimation.new(scaledImage, self\getSequenceArray(), self.animationBehaviorFactory\getOrCreateInstance())
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(LeftToRightImageAnimationFactory, 'getInstance', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(LeftToRightImageAnimationFactory, 'getInstance', 1, jm_fn_3)
 return LeftToRightImageAnimationFactory
 

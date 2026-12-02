@@ -187,9 +187,10 @@ GeographicMapEventHandler.addListener = (gameLayer) =>
   if not (self.list\contains(gameLayer))
     self.list\add(gameLayer)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayer'))
-java_overload(GeographicMapEventHandler, 'addListener', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayer'))
+  java_overload(GeographicMapEventHandler, 'addListener', 1, jm_fn_3)
 GeographicMapEventHandler.removeAllListeners = =>
   self.list\clear()
   java_super(BasicEventHandler, 'removeAllListeners', 0)(self)
@@ -199,9 +200,10 @@ GeographicMapEventHandler.removeListener = (eventListenerInterface) =>
   self.list\remove(eventListenerInterface)
   java_super(BasicEventHandler, 'removeListener', 1)(self, eventListenerInterface)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'EventListenerInterface'))
-java_overload(GeographicMapEventHandler, 'removeListener', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'EventListenerInterface'))
+  java_overload(GeographicMapEventHandler, 'removeListener', 1, jm_fn_4)
 GeographicMapEventHandler.fireEvent = =>
   do
     index = self.list\size()

@@ -247,9 +247,10 @@ EditValidationView.toValidationInfoDoc = =>
 java_overload(EditValidationView, 'toValidationInfoDoc', 0)
 EditValidationView.toValidationInfoNode = (document) =>
   return nil
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(EditValidationView, 'toValidationInfoNode', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(EditValidationView, 'toValidationInfoNode', 1, jm_fn_4)
 EditValidationView.validationInfo = =>
   stringBuffer = StringMaker.new()
   if rawequal(self.id, nil) or (not (StringValidationUtil.getInstance()\isNumber(self.id)))

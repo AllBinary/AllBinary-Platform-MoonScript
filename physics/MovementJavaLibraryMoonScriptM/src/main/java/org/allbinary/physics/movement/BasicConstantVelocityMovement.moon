@@ -179,9 +179,10 @@ BasicConstantVelocityMovement.init = (speedBasicDecimal, angle, otherAngle) =>
   angleFactory = AngleFactory.getInstance()
   self.velocityProperties\setVelocityWithBigDecimal(speedBasicDecimal, angleFactory\getAt(angle), angleFactory\getAt(otherAngle))
   return
-jm_fn_3 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicDecimal')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(BasicConstantVelocityMovement, 'init', 3, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicDecimal')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(BasicConstantVelocityMovement, 'init', 3, jm_fn_3)
 BasicConstantVelocityMovement.moveOutsideRadius = (layer, radius, angle, otherAngle) =>
   scaleFactorValue = self.speedBasicDecimal\getScaledFactorValue()
   xVector = java_int((self.axisMathVectorUtil\calculateX(radius, angle) / scaleFactorValue))
@@ -189,15 +190,17 @@ BasicConstantVelocityMovement.moveOutsideRadius = (layer, radius, angle, otherAn
   zVector = java_int((self.axisMathVectorUtil\calculateZ(radius, otherAngle) / scaleFactorValue))
   layer\moveDXYZ(xVector, yVector, zVector)
   return
-jm_fn_4 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(BasicConstantVelocityMovement, 'moveOutsideRadius', 4, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(BasicConstantVelocityMovement, 'moveOutsideRadius', 4, jm_fn_4)
 BasicConstantVelocityMovement.process = (layer) =>
   layer\moveDXYZ(self.velocityProperties\getVelocityXBasicDecimalP()\getScaled(), self.velocityProperties\getVelocityYBasicDecimalP()\getScaled(), self.velocityProperties\getVelocityZBasicDecimalP()\getScaled())
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayer'))
-java_overload(BasicConstantVelocityMovement, 'process', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayer'))
+  java_overload(BasicConstantVelocityMovement, 'process', 1, jm_fn_5)
 BasicConstantVelocityMovement.toString = =>
   return tostring(self.velocityProperties)
 java_overload(BasicConstantVelocityMovement, 'toString', 0)
@@ -213,15 +216,17 @@ java_overload(BasicConstantVelocityMovement, 'getVelocityProperties', 0)
 BasicConstantVelocityMovement.setVelocityProperties = (velocityProperties) =>
   self.velocityProperties = velocityProperties
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicVelocityProperties'))
-java_overload(BasicConstantVelocityMovement, 'setVelocityProperties', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicVelocityProperties'))
+  java_overload(BasicConstantVelocityMovement, 'setVelocityProperties', 1, jm_fn_6)
 BasicConstantVelocityMovement.setSpeedBasicDecimal = (speedBasicDecimal) =>
   self.speedBasicDecimal = speedBasicDecimal
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicDecimal'))
-java_overload(BasicConstantVelocityMovement, 'setSpeedBasicDecimal', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicDecimal'))
+  java_overload(BasicConstantVelocityMovement, 'setSpeedBasicDecimal', 1, jm_fn_7)
 BasicConstantVelocityMovement.getSpeedBasicDecimal = =>
   return self.speedBasicDecimal
 java_overload(BasicConstantVelocityMovement, 'getSpeedBasicDecimal', 0)

@@ -206,9 +206,10 @@ BuildingAdvancedRTSFormInput.setAllBinaryGameLayerManager = (allBinaryGameLayerM
   geographicMapInterface = geographicMapCompositeInterface\getGeographicMapInterface()[1]
   self.atLeastOneHouseGameNotificationEvent\setBasicColorP(geographicMapInterface\getForegroundBasicColor())
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager'))
-java_overload(BuildingAdvancedRTSFormInput, 'setAllBinaryGameLayerManager', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager'))
+  java_overload(BuildingAdvancedRTSFormInput, 'setAllBinaryGameLayerManager', 1, jm_fn_3)
 BuildingAdvancedRTSFormInput.isPositionBlocked = =>
   if DropCellPositionHistory.getInstance()\isCellPositionWithDrop(self\getSelectedGeographicCellPosition()) or WaypointCellPositionHistory.getInstance()\isCellPositionWithDrop(self\getSelectedGeographicCellPosition())
     return true
@@ -226,9 +227,10 @@ BuildingAdvancedRTSFormInput.isBuildAttemptValid = (rtsPlayerLayerInterface, lay
       GameNotificationEventHandler.getInstance()\fireEvent(self.atLeastOneHouseGameNotificationEvent)
     return false
   return java_super(BuildingRTSFormInput, 'isBuildAttemptValid', 2)(self, rtsPlayerLayerInterface, layerInterface)
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSPlayerLayerInterface')) and (java_a2 == nil or java_is(java_a2, 'RTSLayer'))
-java_overload(BuildingAdvancedRTSFormInput, 'isBuildAttemptValid', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSPlayerLayerInterface')) and (java_a2 == nil or java_is(java_a2, 'RTSLayer'))
+  java_overload(BuildingAdvancedRTSFormInput, 'isBuildAttemptValid', 2, jm_fn_4)
 BuildingAdvancedRTSFormInput.add = (rtsPlayerLayerInterface, layerManager, layerInterface) =>
   self.BUILD_BUILDING_RTS_LAYER_EVENT\setRtsLayer(layerInterface)
   BuildingEventHandler.getInstance()\fireEvent(self.BUILD_BUILDING_RTS_LAYER_EVENT)
@@ -236,8 +238,9 @@ BuildingAdvancedRTSFormInput.add = (rtsPlayerLayerInterface, layerManager, layer
     LocalPlayerBuildingEventHandler.getInstance()\fireEvent(self.BUILD_BUILDING_RTS_LAYER_EVENT)
   java_super(BuildingRTSFormInput, 'add', 3)(self, rtsPlayerLayerInterface, layerManager, layerInterface)
   return
-jm_fn_5 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSPlayerLayerInterface')) and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayerManager')) and (java_a3 == nil or java_is(java_a3, 'RTSLayer'))
-java_overload(BuildingAdvancedRTSFormInput, 'add', 3, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSPlayerLayerInterface')) and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayerManager')) and (java_a3 == nil or java_is(java_a3, 'RTSLayer'))
+  java_overload(BuildingAdvancedRTSFormInput, 'add', 3, jm_fn_5)
 return BuildingAdvancedRTSFormInput
 

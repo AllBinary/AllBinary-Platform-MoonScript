@@ -176,14 +176,16 @@ AlwaysRepaintBehavior.repaint = (canvas) =>
     thread = require('java.lang.Thread').new(RepaintRunnable.new(canvas), self.NAME)
     thread\start()
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Canvas'))
-java_overload(AlwaysRepaintBehavior, 'repaint', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Canvas'))
+  java_overload(AlwaysRepaintBehavior, 'repaint', 1, jm_fn_3)
 AlwaysRepaintBehavior.onChangeRepaint = (canvas) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Canvas'))
-java_overload(AlwaysRepaintBehavior, 'onChangeRepaint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Canvas'))
+  java_overload(AlwaysRepaintBehavior, 'onChangeRepaint', 1, jm_fn_4)
 AlwaysRepaintBehavior.instanceC = AlwaysRepaintBehavior.new()
 return AlwaysRepaintBehavior
 

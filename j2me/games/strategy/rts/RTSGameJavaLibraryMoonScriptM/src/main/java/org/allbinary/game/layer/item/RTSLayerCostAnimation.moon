@@ -216,15 +216,17 @@ RTSLayerCostAnimation.updateMeasurement = (graphics) =>
   self.adjustedCostX = font\stringWidth(self.DOLLAR)
   self.myFontProcessor = MyFontProcessor.getInstance()
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(RTSLayerCostAnimation, 'updateMeasurement', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(RTSLayerCostAnimation, 'updateMeasurement', 1, jm_fn_3)
 RTSLayerCostAnimation.onEvent = (event) =>
   ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(RTSLayerCostAnimation, 'onEvent', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(RTSLayerCostAnimation, 'onEvent', 1, jm_fn_4)
 RTSLayerCostAnimation.onTechEvent = (event) =>
   jm_fn_5 = ->
     self\update()
@@ -237,9 +239,10 @@ RTSLayerCostAnimation.onTechEvent = (event) =>
     commonStrings = CommonStrings.getInstance()
     self.logUtil\put(commonStrings.EXCEPTION, self, 'onTechEvent', e)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(RTSLayerCostAnimation, 'onTechEvent', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(RTSLayerCostAnimation, 'onTechEvent', 1, jm_fn_6)
 RTSLayerCostAnimation.update = =>
   self.len = 0
   self.costString = self.primitiveLongUtil\getCharArray(self.layerInterfaceFactoryInterface\getCost())
@@ -254,8 +257,9 @@ RTSLayerCostAnimation.paintXY = (graphics, x, y) =>
   graphics\drawString(self.DOLLAR, xa, y + adjustedCostY, 0)
   graphics\drawChars(self.costString, 0, self.len, x + self.adjustedCostX, y + adjustedCostY, 0)
   return
-jm_fn_7 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(RTSLayerCostAnimation, 'paintXY', 3, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(RTSLayerCostAnimation, 'paintXY', 3, jm_fn_7)
 return RTSLayerCostAnimation
 

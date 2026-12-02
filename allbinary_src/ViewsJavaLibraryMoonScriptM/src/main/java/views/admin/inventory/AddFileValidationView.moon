@@ -268,9 +268,10 @@ AddFileValidationView.toValidationInfoDoc = =>
 java_overload(AddFileValidationView, 'toValidationInfoDoc', 0)
 AddFileValidationView.toValidationInfoNode = (document) =>
   return nil
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(AddFileValidationView, 'toValidationInfoNode', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(AddFileValidationView, 'toValidationInfoNode', 1, jm_fn_4)
 AddFileValidationView.validationInfo_j0 = =>
   jm_fn_5 = ->
     stringBuffer = StringMaker.new()

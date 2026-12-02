@@ -217,9 +217,10 @@ WorkFlowEntity.insert = (values) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, self.INSERT, e)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(WorkFlowEntity, 'insert', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(WorkFlowEntity, 'insert', 1, jm_fn_4)
 WorkFlowEntity.delete = (name, storeName) =>
   jm_fn_5 = ->
     keysAndValues = StdUtil.getInstance()\createHashMap()
@@ -237,9 +238,10 @@ WorkFlowEntity.delete = (name, storeName) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, self.commonStrings.delete, e)
   return
-jm_fn_6 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string')
-java_overload(WorkFlowEntity, 'delete', 2, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string')
+  java_overload(WorkFlowEntity, 'delete', 2, jm_fn_6)
 WorkFlowEntity.get_j2 = (name, storeName) =>
   jm_fn_7 = ->
     keysAndValues = StdUtil.getInstance()\createHashMap()
@@ -312,9 +314,10 @@ WorkFlowEntity.update = (updatedValues) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, self.METHOD_UPDATE, e)
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
-java_overload(WorkFlowEntity, 'update', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
+  java_overload(WorkFlowEntity, 'update', 1, jm_fn_10)
 WorkFlowEntity.createTableStatement = =>
   workFlowData = WorkFlowData.getInstance()
   stringBuffer = StringMaker.new()

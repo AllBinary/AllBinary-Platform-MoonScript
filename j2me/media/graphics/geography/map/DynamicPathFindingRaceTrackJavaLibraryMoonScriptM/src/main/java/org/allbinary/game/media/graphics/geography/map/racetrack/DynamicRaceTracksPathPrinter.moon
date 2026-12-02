@@ -182,8 +182,9 @@ DynamicRaceTracksPathPrinter.printAllPaths = (raceTrackGeographicMapInterfaceFac
     commonStrings = CommonStrings.getInstance()
     self.logUtil\put(commonStrings.EXCEPTION, self, commonStrings.PROCESS, e)
   return
-jm_fn_4 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RaceTrackGeographicMapInterfaceFactoryInterface')) and (java_a2 == nil or java_is(java_a2, 'PathFindingInfo')) and type(java_a3) == 'number'
-java_overload(DynamicRaceTracksPathPrinter, 'printAllPaths', 3, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RaceTrackGeographicMapInterfaceFactoryInterface')) and (java_a2 == nil or java_is(java_a2, 'PathFindingInfo')) and type(java_a3) == 'number'
+  java_overload(DynamicRaceTracksPathPrinter, 'printAllPaths', 3, jm_fn_4)
 return DynamicRaceTracksPathPrinter
 

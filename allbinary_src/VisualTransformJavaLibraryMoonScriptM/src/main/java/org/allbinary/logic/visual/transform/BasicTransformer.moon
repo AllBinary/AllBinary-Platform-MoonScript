@@ -225,7 +225,12 @@ BasicTransformer.setEncryptedTemplateFileAsInputStream = (file) =>
     abCrypt = AbCrypt.new(KeySpecFactory.DESEDE, AbKeys.getInstance()\getKey(self.abeClientInformation, file\getAbsolutePath()))
     decrypted = abCrypt\decrypt(outputStream\toByteArray())
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)
-      self.logUtil\putF(require('allbinary_java').to_string('Decrypted Template: \n') .. require('allbinary_java').to_string(string.char(table.unpack(decrypted))), self, 'setEncryptedTemplateFileAsInputStream(file)')
+      jm_fn_5 = (value) ->
+        parts = {}
+        for index = 1, value.n or (#value)
+          parts[index] = string.char(value[index] & 0xFF)
+        return table.concat(parts)
+      self.logUtil\putF(require('allbinary_java').to_string('Decrypted Template: \n') .. require('allbinary_java').to_string((jm_fn_5)(decrypted)), self, 'setEncryptedTemplateFileAsInputStream(file)')
     self\setInputStream(ByteArrayInputStream.new(decrypted))
     self\setURIResolver(BasicUriResolver.new(TransformInfoTemplateData.getInstance().ENCRYPTED_EXTENSION))
     return
@@ -246,13 +251,14 @@ BasicTransformer.setEncryptedTemplateFileAsInputStream = (file) =>
     self.streamUtil\close(outputStream)
     self.streamUtil\close(inputStream)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AbFile'))
-java_overload(BasicTransformer, 'setEncryptedTemplateFileAsInputStream', 1, jm_fn_5)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AbFile'))
+  java_overload(BasicTransformer, 'setEncryptedTemplateFileAsInputStream', 1, jm_fn_6)
 BasicTransformer.setEncryptedTemplateAsInputStream = =>
   outputStream = nil
   inputStream = nil
-  jm_fn_6 = ->
+  jm_fn_7 = ->
     outputStream = require('java.io.ByteArrayOutputStream').new()
     inputStream = ByteArrayInputStream.new(self\getTransformInfoInterface()\getTemplate()\getBytes())
     outputStream = self.streamUtil\get(inputStream, outputStream, java_typed_array('B', java_new_array(0, 16384)))
@@ -263,7 +269,7 @@ BasicTransformer.setEncryptedTemplateAsInputStream = =>
     self\setInputStream(ByteArrayInputStream.new(decrypted))
     self\setURIResolver(BasicUriResolver.new(TransformInfoTemplateData.getInstance().ENCRYPTED_EXTENSION))
     return
-  try_ok, try_error, try_value = pcall(jm_fn_6)
+  try_ok, try_error, try_value = pcall(jm_fn_7)
   if not try_ok
     e = try_error
     if type(e) != 'table'
@@ -279,7 +285,7 @@ java_overload(BasicTransformer, 'setEncryptedTemplateAsInputStream', 0)
 BasicTransformer.setTemplateAsInputStream = =>
   inputStream = nil
   outputStream = nil
-  jm_fn_7 = ->
+  jm_fn_8 = ->
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)
       self.logUtil\putF(self\getTransformInfoInterface()\log(), self, 'setTemplateAsInputStream()')
     transformInfoTemplateData = TransformInfoTemplateData.getInstance()
@@ -337,7 +343,7 @@ BasicTransformer.setTemplateAsInputStream = =>
     else
       self\setEncryptedTemplateAsInputStream()
     return
-  try_ok, try_error, try_value = pcall(jm_fn_7)
+  try_ok, try_error, try_value = pcall(jm_fn_8)
   if not try_ok
     e = try_error
     if type(e) != 'table'

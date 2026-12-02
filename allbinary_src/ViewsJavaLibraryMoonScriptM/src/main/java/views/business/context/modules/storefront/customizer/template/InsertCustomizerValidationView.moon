@@ -310,9 +310,10 @@ InsertCustomizerValidationView.toValidationInfoDoc = =>
 java_overload(InsertCustomizerValidationView, 'toValidationInfoDoc', 0)
 InsertCustomizerValidationView.toValidationInfoNode = (document) =>
   return nil
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(InsertCustomizerValidationView, 'toValidationInfoNode', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(InsertCustomizerValidationView, 'toValidationInfoNode', 1, jm_fn_5)
 InsertCustomizerValidationView.view = =>
   return ValidationOnlyTempUtil.getInstance()\view(self)
 java_overload(InsertCustomizerValidationView, 'view', 0)

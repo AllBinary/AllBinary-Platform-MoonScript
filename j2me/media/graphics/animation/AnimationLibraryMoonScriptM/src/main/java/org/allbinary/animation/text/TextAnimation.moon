@@ -210,9 +210,10 @@ TextAnimation.updateMeasurement = (graphics) =>
   self.textChangeListener = TextChangeListener.getInstance()
   self.myFontProcessor = MyFontProcessor.getInstance()
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(TextAnimation, 'updateMeasurement', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(TextAnimation, 'updateMeasurement', 1, jm_fn_4)
 TextAnimation.nextFrame = =>
   return
 java_overload(TextAnimation, 'nextFrame', 0)
@@ -220,25 +221,28 @@ TextAnimation.paintXY = (graphics, x, y) =>
   self.myFontProcessor\process(graphics)
   self\paintXYNoUpdate(graphics, x, y)
   return
-jm_fn_5 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(TextAnimation, 'paintXY', 3, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(TextAnimation, 'paintXY', 3, jm_fn_5)
 TextAnimation.paintXYNoUpdate = (graphics, x, y) =>
   self.basicSetColorUtil\setBasicColorP3(graphics, self\getBasicColorP(), self\getColor())
   size = (self.textArrayP.n or (#self.textArrayP))
   for index = 0, size - 1
     graphics\drawString(self.textArrayP[index + 1], x, y + self.offsetY + (index * self.fontHeight), self.anchor)
   return
-jm_fn_6 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(TextAnimation, 'paintXYNoUpdate', 3, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(TextAnimation, 'paintXYNoUpdate', 3, jm_fn_6)
 TextAnimation.setTextWithOnMeasure = (text, textChangeListener) =>
   self\setText(text)
   self.textChangeListener = textChangeListener
   return
-jm_fn_7 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or java_is(java_a2, 'TextChangeListener'))
-java_overload(TextAnimation, 'setTextWithOnMeasure', 2, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or java_is(java_a2, 'TextChangeListener'))
+  java_overload(TextAnimation, 'setTextWithOnMeasure', 2, jm_fn_7)
 TextAnimation.setText = (text) =>
   list = BasicArrayListD.new()
   if (#text) > 0
@@ -265,9 +269,10 @@ TextAnimation.setText = (text) =>
     self.textArrayP = StringUtil.getInstance().ONE_EMPTY_STRING_ARRAY
   self.myFontProcessor = self.updateMyFontProcessor
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TextAnimation, 'setText', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TextAnimation, 'setText', 1, jm_fn_8)
 TextAnimation.getTextArray = =>
   return self.textArrayP
 java_overload(TextAnimation, 'getTextArray', 0)

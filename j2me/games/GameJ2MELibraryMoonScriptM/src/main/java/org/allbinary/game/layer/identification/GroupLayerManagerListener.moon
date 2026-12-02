@@ -188,34 +188,39 @@ java_overload(GroupLayerManagerListener, 'clear', 0)
 GroupLayerManagerListener.getGroupSizeFromInterface = (groupInterfaceCompositeInterface) =>
   groupInterfaceArray = groupInterfaceCompositeInterface\getGroupInterface()
   return self\getGroupSize(groupInterfaceArray[1])
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GroupInterfaceCompositeInterface'))
-java_overload(GroupLayerManagerListener, 'getGroupSizeFromInterface', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GroupInterfaceCompositeInterface'))
+  java_overload(GroupLayerManagerListener, 'getGroupSizeFromInterface', 1, jm_fn_3)
 GroupLayerManagerListener.getGroupSize = (groupInterface) =>
   id = java_int(groupInterface\getGroupId())
   return self\getGroupSizeById(id)
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Group'))
-java_overload(GroupLayerManagerListener, 'getGroupSize', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Group'))
+  java_overload(GroupLayerManagerListener, 'getGroupSize', 1, jm_fn_4)
 GroupLayerManagerListener.getList = (groupInterface) =>
   id = java_int(groupInterface\getGroupId())
   return self\getListById(id)
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Group'))
-java_overload(GroupLayerManagerListener, 'getList', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Group'))
+  java_overload(GroupLayerManagerListener, 'getList', 1, jm_fn_5)
 GroupLayerManagerListener.getListById = (groupId) =>
   groupList = self.list.objectArray[groupId + 1]
   return groupList
-jm_fn_6 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(GroupLayerManagerListener, 'getListById', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(GroupLayerManagerListener, 'getListById', 1, jm_fn_6)
 GroupLayerManagerListener.getGroupSizeById = (groupId) =>
   groupList = self.list.objectArray[groupId + 1]
   size = groupList\size()
   return size
-jm_fn_7 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(GroupLayerManagerListener, 'getGroupSizeById', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(GroupLayerManagerListener, 'getGroupSizeById', 1, jm_fn_7)
 GroupLayerManagerListener.areAllOtherGroupsEmpty = (groupInterface) =>
   id = java_int(groupInterface\getGroupId())
   size = self.list\size()
@@ -226,9 +231,10 @@ GroupLayerManagerListener.areAllOtherGroupsEmpty = (groupInterface) =>
         self.logUtil\putF(tostring(StringMaker.new()\append('Group Size: ')\appendint(groupSize)), self, 'areAllOtherGroupsEmpty')
         return false
   return true
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Group'))
-java_overload(GroupLayerManagerListener, 'areAllOtherGroupsEmpty', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Group'))
+  java_overload(GroupLayerManagerListener, 'areAllOtherGroupsEmpty', 1, jm_fn_8)
 GroupLayerManagerListener.isIdInList = (id, excludeGroupList) =>
   size = excludeGroupList\size()
   groupInterfaceArray = nil
@@ -243,9 +249,10 @@ GroupLayerManagerListener.isIdInList = (id, excludeGroupList) =>
       if rawequal(groupId, id)
         return true
   return false
-jm_fn_9 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'BasicArrayList'))
-java_overload(GroupLayerManagerListener, 'isIdInList', 2, jm_fn_9)
+do
+  jm_fn_9 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and (java_a2 == nil or java_is(java_a2, 'BasicArrayList'))
+  java_overload(GroupLayerManagerListener, 'isIdInList', 2, jm_fn_9)
 GroupLayerManagerListener.areAllOtherGroupsLessThan = (excludeGroupList, maxSize) =>
   size = self.list\size()
   for index = size - 1, 0, -1
@@ -254,22 +261,25 @@ GroupLayerManagerListener.areAllOtherGroupsLessThan = (excludeGroupList, maxSize
       if groupSize >= maxSize
         return false
   return true
-jm_fn_10 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList')) and type(java_a2) == 'number'
-java_overload(GroupLayerManagerListener, 'areAllOtherGroupsLessThan', 2, jm_fn_10)
+do
+  jm_fn_10 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList')) and type(java_a2) == 'number'
+  java_overload(GroupLayerManagerListener, 'areAllOtherGroupsLessThan', 2, jm_fn_10)
 GroupLayerManagerListener.init = (total) =>
   while self.list\size() <= total + 1
     self.list\add(BasicArrayListD.new())
   return
-jm_fn_11 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(GroupLayerManagerListener, 'init', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(GroupLayerManagerListener, 'init', 1, jm_fn_11)
 GroupLayerManagerListener.onEvent = (eventObject) =>
   ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
   return
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(GroupLayerManagerListener, 'onEvent', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(GroupLayerManagerListener, 'onEvent', 1, jm_fn_12)
 GroupLayerManagerListener.onCreateLayerManagerEvent = (layerManagerEvent) =>
   layerInterface = layerManagerEvent\getLayerInterface()
   groupInterfaceArray = layerInterface\getGroupInterface()
@@ -286,9 +296,10 @@ GroupLayerManagerListener.onCreateLayerManagerEvent = (layerManagerEvent) =>
     else
       nil
   return
-jm_fn_13 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'LayerManagerEvent'))
-java_overload(GroupLayerManagerListener, 'onCreateLayerManagerEvent', 1, jm_fn_13)
+do
+  jm_fn_13 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'LayerManagerEvent'))
+  java_overload(GroupLayerManagerListener, 'onCreateLayerManagerEvent', 1, jm_fn_13)
 GroupLayerManagerListener.onDeleteLayerManagerEvent = (layerManagerEvent) =>
   layerInterface = layerManagerEvent\getLayerInterface()
   groupInterfaceArray = layerInterface\getGroupInterface()
@@ -300,9 +311,10 @@ GroupLayerManagerListener.onDeleteLayerManagerEvent = (layerManagerEvent) =>
     groupList = self.list.objectArray[id + 1]
     groupList\remove(layerInterface)
   return
-jm_fn_14 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'LayerManagerEvent'))
-java_overload(GroupLayerManagerListener, 'onDeleteLayerManagerEvent', 1, jm_fn_14)
+do
+  jm_fn_14 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'LayerManagerEvent'))
+  java_overload(GroupLayerManagerListener, 'onDeleteLayerManagerEvent', 1, jm_fn_14)
 GroupLayerManagerListener.log = =>
   stringBuffer = StringMaker.new()
   GROUP = 'Group: '

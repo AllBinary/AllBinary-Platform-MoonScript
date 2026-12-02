@@ -224,81 +224,92 @@ TransformInfoTag.setName = (value) =>
   self.name_f = value
   self\getPropertiesHashMap()\put(TransformInfoData.getInstance().NAME, self.name_f)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TransformInfoTag, 'setName', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TransformInfoTag, 'setName', 1, jm_fn_3)
 TransformInfoTag.setStoreName = (value) =>
   self.storeName = value
   self\getPropertiesHashMap()\put(StoreFrontData.getInstance().NAME, self.storeName)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TransformInfoTag, 'setStoreName', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TransformInfoTag, 'setStoreName', 1, jm_fn_4)
 TransformInfoTag.setObjectFile = (value) =>
   self.objectFile = value
   self\getPropertiesHashMap()\put(TransformInfoData.getInstance().OBJECTFILENAME, self.objectFile)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TransformInfoTag, 'setObjectFile', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TransformInfoTag, 'setObjectFile', 1, jm_fn_5)
 TransformInfoTag.setObject = (value) =>
   self.anyType = value
   self\getPropertiesHashMap()\put(TransformInfoData.getInstance().OBJECT, self.anyType)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TransformInfoTag, 'setObject', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TransformInfoTag, 'setObject', 1, jm_fn_6)
 TransformInfoTag.setTemplateFile = (value) =>
   self.templateFile = value
   self\getPropertiesHashMap()\put(TransformInfoData.getInstance().TEMPLATEFILENAME, self.templateFile)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TransformInfoTag, 'setTemplateFile', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TransformInfoTag, 'setTemplateFile', 1, jm_fn_7)
 TransformInfoTag.setTemplate = (value) =>
   self.template = value
   self\getPropertiesHashMap()\put(TransformInfoData.getInstance().TEMPLATE, self.template)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TransformInfoTag, 'setTemplate', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TransformInfoTag, 'setTemplate', 1, jm_fn_8)
 TransformInfoTag.setDataFile = (value) =>
   self.dataFile = value
   self\getPropertiesHashMap()\put(TransformInfoData.getInstance().DATAFILENAME, self.dataFile)
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TransformInfoTag, 'setDataFile', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TransformInfoTag, 'setDataFile', 1, jm_fn_9)
 TransformInfoTag.setData = (value) =>
   self.data = value
   self\getPropertiesHashMap()\put(TransformInfoData.getInstance().DATA, self.data)
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TransformInfoTag, 'setData', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TransformInfoTag, 'setData', 1, jm_fn_10)
 TransformInfoTag.setObjectConfigFile = (value) =>
   self.objectConfigFile = value
   self\getPropertiesHashMap()\put(TransformInfoData.getInstance().OBJECTCONFIGFILENAME, self.objectConfigFile)
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TransformInfoTag, 'setObjectConfigFile', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TransformInfoTag, 'setObjectConfigFile', 1, jm_fn_11)
 TransformInfoTag.setObjectConfig = (value) =>
   self.objectConfig = value
   self\getPropertiesHashMap()\put(TransformInfoData.getInstance().OBJECTCONFIG, self.objectConfig)
   return
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TransformInfoTag, 'setObjectConfig', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TransformInfoTag, 'setObjectConfig', 1, jm_fn_12)
 TransformInfoTag.setType = (value) =>
   self.type = value
   self\getPropertiesHashMap()\put(OutputTypeData.getInstance().NAME, self.type)
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().JSPTAG)
     self.logUtil\putF(require('allbinary_java').to_string('TransformInfoTag type set: ') .. require('allbinary_java').to_string(self.type), self, 'setType')
   return
-jm_fn_13 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TransformInfoTag, 'setType', 1, jm_fn_13)
+do
+  jm_fn_13 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TransformInfoTag, 'setType', 1, jm_fn_13)
 TransformInfoTag.getName = =>
   return self.name_f
 java_overload(TransformInfoTag, 'getName', 0)

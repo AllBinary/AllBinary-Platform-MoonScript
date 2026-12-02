@@ -254,9 +254,10 @@ InputPersistance.loadAll = (abeClientInformation) =>
       PreLogUtil.put(self.persistanceStrings.CLOSING_RECORDSTORE, self, self.persistanceStrings.LOAD_ALL)
       recordStore\closeRecordStore()
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface'))
-java_overload(InputPersistance, 'loadAll', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface'))
+  java_overload(InputPersistance, 'loadAll', 1, jm_fn_4)
 InputPersistance.save = (abeClientInformation, hashtable) =>
   recordStore = NullRecordStore.NULL_RECORD_STORE
   jm_fn_5 = ->
@@ -297,8 +298,9 @@ InputPersistance.save = (abeClientInformation, hashtable) =>
       PreLogUtil.put(self.persistanceStrings.CLOSING_RECORDSTORE, self, self.commonStrings.SAVE)
       recordStore\closeRecordStore()
   return
-jm_fn_6 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface')) and (java_a2 == nil or java_is(java_a2, 'ABHashtable'))
-java_overload(InputPersistance, 'save', 2, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface')) and (java_a2 == nil or java_is(java_a2, 'ABHashtable'))
+  java_overload(InputPersistance, 'save', 2, jm_fn_6)
 return InputPersistance
 

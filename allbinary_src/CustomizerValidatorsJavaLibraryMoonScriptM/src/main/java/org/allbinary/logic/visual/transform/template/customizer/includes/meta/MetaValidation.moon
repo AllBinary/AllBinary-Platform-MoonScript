@@ -262,9 +262,10 @@ MetaValidation.toValidationInfoDoc = =>
 java_overload(MetaValidation, 'toValidationInfoDoc', 0)
 MetaValidation.toValidationInfoNode = (document) =>
   return nil
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(MetaValidation, 'toValidationInfoNode', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(MetaValidation, 'toValidationInfoNode', 1, jm_fn_6)
 MetaValidation.toHashMap = =>
   hashMap = StdUtil.getInstance()\createHashMap()
   htmlMetaAttributeDataFactory = HtmlMetaAttributeDataFactory.getInstance()
@@ -277,8 +278,9 @@ java_overload(MetaValidation, 'toHashMap', 0)
 MetaValidation.toXmlNode = (document) =>
   node = ModDomHelper.createNameValueNodes(document, tostring(HtmlMetaData.getInstance().NAME), self\toHashMap())
   return node
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(MetaValidation, 'toXmlNode', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(MetaValidation, 'toXmlNode', 1, jm_fn_7)
 return MetaValidation
 

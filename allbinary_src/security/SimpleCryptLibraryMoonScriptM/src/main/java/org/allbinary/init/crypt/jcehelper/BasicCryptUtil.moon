@@ -75,7 +75,12 @@ BasicCryptUtil.getDecryptedInputStream = (inputStream, cryptInterface) =>
       break
     buffer\write(ch)
   decrypted = cryptInterface\decrypt(buffer\toByteArray())
-  decryptedString = string.char(table.unpack(decrypted))
+  jm_fn_3 = (value) ->
+    parts = {}
+    for index = 1, value.n or (#value)
+      parts[index] = string.char(value[index] & 0xFF)
+    return table.concat(parts)
+  decryptedString = (jm_fn_3)(decrypted)
   index = ((string.find(decryptedString, self.XML_START, 1, true) or 0) - 1)
   if index > 0
     decryptedString = string.sub(decryptedString, (index) + 1)

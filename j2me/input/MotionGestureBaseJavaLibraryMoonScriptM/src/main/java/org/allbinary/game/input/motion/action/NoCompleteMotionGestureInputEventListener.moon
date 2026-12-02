@@ -162,14 +162,16 @@ NoCompleteMotionGestureInputEventListener.new = (...) ->
 NoCompleteMotionGestureInputEventListener.onEvent = (eventObject) =>
   ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(NoCompleteMotionGestureInputEventListener, 'onEvent', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(NoCompleteMotionGestureInputEventListener, 'onEvent', 1, jm_fn_3)
 NoCompleteMotionGestureInputEventListener.onCompleteMotionGestureInputEvent = (completeMotionGestureInputEvent) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CompleteMotionGestureInputEvent'))
-java_overload(NoCompleteMotionGestureInputEventListener, 'onCompleteMotionGestureInputEvent', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CompleteMotionGestureInputEvent'))
+  java_overload(NoCompleteMotionGestureInputEventListener, 'onCompleteMotionGestureInputEvent', 1, jm_fn_4)
 NoCompleteMotionGestureInputEventListener.getInstance = ->
   return NoCompleteMotionGestureInputEventListener.instance_f
 NoCompleteMotionGestureInputEventListener.instance_f = NoCompleteMotionGestureInputEventListener.new()

@@ -168,8 +168,9 @@ java_overload(ImageComparisonSearchResultsEvent, 'getImageComparisonSearch', 0)
 ImageComparisonSearchResultsEvent.setImageComparisonSearch = (imageComparisonSearch) =>
   self.imageComparisonSearch = imageComparisonSearch
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ImageComparisonSearch'))
-java_overload(ImageComparisonSearchResultsEvent, 'setImageComparisonSearch', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ImageComparisonSearch'))
+  java_overload(ImageComparisonSearchResultsEvent, 'setImageComparisonSearch', 1, jm_fn_3)
 return ImageComparisonSearchResultsEvent
 

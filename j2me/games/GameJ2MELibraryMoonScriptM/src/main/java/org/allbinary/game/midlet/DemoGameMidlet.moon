@@ -202,9 +202,10 @@ java_overload(DemoGameMidlet, 'createDemoGameCanvasRunnableInterface', 0)
 DemoGameMidlet.createGameCanvasRunnable = (allBinaryGameLayerManager) =>
   error(require('java.lang.Exception').new(self.commonStrings.NOT_IMPLEMENTED), 0)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager'))
-java_overload(DemoGameMidlet, 'createGameCanvasRunnable', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager'))
+  java_overload(DemoGameMidlet, 'createGameCanvasRunnable', 1, jm_fn_4)
 DemoGameMidlet.createGameCanvasRunnableInterface = =>
   return self\createGameCanvasRunnable(self\createGameLayerManager())
 java_overload(DemoGameMidlet, 'createGameCanvasRunnableInterface', 0)

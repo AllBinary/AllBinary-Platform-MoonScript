@@ -189,13 +189,15 @@ AnyRandomDropCellPositionGenerator.update = (allBinaryGameLayerManager, geograph
       if self\isDropAllowedAt(geographicMapCellPosition)
         self.list\add(geographicMapCellPosition)
   return
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager')) and (java_a2 == nil or java_is(java_a2, 'BasicGeographicMap'))
-java_overload(AnyRandomDropCellPositionGenerator, 'update', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager')) and (java_a2 == nil or java_is(java_a2, 'BasicGeographicMap'))
+  java_overload(AnyRandomDropCellPositionGenerator, 'update', 2, jm_fn_4)
 AnyRandomDropCellPositionGenerator.processTick = (allBinaryLayerManager) =>
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(AnyRandomDropCellPositionGenerator, 'processTick', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(AnyRandomDropCellPositionGenerator, 'processTick', 1, jm_fn_5)
 return AnyRandomDropCellPositionGenerator
 

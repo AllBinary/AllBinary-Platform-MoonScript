@@ -197,9 +197,10 @@ ConsolidateMotionRectangles.remove = (removeVector) =>
   for index = 0, size - 1
     vector\remove(removeVector\get(index))
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(ConsolidateMotionRectangles, 'remove', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(ConsolidateMotionRectangles, 'remove', 1, jm_fn_3)
 ConsolidateMotionRectangles.NAME = 'consolidatedMotionRectangles_'
 return ConsolidateMotionRectangles
 

@@ -209,9 +209,10 @@ SpriteIndexedAnimation.setBasicColorP = (basicColor) =>
       self\setFrame(index)
       break
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(SpriteIndexedAnimation, 'setBasicColorP', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(SpriteIndexedAnimation, 'setBasicColorP', 1, jm_fn_4)
 SpriteIndexedAnimation.getBasicColorP = =>
   if (self.basicColorArray.n or (#self.basicColorArray)) < self\getFrame()
     return self.basicColorArray[self\getFrame() + 1]
@@ -224,22 +225,25 @@ SpriteIndexedAnimation.paintFrame = (graphics, frame, x, y) =>
   self.sprite\setPosition(x, y)
   self.sprite\paint(graphics)
   return
-jm_fn_5 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(SpriteIndexedAnimation, 'paintFrame', 4, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(SpriteIndexedAnimation, 'paintFrame', 4, jm_fn_5)
 SpriteIndexedAnimation.paintXY = (graphics, x, y) =>
   self.sprite\setPosition(x, y)
   self.sprite\paint(graphics)
   return
-jm_fn_6 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(SpriteIndexedAnimation, 'paintXY', 3, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(SpriteIndexedAnimation, 'paintXY', 3, jm_fn_6)
 SpriteIndexedAnimation.paint = (graphics) =>
   self.sprite\paint(graphics)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(SpriteIndexedAnimation, 'paint', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(SpriteIndexedAnimation, 'paint', 1, jm_fn_7)
 SpriteIndexedAnimation.nextFrame = =>
   self.sprite\nextFrame()
   return
@@ -254,9 +258,10 @@ java_overload(SpriteIndexedAnimation, 'getSize', 0)
 SpriteIndexedAnimation.setFrame = (frame) =>
   self.sprite\setFrame(frame)
   return
-jm_fn_8 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(SpriteIndexedAnimation, 'setFrame', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(SpriteIndexedAnimation, 'setFrame', 1, jm_fn_8)
 SpriteIndexedAnimation.getFrame = =>
   return self.sprite\getFrame()
 java_overload(SpriteIndexedAnimation, 'getFrame', 0)
@@ -272,9 +277,10 @@ SpriteIndexedAnimation.getLastFrame = =>
 java_overload(SpriteIndexedAnimation, 'getLastFrame', 0)
 SpriteIndexedAnimation.setSequence = (sequence) =>
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
-java_overload(SpriteIndexedAnimation, 'setSequence', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
+  java_overload(SpriteIndexedAnimation, 'setSequence', 1, jm_fn_9)
 SpriteIndexedAnimation.getSequence = =>
   return PrimitiveIntUtil.getArrayInstance()
 java_overload(SpriteIndexedAnimation, 'getSequence', 0)

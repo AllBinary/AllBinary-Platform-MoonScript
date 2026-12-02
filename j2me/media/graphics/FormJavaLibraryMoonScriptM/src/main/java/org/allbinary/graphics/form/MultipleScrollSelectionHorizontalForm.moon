@@ -223,9 +223,10 @@ MultipleScrollSelectionHorizontalForm.fillRect = (graphics) =>
   graphics\setColor(self.backgroundColor)
   graphics\fillRect(self.x, self.y, self.rectangle\getWidth(), self.rectangle\getHeight())
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(MultipleScrollSelectionHorizontalForm, 'fillRect', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(MultipleScrollSelectionHorizontalForm, 'fillRect', 1, jm_fn_4)
 MultipleScrollSelectionHorizontalForm.init = (rectangle, formType) =>
   java_super(ScrollSelectionForm, 'init', 2)(self, rectangle, formType)
   formTypeFactory = FormTypeFactory.getInstance()
@@ -238,32 +239,36 @@ MultipleScrollSelectionHorizontalForm.init = (rectangle, formType) =>
   else
     error(require('java.lang.Exception').new(formTypeFactory.UNK), 0)
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Rectangle')) and (java_a2 == nil or java_is(java_a2, 'FormType'))
-java_overload(MultipleScrollSelectionHorizontalForm, 'init', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Rectangle')) and (java_a2 == nil or java_is(java_a2, 'FormType'))
+  java_overload(MultipleScrollSelectionHorizontalForm, 'init', 2, jm_fn_5)
 MultipleScrollSelectionHorizontalForm.updateMeasurement = (graphics) =>
   font = graphics\getFont()
   self.fontHeight = font\getHeight()
   self.myFontProcessor = MyFontProcessor.getInstance()
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(MultipleScrollSelectionHorizontalForm, 'updateMeasurement', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(MultipleScrollSelectionHorizontalForm, 'updateMeasurement', 1, jm_fn_6)
 MultipleScrollSelectionHorizontalForm.paintHorizontal = (graphics, index, item, dx, dy) =>
   dx2 = self\paintItem(graphics, index, item, dx, dy) + self.border
   self.paintable\paint(graphics, index, dx, dy)
   dx = dx2
   return dx
-jm_fn_7 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and (java_a3 == nil or java_is(java_a3, 'ABCustomItem')) and type(java_a4) == 'number' and type(java_a5) == 'number'
-java_overload(MultipleScrollSelectionHorizontalForm, 'paintHorizontal', 5, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and (java_a3 == nil or java_is(java_a3, 'ABCustomItem')) and type(java_a4) == 'number' and type(java_a5) == 'number'
+  java_overload(MultipleScrollSelectionHorizontalForm, 'paintHorizontal', 5, jm_fn_7)
 MultipleScrollSelectionHorizontalForm.paintVertical = (graphics, index, item, dx, dy) =>
   self\paintItem(graphics, index, item, dx, dy)
   self.paintable\paint(graphics, index, dx, dy)
   return dx
-jm_fn_8 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and (java_a3 == nil or java_is(java_a3, 'ABCustomItem')) and type(java_a4) == 'number' and type(java_a5) == 'number'
-java_overload(MultipleScrollSelectionHorizontalForm, 'paintVertical', 5, jm_fn_8)
+do
+  jm_fn_8 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and (java_a3 == nil or java_is(java_a3, 'ABCustomItem')) and type(java_a4) == 'number' and type(java_a5) == 'number'
+  java_overload(MultipleScrollSelectionHorizontalForm, 'paintVertical', 5, jm_fn_8)
 MultipleScrollSelectionHorizontalForm.getStartIndex = =>
   return self\getSelectedIndex()
 java_overload(MultipleScrollSelectionHorizontalForm, 'getStartIndex', 0)
@@ -294,8 +299,9 @@ MultipleScrollSelectionHorizontalForm.paint = (graphics) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     PreLogUtil.put(self.commonStrings.EXCEPTION, self, self.canvasStrings.PAINT)
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(MultipleScrollSelectionHorizontalForm, 'paint', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(MultipleScrollSelectionHorizontalForm, 'paint', 1, jm_fn_10)
 return MultipleScrollSelectionHorizontalForm
 

@@ -161,39 +161,45 @@ InGameMenuBehavior.getInstance = ->
 InGameMenuBehavior.onDisplayChangeEvent = (allBinaryGameCanvas, displayChangeEvent) =>
   allBinaryGameCanvas\updateMenuFromEvent(displayChangeEvent)
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameCanvas')) and (java_a2 == nil or java_is(java_a2, 'DisplayChangeEvent'))
-java_overload(InGameMenuBehavior, 'onDisplayChangeEvent', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameCanvas')) and (java_a2 == nil or java_is(java_a2, 'DisplayChangeEvent'))
+  java_overload(InGameMenuBehavior, 'onDisplayChangeEvent', 2, jm_fn_3)
 InGameMenuBehavior.initSpecialPaint = (allBinaryGameCanvas) =>
   allBinaryGameCanvas\setNonBotPaintableP(GameCanvasNonBotPaintable.new(allBinaryGameCanvas))
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameCanvas'))
-java_overload(InGameMenuBehavior, 'initSpecialPaint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameCanvas'))
+  java_overload(InGameMenuBehavior, 'initSpecialPaint', 1, jm_fn_4)
 InGameMenuBehavior.initMenu = (allBinaryGameCanvas) =>
   allBinaryGameCanvas\initMenu2()
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameCanvas'))
-java_overload(InGameMenuBehavior, 'initMenu', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameCanvas'))
+  java_overload(InGameMenuBehavior, 'initMenu', 1, jm_fn_5)
 InGameMenuBehavior.updateMenu = (allBinaryGameCanvas) =>
   allBinaryGameCanvas\initMenu2()
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameCanvas'))
-java_overload(InGameMenuBehavior, 'updateMenu', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameCanvas'))
+  java_overload(InGameMenuBehavior, 'updateMenu', 1, jm_fn_6)
 InGameMenuBehavior.popupMenu = (allBinaryGameCanvas) =>
   allBinaryGameCanvas\popupMenu2()
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameCanvas'))
-java_overload(InGameMenuBehavior, 'popupMenu', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameCanvas'))
+  java_overload(InGameMenuBehavior, 'popupMenu', 1, jm_fn_7)
 InGameMenuBehavior.closeMenu = (allBinaryGameCanvas) =>
   allBinaryGameCanvas\closeMenu2()
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameCanvas'))
-java_overload(InGameMenuBehavior, 'closeMenu', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameCanvas'))
+  java_overload(InGameMenuBehavior, 'closeMenu', 1, jm_fn_8)
 InGameMenuBehavior.instanceC = InGameMenuBehavior.new()
 return InGameMenuBehavior
 

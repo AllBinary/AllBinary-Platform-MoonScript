@@ -199,9 +199,10 @@ ImmediateCommandFormInputProcessor.onPressGameKeyEvent = (gameKeyEvent) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.ON_PRESS_GAME_KEY, e)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
-java_overload(ImmediateCommandFormInputProcessor, 'onPressGameKeyEvent', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
+  java_overload(ImmediateCommandFormInputProcessor, 'onPressGameKeyEvent', 1, jm_fn_4)
 ImmediateCommandFormInputProcessor.onDownGameKeyEvent = (gameKeyEvent) =>
   jm_fn_5 = ->
     java_super(CommandFormInputProcessor, 'onDownGameKeyEvent', 1)(self, gameKeyEvent)
@@ -216,9 +217,10 @@ ImmediateCommandFormInputProcessor.onDownGameKeyEvent = (gameKeyEvent) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.ON_DOWN_GAME_KEY, e)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
-java_overload(ImmediateCommandFormInputProcessor, 'onDownGameKeyEvent', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
+  java_overload(ImmediateCommandFormInputProcessor, 'onDownGameKeyEvent', 1, jm_fn_6)
 ImmediateCommandFormInputProcessor.onUpGameKeyEvent = (gameKeyEvent) =>
   jm_fn_7 = ->
     java_super(CommandFormInputProcessor, 'onUpGameKeyEvent', 1)(self, gameKeyEvent)
@@ -233,9 +235,10 @@ ImmediateCommandFormInputProcessor.onUpGameKeyEvent = (gameKeyEvent) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.ON_UP_GAME_KEY, e)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
-java_overload(ImmediateCommandFormInputProcessor, 'onUpGameKeyEvent', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
+  java_overload(ImmediateCommandFormInputProcessor, 'onUpGameKeyEvent', 1, jm_fn_8)
 ImmediateCommandFormInputProcessor.onMotionGestureEvent = (motionGestureEvent) =>
   jm_fn_9 = ->
     java_super(CommandFormInputProcessor, 'onMotionGestureEvent', 1)(self, motionGestureEvent)
@@ -250,8 +253,9 @@ ImmediateCommandFormInputProcessor.onMotionGestureEvent = (motionGestureEvent) =
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'onMotionGestureEvent', e)
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MotionGestureEvent'))
-java_overload(ImmediateCommandFormInputProcessor, 'onMotionGestureEvent', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MotionGestureEvent'))
+  java_overload(ImmediateCommandFormInputProcessor, 'onMotionGestureEvent', 1, jm_fn_10)
 return ImmediateCommandFormInputProcessor
 

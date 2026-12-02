@@ -349,34 +349,39 @@ CanvasImageJPanel.initComponents = =>
 java_overload(CanvasImageJPanel, 'initComponents', 0)
 CanvasImageJPanel.writeOverOriginalJCheckBoxActionPerformed = (evt) =>
   return
-jm_fn_15 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(CanvasImageJPanel, 'writeOverOriginalJCheckBoxActionPerformed', 1, jm_fn_15)
+do
+  jm_fn_15 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(CanvasImageJPanel, 'writeOverOriginalJCheckBoxActionPerformed', 1, jm_fn_15)
 CanvasImageJPanel.generateJButtonActionPerformed = (evt) =>
   self\process()
   return
-jm_fn_16 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(CanvasImageJPanel, 'generateJButtonActionPerformed', 1, jm_fn_16)
+do
+  jm_fn_16 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(CanvasImageJPanel, 'generateJButtonActionPerformed', 1, jm_fn_16)
 CanvasImageJPanel.widthReductionTextFieldActionPerformed = (evt) =>
   return
-jm_fn_17 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(CanvasImageJPanel, 'widthReductionTextFieldActionPerformed', 1, jm_fn_17)
+do
+  jm_fn_17 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(CanvasImageJPanel, 'widthReductionTextFieldActionPerformed', 1, jm_fn_17)
 CanvasImageJPanel.widthReductionTextField1ActionPerformed = (evt) =>
   return
-jm_fn_18 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(CanvasImageJPanel, 'widthReductionTextField1ActionPerformed', 1, jm_fn_18)
+do
+  jm_fn_18 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(CanvasImageJPanel, 'widthReductionTextField1ActionPerformed', 1, jm_fn_18)
 CanvasImageJPanel.getImageProcessorInput = =>
   return self.imageProcessorInput
 java_overload(CanvasImageJPanel, 'getImageProcessorInput', 0)
 CanvasImageJPanel.setImageProcessorInput = (imageProcessorInput) =>
   self.imageProcessorInput = imageProcessorInput
   return
-jm_fn_19 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ImageProcessorInput'))
-java_overload(CanvasImageJPanel, 'setImageProcessorInput', 1, jm_fn_19)
+do
+  jm_fn_19 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ImageProcessorInput'))
+  java_overload(CanvasImageJPanel, 'setImageProcessorInput', 1, jm_fn_19)
 CanvasImageJPanel.visit = (generatedBufferedImage, name, index) =>
   self.logUtil\putF(self.commonStrings.VISIT, self, self.commonStrings.VISIT)
   self.result = generatedBufferedImage
@@ -390,8 +395,9 @@ CanvasImageJPanel.visit = (generatedBufferedImage, name, index) =>
   isWritten = ImageIO.write(self.result, self.imageStrings.PNG, file)
   self.logUtil\putF(tostring(StringMaker.new()\append('File: ')\append(StringUtil.getInstance()\toString(file))\append(' Wrote: ')\appendboolean(isWritten)), self, self.commonStrings.RUN)
   return
-jm_fn_20 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BufferedImage')) and (java_a2 == nil or type(java_a2) == 'string') and type(java_a3) == 'number'
-java_overload(CanvasImageJPanel, 'visit', 3, jm_fn_20)
+do
+  jm_fn_20 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BufferedImage')) and (java_a2 == nil or type(java_a2) == 'string') and type(java_a3) == 'number'
+  java_overload(CanvasImageJPanel, 'visit', 3, jm_fn_20)
 return CanvasImageJPanel
 

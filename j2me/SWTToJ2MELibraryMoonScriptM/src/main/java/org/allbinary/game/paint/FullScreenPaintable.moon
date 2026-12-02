@@ -184,17 +184,19 @@ FullScreenPaintable.updateMeasurement = (graphics) =>
   self.beginWidth = (((font\stringWidth(self.FULLSCREEN_TEXT)) // (1 << (1))))
   self.myFontProcessor = MyFontProcessor.getInstance()
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(FullScreenPaintable, 'updateMeasurement', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(FullScreenPaintable, 'updateMeasurement', 1, jm_fn_3)
 FullScreenPaintable.paint = (graphics) =>
   self.myFontProcessor\process(graphics)
   halfWidth = self.displayInfo\getLastHalfWidth()
   height = self.displayInfo\getLastHeight()
   graphics\drawString(self.FULLSCREEN_TEXT, halfWidth - self.beginWidth, height - self.Y, self.anchor)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(FullScreenPaintable, 'paint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(FullScreenPaintable, 'paint', 1, jm_fn_4)
 return FullScreenPaintable
 

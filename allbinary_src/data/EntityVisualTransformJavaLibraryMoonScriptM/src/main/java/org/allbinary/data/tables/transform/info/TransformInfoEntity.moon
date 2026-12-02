@@ -227,9 +227,10 @@ TransformInfoEntity.insert = (values) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, self.INSERT, e)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(TransformInfoEntity, 'insert', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(TransformInfoEntity, 'insert', 1, jm_fn_4)
 TransformInfoEntity.delete = (value) =>
   jm_fn_5 = ->
     java_super(AbSqlBean, 'deleteWhere', 2)(self, TransformInfoData.getInstance().NAME, value)
@@ -244,9 +245,10 @@ TransformInfoEntity.delete = (value) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, self.commonStrings.delete, e)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TransformInfoEntity, 'delete', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TransformInfoEntity, 'delete', 1, jm_fn_6)
 TransformInfoEntity.get = (name, propertiesHashMap, pageContext) =>
   transformInfoData = TransformInfoData.getInstance()
   keysAndValues = StdUtil.getInstance()\createHashMap()
@@ -265,9 +267,10 @@ TransformInfoEntity.get = (name, propertiesHashMap, pageContext) =>
   else
     return nil
   return
-jm_fn_7 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or java_is(java_a2, 'HashMap')) and (java_a3 == nil or java_is(java_a3, 'PageContext'))
-java_overload(TransformInfoEntity, 'get', 3, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or java_is(java_a2, 'HashMap')) and (java_a3 == nil or java_is(java_a3, 'PageContext'))
+  java_overload(TransformInfoEntity, 'get', 3, jm_fn_7)
 TransformInfoEntity.getObjectConfigs = (storeName) =>
   objectConfigVector = BasicArrayListD.new()
   objectConfigColumnVector = self\getColumnWhere(TransformInfoData.getInstance().OBJECTCONFIG, StoreFrontData.getInstance().NAME, storeName)
@@ -277,9 +280,10 @@ TransformInfoEntity.getObjectConfigs = (storeName) =>
     objectConfigString = tostring(Encoder.decode(objectConfigString))
     objectConfigVector\add(self.transformInfoObjectConfigAndManipulatorFactoryInterface\getInstance(self.abeClientInformation, self, DomDocumentHelper.create(objectConfigString)))
   return objectConfigVector
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TransformInfoEntity, 'getObjectConfigs', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TransformInfoEntity, 'getObjectConfigs', 1, jm_fn_8)
 TransformInfoEntity.getNames = (storeName) =>
   viewNameVector = BasicArrayListD.new()
   columnVector = self\getColumnWhere(TransformInfoData.getInstance().NAME, StoreFrontData.getInstance().NAME, storeName)
@@ -288,9 +292,10 @@ TransformInfoEntity.getNames = (storeName) =>
     viewNameString = columnVector\get(i)
     viewNameVector\add(viewNameString)
   return viewNameVector
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TransformInfoEntity, 'getNames', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TransformInfoEntity, 'getNames', 1, jm_fn_9)
 TransformInfoEntity.createTableStatement = =>
   transformInfoData = TransformInfoData.getInstance()
   stringBuffer = StringMaker.new()
@@ -331,9 +336,10 @@ java_overload(TransformInfoEntity, 'createTable', 0)
 TransformInfoEntity.update = (updatedValues) =>
   java_super(AbSqlBean, 'updateWhere', 3)(self, TransformInfoData.getInstance().NAME, updatedValues\get(TransformInfoData.getInstance().NAME), updatedValues)
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
-java_overload(TransformInfoEntity, 'update', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
+  java_overload(TransformInfoEntity, 'update', 1, jm_fn_10)
 TransformInfoEntity.dropTable = =>
   return java_super(AbSqlBean, 'dropTable', 0)(self)
 java_overload(TransformInfoEntity, 'dropTable', 0)

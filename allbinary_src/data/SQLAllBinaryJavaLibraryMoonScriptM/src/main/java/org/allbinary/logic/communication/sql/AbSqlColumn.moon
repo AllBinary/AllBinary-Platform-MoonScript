@@ -213,9 +213,10 @@ AbSqlColumn.getLargestIntegerInColumnWhere = (columnName, key, value) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_4 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string') and (java_a3 == nil or type(java_a3) == 'string')
-java_overload(AbSqlColumn, 'getLargestIntegerInColumnWhere', 3, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string') and (java_a3 == nil or type(java_a3) == 'string')
+  java_overload(AbSqlColumn, 'getLargestIntegerInColumnWhere', 3, jm_fn_4)
 AbSqlColumn.getColumn = (columnName) =>
   column = BasicArrayListD.new()
   stringBuffer = StringMaker.new()
@@ -250,9 +251,10 @@ AbSqlColumn.getColumn = (columnName) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(AbSqlColumn, 'getColumn', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(AbSqlColumn, 'getColumn', 1, jm_fn_6)
 AbSqlColumn.getColumnWhere = (columnName, key, value) =>
   stringBuffer = StringMaker.new()
   stringBuffer\append(self.sqlStrings.SELECT)
@@ -294,8 +296,9 @@ AbSqlColumn.getColumnWhere = (columnName, key, value) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_8 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string') and (java_a3 == nil or type(java_a3) == 'string')
-java_overload(AbSqlColumn, 'getColumnWhere', 3, jm_fn_8)
+do
+  jm_fn_8 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string') and (java_a3 == nil or type(java_a3) == 'string')
+  java_overload(AbSqlColumn, 'getColumnWhere', 3, jm_fn_8)
 return AbSqlColumn
 

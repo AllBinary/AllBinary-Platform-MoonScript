@@ -179,45 +179,50 @@ java_overload(ActionScriptItemJPanel, 'getNewActionScriptInputJPanel', 0)
 ActionScriptItemJPanel.setNewActionScriptInputJPanel = (newActionScriptInputJPanel) =>
   self.newActionScriptInputJPanel = newActionScriptInputJPanel
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JPanel'))
-java_overload(ActionScriptItemJPanel, 'setNewActionScriptInputJPanel', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JPanel'))
+  java_overload(ActionScriptItemJPanel, 'setNewActionScriptInputJPanel', 1, jm_fn_3)
 ActionScriptItemJPanel.getRemoveJPanel = =>
   return self.removeJPanel
 java_overload(ActionScriptItemJPanel, 'getRemoveJPanel', 0)
 ActionScriptItemJPanel.setRemoveJPanel = (removeJPanel) =>
   self.removeJPanel = removeJPanel
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JPanel'))
-java_overload(ActionScriptItemJPanel, 'setRemoveJPanel', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JPanel'))
+  java_overload(ActionScriptItemJPanel, 'setRemoveJPanel', 1, jm_fn_4)
 ActionScriptItemJPanel.getScriptItemJPanel = =>
   return self.scriptItemJPanel
 java_overload(ActionScriptItemJPanel, 'getScriptItemJPanel', 0)
 ActionScriptItemJPanel.setScriptItemJPanel = (scriptItemJPanel) =>
   self.scriptItemJPanel = scriptItemJPanel
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JPanel'))
-java_overload(ActionScriptItemJPanel, 'setScriptItemJPanel', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JPanel'))
+  java_overload(ActionScriptItemJPanel, 'setScriptItemJPanel', 1, jm_fn_5)
 ActionScriptItemJPanel.getNewActionScriptConditionJPanel = =>
   return self.newActionScriptConditionJPanel
 java_overload(ActionScriptItemJPanel, 'getNewActionScriptConditionJPanel', 0)
 ActionScriptItemJPanel.setNewActionScriptConditionJPanel = (newActionScriptConditionJPanel) =>
   self.newActionScriptConditionJPanel = newActionScriptConditionJPanel
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JPanel'))
-java_overload(ActionScriptItemJPanel, 'setNewActionScriptConditionJPanel', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JPanel'))
+  java_overload(ActionScriptItemJPanel, 'setNewActionScriptConditionJPanel', 1, jm_fn_6)
 ActionScriptItemJPanel.getChildActionScriptConditionJPanel = =>
   return self.childActionScriptConditionJPanel
 java_overload(ActionScriptItemJPanel, 'getChildActionScriptConditionJPanel', 0)
 ActionScriptItemJPanel.setChildActionScriptConditionJPanel = (childActionScriptConditionJPanel) =>
   self.childActionScriptConditionJPanel = childActionScriptConditionJPanel
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JPanel'))
-java_overload(ActionScriptItemJPanel, 'setChildActionScriptConditionJPanel', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JPanel'))
+  java_overload(ActionScriptItemJPanel, 'setChildActionScriptConditionJPanel', 1, jm_fn_7)
 ActionScriptItemJPanel.initComponents = =>
   self.newActionScriptInputJPanel = JPanel.new()
   self.childActionScriptConditionJPanel = JPanel.new()

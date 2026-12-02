@@ -176,29 +176,34 @@ ActivityFractureUtilAPI5.process = (activity) =>
   commonStrings = CommonStrings.getInstance()
   PreLogUtil.put(tostring(touchScreenFactory), self, commonStrings.PROCESS)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Activity'))
-java_overload(ActivityFractureUtilAPI5, 'process', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Activity'))
+  java_overload(ActivityFractureUtilAPI5, 'process', 1, jm_fn_3)
 ActivityFractureUtilAPI5.isTouch = (activity) =>
   return self\isFeature(activity, self.FEATURE_TOUCHSCREEN)
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Activity'))
-java_overload(ActivityFractureUtilAPI5, 'isTouch', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Activity'))
+  java_overload(ActivityFractureUtilAPI5, 'isTouch', 1, jm_fn_4)
 ActivityFractureUtilAPI5.isMultiTouch = (activity) =>
   return self\isFeature(activity, self.FEATURE_TOUCHSCREEN_MULTITOUCH)
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Activity'))
-java_overload(ActivityFractureUtilAPI5, 'isMultiTouch', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Activity'))
+  java_overload(ActivityFractureUtilAPI5, 'isMultiTouch', 1, jm_fn_5)
 ActivityFractureUtilAPI5.isMultiTouchDistinct = (activity) =>
   return self\isFeature(activity, self.FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT)
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Activity'))
-java_overload(ActivityFractureUtilAPI5, 'isMultiTouchDistinct', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Activity'))
+  java_overload(ActivityFractureUtilAPI5, 'isMultiTouchDistinct', 1, jm_fn_6)
 ActivityFractureUtilAPI5.isFeature = (activity, property) =>
   return activity\getPackageManager()\hasSystemFeature(property)
-jm_fn_7 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Activity')) and (java_a2 == nil or type(java_a2) == 'string')
-java_overload(ActivityFractureUtilAPI5, 'isFeature', 2, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Activity')) and (java_a2 == nil or type(java_a2) == 'string')
+  java_overload(ActivityFractureUtilAPI5, 'isFeature', 2, jm_fn_7)
 ActivityFractureUtilAPI5.instance5 = ActivityFractureUtilAPI5.new()
 return ActivityFractureUtilAPI5
 

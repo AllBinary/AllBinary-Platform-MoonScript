@@ -191,18 +191,20 @@ java_overload(VelocityProperties, 'getMaxForwardVelocity', 0)
 VelocityProperties.setMaxForwardVelocity = (maxForwardVelocity) =>
   self.maxForwardVelocity = maxForwardVelocity
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(VelocityProperties, 'setMaxForwardVelocity', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(VelocityProperties, 'setMaxForwardVelocity', 1, jm_fn_3)
 VelocityProperties.getMaxReverseVelocity = =>
   return self.maxReverseVelocity
 java_overload(VelocityProperties, 'getMaxReverseVelocity', 0)
 VelocityProperties.setMaxReverseVelocity = (maxReverseVelocity) =>
   self.maxReverseVelocity = maxReverseVelocity
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(VelocityProperties, 'setMaxReverseVelocity', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(VelocityProperties, 'setMaxReverseVelocity', 1, jm_fn_4)
 VelocityProperties.limitMaxXYForwardVelocity = =>
   self\limitMaxXYVelocity(self\getMaxForwardVelocity())
   return
@@ -242,39 +244,44 @@ VelocityProperties.limitMaxXYVelocity = (maxVelocity) =>
   self\limitMaxXVelocity(maxVelocity)
   self\limitMaxYVelocity(maxVelocity)
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(VelocityProperties, 'limitMaxXYVelocity', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(VelocityProperties, 'limitMaxXYVelocity', 1, jm_fn_5)
 VelocityProperties.limitMaxPositiveYVelocity = (maxVelocity) =>
   if self.velocityYBasicDecimal\getUnscaled() > maxVelocity
     self.velocityYBasicDecimal\setint(maxVelocity)
   return
-jm_fn_6 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(VelocityProperties, 'limitMaxPositiveYVelocity', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(VelocityProperties, 'limitMaxPositiveYVelocity', 1, jm_fn_6)
 VelocityProperties.limitMaxNegativeYVelocity = (maxVelocity) =>
   if self.velocityYBasicDecimal\getUnscaled() < (-maxVelocity)
     self.velocityYBasicDecimal\setint(-maxVelocity)
   return
-jm_fn_7 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(VelocityProperties, 'limitMaxNegativeYVelocity', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(VelocityProperties, 'limitMaxNegativeYVelocity', 1, jm_fn_7)
 VelocityProperties.limitMaxYVelocity = (maxVelocity) =>
   self\limitMaxPositiveYVelocity(maxVelocity)
   self\limitMaxNegativeYVelocity(maxVelocity)
   return
-jm_fn_8 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(VelocityProperties, 'limitMaxYVelocity', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(VelocityProperties, 'limitMaxYVelocity', 1, jm_fn_8)
 VelocityProperties.limitMaxXVelocity = (maxVelocity) =>
   if self.velocityXBasicDecimal\getUnscaled() > maxVelocity
     self.velocityXBasicDecimal\setint(maxVelocity)
   if self.velocityXBasicDecimal\getUnscaled() < (-maxVelocity)
     self.velocityXBasicDecimal\setint(-maxVelocity)
   return
-jm_fn_9 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(VelocityProperties, 'limitMaxXVelocity', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(VelocityProperties, 'limitMaxXVelocity', 1, jm_fn_9)
 VelocityProperties.isOverXYMaxVelocity = (maxVelocity) =>
   if self.velocityXBasicDecimal\getUnscaled() > maxVelocity
     return true
@@ -285,23 +292,26 @@ VelocityProperties.isOverXYMaxVelocity = (maxVelocity) =>
   if self.velocityYBasicDecimal\getUnscaled() < (-maxVelocity)
     return true
   return false
-jm_fn_10 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(VelocityProperties, 'isOverXYMaxVelocity', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(VelocityProperties, 'isOverXYMaxVelocity', 1, jm_fn_10)
 VelocityProperties.setVelocityi = (magnitude, angle, otherAngle) =>
   java_super(BasicVelocityProperties, 'setVelocityi', 3)(self, magnitude, angle, otherAngle)
   self\limitXYToForwardAndReverseMaxVelocity()
   return
-jm_fn_11 = (java_a1, java_a2, java_a3) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(VelocityProperties, 'setVelocityi', 3, jm_fn_11)
+do
+  jm_fn_11 = (java_a1, java_a2, java_a3) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(VelocityProperties, 'setVelocityi', 3, jm_fn_11)
 VelocityProperties.addVelocityi = (magnitude, angle, otherAngle) =>
   java_super(BasicVelocityProperties, 'addVelocityi', 3)(self, magnitude, angle, otherAngle)
   self\limitXYToForwardAndReverseMaxVelocity()
   return
-jm_fn_12 = (java_a1, java_a2, java_a3) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(VelocityProperties, 'addVelocityi', 3, jm_fn_12)
+do
+  jm_fn_12 = (java_a1, java_a2, java_a3) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(VelocityProperties, 'addVelocityi', 3, jm_fn_12)
 VelocityProperties.NULL_VELOCITY_PROPERTIES = VelocityProperties.new(0, 0)
 return VelocityProperties
 

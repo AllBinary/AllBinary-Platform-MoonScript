@@ -169,8 +169,9 @@ CachingGeographicMapCellPositionFactory.createInstance = (i_column, i_row, width
     self.geographicMapCellPositionArray[i_row + 1][i_column + 1] = cellPositionCanBeNull
     hashtable\put(cellPositionKey, cellPositionCanBeNull)
   return cellPositionCanBeNull
-jm_fn_3 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(CachingGeographicMapCellPositionFactory, 'createInstance', 4, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(CachingGeographicMapCellPositionFactory, 'createInstance', 4, jm_fn_3)
 return CachingGeographicMapCellPositionFactory
 

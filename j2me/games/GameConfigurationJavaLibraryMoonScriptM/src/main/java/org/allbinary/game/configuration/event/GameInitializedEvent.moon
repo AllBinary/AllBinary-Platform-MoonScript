@@ -167,9 +167,10 @@ GameInitializedEvent.setLevel = (level) =>
   self.level = level
   self.resourceLoadingLevel = ResourceLoadingLevelFactory.getInstance().LEVEL
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(GameInitializedEvent, 'setLevel', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(GameInitializedEvent, 'setLevel', 1, jm_fn_3)
 GameInitializedEvent.getLevel = =>
   return self.level
 java_overload(GameInitializedEvent, 'getLevel', 0)
@@ -177,9 +178,10 @@ GameInitializedEvent.setResourceLoadingLevel = (resourceLoadingLevel) =>
   self.resourceLoadingLevel = resourceLoadingLevel
   self.level = self.resourceLoadingLevel\getLevel()
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ResourceLoadingLevel'))
-java_overload(GameInitializedEvent, 'setResourceLoadingLevel', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ResourceLoadingLevel'))
+  java_overload(GameInitializedEvent, 'setResourceLoadingLevel', 1, jm_fn_4)
 GameInitializedEvent.getResourceLoadingLevel = =>
   return self.resourceLoadingLevel
 java_overload(GameInitializedEvent, 'getResourceLoadingLevel', 0)

@@ -224,9 +224,10 @@ TitleAnimation.isComplete = =>
 java_overload(TitleAnimation, 'isComplete', 0)
 TitleAnimation.setSequence = (sequence) =>
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
-java_overload(TitleAnimation, 'setSequence', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
+  java_overload(TitleAnimation, 'setSequence', 1, jm_fn_3)
 TitleAnimation.getSequence = =>
   return PrimitiveIntUtil.getArrayInstance()
 java_overload(TitleAnimation, 'getSequence', 0)
@@ -240,9 +241,10 @@ TitleAnimation.setFrame = (frame) =>
   for index = 0, self.sizeP - 1
     self.animationInterfaceArray[index + 1]\setFrame(frame)
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(TitleAnimation, 'setFrame', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(TitleAnimation, 'setFrame', 1, jm_fn_4)
 TitleAnimation.setLastFrame = =>
   self\setFrame(self\getSize() - 1)
   return
@@ -262,9 +264,10 @@ TitleAnimation.paintFrameXY = (graphics, frame, x, y) =>
   self\setFrame(frame)
   self\paintXY(graphics, x, y)
   return
-jm_fn_5 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(TitleAnimation, 'paintFrameXY', 4, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(TitleAnimation, 'paintFrameXY', 4, jm_fn_5)
 TitleAnimation.paintXY = (graphics, ax, ay) =>
   x = 0
   if not rawequal(self.widthP, require('java.lang.Integer').MIN_VALUE)
@@ -278,8 +281,9 @@ TitleAnimation.paintXY = (graphics, ax, ay) =>
       self.basicSetColorUtil\setBasicColorP(graphics, self.basicColorArray[index + 1])
     self.animationInterfaceArray[index + 1]\paintXY(graphics, deltaX, deltaY)
   return
-jm_fn_6 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(TitleAnimation, 'paintXY', 3, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(TitleAnimation, 'paintXY', 3, jm_fn_6)
 return TitleAnimation
 

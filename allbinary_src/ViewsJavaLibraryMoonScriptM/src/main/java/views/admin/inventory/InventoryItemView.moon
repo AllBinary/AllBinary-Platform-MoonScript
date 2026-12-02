@@ -306,9 +306,10 @@ java_overload(InventoryItemView, 'processImageFiles', 0)
 InventoryItemView.setRequestHashMap = (requestHashMap) =>
   self.requestHashMap = requestHashMap
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
-java_overload(InventoryItemView, 'setRequestHashMap', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
+  java_overload(InventoryItemView, 'setRequestHashMap', 1, jm_fn_4)
 InventoryItemView.getRequestHashMap = =>
   return self.requestHashMap
 java_overload(InventoryItemView, 'getRequestHashMap', 0)

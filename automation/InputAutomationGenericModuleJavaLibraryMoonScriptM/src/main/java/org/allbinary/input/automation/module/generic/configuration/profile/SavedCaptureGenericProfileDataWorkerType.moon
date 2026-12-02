@@ -171,18 +171,20 @@ java_overload(SavedCaptureGenericProfileDataWorkerType, 'getPath', 0)
 SavedCaptureGenericProfileDataWorkerType.setPath = (path) =>
   self.path = path
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(SavedCaptureGenericProfileDataWorkerType, 'setPath', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(SavedCaptureGenericProfileDataWorkerType, 'setPath', 1, jm_fn_3)
 SavedCaptureGenericProfileDataWorkerType.getLastFrame = =>
   return self.lastFrame
 java_overload(SavedCaptureGenericProfileDataWorkerType, 'getLastFrame', 0)
 SavedCaptureGenericProfileDataWorkerType.setLastFrame = (lastFrame) =>
   self.lastFrame = lastFrame
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(SavedCaptureGenericProfileDataWorkerType, 'setLastFrame', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(SavedCaptureGenericProfileDataWorkerType, 'setLastFrame', 1, jm_fn_4)
 SavedCaptureGenericProfileDataWorkerType.SAVED_CAPTURE = SavedCaptureGenericProfileDataWorkerType.new(require('allbinary_java').to_string('Saved ') .. require('allbinary_java').to_string(InputImageType.CAPTURE\getName()), 'c:\\share\\captures\\2\\', 100)
 return SavedCaptureGenericProfileDataWorkerType
 

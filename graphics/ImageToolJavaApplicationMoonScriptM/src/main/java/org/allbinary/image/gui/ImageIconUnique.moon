@@ -168,8 +168,9 @@ java_overload(ImageIconUnique, 'getId', 0)
 ImageIconUnique.setId = (id) =>
   self.id = id
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ImageIconUnique, 'setId', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ImageIconUnique, 'setId', 1, jm_fn_3)
 return ImageIconUnique
 

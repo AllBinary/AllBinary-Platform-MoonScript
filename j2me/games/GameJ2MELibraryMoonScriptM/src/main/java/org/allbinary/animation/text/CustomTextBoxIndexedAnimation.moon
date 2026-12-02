@@ -197,62 +197,70 @@ CustomTextBoxIndexedAnimation.new = (...) ->
 CustomTextBoxIndexedAnimation.setBasicColorP = (basicColor) =>
   self.customTextBox\getTextFieldItem()\setForegroundBasicColorP(basicColor)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(CustomTextBoxIndexedAnimation, 'setBasicColorP', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(CustomTextBoxIndexedAnimation, 'setBasicColorP', 1, jm_fn_3)
 CustomTextBoxIndexedAnimation.setBackgroundBasicColorP = (basicColor) =>
   self.customTextBox\getTextFieldItem()\setBackgroundBasicColorP(basicColor)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(CustomTextBoxIndexedAnimation, 'setBackgroundBasicColorP', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(CustomTextBoxIndexedAnimation, 'setBackgroundBasicColorP', 1, jm_fn_4)
 CustomTextBoxIndexedAnimation.setTextWithOnMeasure = (text, textChangeListener) =>
   self\setText(text)
   self.textChangeListener = textChangeListener
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or java_is(java_a2, 'TextChangeListener'))
-java_overload(CustomTextBoxIndexedAnimation, 'setTextWithOnMeasure', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or java_is(java_a2, 'TextChangeListener'))
+  java_overload(CustomTextBoxIndexedAnimation, 'setTextWithOnMeasure', 2, jm_fn_5)
 CustomTextBoxIndexedAnimation.updateMeasurement = (graphics) =>
   font = graphics\getFont()
   self.textChangeListener\onMeasure()
   self.textChangeListener = TextChangeListener.getInstance()
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(CustomTextBoxIndexedAnimation, 'updateMeasurement', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(CustomTextBoxIndexedAnimation, 'updateMeasurement', 1, jm_fn_6)
 CustomTextBoxIndexedAnimation.setText = (text) =>
   if not rawequal(self.lastText, text)
     self.hasChanged = true
     self.lastText = text
     self.customTextBox\getTextFieldItem()\setString(text)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(CustomTextBoxIndexedAnimation, 'setText', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(CustomTextBoxIndexedAnimation, 'setText', 1, jm_fn_7)
 CustomTextBoxIndexedAnimation.getText = =>
   return self.customTextBox\getTextFieldItem()\getString()
 java_overload(CustomTextBoxIndexedAnimation, 'getText', 0)
 CustomTextBoxIndexedAnimation.onEventRaw = (keyCode, deviceId, repeated) =>
   self.customTextBox\onEventRaw(keyCode, deviceId, repeated)
   return
-jm_fn_8 = (java_a1, java_a2, java_a3) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'boolean'
-java_overload(CustomTextBoxIndexedAnimation, 'onEventRaw', 3, jm_fn_8)
+do
+  jm_fn_8 = (java_a1, java_a2, java_a3) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'boolean'
+  java_overload(CustomTextBoxIndexedAnimation, 'onEventRaw', 3, jm_fn_8)
 CustomTextBoxIndexedAnimation.getFontHeight = =>
   return self.customTextBox\getTextFieldItem()\getFontHeight()
 java_overload(CustomTextBoxIndexedAnimation, 'getFontHeight', 0)
 CustomTextBoxIndexedAnimation.paintXY = (graphics, x, y) =>
   self.customTextBox\paintXY(graphics, x, y)
   return
-jm_fn_9 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(CustomTextBoxIndexedAnimation, 'paintXY', 3, jm_fn_9)
+do
+  jm_fn_9 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(CustomTextBoxIndexedAnimation, 'paintXY', 3, jm_fn_9)
 CustomTextBoxIndexedAnimation.paintThreedXYZ = (graphics, x, y, z) =>
   return
-jm_fn_10 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(CustomTextBoxIndexedAnimation, 'paintThreedXYZ', 4, jm_fn_10)
+do
+  jm_fn_10 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(CustomTextBoxIndexedAnimation, 'paintThreedXYZ', 4, jm_fn_10)
 CustomTextBoxIndexedAnimation.getWidth = =>
   return java_super(IndexedAnimation, 'getWidth', 0)(self)
 java_overload(CustomTextBoxIndexedAnimation, 'getWidth', 0)

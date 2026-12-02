@@ -167,24 +167,27 @@ OnlyTouchButtonRecognizer.processStartMotionEvent = (x, y, deviceId, modifiers) 
   if self.touchButtonRecognizer\pressTouchButtonInput(x, y, deviceId)
     self.touchButtonProcessing = true
   return
-jm_fn_3 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(OnlyTouchButtonRecognizer, 'processStartMotionEvent', 4, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(OnlyTouchButtonRecognizer, 'processStartMotionEvent', 4, jm_fn_3)
 OnlyTouchButtonRecognizer.processEndMotionEvent = (x, y, deviceId, modifiers) =>
   if self.touchButtonProcessing
     self.touchButtonProcessing = false
   if self.touchButtonRecognizer\releaseTouchButtonInput(x, y, deviceId)
     return
   return
-jm_fn_4 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(OnlyTouchButtonRecognizer, 'processEndMotionEvent', 4, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(OnlyTouchButtonRecognizer, 'processEndMotionEvent', 4, jm_fn_4)
 OnlyTouchButtonRecognizer.processDraggedMotionEvent = (x, y, deviceId, modifiers) =>
   if self.touchButtonProcessing
     self.touchButtonRecognizer\pressTouchButtonInput(x, y, deviceId)
   return
-jm_fn_5 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(OnlyTouchButtonRecognizer, 'processDraggedMotionEvent', 4, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(OnlyTouchButtonRecognizer, 'processDraggedMotionEvent', 4, jm_fn_5)
 return OnlyTouchButtonRecognizer
 

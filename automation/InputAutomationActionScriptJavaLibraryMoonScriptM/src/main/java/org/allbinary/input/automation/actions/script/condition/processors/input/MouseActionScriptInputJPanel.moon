@@ -291,9 +291,10 @@ java_overload(MouseActionScriptInputJPanel, 'getMouseActionJDialog', 0)
 MouseActionScriptInputJPanel.setMouseActionJDialog = (mouseActionJDialog) =>
   self.mouseActionJDialog = mouseActionJDialog
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JDialog'))
-java_overload(MouseActionScriptInputJPanel, 'setMouseActionJDialog', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JDialog'))
+  java_overload(MouseActionScriptInputJPanel, 'setMouseActionJDialog', 1, jm_fn_3)
 MouseActionScriptInputJPanel.initComponents = =>
   self.mouseActionJDialog = JDialog.new()
   self.titleJLabel = JLabel.new()
@@ -378,9 +379,10 @@ MouseActionScriptInputJPanel.initComponents = =>
 java_overload(MouseActionScriptInputJPanel, 'initComponents', 0)
 MouseActionScriptInputJPanel.button2JCheckBoxActionPerformed = (evt) =>
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(MouseActionScriptInputJPanel, 'button2JCheckBoxActionPerformed', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(MouseActionScriptInputJPanel, 'button2JCheckBoxActionPerformed', 1, jm_fn_10)
 MouseActionScriptInputJPanel.okJButtonActionPerformed = (evt) =>
   jm_fn_11 = ->
     self\update()
@@ -393,14 +395,16 @@ MouseActionScriptInputJPanel.okJButtonActionPerformed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'okButtonActionPerformed', e)
   return
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(MouseActionScriptInputJPanel, 'okJButtonActionPerformed', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(MouseActionScriptInputJPanel, 'okJButtonActionPerformed', 1, jm_fn_12)
 MouseActionScriptInputJPanel.mouseActionJButtonActionPerformed = (evt) =>
   self\getMouseActionJDialog()\setVisible(true)
   return
-jm_fn_13 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(MouseActionScriptInputJPanel, 'mouseActionJButtonActionPerformed', 1, jm_fn_13)
+do
+  jm_fn_13 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(MouseActionScriptInputJPanel, 'mouseActionJButtonActionPerformed', 1, jm_fn_13)
 return MouseActionScriptInputJPanel
 

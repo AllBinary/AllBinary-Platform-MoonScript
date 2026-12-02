@@ -167,9 +167,10 @@ AllBinaryVibration.init = ->
   return
 AllBinaryVibration.vibrate = (duration, type, volume) =>
   return
-jm_fn_3 = (java_a1, java_a2, java_a3) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(AllBinaryVibration, 'vibrate', 3, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(AllBinaryVibration, 'vibrate', 3, jm_fn_3)
 AllBinaryVibration.VIBRATION = AllBinaryNoVibration.NO_VIBRATION
 return AllBinaryVibration
 

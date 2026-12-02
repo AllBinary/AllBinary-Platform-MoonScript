@@ -193,9 +193,10 @@ AbSqlRow.getValue = (value) =>
   else
     return value
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(AbSqlRow, 'getValue', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(AbSqlRow, 'getValue', 1, jm_fn_3)
 AbSqlRow.updateWhere_j3 = (key, value, updatedKeyValuePairs) =>
   stringBuffer = StringMaker.new()
   stringBuffer\append(self.sqlStrings.UPDATE)
@@ -396,9 +397,10 @@ AbSqlRow.insert = (values) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
       self.logUtil\put(require('allbinary_java').to_string(self.FAILED_SQL_STATEMENT) .. require('allbinary_java').to_string(tostring(stringBuffer)), self, self.INSERT, e)
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(AbSqlRow, 'insert', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(AbSqlRow, 'insert', 1, jm_fn_9)
 AbSqlRow.getRow = (keysAndValues) =>
   stringBuffer = StringMaker.new()
   stringBuffer\append(self.sqlStrings.SELECT_ALL_FROM)
@@ -450,9 +452,10 @@ AbSqlRow.getRow = (keysAndValues) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
-java_overload(AbSqlRow, 'getRow', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
+  java_overload(AbSqlRow, 'getRow', 1, jm_fn_11)
 AbSqlRow.getRows_j1 = (keysAndValues) =>
   return self\getRows(keysAndValues, StringUtil.getInstance().EMPTY_STRING)
 AbSqlRow.getRows_j2 = (keysAndValues, more) =>

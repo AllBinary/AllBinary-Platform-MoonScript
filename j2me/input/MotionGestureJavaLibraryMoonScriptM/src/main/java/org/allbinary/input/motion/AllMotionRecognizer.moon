@@ -191,9 +191,10 @@ AllMotionRecognizer.processStartMotionEvent = (x, y, deviceId, modifiers) =>
     point\setY(y)
     self.motionGestureRecognizer\processPressedMotionEvent(point, deviceId, modifiers)
   return
-jm_fn_4 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(AllMotionRecognizer, 'processStartMotionEvent', 4, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(AllMotionRecognizer, 'processStartMotionEvent', 4, jm_fn_4)
 AllMotionRecognizer.processEndMotionEvent = (x, y, deviceId, modifiers) =>
   if self.touchButtonRecognizer\releaseTouchButtonInput(x, y, deviceId)
     nil
@@ -205,9 +206,10 @@ AllMotionRecognizer.processEndMotionEvent = (x, y, deviceId, modifiers) =>
   if self.touchButtonProcessing
     self.touchButtonProcessing = false
   return
-jm_fn_5 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(AllMotionRecognizer, 'processEndMotionEvent', 4, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(AllMotionRecognizer, 'processEndMotionEvent', 4, jm_fn_5)
 AllMotionRecognizer.processDraggedMotionEvent = (x, y, deviceId, modifiers) =>
   if self.touchButtonProcessing
     self.touchButtonRecognizer\pressTouchButtonInput(x, y, deviceId)
@@ -217,9 +219,10 @@ AllMotionRecognizer.processDraggedMotionEvent = (x, y, deviceId, modifiers) =>
     point\setY(y)
     self.motionGestureRecognizer\processDraggedMotionEvent(point, deviceId, modifiers)
   return
-jm_fn_6 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(AllMotionRecognizer, 'processDraggedMotionEvent', 4, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(AllMotionRecognizer, 'processDraggedMotionEvent', 4, jm_fn_6)
 AllMotionRecognizer.processMovedMotionEvent = (x, y, deviceId, modifiers) =>
   if (not rawequal(x, self.lastX)) or (not rawequal(y, self.lastY))
     self.lastX = x
@@ -229,18 +232,20 @@ AllMotionRecognizer.processMovedMotionEvent = (x, y, deviceId, modifiers) =>
     point\setY(y)
     self.motionGestureRecognizer\processMovedMotionEvent(point, deviceId, modifiers)
   return
-jm_fn_7 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(AllMotionRecognizer, 'processMovedMotionEvent', 4, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(AllMotionRecognizer, 'processMovedMotionEvent', 4, jm_fn_7)
 AllMotionRecognizer.processScrolledMotionEvent = (x, y, deviceId, modifiers) =>
   point = AllMotionRecognizer.pointCircularPool\getNextInstance()
   point\setX(x)
   point\setY(y)
   self.motionGestureRecognizer\processScrolledMotionEvent(point, deviceId, modifiers)
   return
-jm_fn_8 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(AllMotionRecognizer, 'processScrolledMotionEvent', 4, jm_fn_8)
+do
+  jm_fn_8 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(AllMotionRecognizer, 'processScrolledMotionEvent', 4, jm_fn_8)
 AllMotionRecognizer.getMotionGestureRecognizer = =>
   return self.motionGestureRecognizer
 java_overload(AllMotionRecognizer, 'getMotionGestureRecognizer', 0)

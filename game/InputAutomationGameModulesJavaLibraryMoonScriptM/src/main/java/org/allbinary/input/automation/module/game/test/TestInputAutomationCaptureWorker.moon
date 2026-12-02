@@ -211,8 +211,9 @@ java_overload(TestInputAutomationCaptureWorker, 'getGenericProfileActions', 0)
 TestInputAutomationCaptureWorker.setGenericProfileActions = (genericProfileActions) =>
   self.genericProfileActions = genericProfileActions
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GenericProfileActions'))
-java_overload(TestInputAutomationCaptureWorker, 'setGenericProfileActions', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GenericProfileActions'))
+  java_overload(TestInputAutomationCaptureWorker, 'setGenericProfileActions', 1, jm_fn_3)
 return TestInputAutomationCaptureWorker
 

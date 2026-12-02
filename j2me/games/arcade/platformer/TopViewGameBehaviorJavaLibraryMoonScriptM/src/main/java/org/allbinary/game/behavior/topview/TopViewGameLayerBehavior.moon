@@ -178,9 +178,10 @@ TopViewGameLayerBehavior.land = (velocityProperties) =>
   velocityProperties\getVelocityYBasicDecimalP()\setint(0)
   self\landReset()
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'VelocityProperties'))
-java_overload(TopViewGameLayerBehavior, 'land', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'VelocityProperties'))
+  java_overload(TopViewGameLayerBehavior, 'land', 1, jm_fn_3)
 TopViewGameLayerBehavior.landReset = =>
   self.gravityActionIndex = 0
   self.isFallingWithoutJumpAttempt = false
@@ -203,15 +204,17 @@ TopViewGameLayerBehavior.up = (velocityProperties, acceleration, jumpBehavior, a
     jumpBehavior\process()
     self.isJumpAction = false
   return
-jm_fn_4 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'VelocityProperties')) and (java_a2 == nil or java_is(java_a2, 'BasicAccelerationProperties')) and (java_a3 == nil or java_is(java_a3, 'InitialJumpBehavior')) and type(java_a4) == 'number'
-java_overload(TopViewGameLayerBehavior, 'up', 4, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'VelocityProperties')) and (java_a2 == nil or java_is(java_a2, 'BasicAccelerationProperties')) and (java_a3 == nil or java_is(java_a3, 'InitialJumpBehavior')) and type(java_a4) == 'number'
+  java_overload(TopViewGameLayerBehavior, 'up', 4, jm_fn_4)
 TopViewGameLayerBehavior.inputFrames = (velocityProperties) =>
   if self.gravityActionIndex > 0 and velocityProperties\getVelocityYBasicDecimalP()\getUnscaled() > 0
     self.isJumpOver = true
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'VelocityProperties'))
-java_overload(TopViewGameLayerBehavior, 'inputFrames', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'VelocityProperties'))
+  java_overload(TopViewGameLayerBehavior, 'inputFrames', 1, jm_fn_5)
 return TopViewGameLayerBehavior
 

@@ -183,18 +183,20 @@ PopupMenuInputProcessor.new = (...) ->
 PopupMenuInputProcessor.init = (rectangle) =>
   self.rectangle = rectangle
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Rectangle'))
-java_overload(PopupMenuInputProcessor, 'init', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Rectangle'))
+  java_overload(PopupMenuInputProcessor, 'init', 1, jm_fn_3)
 PopupMenuInputProcessor.processInput = (key) =>
   if rawequal(key, Canvas.KEY_STAR)
     gameCanvas = self\getCanvas()
     gameCanvas\toggleMenu()
     return 1
   return 0
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(PopupMenuInputProcessor, 'processInput', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(PopupMenuInputProcessor, 'processInput', 1, jm_fn_4)
 PopupMenuInputProcessor.processInputList = =>
   jm_fn_5 = ->
     motionInputsIndex = self\processMotionInputs()
@@ -249,8 +251,9 @@ PopupMenuInputProcessor.processMotionInput = (motionGestureEvent) =>
         gameCanvas = self\getCanvas()
         gameCanvas\toggleMenu()
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MotionGestureEvent'))
-java_overload(PopupMenuInputProcessor, 'processMotionInput', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MotionGestureEvent'))
+  java_overload(PopupMenuInputProcessor, 'processMotionInput', 1, jm_fn_6)
 return PopupMenuInputProcessor
 

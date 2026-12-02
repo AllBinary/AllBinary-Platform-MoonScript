@@ -160,9 +160,10 @@ OpenGLBitmapFactory.createBitmap_j3 = (width, height, config) =>
   return OpenGLBitmap.new(Bitmap.createBitmap(width, height, config.bitmapConfig))
 OpenGLBitmapFactory.decodeStream = (inputStream) =>
   return OpenGLBitmap.new(BitmapFactory.decodeStream(inputStream))
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'InputStream'))
-java_overload(OpenGLBitmapFactory, 'decodeStream', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'InputStream'))
+  java_overload(OpenGLBitmapFactory, 'decodeStream', 1, jm_fn_3)
 OpenGLBitmapFactory.createBitmap_j1 = (image) =>
   return OpenGLBitmap.new((image)\getBitmap())
 OpenGLBitmapFactory.createBitmap = (...) =>

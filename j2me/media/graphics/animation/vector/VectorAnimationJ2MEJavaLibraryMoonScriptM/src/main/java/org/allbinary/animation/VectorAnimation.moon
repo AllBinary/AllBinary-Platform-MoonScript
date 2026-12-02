@@ -218,9 +218,10 @@ VectorAnimation.setBasicColorP = (basicColor) =>
   if changed
     self\updateModifiers()
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(VectorAnimation, 'setBasicColorP', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(VectorAnimation, 'setBasicColorP', 1, jm_fn_3)
 VectorAnimation.changeBasicColor = (basicColor) =>
   changed = false
   if rawequal(self\getChangeBasicColor(), nil) or (not rawequal(require('allbinary_java').number_value(self\getChangeBasicColor(), 'intValue'), require('allbinary_java').number_value(basicColor, 'intValue')))
@@ -229,9 +230,10 @@ VectorAnimation.changeBasicColor = (basicColor) =>
   if changed
     self\updateModifiers()
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(VectorAnimation, 'changeBasicColor', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(VectorAnimation, 'changeBasicColor', 1, jm_fn_4)
 VectorAnimation.setAlpha = (alpha) =>
   changed = false
   if not rawequal(self.alphaP, alpha)
@@ -240,19 +242,22 @@ VectorAnimation.setAlpha = (alpha) =>
   if changed
     self\updateModifiers()
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(VectorAnimation, 'setAlpha', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(VectorAnimation, 'setAlpha', 1, jm_fn_5)
 VectorAnimation.setScale = (scaleX, scaleY) =>
   return
-jm_fn_6 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(VectorAnimation, 'setScale', 2, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(VectorAnimation, 'setScale', 2, jm_fn_6)
 VectorAnimation.setMaxScale = (maxScaleX, maxScaleY) =>
   return
-jm_fn_7 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(VectorAnimation, 'setMaxScale', 2, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(VectorAnimation, 'setMaxScale', 2, jm_fn_7)
 VectorAnimation.updateModifiers = =>
   return
 java_overload(VectorAnimation, 'updateModifiers', 0)
@@ -264,9 +269,10 @@ VectorAnimation.getSize = =>
 java_overload(VectorAnimation, 'getSize', 0)
 VectorAnimation.setSequence = (sequence) =>
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
-java_overload(VectorAnimation, 'setSequence', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
+  java_overload(VectorAnimation, 'setSequence', 1, jm_fn_8)
 VectorAnimation.getSequence = =>
   return PrimitiveIntUtil.getArrayInstance()
 java_overload(VectorAnimation, 'getSequence', 0)
@@ -307,37 +313,42 @@ VectorAnimation.paintVectors = (graphics, x, y) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'paintVectors', e)
   return
-jm_fn_11 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(VectorAnimation, 'paintVectors', 3, jm_fn_11)
+do
+  jm_fn_11 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(VectorAnimation, 'paintVectors', 3, jm_fn_11)
 VectorAnimation.paintXY = (graphics, x, y) =>
   self.basicSetColorUtil\setBasicColorP(graphics, self.basicColor)
   self\paintVectors(graphics, x, y)
   return
-jm_fn_12 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(VectorAnimation, 'paintXY', 3, jm_fn_12)
+do
+  jm_fn_12 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(VectorAnimation, 'paintXY', 3, jm_fn_12)
 VectorAnimation.getFrame = =>
   return self.circularIndexUtil\getIndex()
 java_overload(VectorAnimation, 'getFrame', 0)
 VectorAnimation.setFrame = (index) =>
   self.circularIndexUtil\setIndex(index)
   return
-jm_fn_13 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(VectorAnimation, 'setFrame', 1, jm_fn_13)
+do
+  jm_fn_13 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(VectorAnimation, 'setFrame', 1, jm_fn_13)
 VectorAnimation.getPoints = (frame) =>
   return self.currentPoints[frame + 1]
-jm_fn_14 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(VectorAnimation, 'getPoints', 1, jm_fn_14)
+do
+  jm_fn_14 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(VectorAnimation, 'getPoints', 1, jm_fn_14)
 VectorAnimation.setPoints = (currentPoints) =>
   self.currentPoints = currentPoints
   self.circularIndexUtil = CircularIndexUtil.createInstance((currentPoints.n or (#currentPoints)))
   return
-jm_fn_15 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
-java_overload(VectorAnimation, 'setPoints', 1, jm_fn_15)
+do
+  jm_fn_15 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
+  java_overload(VectorAnimation, 'setPoints', 1, jm_fn_15)
 VectorAnimation.getBasicColorP = =>
   return java_super(IndexedAnimation, 'getBasicColorP', 0)(self)
 java_overload(VectorAnimation, 'getBasicColorP', 0)

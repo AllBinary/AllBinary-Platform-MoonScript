@@ -179,9 +179,10 @@ BasicWeightShippingModuleView.toValidationInfoDoc = =>
 java_overload(BasicWeightShippingModuleView, 'toValidationInfoDoc', 0)
 BasicWeightShippingModuleView.toValidationInfoNode = (document) =>
   return nil
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(BasicWeightShippingModuleView, 'toValidationInfoNode', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(BasicWeightShippingModuleView, 'toValidationInfoNode', 1, jm_fn_3)
 BasicWeightShippingModuleView.validationInfo = =>
   return nil
 java_overload(BasicWeightShippingModuleView, 'validationInfo', 0)
@@ -204,9 +205,10 @@ BasicWeightShippingModuleView.toXmlNode = (document) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(BasicWeightShippingModuleView, 'toXmlNode', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(BasicWeightShippingModuleView, 'toXmlNode', 1, jm_fn_5)
 BasicWeightShippingModuleView.toXmlDoc = =>
   jm_fn_6 = ->
     document = DomDocumentHelper.create()

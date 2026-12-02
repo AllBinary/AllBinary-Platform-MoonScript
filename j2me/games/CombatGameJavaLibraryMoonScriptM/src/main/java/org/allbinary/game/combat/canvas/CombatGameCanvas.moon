@@ -208,9 +208,10 @@ CombatGameCanvas.initApp = (abeClientInformation) =>
   self\CombatGameCanvas_init()
   java_super(AllBinaryGameCanvas, 'initApp', 1)(self, abeClientInformation)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface'))
-java_overload(CombatGameCanvas, 'initApp', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface'))
+  java_overload(CombatGameCanvas, 'initApp', 1, jm_fn_3)
 CombatGameCanvas.initConfigurablePortion = (portion) =>
   DestroyedLayerProcessor.init()
   ProgressCanvasFactory.getInstance()\addNormalPortion(portion, 'Basic Processors')
@@ -224,9 +225,10 @@ CombatGameCanvas.initConfigurablePortion = (portion) =>
     CombatGameCanvas.basicLayerProcessor = java_new_array(nil, 1)
     CombatGameCanvas.basicLayerProcessor[1] = DestroyedLayerProcessor.getInstance()
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(CombatGameCanvas, 'initConfigurablePortion', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(CombatGameCanvas, 'initConfigurablePortion', 1, jm_fn_4)
 CombatGameCanvas.processPlayingGame = =>
   java_super(AllBinaryGameCanvas, 'processPlayingGame', 0)(self)
   do

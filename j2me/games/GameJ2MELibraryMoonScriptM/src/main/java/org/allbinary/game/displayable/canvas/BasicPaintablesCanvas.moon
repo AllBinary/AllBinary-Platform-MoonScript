@@ -194,8 +194,9 @@ BasicPaintablesCanvas.paint = (graphics) =>
     self.paintableArray[index + 1]\paint(graphics)
   java_super(GameCommandCanvas, 'paint', 1)(self, graphics)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(BasicPaintablesCanvas, 'paint', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(BasicPaintablesCanvas, 'paint', 1, jm_fn_3)
 return BasicPaintablesCanvas
 

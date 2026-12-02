@@ -293,9 +293,10 @@ CategoryRequestHelper.setCategoryLoader = (requestNode) =>
     else
       error(require('java.lang.Exception').new(require('allbinary_java').to_string('Store Name Error: ') .. require('allbinary_java').to_string(storeName)), 0)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Node'))
-java_overload(CategoryRequestHelper, 'setCategoryLoader', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Node'))
+  java_overload(CategoryRequestHelper, 'setCategoryLoader', 1, jm_fn_6)
 CategoryRequestHelper.insert = =>
   jm_fn_7 = ->
     success = 'Successfully Added the following to the Category table'

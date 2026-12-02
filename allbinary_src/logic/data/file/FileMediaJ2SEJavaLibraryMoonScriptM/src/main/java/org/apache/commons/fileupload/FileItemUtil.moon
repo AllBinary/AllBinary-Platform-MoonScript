@@ -126,7 +126,12 @@ FileItemUtil.new = ->
 FileItemUtil.getInstance = ->
   return FileItemUtil.instance_f
 FileItemUtil.getString_j1_1 = (byteArray) =>
-  return string.char(table.unpack(byteArray, self.DEFAULT_CHARSET))
+  jm_fn_3 = (value) ->
+    parts = {}
+    for index = 1, value.n or (#value)
+      parts[index] = string.char(value[index] & 0xFF)
+    return table.concat(parts)
+  return (jm_fn_3)(byteArray, self.DEFAULT_CHARSET)
 FileItemUtil.getString_j1_2 = (fileItem) =>
   return String.new(self\getBytes(fileItem), self.DEFAULT_CHARSET)
 FileItemUtil.getString = (...) =>
@@ -145,7 +150,7 @@ FileItemUtil.getBytes = (fileItem) =>
   streamUtil = StreamUtil.getInstance()
   inputStream = nil
   outputStream = nil
-  jm_fn_3 = ->
+  jm_fn_4 = ->
     inputStream = fileItem\openStream()
     outputStream = require('java.io.ByteArrayOutputStream').new()
     if fileItem\isFormField()
@@ -161,7 +166,7 @@ FileItemUtil.getBytes = (fileItem) =>
     do
       return '__jreturn', outputStream\toByteArray()
     return
-  try_ok, try_error, try_value = pcall(jm_fn_3)
+  try_ok, try_error, try_value = pcall(jm_fn_4)
   do
     streamUtil\close(outputStream)
     streamUtil\close(inputStream)

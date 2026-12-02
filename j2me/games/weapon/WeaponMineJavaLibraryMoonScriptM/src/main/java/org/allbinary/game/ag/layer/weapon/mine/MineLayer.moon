@@ -192,29 +192,33 @@ MineLayer.initXYZ = (x, y, z) =>
   self.viewPositionEventHandler\addListener(self)
   SecondaryPlayerQueueFactory.getInstance()\add(DropWeaponSound.getInstance())
   return
-jm_fn_3 = (java_a1, java_a2, java_a3) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(MineLayer, 'initXYZ', 3, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(MineLayer, 'initXYZ', 3, jm_fn_3)
 MineLayer.damage = (damage, damageType) =>
   self.totalDamage = self\getInitDamage() + 1
   return
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(MineLayer, 'damage', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(MineLayer, 'damage', 2, jm_fn_4)
 MineLayer.getDamage = (damageType) =>
   java_super(SimpleWeaponLayer, 'getDamage', 1)(self, damageType)
   return self\getInitDamage()
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(MineLayer, 'getDamage', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(MineLayer, 'getDamage', 1, jm_fn_5)
 MineLayer.setDestroyed = (destroyed) =>
   java_super(SimpleWeaponLayer, 'setDestroyed', 1)(self, destroyed)
   if self\isDestroyed()
     self.viewPositionEventHandler\removeListener(self)
   return
-jm_fn_6 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(MineLayer, 'setDestroyed', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(MineLayer, 'setDestroyed', 1, jm_fn_6)
 MineLayer.NAME = 'MineLayer'
 return MineLayer
 

@@ -220,9 +220,10 @@ java_overload(CaptionIndexedAnimation, 'previousFrame', 0)
 CaptionIndexedAnimation.setFrame = (index) =>
   self.movieIndexedAnimationInterface\setFrame(index)
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(CaptionIndexedAnimation, 'setFrame', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(CaptionIndexedAnimation, 'setFrame', 1, jm_fn_3)
 CaptionIndexedAnimation.getFrame = =>
   return self.movieIndexedAnimationInterface\getFrame()
 java_overload(CaptionIndexedAnimation, 'getFrame', 0)
@@ -231,9 +232,10 @@ CaptionIndexedAnimation.getSize = =>
 java_overload(CaptionIndexedAnimation, 'getSize', 0)
 CaptionIndexedAnimation.setSequence = (sequence) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
-java_overload(CaptionIndexedAnimation, 'setSequence', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
+  java_overload(CaptionIndexedAnimation, 'setSequence', 1, jm_fn_4)
 CaptionIndexedAnimation.getSequence = =>
   return PrimitiveIntUtil.getArrayInstance()
 java_overload(CaptionIndexedAnimation, 'getSequence', 0)
@@ -241,15 +243,17 @@ CaptionIndexedAnimation.paintXY = (graphics, x, y) =>
   self.animationInterface\paintXY(graphics, x + self.captionDx, y + self.captionDy)
   self.movieIndexedAnimationInterface\paintXY(graphics, x + self.captionDx + self.dx, y + self.captionDy + self.dy)
   return
-jm_fn_5 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(CaptionIndexedAnimation, 'paintXY', 3, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(CaptionIndexedAnimation, 'paintXY', 3, jm_fn_5)
 CaptionIndexedAnimation.paintThreedXYZ = (graphics, x, y, z) =>
   self.animationInterface\paintThreedXYZ(graphics, x + self.captionDx, y + self.captionDy, z)
   self.movieIndexedAnimationInterface\paintThreedXYZ(graphics, x + self.captionDx + self.dx, y + self.captionDy + self.dy, z)
   return
-jm_fn_6 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(CaptionIndexedAnimation, 'paintThreedXYZ', 4, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(CaptionIndexedAnimation, 'paintThreedXYZ', 4, jm_fn_6)
 return CaptionIndexedAnimation
 

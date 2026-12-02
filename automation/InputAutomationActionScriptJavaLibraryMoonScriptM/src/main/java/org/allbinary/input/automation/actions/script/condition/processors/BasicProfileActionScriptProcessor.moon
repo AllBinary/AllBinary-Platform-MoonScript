@@ -211,14 +211,16 @@ BasicProfileActionScriptProcessor.actionPerformed = (actionEvent) =>
       profileActionScriptConditionInterface\removeProcessor(self)
       JTreeInterfaceFactory.getInstance()\getJTreeInterface()\updateJTree()
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(BasicProfileActionScriptProcessor, 'actionPerformed', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(BasicProfileActionScriptProcessor, 'actionPerformed', 1, jm_fn_3)
 BasicProfileActionScriptProcessor.toXmlNode = (document) =>
   node = document\createElement(GenericProfileActionScriptProcessorData.NAME)
   return node
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(BasicProfileActionScriptProcessor, 'toXmlNode', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(BasicProfileActionScriptProcessor, 'toXmlNode', 1, jm_fn_4)
 return BasicProfileActionScriptProcessor
 

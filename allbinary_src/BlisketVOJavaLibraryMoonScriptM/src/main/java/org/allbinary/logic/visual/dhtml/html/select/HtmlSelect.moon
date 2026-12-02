@@ -193,9 +193,10 @@ HtmlSelect.new = (...) ->
 HtmlSelect.addOption = (key) =>
   self.options\add(key)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(HtmlSelect, 'addOption', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(HtmlSelect, 'addOption', 1, jm_fn_3)
 HtmlSelect.addOptions = (fileName) =>
   jm_fn_4 = ->
     lineReader = LineReader.new(fileName)
@@ -210,24 +211,27 @@ HtmlSelect.addOptions = (fileName) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self\addOption('Error')
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(HtmlSelect, 'addOptions', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(HtmlSelect, 'addOptions', 1, jm_fn_5)
 HtmlSelect.setSelected = (selected) =>
   self.selected = selected
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(HtmlSelect, 'setSelected', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(HtmlSelect, 'setSelected', 1, jm_fn_6)
 HtmlSelect.isMultiple = =>
   return self.isMultipleSelect
 java_overload(HtmlSelect, 'isMultiple', 0)
 HtmlSelect.setMultiple = (value) =>
   self.isMultipleSelect = value
   return
-jm_fn_7 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(HtmlSelect, 'setMultiple', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(HtmlSelect, 'setMultiple', 1, jm_fn_7)
 HtmlSelect.getOptions = =>
   stringUtil = StringUtil.getInstance()
   result = stringUtil.EMPTY_STRING

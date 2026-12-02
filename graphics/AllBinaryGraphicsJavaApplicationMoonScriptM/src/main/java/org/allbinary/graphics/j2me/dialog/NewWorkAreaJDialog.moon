@@ -266,9 +266,10 @@ NewWorkAreaJDialog.closeDialog = (evt) =>
   self\setVisible(false)
   self\dispose()
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'WindowEvent'))
-java_overload(NewWorkAreaJDialog, 'closeDialog', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'WindowEvent'))
+  java_overload(NewWorkAreaJDialog, 'closeDialog', 1, jm_fn_10)
 NewWorkAreaJDialog.main = (args) ->
   jm_fn_11 = ->
     NewWorkAreaJDialog.new(MyFrame.new(), true, Dimension.new(100, 100), 'testing')\show()

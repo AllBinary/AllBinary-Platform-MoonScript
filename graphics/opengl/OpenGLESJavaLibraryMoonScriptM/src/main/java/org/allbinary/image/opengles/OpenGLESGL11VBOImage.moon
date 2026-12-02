@@ -227,9 +227,10 @@ OpenGLESGL11VBOImage.set = (gl) =>
     gl10\glDisable(GL10.GL_TEXTURE_2D)
     OpenGLLogUtil.getInstance()\logError(gl10, self)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL'))
-java_overload(OpenGLESGL11VBOImage, 'set', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL'))
+  java_overload(OpenGLESGL11VBOImage, 'set', 1, jm_fn_3)
 OpenGLESGL11VBOImage.drawRegion = (gl, viewHeight, x_src, y_src, width, height, x, y, z) =>
   self.regionRectangleFloatArray[1] = (x + 0.0)
   self.regionRectangleFloatArray[8] = (viewHeight - y + 0.0)
@@ -260,9 +261,10 @@ OpenGLESGL11VBOImage.drawRegion = (gl, viewHeight, x_src, y_src, width, height, 
   gl\glDisableClientState(GL10.GL_TEXTURE_COORD_ARRAY)
   gl\glDisable(GL10.GL_TEXTURE_2D)
   return
-jm_fn_4 = (java_a1, java_a2, java_a3, java_a4, java_a5, java_a6, java_a7, java_a8, java_a9) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL10')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number' and type(java_a5) == 'number' and type(java_a6) == 'number' and type(java_a7) == 'number' and type(java_a8) == 'number' and type(java_a9) == 'number'
-java_overload(OpenGLESGL11VBOImage, 'drawRegion', 9, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3, java_a4, java_a5, java_a6, java_a7, java_a8, java_a9) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL10')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number' and type(java_a5) == 'number' and type(java_a6) == 'number' and type(java_a7) == 'number' and type(java_a8) == 'number' and type(java_a9) == 'number'
+  java_overload(OpenGLESGL11VBOImage, 'drawRegion', 9, jm_fn_4)
 OpenGLESGL11VBOImage.draw = (gl, x, y, z) =>
   self.regionRectangleFloatArray[1] = (x + 0.0)
   self.regionRectangleFloatArray[8] = ((DisplayInfoSingleton.getInstance()\getLastHeight() - y) + 0.0)
@@ -285,8 +287,9 @@ OpenGLESGL11VBOImage.draw = (gl, x, y, z) =>
   gl\glDisableClientState(GL10.GL_TEXTURE_COORD_ARRAY)
   gl\glDisable(GL10.GL_TEXTURE_2D)
   return
-jm_fn_5 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL10')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(OpenGLESGL11VBOImage, 'draw', 4, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL10')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(OpenGLESGL11VBOImage, 'draw', 4, jm_fn_5)
 return OpenGLESGL11VBOImage
 

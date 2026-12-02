@@ -214,9 +214,10 @@ HeadingValidation.getFormData = (hashMap) =>
   self.title = TitleValidation.new(hashMap)
   self.logo = LogoValidation.new(hashMap)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
-java_overload(HeadingValidation, 'getFormData', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
+  java_overload(HeadingValidation, 'getFormData', 1, jm_fn_3)
 HeadingValidation.isValid = =>
   jm_fn_4 = ->
     valid = true
@@ -283,16 +284,18 @@ HeadingValidation.toValidationInfoDoc = =>
 java_overload(HeadingValidation, 'toValidationInfoDoc', 0)
 HeadingValidation.toValidationInfoNode = (document) =>
   return nil
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(HeadingValidation, 'toValidationInfoNode', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(HeadingValidation, 'toValidationInfoNode', 1, jm_fn_6)
 HeadingValidation.toXmlNode = (document) =>
   node = document\createElement(HeadingData.NAME)
   node\appendChild(self.logo\toXmlNode(document))
   node\appendChild(self.title\toXmlNode(document))
   return node
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(HeadingValidation, 'toXmlNode', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(HeadingValidation, 'toXmlNode', 1, jm_fn_7)
 return HeadingValidation
 

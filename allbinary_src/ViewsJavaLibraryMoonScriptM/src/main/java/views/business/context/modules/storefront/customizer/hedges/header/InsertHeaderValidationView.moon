@@ -251,9 +251,10 @@ InsertHeaderValidationView.toValidationInfoDoc = =>
 java_overload(InsertHeaderValidationView, 'toValidationInfoDoc', 0)
 InsertHeaderValidationView.toValidationInfoNode = (document) =>
   return nil
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(InsertHeaderValidationView, 'toValidationInfoNode', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(InsertHeaderValidationView, 'toValidationInfoNode', 1, jm_fn_5)
 InsertHeaderValidationView.getTransformInfoInterface = =>
   return java_super(TopBarView, 'getTransformInfoInterface', 0)(self)
 java_overload(InsertHeaderValidationView, 'getTransformInfoInterface', 0)

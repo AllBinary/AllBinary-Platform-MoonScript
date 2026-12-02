@@ -161,14 +161,16 @@ NoPlayerGameInput.new = (...) ->
   return self
 NoPlayerGameInput.onDownGameKeyEvent = (gameKeyEvent) =>
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
-java_overload(NoPlayerGameInput, 'onDownGameKeyEvent', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
+  java_overload(NoPlayerGameInput, 'onDownGameKeyEvent', 1, jm_fn_3)
 NoPlayerGameInput.onUpGameKeyEvent = (gameKeyEvent) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
-java_overload(NoPlayerGameInput, 'onUpGameKeyEvent', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameKeyEvent'))
+  java_overload(NoPlayerGameInput, 'onUpGameKeyEvent', 1, jm_fn_4)
 NoPlayerGameInput.SINGLETON = NoPlayerGameInput.new()
 return NoPlayerGameInput
 

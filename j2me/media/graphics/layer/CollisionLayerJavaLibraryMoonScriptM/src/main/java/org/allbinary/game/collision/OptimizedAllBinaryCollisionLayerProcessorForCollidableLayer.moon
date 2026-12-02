@@ -176,17 +176,19 @@ OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer.processAt = (allBina
         collidableBase\collide(collidableInterfaceCompositeInterface, collidableInterfaceCompositeInterface2)
         collidableBase2\collide(collidableInterfaceCompositeInterface2, collidableInterfaceCompositeInterface)
   return
-jm_fn_3 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayer')) and type(java_a3) == 'number'
-java_overload(OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer, 'processAt', 3, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager')) and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayer')) and type(java_a3) == 'number'
+  java_overload(OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer, 'processAt', 3, jm_fn_3)
 OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer.isProcessorLayer = (layerInterface) =>
   if layerInterface\implmentsCollidableInterface()
     return true
   else
     return false
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
-java_overload(OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer, 'isProcessorLayer', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
+  java_overload(OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer, 'isProcessorLayer', 1, jm_fn_4)
 return OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer
 

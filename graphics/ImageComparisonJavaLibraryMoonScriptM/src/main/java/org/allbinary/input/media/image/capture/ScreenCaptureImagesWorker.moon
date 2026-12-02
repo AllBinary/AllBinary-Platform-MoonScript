@@ -186,14 +186,16 @@ java_overload(ScreenCaptureImagesWorker, 'isRunning', 0)
 ScreenCaptureImagesWorker.setRunning = (running) =>
   self.running = running
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(ScreenCaptureImagesWorker, 'setRunning', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(ScreenCaptureImagesWorker, 'setRunning', 1, jm_fn_3)
 ScreenCaptureImagesWorker.setThread = (thread) =>
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Thread'))
-java_overload(ScreenCaptureImagesWorker, 'setThread', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Thread'))
+  java_overload(ScreenCaptureImagesWorker, 'setThread', 1, jm_fn_4)
 ScreenCaptureImagesWorker.run = =>
   jm_fn_5 = ->
     self.logUtil\putF(self.commonStrings.START, self, self.commonStrings.RUN)

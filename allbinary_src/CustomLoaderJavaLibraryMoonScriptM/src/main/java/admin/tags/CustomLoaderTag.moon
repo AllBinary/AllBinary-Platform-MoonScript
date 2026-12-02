@@ -179,15 +179,17 @@ CustomLoaderTag.new = (...) ->
 CustomLoaderTag.setCommand = (command) =>
   self.command = command
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(CustomLoaderTag, 'setCommand', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(CustomLoaderTag, 'setCommand', 1, jm_fn_3)
 CustomLoaderTag.setWebappPath = (value) =>
   self.webappPath = value
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(CustomLoaderTag, 'setWebappPath', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(CustomLoaderTag, 'setWebappPath', 1, jm_fn_4)
 CustomLoaderTag.setCustomLoaderWebappPath = =>
   jm_fn_5 = ->
     anyType = CustomLoaderHelperFactory.new()\getInstance(self.propertiesHashMap, self.pageContext)

@@ -169,9 +169,10 @@ MainGameDemoStatePaintable.paint = (graphics) =>
   self.menuPaintableInterface\paint(graphics)
   self.ownershipPaintableInterface\paint(graphics)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(MainGameDemoStatePaintable, 'paint', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(MainGameDemoStatePaintable, 'paint', 1, jm_fn_3)
 MainGameDemoStatePaintable.getOwnershipPaintableInterface = =>
   return self.ownershipPaintableInterface
 java_overload(MainGameDemoStatePaintable, 'getOwnershipPaintableInterface', 0)

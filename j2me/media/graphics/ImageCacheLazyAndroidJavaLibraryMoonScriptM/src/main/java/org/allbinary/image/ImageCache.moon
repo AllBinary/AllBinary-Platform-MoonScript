@@ -263,9 +263,10 @@ ImageCache.getIndex = (key) =>
 java_overload(ImageCache, 'getIndex', 1)
 ImageCache.createImage = (key, inputStream) =>
   return Image.createImageLater(key, -1, -1)
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and (java_a2 == nil or java_is(java_a2, 'InputStream'))
-java_overload(ImageCache, 'createImage', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and (java_a2 == nil or java_is(java_a2, 'InputStream'))
+  java_overload(ImageCache, 'createImage', 2, jm_fn_5)
 ImageCache.isLazy = =>
   error(require('java.lang.RuntimeException').new(), 0)
   return

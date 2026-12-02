@@ -184,18 +184,20 @@ CompleteMotionGestureInputEvent.new = (...) ->
 CompleteMotionGestureInputEvent.setName = (name) =>
   self.name_f = name
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(CompleteMotionGestureInputEvent, 'setName', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(CompleteMotionGestureInputEvent, 'setName', 1, jm_fn_4)
 CompleteMotionGestureInputEvent.getName = =>
   return self.name_f
 java_overload(CompleteMotionGestureInputEvent, 'getName', 0)
 CompleteMotionGestureInputEvent.setMotionGestureInput = (motionGestureInput) =>
   self.motionGestureInput = motionGestureInput
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MotionGestureInput'))
-java_overload(CompleteMotionGestureInputEvent, 'setMotionGestureInput', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MotionGestureInput'))
+  java_overload(CompleteMotionGestureInputEvent, 'setMotionGestureInput', 1, jm_fn_5)
 CompleteMotionGestureInputEvent.getMotionGestureInput = =>
   return self.motionGestureInput
 java_overload(CompleteMotionGestureInputEvent, 'getMotionGestureInput', 0)

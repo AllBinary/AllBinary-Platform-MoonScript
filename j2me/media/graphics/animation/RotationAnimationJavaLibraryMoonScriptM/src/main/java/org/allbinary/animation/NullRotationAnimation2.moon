@@ -162,8 +162,9 @@ NullRotationAnimation2.new = (...) ->
   return self
 NullRotationAnimation2.paintXY = (graphics, x, y) =>
   return
-jm_fn_3 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(NullRotationAnimation2, 'paintXY', 3, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(NullRotationAnimation2, 'paintXY', 3, jm_fn_3)
 return NullRotationAnimation2
 

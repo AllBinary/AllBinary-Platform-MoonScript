@@ -189,16 +189,18 @@ OwnershipPaintable.updateMeasurement = (graphics) =>
   self.beginWidth = (((font\stringWidth(self.COPYRIGHT)) // (1 << (1))))
   self.myFontProcessor = MyFontProcessor.getInstance()
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(OwnershipPaintable, 'updateMeasurement', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(OwnershipPaintable, 'updateMeasurement', 1, jm_fn_3)
 OwnershipPaintable.setBasicColorP = (basicColor) =>
   self.basicColor = basicColor
   self.color = require('allbinary_java').number_value(basicColor, 'intValue')
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(OwnershipPaintable, 'setBasicColorP', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(OwnershipPaintable, 'setBasicColorP', 1, jm_fn_4)
 OwnershipPaintable.getBasicColorP = =>
   return self.basicColor
 java_overload(OwnershipPaintable, 'getBasicColorP', 0)
@@ -209,8 +211,9 @@ OwnershipPaintable.paint = (graphics) =>
   height = self.displayInfo\getLastHeight()
   graphics\drawString(self.COPYRIGHT, halfWidth - self.beginWidth, height - self.COPYRIGHT_Y, self.anchor)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(OwnershipPaintable, 'paint', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(OwnershipPaintable, 'paint', 1, jm_fn_5)
 return OwnershipPaintable
 

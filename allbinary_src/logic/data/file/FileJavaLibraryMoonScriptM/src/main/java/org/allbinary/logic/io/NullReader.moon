@@ -175,9 +175,10 @@ NullReader.ready = =>
 java_overload(NullReader, 'ready', 0)
 NullReader.skip = (n) =>
   return 0
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(NullReader, 'skip', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(NullReader, 'skip', 1, jm_fn_3)
 NullReader.close = =>
   return
 java_overload(NullReader, 'close', 0)

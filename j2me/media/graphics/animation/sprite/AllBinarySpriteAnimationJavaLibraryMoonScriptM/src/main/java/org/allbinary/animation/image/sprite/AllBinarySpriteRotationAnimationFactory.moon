@@ -196,17 +196,19 @@ AllBinarySpriteRotationAnimationFactory.init = (dx, dy) =>
   self.animationFactoryInitializationVisitor.dx = dx
   self.animationFactoryInitializationVisitor.dy = dy
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(AllBinarySpriteRotationAnimationFactory, 'init', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(AllBinarySpriteRotationAnimationFactory, 'init', 2, jm_fn_3)
 AllBinarySpriteRotationAnimationFactory.initWH = (dx, dy) =>
   self\init(dx, dy)
   self.animationFactoryInitializationVisitor.dx = self.animationFactoryInitializationVisitor.dx + ((-self.animationFactoryInitializationVisitor.width) / 5)
   self.animationFactoryInitializationVisitor.dy = self.animationFactoryInitializationVisitor.dy + ((-self.animationFactoryInitializationVisitor.height) / 5)
   return
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(AllBinarySpriteRotationAnimationFactory, 'initWH', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(AllBinarySpriteRotationAnimationFactory, 'initWH', 2, jm_fn_4)
 AllBinarySpriteRotationAnimationFactory.getInstance = (instanceId) =>
   sprite = self.animationFactorySpriteScaleUtil\createImage(self\getImage(), self.animationFactoryInitializationVisitor.width, self.animationFactoryInitializationVisitor.height, self.scaleProperties.scaleWidth, self.scaleProperties.scaleHeight)
   if (not rawequal(self.animationFactoryInitializationVisitor.dx, 0)) or (not rawequal(self.animationFactoryInitializationVisitor.dy, 0))
@@ -214,13 +216,15 @@ AllBinarySpriteRotationAnimationFactory.getInstance = (instanceId) =>
   else
     return AllBinarySpriteRotationAnimation.new(sprite, self\getImage(), self.animationBehaviorFactory\getOrCreateInstance())
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AllBinarySpriteRotationAnimationFactory, 'getInstance', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AllBinarySpriteRotationAnimationFactory, 'getInstance', 1, jm_fn_5)
 AllBinarySpriteRotationAnimationFactory.getInstanceAnimation = (animationInterface) =>
   return self\getInstance(0)
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Animation'))
-java_overload(AllBinarySpriteRotationAnimationFactory, 'getInstanceAnimation', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Animation'))
+  java_overload(AllBinarySpriteRotationAnimationFactory, 'getInstanceAnimation', 1, jm_fn_6)
 return AllBinarySpriteRotationAnimationFactory
 

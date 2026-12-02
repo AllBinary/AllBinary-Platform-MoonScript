@@ -207,33 +207,38 @@ FileAuthenticationTag.new = (...) ->
 FileAuthenticationTag.setCommand = (command) =>
   self.command = command
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(FileAuthenticationTag, 'setCommand', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(FileAuthenticationTag, 'setCommand', 1, jm_fn_3)
 FileAuthenticationTag.setUserName = (userName) =>
   self.userName = userName
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(FileAuthenticationTag, 'setUserName', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(FileAuthenticationTag, 'setUserName', 1, jm_fn_4)
 FileAuthenticationTag.setPassword = (value) =>
   self.password = value
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(FileAuthenticationTag, 'setPassword', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(FileAuthenticationTag, 'setPassword', 1, jm_fn_5)
 FileAuthenticationTag.setNewPassword = (value) =>
   self.newPassword_f = value
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(FileAuthenticationTag, 'setNewPassword', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(FileAuthenticationTag, 'setNewPassword', 1, jm_fn_6)
 FileAuthenticationTag.setRoles = (values) =>
   self.roles = values
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(FileAuthenticationTag, 'setRoles', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(FileAuthenticationTag, 'setRoles', 1, jm_fn_7)
 FileAuthenticationTag.makeSessionValid = (storedRole, userName) =>
   self.weblisketSession\setAuthenticated()
   self.weblisketSession\setRole(storedRole)
@@ -241,9 +246,10 @@ FileAuthenticationTag.makeSessionValid = (storedRole, userName) =>
   self.request\removeAttribute(WeblisketSessionData.REMOVABLEUSERNAME)
   self.request\removeAttribute(WeblisketSessionData.REMOVABLEPASSWORD)
   return
-jm_fn_8 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicUserRole')) and (java_a2 == nil or type(java_a2) == 'string')
-java_overload(FileAuthenticationTag, 'makeSessionValid', 2, jm_fn_8)
+do
+  jm_fn_8 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicUserRole')) and (java_a2 == nil or type(java_a2) == 'string')
+  java_overload(FileAuthenticationTag, 'makeSessionValid', 2, jm_fn_8)
 FileAuthenticationTag.getFormData = =>
   self.authenticated = self.weblisketSession\getAuthentication()
   self.sessionUserName = self.weblisketSession\getUserName()

@@ -160,19 +160,22 @@ NoTimeDelayHelper.isTimeTNT = =>
 java_overload(NoTimeDelayHelper, 'isTimeTNT', 0)
 NoTimeDelayHelper.isTimeSinceTNT = (delay) =>
   return true
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(NoTimeDelayHelper, 'isTimeSinceTNT', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(NoTimeDelayHelper, 'isTimeSinceTNT', 1, jm_fn_3)
 NoTimeDelayHelper.isTime = (currentTime) =>
   return true
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(NoTimeDelayHelper, 'isTime', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(NoTimeDelayHelper, 'isTime', 1, jm_fn_4)
 NoTimeDelayHelper.isTimeSince = (delay, currentTime) =>
   return true
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(NoTimeDelayHelper, 'isTimeSince', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(NoTimeDelayHelper, 'isTimeSince', 2, jm_fn_5)
 NoTimeDelayHelper.SINGLETON = NoTimeDelayHelper.new()
 return NoTimeDelayHelper
 

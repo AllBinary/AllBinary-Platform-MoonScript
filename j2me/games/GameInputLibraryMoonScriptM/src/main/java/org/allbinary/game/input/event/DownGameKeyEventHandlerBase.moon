@@ -189,9 +189,10 @@ DownGameKeyEventHandlerBase.addListener = (playerGameInput) =>
   if not (self.list\contains(playerGameInput))
     self.list\add(playerGameInput)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PlayerGameInput'))
-java_overload(DownGameKeyEventHandlerBase, 'addListener', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PlayerGameInput'))
+  java_overload(DownGameKeyEventHandlerBase, 'addListener', 1, jm_fn_3)
 DownGameKeyEventHandlerBase.removeAllListeners = =>
   self.list\clear()
   java_super(BasicEventHandler, 'removeAllListeners', 0)(self)
@@ -201,16 +202,18 @@ DownGameKeyEventHandlerBase.removeListenerSingleThreaded = (eventListenerInterfa
   self.list\remove(eventListenerInterface)
   java_super(BasicEventHandler, 'removeListenerSingleThreaded', 1)(self, eventListenerInterface)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'EventListenerInterface'))
-java_overload(DownGameKeyEventHandlerBase, 'removeListenerSingleThreaded', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'EventListenerInterface'))
+  java_overload(DownGameKeyEventHandlerBase, 'removeListenerSingleThreaded', 1, jm_fn_4)
 DownGameKeyEventHandlerBase.removeListener = (eventListenerInterface) =>
   self.list\remove(eventListenerInterface)
   java_super(BasicEventHandler, 'removeListener', 1)(self, eventListenerInterface)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'EventListenerInterface'))
-java_overload(DownGameKeyEventHandlerBase, 'removeListener', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'EventListenerInterface'))
+  java_overload(DownGameKeyEventHandlerBase, 'removeListener', 1, jm_fn_5)
 DownGameKeyEventHandlerBase.fireEvent = (eventObject) =>
   do
     index = self.list\size()
@@ -230,16 +233,18 @@ DownGameKeyEventHandlerBase.fireEvent = (eventObject) =>
         self.logUtil\put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
   java_super(BasicEventHandler, 'fireEvent', 1)(self, eventObject)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(DownGameKeyEventHandlerBase, 'fireEvent', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(DownGameKeyEventHandlerBase, 'fireEvent', 1, jm_fn_8)
 DownGameKeyEventHandlerBase.process = (eventObject, eventListenerInterface) =>
   downGameKeyEventListenerInterface = eventListenerInterface
   downGameKeyEventListenerInterface\onDownGameKeyEvent(eventObject)
   return
-jm_fn_9 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject')) and (java_a2 == nil or java_is(java_a2, 'EventListenerInterface'))
-java_overload(DownGameKeyEventHandlerBase, 'process', 2, jm_fn_9)
+do
+  jm_fn_9 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject')) and (java_a2 == nil or java_is(java_a2, 'EventListenerInterface'))
+  java_overload(DownGameKeyEventHandlerBase, 'process', 2, jm_fn_9)
 DownGameKeyEventHandlerBase.toString = =>
   stringBuffer = StringMaker.new()
   stringBuffer\append(tostring(BasicEventHandler))

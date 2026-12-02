@@ -198,15 +198,17 @@ AffiliateUser.validateSession = (weblisketSession) =>
   java_super(User, 'validateSession', 1)(self, weblisketSession)
   self\updateSession(weblisketSession)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'WeblisketSessionInterface'))
-java_overload(AffiliateUser, 'validateSession', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'WeblisketSessionInterface'))
+  java_overload(AffiliateUser, 'validateSession', 1, jm_fn_3)
 AffiliateUser.updateSession = (weblisketSession) =>
   weblisketSession\setStoreName(self\getPermissions())
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'WeblisketSessionInterface'))
-java_overload(AffiliateUser, 'updateSession', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'WeblisketSessionInterface'))
+  java_overload(AffiliateUser, 'updateSession', 1, jm_fn_4)
 AffiliateUser.isSessionValid = =>
   return self.affiliateSales\isValid()
 java_overload(AffiliateUser, 'isSessionValid', 0)

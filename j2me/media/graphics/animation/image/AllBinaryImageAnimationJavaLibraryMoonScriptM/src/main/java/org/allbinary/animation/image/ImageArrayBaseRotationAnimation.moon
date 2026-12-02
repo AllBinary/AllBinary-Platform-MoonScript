@@ -207,9 +207,10 @@ ImageArrayBaseRotationAnimation.setAlpha = (alpha) =>
     index = self.circularIndexUtil\getIndex()
     self.imageModifierUtil\setAlpha(self.originalImageArray[index + 1], self.imageArray[index + 1], index, self.alphaP)
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ImageArrayBaseRotationAnimation, 'setAlpha', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ImageArrayBaseRotationAnimation, 'setAlpha', 1, jm_fn_3)
 ImageArrayBaseRotationAnimation.nextRotation = =>
   java_super(RotationAnimation, 'nextRotation', 0)(self)
   index = self.circularIndexUtil\getIndex()
@@ -230,14 +231,16 @@ ImageArrayBaseRotationAnimation.setFrame = (index2) =>
   self.imageModifierUtil\setAlpha(self.originalImageArray[index + 1], self.imageArray[index + 1], index, self.alphaP)
   self.currentImage = self.imageArray[index + 1]
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(ImageArrayBaseRotationAnimation, 'setFrame', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(ImageArrayBaseRotationAnimation, 'setFrame', 1, jm_fn_4)
 ImageArrayBaseRotationAnimation.setSequence = (sequence) =>
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
-java_overload(ImageArrayBaseRotationAnimation, 'setSequence', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
+  java_overload(ImageArrayBaseRotationAnimation, 'setSequence', 1, jm_fn_5)
 ImageArrayBaseRotationAnimation.getSequence = =>
   return PrimitiveIntUtil.getArrayInstance()
 java_overload(ImageArrayBaseRotationAnimation, 'getSequence', 0)
@@ -246,15 +249,17 @@ ImageArrayBaseRotationAnimation.setImageArray = (imageArray) =>
   self.totalFrames = (imageArray.n or (#imageArray))
   self.circularIndexUtil = CircularIndexUtil.createInstance(self.totalFrames)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
-java_overload(ImageArrayBaseRotationAnimation, 'setImageArray', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
+  java_overload(ImageArrayBaseRotationAnimation, 'setImageArray', 1, jm_fn_6)
 ImageArrayBaseRotationAnimation.paintXY = (graphics, x, y) =>
   graphics\drawImage(self.currentImage, x, y, self.anchor)
   return
-jm_fn_7 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(ImageArrayBaseRotationAnimation, 'paintXY', 3, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(ImageArrayBaseRotationAnimation, 'paintXY', 3, jm_fn_7)
 ImageArrayBaseRotationAnimation.close = =>
   disposalUtil = DisposalUtil.getInstance()
   size2 = (self.imageArray.n or (#self.imageArray))

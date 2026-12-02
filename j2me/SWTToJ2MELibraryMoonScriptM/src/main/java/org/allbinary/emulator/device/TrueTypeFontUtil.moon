@@ -265,9 +265,10 @@ TrueTypeFontUtil.getFontBitmapGL = (gl, filename, cellSize, basicColor) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_6 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL10')) and (java_a2 == nil or type(java_a2) == 'string') and type(java_a3) == 'number' and (java_a4 == nil or java_is(java_a4, 'BasicColor'))
-java_overload(TrueTypeFontUtil, 'getFontBitmapGL', 4, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL10')) and (java_a2 == nil or type(java_a2) == 'string') and type(java_a3) == 'number' and (java_a4 == nil or java_is(java_a4, 'BasicColor'))
+  java_overload(TrueTypeFontUtil, 'getFontBitmapGL', 4, jm_fn_6)
 TrueTypeFontUtil.saveFontAtlasAsFile = =>
   image = self\getFontBitmap(nil, self.cellSize, BasicColorFactory.getInstance().WHITE)
   imageLoader = ImageLoader.new()
@@ -326,9 +327,10 @@ TrueTypeFontUtil.getFontBitmap = (filename, cellSize, basicColor) =>
     y = y - ((((cellSize) // (1 << (2)))))
     graphics\drawChar(self.characterArray[1], x, y, 0)
   return image
-jm_fn_7 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and type(java_a2) == 'number' and (java_a3 == nil or java_is(java_a3, 'BasicColor'))
-java_overload(TrueTypeFontUtil, 'getFontBitmap', 3, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and type(java_a2) == 'number' and (java_a3 == nil or java_is(java_a3, 'BasicColor'))
+  java_overload(TrueTypeFontUtil, 'getFontBitmap', 3, jm_fn_7)
 TrueTypeFontUtil.getFontWidths = (filename, fontSize) =>
   commonStrings = CommonStrings.getInstance()
   for index = 0, self.size_f - 1
@@ -353,9 +355,10 @@ TrueTypeFontUtil.getFontWidths = (filename, fontSize) =>
         self._characterWidth[index + 1] = self._characterWidth[index + 1] - (2)
     self._characterWidth[index + 1] = java_int((self._characterWidth[index + 1] * self.widthScale))
   return self._characterWidth
-jm_fn_8 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and type(java_a2) == 'number'
-java_overload(TrueTypeFontUtil, 'getFontWidths', 2, jm_fn_8)
+do
+  jm_fn_8 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and type(java_a2) == 'number'
+  java_overload(TrueTypeFontUtil, 'getFontWidths', 2, jm_fn_8)
 TrueTypeFontUtil.instance_f = TrueTypeFontUtil.new()
 return TrueTypeFontUtil
 

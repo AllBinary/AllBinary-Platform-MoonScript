@@ -210,21 +210,24 @@ ImageServlet.processRequest = (request, response) =>
     if not (StreamUtil.getInstance()\close(inputStream))
       response\sendError(HttpServletResponse.SC_NOT_FOUND)
   return
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
-java_overload(ImageServlet, 'processRequest', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
+  java_overload(ImageServlet, 'processRequest', 2, jm_fn_4)
 ImageServlet.doGet = (request, response) =>
   self\processRequest(request, response)
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
-java_overload(ImageServlet, 'doGet', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
+  java_overload(ImageServlet, 'doGet', 2, jm_fn_5)
 ImageServlet.doPost = (request, response) =>
   self\processRequest(request, response)
   return
-jm_fn_6 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
-java_overload(ImageServlet, 'doPost', 2, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
+  java_overload(ImageServlet, 'doPost', 2, jm_fn_6)
 ImageServlet.getServletInfo = =>
   return 'Serves Up Image'
 java_overload(ImageServlet, 'getServletInfo', 0)

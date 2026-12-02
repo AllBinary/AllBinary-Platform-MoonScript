@@ -168,8 +168,9 @@ SelectableTextItem.paintXY = (graphics, x, y) =>
     graphics\setColor(require('allbinary_java').number_value(stringComponent\getForegroundBasicColor(), 'intValue'))
   graphics\drawString(self\getLabel(), x + 2, y, 0)
   return
-jm_fn_3 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(SelectableTextItem, 'paintXY', 3, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(SelectableTextItem, 'paintXY', 3, jm_fn_3)
 return SelectableTextItem
 

@@ -235,45 +235,52 @@ Item.setData = (itemHashMap) =>
   itemHashMap\put(StreetAddressData.COUNTRY, itemHashMap\get(ShippingAddressData.COUNTRY))
   self.shippingAddress = StreetAddress.new(itemHashMap)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
-java_overload(Item, 'setData', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HashMap'))
+  java_overload(Item, 'setData', 1, jm_fn_3)
 Item.setGroup = (value) =>
   self.group = value
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(Item, 'setGroup', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(Item, 'setGroup', 1, jm_fn_4)
 Item.setTax = (value) =>
   self.tax = value
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(Item, 'setTax', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(Item, 'setTax', 1, jm_fn_5)
 Item.setShippingType = (value) =>
   self.shippingType = value
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(Item, 'setShippingType', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(Item, 'setShippingType', 1, jm_fn_6)
 Item.setShippingCost = (value) =>
   self.shippingCost = value
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(Item, 'setShippingCost', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(Item, 'setShippingCost', 1, jm_fn_7)
 Item.setShippingAddress = (value) =>
   self.shippingAddress = value
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'StreetAddress'))
-java_overload(Item, 'setShippingAddress', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'StreetAddress'))
+  java_overload(Item, 'setShippingAddress', 1, jm_fn_8)
 Item.setSpecial = (value) =>
   self.special = value
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(Item, 'setSpecial', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(Item, 'setSpecial', 1, jm_fn_9)
 Item.getGroup = =>
   return self.group
 java_overload(Item, 'getGroup', 0)

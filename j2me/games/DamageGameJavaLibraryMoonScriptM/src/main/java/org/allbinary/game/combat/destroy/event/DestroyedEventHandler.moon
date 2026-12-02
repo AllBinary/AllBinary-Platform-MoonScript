@@ -190,9 +190,10 @@ DestroyedEventHandler.addListener = (collidableDestroyableDamageableLayer) =>
   if not (self.list\contains(collidableDestroyableDamageableLayer))
     self.list\add(collidableDestroyableDamageableLayer)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableDestroyableDamageableLayer'))
-java_overload(DestroyedEventHandler, 'addListener', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableDestroyableDamageableLayer'))
+  java_overload(DestroyedEventHandler, 'addListener', 1, jm_fn_3)
 DestroyedEventHandler.removeAllListeners = =>
   self.list\clear()
   java_super(BasicEventHandler, 'removeAllListeners', 0)(self)
@@ -202,9 +203,10 @@ DestroyedEventHandler.removeListener = (eventListenerInterface) =>
   self.list\remove(eventListenerInterface)
   java_super(BasicEventHandler, 'removeListener', 1)(self, eventListenerInterface)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'EventListenerInterface'))
-java_overload(DestroyedEventHandler, 'removeListener', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'EventListenerInterface'))
+  java_overload(DestroyedEventHandler, 'removeListener', 1, jm_fn_4)
 DestroyedEventHandler.fireEvent = (eventObject) =>
   do
     index = self.list\size()
@@ -224,16 +226,18 @@ DestroyedEventHandler.fireEvent = (eventObject) =>
         self.logUtil\put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
   java_super(BasicEventHandler, 'fireEvent', 1)(self, eventObject)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(DestroyedEventHandler, 'fireEvent', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(DestroyedEventHandler, 'fireEvent', 1, jm_fn_7)
 DestroyedEventHandler.process = (eventObject, eventListenerInterface) =>
   destroyedEventListenerInterface = eventListenerInterface
   destroyedEventListenerInterface\onDestroyed(eventObject)
   return
-jm_fn_8 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject')) and (java_a2 == nil or java_is(java_a2, 'EventListenerInterface'))
-java_overload(DestroyedEventHandler, 'process', 2, jm_fn_8)
+do
+  jm_fn_8 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject')) and (java_a2 == nil or java_is(java_a2, 'EventListenerInterface'))
+  java_overload(DestroyedEventHandler, 'process', 2, jm_fn_8)
 DestroyedEventHandler.instance_f = DestroyedEventHandler.new()
 return DestroyedEventHandler
 

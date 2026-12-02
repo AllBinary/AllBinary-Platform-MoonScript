@@ -215,9 +215,10 @@ TransactionResultEntity.remove = (userName, orderNumber) =>
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, 'remove', e)
   return
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string')
-java_overload(TransactionResultEntity, 'remove', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string')
+  java_overload(TransactionResultEntity, 'remove', 2, jm_fn_4)
 TransactionResultEntity.add = (userName, orderNumber, transactionResultInterface) =>
   jm_fn_5 = ->
     values = BasicArrayListD.new()
@@ -240,9 +241,10 @@ TransactionResultEntity.add = (userName, orderNumber, transactionResultInterface
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
       self.logUtil\put(self.commonStrings.FAILURE, self, 'add', e)
   return
-jm_fn_6 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string') and (java_a3 == nil or java_is(java_a3, 'TransactionResultInterface'))
-java_overload(TransactionResultEntity, 'add', 3, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string') and (java_a3 == nil or java_is(java_a3, 'TransactionResultInterface'))
+  java_overload(TransactionResultEntity, 'add', 3, jm_fn_6)
 TransactionResultEntity.getTransactionResultInterface = (orderNumber) =>
   jm_fn_7 = ->
     resultHashMap = StdUtil.getInstance()\createHashMap()
@@ -270,9 +272,10 @@ TransactionResultEntity.getTransactionResultInterface = (orderNumber) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(TransactionResultEntity, 'getTransactionResultInterface', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(TransactionResultEntity, 'getTransactionResultInterface', 1, jm_fn_8)
 TransactionResultEntity.createTableStatement = =>
   paymentTransactionKeysFactory = PaymentTransactionKeysFactory.getInstance()
   stringBuffer = StringMaker.new()

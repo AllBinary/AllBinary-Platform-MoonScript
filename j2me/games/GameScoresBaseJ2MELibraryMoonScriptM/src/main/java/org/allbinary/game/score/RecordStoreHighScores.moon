@@ -227,9 +227,10 @@ RecordStoreHighScores.getInstance = (abeClientInformation, gameInfo, highScoreNa
   return highScoresCanBeNull
 RecordStoreHighScores.getRecordId = (abeClientInformation) =>
   return self.platformRecordIdUtil\getRecordId(abeClientInformation, tostring(StringMaker.new()\append(CommonSeps.getInstance().UNDERSCORE)\append(self\getName())\append(self.RECORD_ID)))
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface'))
-java_overload(RecordStoreHighScores, 'getRecordId', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface'))
+  java_overload(RecordStoreHighScores, 'getRecordId', 1, jm_fn_3)
 RecordStoreHighScores.addHighScore = (newHighScore) =>
   recordStore = NullRecordStore.NULL_RECORD_STORE
   jm_fn_4 = ->
@@ -261,9 +262,10 @@ RecordStoreHighScores.addHighScore = (newHighScore) =>
         e = require('java.lang.RuntimeException').new(tostring(e))
       self.logUtil\put(self.commonStrings.EXCEPTION, self, self.commonStrings.ADD, e)
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HighScore'))
-java_overload(RecordStoreHighScores, 'addHighScore', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HighScore'))
+  java_overload(RecordStoreHighScores, 'addHighScore', 1, jm_fn_9)
 RecordStoreHighScores.removeLowestHighScore = =>
   recordStore = NullRecordStore.NULL_RECORD_STORE
   jm_fn_10 = ->
@@ -403,9 +405,10 @@ RecordStoreHighScores.isBestScore = (newHighScore) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_22 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HighScore'))
-java_overload(RecordStoreHighScores, 'isBestScore', 1, jm_fn_22)
+do
+  jm_fn_22 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HighScore'))
+  java_overload(RecordStoreHighScores, 'isBestScore', 1, jm_fn_22)
 RecordStoreHighScores.toString = =>
   stringBuffer = StringMaker.new()
   stringBuffer\append(tostring(HighScores))

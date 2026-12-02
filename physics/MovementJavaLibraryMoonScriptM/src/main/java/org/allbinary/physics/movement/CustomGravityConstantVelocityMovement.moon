@@ -189,8 +189,9 @@ CustomGravityConstantVelocityMovement.process = (layer) =>
   velocityProperties = self\getVelocityProperties()
   velocityProperties\limitMaxYForwardVelocity()
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayer'))
-java_overload(CustomGravityConstantVelocityMovement, 'process', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayer'))
+  java_overload(CustomGravityConstantVelocityMovement, 'process', 1, jm_fn_3)
 return CustomGravityConstantVelocityMovement
 

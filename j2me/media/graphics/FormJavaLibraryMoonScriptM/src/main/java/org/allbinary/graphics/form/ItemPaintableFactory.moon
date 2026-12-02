@@ -158,9 +158,10 @@ ItemPaintableFactory.getInstance = ->
   return ItemPaintableFactory.instance_f
 ItemPaintableFactory.getInstanceItemPaintable = (paintableForm) =>
   return ItemPaintableFactory.instance_f
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PaintableForm'))
-java_overload(ItemPaintableFactory, 'getInstanceItemPaintable', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PaintableForm'))
+  java_overload(ItemPaintableFactory, 'getInstanceItemPaintable', 1, jm_fn_3)
 ItemPaintableFactory.instance_f = ItemPaintableFactory.new()
 return ItemPaintableFactory
 

@@ -197,23 +197,26 @@ CurrentlyPressedTouchButtonSingletonDebug.appendTouchButtonInput = (append, touc
   self.appendText = tostring(stringBuffer)
   self.string_ = tostring(StringMaker.new()\append(self.listString)\append(self.appendText))
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or java_is(java_a2, 'TouchButtonInput'))
-java_overload(CurrentlyPressedTouchButtonSingletonDebug, 'appendTouchButtonInput', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or java_is(java_a2, 'TouchButtonInput'))
+  java_overload(CurrentlyPressedTouchButtonSingletonDebug, 'appendTouchButtonInput', 2, jm_fn_3)
 CurrentlyPressedTouchButtonSingletonDebug.append = (append) =>
   self.appendText = tostring(StringMaker.new()\append(self.appendText)\append(append))
   self.string_ = tostring(StringMaker.new()\append(self.listString)\append(self.appendText))
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(CurrentlyPressedTouchButtonSingletonDebug, 'append', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(CurrentlyPressedTouchButtonSingletonDebug, 'append', 1, jm_fn_4)
 CurrentlyPressedTouchButtonSingletonDebug.clearLog = (x, y) =>
   self.appendText = tostring(StringMaker.new()\append(GPoint.toStringStatic(x, y, 0))\append(CommonSeps.getInstance().SPACE))
   self.string_ = tostring(StringMaker.new()\append(self.listString)\append(self.appendText))
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(CurrentlyPressedTouchButtonSingletonDebug, 'clearLog', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(CurrentlyPressedTouchButtonSingletonDebug, 'clearLog', 2, jm_fn_5)
 CurrentlyPressedTouchButtonSingletonDebug.releaseAndNotFired = =>
   self\append(self.RELEASED_AND_NOT_FIRED)
   return
@@ -221,57 +224,65 @@ java_overload(CurrentlyPressedTouchButtonSingletonDebug, 'releaseAndNotFired', 0
 CurrentlyPressedTouchButtonSingletonDebug.releaseAndFired = (touchButtonInput) =>
   self\appendTouchButtonInput(self.RELEASED_AND_FIRED, touchButtonInput)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'TouchButtonInput'))
-java_overload(CurrentlyPressedTouchButtonSingletonDebug, 'releaseAndFired', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'TouchButtonInput'))
+  java_overload(CurrentlyPressedTouchButtonSingletonDebug, 'releaseAndFired', 1, jm_fn_6)
 CurrentlyPressedTouchButtonSingletonDebug.releaseAndFired2 = (touchButtonInput) =>
   self\appendTouchButtonInput(self.RELEASED_AND_FIRED_2, touchButtonInput)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'TouchButtonInput'))
-java_overload(CurrentlyPressedTouchButtonSingletonDebug, 'releaseAndFired2', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'TouchButtonInput'))
+  java_overload(CurrentlyPressedTouchButtonSingletonDebug, 'releaseAndFired2', 1, jm_fn_7)
 CurrentlyPressedTouchButtonSingletonDebug.releaseAndFiredAssociated = (touchButtonInput) =>
   self\appendTouchButtonInput(self.ASSOCIATED_RELEASED_AND_FIRED, touchButtonInput)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'TouchButtonInput'))
-java_overload(CurrentlyPressedTouchButtonSingletonDebug, 'releaseAndFiredAssociated', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'TouchButtonInput'))
+  java_overload(CurrentlyPressedTouchButtonSingletonDebug, 'releaseAndFiredAssociated', 1, jm_fn_8)
 CurrentlyPressedTouchButtonSingletonDebug.pressedAndFired = (touchButtonInput) =>
   self\appendTouchButtonInput(self.PRESSED_AND_FIRED, touchButtonInput)
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'TouchButtonInput'))
-java_overload(CurrentlyPressedTouchButtonSingletonDebug, 'pressedAndFired', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'TouchButtonInput'))
+  java_overload(CurrentlyPressedTouchButtonSingletonDebug, 'pressedAndFired', 1, jm_fn_9)
 CurrentlyPressedTouchButtonSingletonDebug.pressedAndNotFired = (touchButtonInput) =>
   self\appendTouchButtonInput(self.PRESSED_AND_NOT_FIRED, touchButtonInput)
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'TouchButtonInput'))
-java_overload(CurrentlyPressedTouchButtonSingletonDebug, 'pressedAndNotFired', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'TouchButtonInput'))
+  java_overload(CurrentlyPressedTouchButtonSingletonDebug, 'pressedAndNotFired', 1, jm_fn_10)
 CurrentlyPressedTouchButtonSingletonDebug.removeAt = (index) =>
   touchButtonInput = java_super(CurrentlyPressedTouchButtonSingleton, 'removeAt', 1)(self, index)
   self.listString = tostring(self.list)
   self.string_ = tostring(StringMaker.new()\append(self.listString)\append(self.appendText))
   return touchButtonInput
-jm_fn_11 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(CurrentlyPressedTouchButtonSingletonDebug, 'removeAt', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(CurrentlyPressedTouchButtonSingletonDebug, 'removeAt', 1, jm_fn_11)
 CurrentlyPressedTouchButtonSingletonDebug.remove = (touchButtonInput) =>
   isRemoved = java_super(CurrentlyPressedTouchButtonSingleton, 'remove', 1)(self, touchButtonInput)
   self.listString = tostring(self.list)
   self.string_ = tostring(StringMaker.new()\append(self.listString)\append(self.appendText))
   return isRemoved
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'TouchButtonInput'))
-java_overload(CurrentlyPressedTouchButtonSingletonDebug, 'remove', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'TouchButtonInput'))
+  java_overload(CurrentlyPressedTouchButtonSingletonDebug, 'remove', 1, jm_fn_12)
 CurrentlyPressedTouchButtonSingletonDebug.add = (touchButtonInput) =>
   java_super(CurrentlyPressedTouchButtonSingleton, 'add', 1)(self, touchButtonInput)
   self.listString = tostring(self.list)
   self.string_ = tostring(StringMaker.new()\append(self.listString)\append(self.appendText))
   return
-jm_fn_13 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'TouchButtonInput'))
-java_overload(CurrentlyPressedTouchButtonSingletonDebug, 'add', 1, jm_fn_13)
+do
+  jm_fn_13 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'TouchButtonInput'))
+  java_overload(CurrentlyPressedTouchButtonSingletonDebug, 'add', 1, jm_fn_13)
 CurrentlyPressedTouchButtonSingletonDebug.toString = =>
   return self.string_
 java_overload(CurrentlyPressedTouchButtonSingletonDebug, 'toString', 0)

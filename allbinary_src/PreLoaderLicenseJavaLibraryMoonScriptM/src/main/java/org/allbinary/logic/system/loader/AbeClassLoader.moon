@@ -217,9 +217,10 @@ AbeClassLoader.new = (...) ->
   return self
 AbeClassLoader.findLoadedClass1 = (name) =>
   return AbeClassLoader.classes\get(name)
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(AbeClassLoader, 'findLoadedClass1', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(AbeClassLoader, 'findLoadedClass1', 1, jm_fn_4)
 AbeClassLoader.loadClass_j1 = (name) =>
   return self\loadClass(name, false)
 AbeClassLoader.loadClass_j2 = (name, resolve) =>
@@ -301,9 +302,10 @@ AbeClassLoader.loadClassBytesFromFile = (name) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return nil
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(AbeClassLoader, 'loadClassBytesFromFile', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(AbeClassLoader, 'loadClassBytesFromFile', 1, jm_fn_8)
 AbeClassLoader.oldLoadClass = (name, resolve) =>
   loadedWith = 'findLoadedClass1'
   jm_fn_9 = ->
@@ -351,9 +353,10 @@ AbeClassLoader.oldLoadClass = (name, resolve) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_11 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and type(java_a2) == 'boolean'
-java_overload(AbeClassLoader, 'oldLoadClass', 2, jm_fn_11)
+do
+  jm_fn_11 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and type(java_a2) == 'boolean'
+  java_overload(AbeClassLoader, 'oldLoadClass', 2, jm_fn_11)
 AbeClassLoader.classes = StdUtil.getInstance()\createHashMap()
 AbeClassLoader.PATH = nil
 return AbeClassLoader

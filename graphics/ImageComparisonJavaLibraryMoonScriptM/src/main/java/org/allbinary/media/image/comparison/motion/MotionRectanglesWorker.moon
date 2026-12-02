@@ -196,24 +196,27 @@ MotionRectanglesWorker.onImageComparisonResultsEvent = (imageComparisonResultsEv
   self.imageComparisonInfoVector\add(imageComparisonResultsEvent)
   self\run()
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ImageComparisonResultsEvent'))
-java_overload(MotionRectanglesWorker, 'onImageComparisonResultsEvent', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ImageComparisonResultsEvent'))
+  java_overload(MotionRectanglesWorker, 'onImageComparisonResultsEvent', 1, jm_fn_3)
 MotionRectanglesWorker.onEvent = (allBinaryEventObject) =>
   self\onImageComparisonResultsEvent(allBinaryEventObject)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(MotionRectanglesWorker, 'onEvent', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(MotionRectanglesWorker, 'onEvent', 1, jm_fn_4)
 MotionRectanglesWorker.isRunning = =>
   return self.running
 java_overload(MotionRectanglesWorker, 'isRunning', 0)
 MotionRectanglesWorker.setRunning = (running) =>
   self.running = running
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(MotionRectanglesWorker, 'setRunning', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(MotionRectanglesWorker, 'setRunning', 1, jm_fn_5)
 MotionRectanglesWorker.run = =>
   jm_fn_6 = ->
     self.logUtil\putF(self.commonStrings.START, self, self.commonStrings.RUN)

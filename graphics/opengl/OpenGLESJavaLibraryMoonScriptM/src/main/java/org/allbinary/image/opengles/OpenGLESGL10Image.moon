@@ -327,20 +327,23 @@ OpenGLESGL10Image.set = (gl) =>
     self.openGLESImageDraw = self.realOpenGLESImageDraw
     OpenGLLogUtil.getInstance()\logError(gl10, self)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL'))
-java_overload(OpenGLESGL10Image, 'set', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL'))
+  java_overload(OpenGLESGL10Image, 'set', 1, jm_fn_6)
 OpenGLESGL10Image.drawRegion = (gl, viewHeight, x_src, y_src, width, height, x, y, z) =>
   self.openGLESImageDraw\drawRegion(gl, viewHeight, x_src, y_src, width, height, x, y, z)
   return
-jm_fn_7 = (java_a1, java_a2, java_a3, java_a4, java_a5, java_a6, java_a7, java_a8, java_a9) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL10')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number' and type(java_a5) == 'number' and type(java_a6) == 'number' and type(java_a7) == 'number' and type(java_a8) == 'number' and type(java_a9) == 'number'
-java_overload(OpenGLESGL10Image, 'drawRegion', 9, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2, java_a3, java_a4, java_a5, java_a6, java_a7, java_a8, java_a9) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL10')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number' and type(java_a5) == 'number' and type(java_a6) == 'number' and type(java_a7) == 'number' and type(java_a8) == 'number' and type(java_a9) == 'number'
+  java_overload(OpenGLESGL10Image, 'drawRegion', 9, jm_fn_7)
 OpenGLESGL10Image.draw = (gl, x, y, z) =>
   self.openGLESImageDraw\draw(gl, x, y, z)
   return
-jm_fn_8 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL10')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(OpenGLESGL10Image, 'draw', 4, jm_fn_8)
+do
+  jm_fn_8 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL10')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(OpenGLESGL10Image, 'draw', 4, jm_fn_8)
 return OpenGLESGL10Image
 

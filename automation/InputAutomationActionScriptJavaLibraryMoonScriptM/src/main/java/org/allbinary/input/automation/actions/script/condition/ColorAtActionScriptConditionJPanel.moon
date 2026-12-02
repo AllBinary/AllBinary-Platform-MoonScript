@@ -260,90 +260,100 @@ java_overload(ColorAtActionScriptConditionJPanel, 'getColorAtXJTextField', 0)
 ColorAtActionScriptConditionJPanel.setColorAtXJTextField = (colorAtXJTextField) =>
   self.colorAtXJTextField = colorAtXJTextField
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JTextField'))
-java_overload(ColorAtActionScriptConditionJPanel, 'setColorAtXJTextField', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JTextField'))
+  java_overload(ColorAtActionScriptConditionJPanel, 'setColorAtXJTextField', 1, jm_fn_3)
 ColorAtActionScriptConditionJPanel.getColorAtYJTextField = =>
   return self.colorAtYJTextField
 java_overload(ColorAtActionScriptConditionJPanel, 'getColorAtYJTextField', 0)
 ColorAtActionScriptConditionJPanel.setColorAtYJTextField = (colorAtYJTextField) =>
   self.colorAtYJTextField = colorAtYJTextField
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JTextField'))
-java_overload(ColorAtActionScriptConditionJPanel, 'setColorAtYJTextField', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JTextField'))
+  java_overload(ColorAtActionScriptConditionJPanel, 'setColorAtYJTextField', 1, jm_fn_4)
 ColorAtActionScriptConditionJPanel.getMaxBlueJTextField = =>
   return self.maxBlueJTextField
 java_overload(ColorAtActionScriptConditionJPanel, 'getMaxBlueJTextField', 0)
 ColorAtActionScriptConditionJPanel.setMaxBlueJTextField = (maxBlueJTextField) =>
   self.maxBlueJTextField = maxBlueJTextField
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JTextField'))
-java_overload(ColorAtActionScriptConditionJPanel, 'setMaxBlueJTextField', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JTextField'))
+  java_overload(ColorAtActionScriptConditionJPanel, 'setMaxBlueJTextField', 1, jm_fn_5)
 ColorAtActionScriptConditionJPanel.getMaxGreenJTextField = =>
   return self.maxGreenJTextField
 java_overload(ColorAtActionScriptConditionJPanel, 'getMaxGreenJTextField', 0)
 ColorAtActionScriptConditionJPanel.setMaxGreenJTextField = (maxGreenJTextField) =>
   self.maxGreenJTextField = maxGreenJTextField
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JTextField'))
-java_overload(ColorAtActionScriptConditionJPanel, 'setMaxGreenJTextField', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JTextField'))
+  java_overload(ColorAtActionScriptConditionJPanel, 'setMaxGreenJTextField', 1, jm_fn_6)
 ColorAtActionScriptConditionJPanel.getMaxRedJTextField = =>
   return self.maxRedJTextField
 java_overload(ColorAtActionScriptConditionJPanel, 'getMaxRedJTextField', 0)
 ColorAtActionScriptConditionJPanel.setMaxRedJTextField = (maxRedJTextField) =>
   self.maxRedJTextField = maxRedJTextField
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JTextField'))
-java_overload(ColorAtActionScriptConditionJPanel, 'setMaxRedJTextField', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JTextField'))
+  java_overload(ColorAtActionScriptConditionJPanel, 'setMaxRedJTextField', 1, jm_fn_7)
 ColorAtActionScriptConditionJPanel.getMinBlueJTextField = =>
   return self.minBlueJTextField
 java_overload(ColorAtActionScriptConditionJPanel, 'getMinBlueJTextField', 0)
 ColorAtActionScriptConditionJPanel.setMinBlueJTextField = (minBlueJTextField) =>
   self.minBlueJTextField = minBlueJTextField
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JTextField'))
-java_overload(ColorAtActionScriptConditionJPanel, 'setMinBlueJTextField', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JTextField'))
+  java_overload(ColorAtActionScriptConditionJPanel, 'setMinBlueJTextField', 1, jm_fn_8)
 ColorAtActionScriptConditionJPanel.getMinGreenJTextField = =>
   return self.minGreenJTextField
 java_overload(ColorAtActionScriptConditionJPanel, 'getMinGreenJTextField', 0)
 ColorAtActionScriptConditionJPanel.setMinGreenJTextField = (minGreenJTextField) =>
   self.minGreenJTextField = minGreenJTextField
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JTextField'))
-java_overload(ColorAtActionScriptConditionJPanel, 'setMinGreenJTextField', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JTextField'))
+  java_overload(ColorAtActionScriptConditionJPanel, 'setMinGreenJTextField', 1, jm_fn_9)
 ColorAtActionScriptConditionJPanel.getMinRedJTextField = =>
   return self.minRedJTextField
 java_overload(ColorAtActionScriptConditionJPanel, 'getMinRedJTextField', 0)
 ColorAtActionScriptConditionJPanel.setMinRedJTextField = (minRedJTextField) =>
   self.minRedJTextField = minRedJTextField
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JTextField'))
-java_overload(ColorAtActionScriptConditionJPanel, 'setMinRedJTextField', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JTextField'))
+  java_overload(ColorAtActionScriptConditionJPanel, 'setMinRedJTextField', 1, jm_fn_10)
 ColorAtActionScriptConditionJPanel.getYJLabel = =>
   return self.yJLabel
 java_overload(ColorAtActionScriptConditionJPanel, 'getYJLabel', 0)
 ColorAtActionScriptConditionJPanel.setYJLabel = (yJLabel) =>
   self.yJLabel = yJLabel
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JLabel'))
-java_overload(ColorAtActionScriptConditionJPanel, 'setYJLabel', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JLabel'))
+  java_overload(ColorAtActionScriptConditionJPanel, 'setYJLabel', 1, jm_fn_11)
 ColorAtActionScriptConditionJPanel.getColorAtActionJDialog = =>
   return self.colorAtActionJDialog
 java_overload(ColorAtActionScriptConditionJPanel, 'getColorAtActionJDialog', 0)
 ColorAtActionScriptConditionJPanel.setColorAtActionJDialog = (colorAtActionJDialog) =>
   self.colorAtActionJDialog = colorAtActionJDialog
   return
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'JDialog'))
-java_overload(ColorAtActionScriptConditionJPanel, 'setColorAtActionJDialog', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'JDialog'))
+  java_overload(ColorAtActionScriptConditionJPanel, 'setColorAtActionJDialog', 1, jm_fn_12)
 ColorAtActionScriptConditionJPanel.initComponents = =>
   self.colorAtActionJDialog = JDialog.new()
   self.titleJLabel = JLabel.new()
@@ -418,14 +428,16 @@ ColorAtActionScriptConditionJPanel.okJButtonActionPerformed = (evt) =>
   self\update()
   self\getColorAtActionJDialog()\setVisible(false)
   return
-jm_fn_17 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ColorAtActionScriptConditionJPanel, 'okJButtonActionPerformed', 1, jm_fn_17)
+do
+  jm_fn_17 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ColorAtActionScriptConditionJPanel, 'okJButtonActionPerformed', 1, jm_fn_17)
 ColorAtActionScriptConditionJPanel.colorAtActionJButtonActionPerformed = (evt) =>
   self\getColorAtActionJDialog()\setVisible(true)
   return
-jm_fn_18 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(ColorAtActionScriptConditionJPanel, 'colorAtActionJButtonActionPerformed', 1, jm_fn_18)
+do
+  jm_fn_18 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(ColorAtActionScriptConditionJPanel, 'colorAtActionJButtonActionPerformed', 1, jm_fn_18)
 return ColorAtActionScriptConditionJPanel
 

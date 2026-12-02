@@ -176,8 +176,9 @@ AllBinaryScreenRelationalImageAnimationInterfaceFactory.new = (...) ->
   return self
 AllBinaryScreenRelationalImageAnimationInterfaceFactory.getInstance = (instanceId) =>
   return ImageAnimation.new(self.lastImage, self.animationBehaviorFactory\getOrCreateInstance())
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AllBinaryScreenRelationalImageAnimationInterfaceFactory, 'getInstance', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AllBinaryScreenRelationalImageAnimationInterfaceFactory, 'getInstance', 1, jm_fn_3)
 return AllBinaryScreenRelationalImageAnimationInterfaceFactory
 

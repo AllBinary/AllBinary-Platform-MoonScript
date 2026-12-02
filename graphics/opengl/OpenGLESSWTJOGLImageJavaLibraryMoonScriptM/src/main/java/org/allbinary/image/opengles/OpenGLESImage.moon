@@ -250,9 +250,10 @@ java_overload(OpenGLESImage, 'getWidth', 0)
 OpenGLESImage.set = (gl) =>
   error(require('java.lang.Exception').new(self.commonStrings.NOT_IMPLEMENTED), 0)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL'))
-java_overload(OpenGLESImage, 'set', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL'))
+  java_overload(OpenGLESImage, 'set', 1, jm_fn_4)
 OpenGLESImage.initTexture = (gl) =>
   if not (OpenGLESImage.texture2dList\contains(self))
     OpenGLESImage.texture2dList\add(self)
@@ -269,19 +270,22 @@ OpenGLESImage.initTexture = (gl) =>
     gl\glTexParameterf(GL10.GL_TEXTURE_2D, GL10.GL_TEXTURE_WRAP_T, GL10.GL_CLAMP_TO_EDGE)
     return true
   return false
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL10'))
-java_overload(OpenGLESImage, 'initTexture', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL10'))
+  java_overload(OpenGLESImage, 'initTexture', 1, jm_fn_5)
 OpenGLESImage.drawRegion = (gl, viewHeight, x_src, y_src, width, height, x, y, z) =>
   return
-jm_fn_6 = (java_a1, java_a2, java_a3, java_a4, java_a5, java_a6, java_a7, java_a8, java_a9) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL10')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number' and type(java_a5) == 'number' and type(java_a6) == 'number' and type(java_a7) == 'number' and type(java_a8) == 'number' and type(java_a9) == 'number'
-java_overload(OpenGLESImage, 'drawRegion', 9, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3, java_a4, java_a5, java_a6, java_a7, java_a8, java_a9) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL10')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number' and type(java_a5) == 'number' and type(java_a6) == 'number' and type(java_a7) == 'number' and type(java_a8) == 'number' and type(java_a9) == 'number'
+  java_overload(OpenGLESImage, 'drawRegion', 9, jm_fn_6)
 OpenGLESImage.draw = (gl, x, y, z) =>
   return
-jm_fn_7 = (java_a1, java_a2, java_a3, java_a4) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL10')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-java_overload(OpenGLESImage, 'draw', 4, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2, java_a3, java_a4) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL10')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
+  java_overload(OpenGLESImage, 'draw', 4, jm_fn_7)
 OpenGLESImage.getType = =>
   return OpenGLESImage.TYPE
 java_overload(OpenGLESImage, 'getType', 0)

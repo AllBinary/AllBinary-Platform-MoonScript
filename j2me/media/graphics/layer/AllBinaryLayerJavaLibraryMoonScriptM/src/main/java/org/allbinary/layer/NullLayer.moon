@@ -160,9 +160,10 @@ NullLayer.new = (...) ->
   return self
 NullLayer.paint = (graphics) =>
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(NullLayer, 'paint', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(NullLayer, 'paint', 1, jm_fn_3)
 NullLayer.instance_f = NullLayer.new()
 return NullLayer
 

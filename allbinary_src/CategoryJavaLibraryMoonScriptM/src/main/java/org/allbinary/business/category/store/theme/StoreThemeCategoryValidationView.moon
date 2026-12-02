@@ -170,9 +170,10 @@ StoreThemeCategoryValidationView.toValidationInfoDoc = =>
 java_overload(StoreThemeCategoryValidationView, 'toValidationInfoDoc', 0)
 StoreThemeCategoryValidationView.toValidationInfoNode = (document) =>
   return nil
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(StoreThemeCategoryValidationView, 'toValidationInfoNode', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(StoreThemeCategoryValidationView, 'toValidationInfoNode', 1, jm_fn_3)
 StoreThemeCategoryValidationView.validationInfo = =>
   return 'Error'
 java_overload(StoreThemeCategoryValidationView, 'validationInfo', 0)

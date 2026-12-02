@@ -249,9 +249,10 @@ DiveAndDirectionalTrackingAI.processAI = (allBinaryLayerManager) =>
     self\attack()
   self.list\clear()
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(DiveAndDirectionalTrackingAI, 'processAI', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(DiveAndDirectionalTrackingAI, 'processAI', 1, jm_fn_3)
 DiveAndDirectionalTrackingAI.init = =>
   self.diveP = false
   self.directionOfTarget = DirectionFactory.getInstance().NOT_BORDERED_WITH
@@ -294,9 +295,10 @@ DiveAndDirectionalTrackingAI.target = (allBinaryLayerManager) =>
     else
       self.artificialIntelligenceInterface\processAI(allBinaryLayerManager)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(DiveAndDirectionalTrackingAI, 'target', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(DiveAndDirectionalTrackingAI, 'target', 1, jm_fn_4)
 DiveAndDirectionalTrackingAI.verticalTargeting = (x) =>
   ownerLayerInterface = self\getOwnerLayerInterface()
   if ownerLayerInterface\getXP() < x
@@ -306,9 +308,10 @@ DiveAndDirectionalTrackingAI.verticalTargeting = (x) =>
   if ownerLayerInterface\getXP() > x - 3 and ownerLayerInterface\getXP() < x + 3
     self\setDive()
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(DiveAndDirectionalTrackingAI, 'verticalTargeting', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(DiveAndDirectionalTrackingAI, 'verticalTargeting', 1, jm_fn_5)
 DiveAndDirectionalTrackingAI.horizontalTargeting = (y) =>
   ownerLayerInterface = self\getOwnerLayerInterface()
   if ownerLayerInterface\getYP() < y
@@ -318,9 +321,10 @@ DiveAndDirectionalTrackingAI.horizontalTargeting = (y) =>
   if ownerLayerInterface\getYP() > y - 3 and ownerLayerInterface\getYP() < y + 3
     self\setDive()
   return
-jm_fn_6 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(DiveAndDirectionalTrackingAI, 'horizontalTargeting', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(DiveAndDirectionalTrackingAI, 'horizontalTargeting', 1, jm_fn_6)
 DiveAndDirectionalTrackingAI.setDive = =>
   self.diveP = true
   self.velocityInterface\zero()
@@ -394,32 +398,36 @@ java_overload(DiveAndDirectionalTrackingAI, 'isBeyondTarget', 0)
 DiveAndDirectionalTrackingAI.onEvent = (eventObject) =>
   ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(DiveAndDirectionalTrackingAI, 'onEvent', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(DiveAndDirectionalTrackingAI, 'onEvent', 1, jm_fn_7)
 DiveAndDirectionalTrackingAI.onMovement = (trackingEvent) =>
   self.list\add(trackingEvent)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'TrackingEvent'))
-java_overload(DiveAndDirectionalTrackingAI, 'onMovement', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'TrackingEvent'))
+  java_overload(DiveAndDirectionalTrackingAI, 'onMovement', 1, jm_fn_8)
 DiveAndDirectionalTrackingAI.onDestroyed = (destroyedEvent) =>
   if rawequal(self\getOwnerLayerInterface(), destroyedEvent\getLayerInterface())
     TrackingEventHandler.getInstance()\removeListener(self)
     DestroyedEventHandler.getInstance()\removeListener(self)
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'DestroyedEvent'))
-java_overload(DiveAndDirectionalTrackingAI, 'onDestroyed', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'DestroyedEvent'))
+  java_overload(DiveAndDirectionalTrackingAI, 'onDestroyed', 1, jm_fn_9)
 DiveAndDirectionalTrackingAI.setLastDirection = (lastDirection) =>
   self.lastDirection = lastDirection
   value = self\getLastDirection()\getValue()
   if value < 4
     java_super(BasicAI, 'setLastKey', 1)(self, self.directionToKeyMap[value + 1])
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Direction'))
-java_overload(DiveAndDirectionalTrackingAI, 'setLastDirection', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Direction'))
+  java_overload(DiveAndDirectionalTrackingAI, 'setLastDirection', 1, jm_fn_10)
 DiveAndDirectionalTrackingAI.setLastKey = (lastKey) =>
   java_super(BasicAI, 'setLastKey', 1)(self, lastKey)
   if rawequal(self\getLastKey(), Canvas.LEFT)
@@ -431,9 +439,10 @@ DiveAndDirectionalTrackingAI.setLastKey = (lastKey) =>
   elseif rawequal(self\getLastKey(), Canvas.RIGHT)
     self.lastDirection = DirectionFactory.getInstance().RIGHT
   return
-jm_fn_11 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(DiveAndDirectionalTrackingAI, 'setLastKey', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(DiveAndDirectionalTrackingAI, 'setLastKey', 1, jm_fn_11)
 DiveAndDirectionalTrackingAI.getLastDirection = =>
   return self.lastDirection
 java_overload(DiveAndDirectionalTrackingAI, 'getLastDirection', 0)

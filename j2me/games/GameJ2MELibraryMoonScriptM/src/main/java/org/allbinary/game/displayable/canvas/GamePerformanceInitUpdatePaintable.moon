@@ -192,9 +192,10 @@ GamePerformanceInitUpdatePaintable.updateMeasurement = (graphics) =>
   self.defaultStringWidth = MyFontProcessor.defaultStringWidth(font, 2)
   self.myFontProcessor = MyFontProcessor.getInstance()
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(GamePerformanceInitUpdatePaintable, 'updateMeasurement', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(GamePerformanceInitUpdatePaintable, 'updateMeasurement', 1, jm_fn_3)
 GamePerformanceInitUpdatePaintable.init = =>
   return
 java_overload(GamePerformanceInitUpdatePaintable, 'init', 0)
@@ -218,8 +219,9 @@ GamePerformanceInitUpdatePaintable.paint = (graphics) =>
     graphics\drawChars(charArray, 0, size2, 0, self.yArray[index + 1], 0)
     graphics\drawChars(charArray2, 0, size3, size2 * self.defaultStringWidth, self.yArray[index + 1 + 1], 0)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(GamePerformanceInitUpdatePaintable, 'paint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(GamePerformanceInitUpdatePaintable, 'paint', 1, jm_fn_4)
 return GamePerformanceInitUpdatePaintable
 

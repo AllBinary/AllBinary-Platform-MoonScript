@@ -201,27 +201,30 @@ HitPointGameObject.isMoreThan = (aFloat) =>
   else
     return false
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(HitPointGameObject, 'isMoreThan', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(HitPointGameObject, 'isMoreThan', 1, jm_fn_3)
 HitPointGameObject.isCloseDeath = =>
   return self.closeDeath
 java_overload(HitPointGameObject, 'isCloseDeath', 0)
 HitPointGameObject.setCloseDeath = (closeDeath) =>
   self.closeDeath = closeDeath
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(HitPointGameObject, 'setCloseDeath', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(HitPointGameObject, 'setCloseDeath', 1, jm_fn_4)
 HitPointGameObject.isDamaged = =>
   return self.damaged
 java_overload(HitPointGameObject, 'isDamaged', 0)
 HitPointGameObject.setDamaged = (damaged) =>
   self.damaged = damaged
   return
-jm_fn_5 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(HitPointGameObject, 'setDamaged', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(HitPointGameObject, 'setDamaged', 1, jm_fn_5)
 HitPointGameObject.toString = =>
   commonSeps = CommonSeps.getInstance()
   stringBuffer = StringMaker.new()

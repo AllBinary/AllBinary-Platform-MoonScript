@@ -494,9 +494,10 @@ AllBinaryGameCanvas.updateMeasurement = (graphics) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, self.canvasStrings.ON_DISPLAY_CHANGE_EVENT, e)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(AllBinaryGameCanvas, 'updateMeasurement', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(AllBinaryGameCanvas, 'updateMeasurement', 1, jm_fn_5)
 AllBinaryGameCanvas.getInGameMenuBehavior = =>
   return InGameMenuBehavior.getInstance()
 java_overload(AllBinaryGameCanvas, 'getInGameMenuBehavior', 0)
@@ -510,9 +511,10 @@ java_overload(AllBinaryGameCanvas, 'setCurrentThread', 0)
 AllBinaryGameCanvas.onEvent = (eventObject) =>
   ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(AllBinaryGameCanvas, 'onEvent', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(AllBinaryGameCanvas, 'onEvent', 1, jm_fn_6)
 AllBinaryGameCanvas.onDisplayChangeEvent = (displayChangeEvent) =>
   jm_fn_7 = ->
     self.logUtil\putF(tostring(StringMaker.new()\append(self.commonStrings.START)\append(tostring(DisplayInfoSingleton.getInstance()))), self, self.canvasStrings.UPDATE_MEASUREMENT)
@@ -526,9 +528,10 @@ AllBinaryGameCanvas.onDisplayChangeEvent = (displayChangeEvent) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, self.canvasStrings.ON_DISPLAY_CHANGE_EVENT, e)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'DisplayChangeEvent'))
-java_overload(AllBinaryGameCanvas, 'onDisplayChangeEvent', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'DisplayChangeEvent'))
+  java_overload(AllBinaryGameCanvas, 'onDisplayChangeEvent', 1, jm_fn_8)
 AllBinaryGameCanvas.updateMenuFromEvent = (displayChangeEvent) =>
   formType = FormTypeFactory.getInstance()\getFormType()
   rectangle = self.formUtil\createFormRectangle()
@@ -537,9 +540,10 @@ AllBinaryGameCanvas.updateMenuFromEvent = (displayChangeEvent) =>
     self.touchButtonFactory\toggle(self\isPaused(), self.currentTouchInputFactory\getList())
   self.myFontProcessor = self.updateMyFontProcessor
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'DisplayChangeEvent'))
-java_overload(AllBinaryGameCanvas, 'updateMenuFromEvent', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'DisplayChangeEvent'))
+  java_overload(AllBinaryGameCanvas, 'updateMenuFromEvent', 1, jm_fn_9)
 AllBinaryGameCanvas.processSleep = =>
   java_super(RunnableCanvas, 'processSleep', 0)(self)
   if AllBinaryMediaManager.update()
@@ -730,9 +734,10 @@ AllBinaryGameCanvas.init = (gameLayerManager, buffered) =>
   self\setIntermissionPaintable(NullPaintable.getInstance())
   self\getStartIntermissionInterface()\setListener(self)
   return
-jm_fn_12 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager')) and type(java_a2) == 'boolean'
-java_overload(AllBinaryGameCanvas, 'init', 2, jm_fn_12)
+do
+  jm_fn_12 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager')) and type(java_a2) == 'boolean'
+  java_overload(AllBinaryGameCanvas, 'init', 2, jm_fn_12)
 AllBinaryGameCanvas.notifyIntermission = (enable) =>
   if enable
     self.startIntermissionProcessor = self.realStartIntermissionProcessor
@@ -743,9 +748,10 @@ AllBinaryGameCanvas.notifyIntermission = (enable) =>
   else
     self\setIntermissionPaintable(NullPaintable.getInstance())
   return
-jm_fn_13 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(AllBinaryGameCanvas, 'notifyIntermission', 1, jm_fn_13)
+do
+  jm_fn_13 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(AllBinaryGameCanvas, 'notifyIntermission', 1, jm_fn_13)
 AllBinaryGameCanvas.mediaInit = =>
   ForcedLogUtil.log(self.commonStrings.NOT_IMPLEMENTED, self)
   return
@@ -769,9 +775,10 @@ AllBinaryGameCanvas.initConfigurable = (abeClientInformation) =>
   resourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance()
   self\loadResourceLoadingLevel(resourceLoadingLevelFactory.LOAD_GAME)
   return
-jm_fn_14 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface'))
-java_overload(AllBinaryGameCanvas, 'initConfigurable', 1, jm_fn_14)
+do
+  jm_fn_14 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface'))
+  java_overload(AllBinaryGameCanvas, 'initConfigurable', 1, jm_fn_14)
 AllBinaryGameCanvas.initApp = (abeClientInformation) =>
   self\initConfigurable(abeClientInformation)
   self\processorInit()
@@ -779,9 +786,10 @@ AllBinaryGameCanvas.initApp = (abeClientInformation) =>
   self.sensorGameUpdateProcessor\sendNotifications(self.gameLayerManager)
   self\initTouch()
   return
-jm_fn_15 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface'))
-java_overload(AllBinaryGameCanvas, 'initApp', 1, jm_fn_15)
+do
+  jm_fn_15 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface'))
+  java_overload(AllBinaryGameCanvas, 'initApp', 1, jm_fn_15)
 AllBinaryGameCanvas.initTouch = =>
   gameInitializedEvent = GameInitializationUtil.getInstance().EVENT
   resourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance()
@@ -798,9 +806,10 @@ AllBinaryGameCanvas.updateCurrentTouchInputFactory = (nextTouchInput) =>
     PreLogUtil.put(tostring(self.currentTouchInputFactory), self, self.gameInputStrings.UDPATE_CURRENT_TOUCH_INPUT_FACTORY)
     self.touchButtonFactory\toggle(self\isPaused(), self.currentTouchInputFactory\getList())
   return
-jm_fn_16 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BaseTouchInput'))
-java_overload(AllBinaryGameCanvas, 'updateCurrentTouchInputFactory', 1, jm_fn_16)
+do
+  jm_fn_16 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BaseTouchInput'))
+  java_overload(AllBinaryGameCanvas, 'updateCurrentTouchInputFactory', 1, jm_fn_16)
 AllBinaryGameCanvas.updateTouch = =>
   self.gameBehavior\updateTouch(self)
   return
@@ -822,9 +831,10 @@ AllBinaryGameCanvas.initCommands = (cmdListener) =>
   self\addCommands()
   self\setCommandListener(cmdListener)
   return
-jm_fn_17 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
-java_overload(AllBinaryGameCanvas, 'initCommands', 1, jm_fn_17)
+do
+  jm_fn_17 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
+  java_overload(AllBinaryGameCanvas, 'initCommands', 1, jm_fn_17)
 AllBinaryGameCanvas.addCommands = =>
   gameCommandsFactory = GameCommandsFactory.getInstance()
   myCommandsFactory = MyCommandsFactory.getInstance()
@@ -867,9 +877,10 @@ AllBinaryGameCanvas.itemStateChanged = (item) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'itemStateChanged', e)
   return
-jm_fn_19 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Item'))
-java_overload(AllBinaryGameCanvas, 'itemStateChanged', 1, jm_fn_19)
+do
+  jm_fn_19 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Item'))
+  java_overload(AllBinaryGameCanvas, 'itemStateChanged', 1, jm_fn_19)
 AllBinaryGameCanvas.updateScreenButtonPaintable = =>
   self.gameBehavior\updateScreenButtonPaintable(self)
   return
@@ -893,18 +904,20 @@ java_overload(AllBinaryGameCanvas, 'getLayerManager', 0)
 AllBinaryGameCanvas.setLayerManager = (layerManager) =>
   self.gameLayerManager = layerManager
   return
-jm_fn_20 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager'))
-java_overload(AllBinaryGameCanvas, 'setLayerManager', 1, jm_fn_20)
+do
+  jm_fn_20 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager'))
+  java_overload(AllBinaryGameCanvas, 'setLayerManager', 1, jm_fn_20)
 AllBinaryGameCanvas.isGameOver = =>
   return self.gameOver
 java_overload(AllBinaryGameCanvas, 'isGameOver', 0)
 AllBinaryGameCanvas.setGameOver = (gameOver) =>
   self.gameOver = gameOver
   return
-jm_fn_21 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(AllBinaryGameCanvas, 'setGameOver', 1, jm_fn_21)
+do
+  jm_fn_21 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(AllBinaryGameCanvas, 'setGameOver', 1, jm_fn_21)
 AllBinaryGameCanvas.processGameOver = =>
   PreLogUtil.put(self.commonStrings.START, self, self.gameStrings.SET_GAME_OVER)
   self\setGameOver(true)
@@ -922,9 +935,10 @@ AllBinaryGameCanvas.setHighScoreSubmitted = (highScoreSubmitted) =>
     self.highScoresHelper\setSelectedHighScores(NullHighScoresSingletonFactory.getInstance())
   self.logUtil\putF(tostring(StringMaker.new()\append('isHighScoreSubmitted: ')\appendboolean(highScoreSubmitted)), self, 'setHighScoreSubmitted')
   return
-jm_fn_22 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(AllBinaryGameCanvas, 'setHighScoreSubmitted', 1, jm_fn_22)
+do
+  jm_fn_22 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(AllBinaryGameCanvas, 'setHighScoreSubmitted', 1, jm_fn_22)
 AllBinaryGameCanvas.getGameState = =>
   return self.gameState
 java_overload(AllBinaryGameCanvas, 'getGameState', 0)
@@ -936,9 +950,10 @@ AllBinaryGameCanvas.setGameState = (gameState) =>
   self\updateGameKeyEventProcessor()
   self.gameBehavior\setGameState(self)
   return
-jm_fn_23 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GameState'))
-java_overload(AllBinaryGameCanvas, 'setGameState', 1, jm_fn_23)
+do
+  jm_fn_23 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GameState'))
+  java_overload(AllBinaryGameCanvas, 'setGameState', 1, jm_fn_23)
 AllBinaryGameCanvas.updateGameState = =>
   gameAdState = self.gameAdStateFactory\getCurrentInstance()
   gameAdState\processAdState(self.gameState, self.gameLayerManager\getGameInfo()\getGameType())
@@ -972,9 +987,10 @@ java_overload(AllBinaryGameCanvas, 'removeAllGameKeyInputListeners2', 0)
 AllBinaryGameCanvas.removeKeyInputListener = (playerGameInput) =>
   self.gameKeyEventHandler\removeListener(playerGameInput)
   return
-jm_fn_24 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PlayerGameInput'))
-java_overload(AllBinaryGameCanvas, 'removeKeyInputListener', 1, jm_fn_24)
+do
+  jm_fn_24 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PlayerGameInput'))
+  java_overload(AllBinaryGameCanvas, 'removeKeyInputListener', 1, jm_fn_24)
 AllBinaryGameCanvas.updateEndGameProcessor = =>
   self.gameBehavior\updateEndGameProcessor(self)
   return
@@ -988,9 +1004,10 @@ AllBinaryGameCanvas.updateEndGameProcessor2 = =>
 java_overload(AllBinaryGameCanvas, 'updateEndGameProcessor2', 0)
 AllBinaryGameCanvas.buildGameInit = (isPortion) =>
   return
-jm_fn_25 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(AllBinaryGameCanvas, 'buildGameInit', 1, jm_fn_25)
+do
+  jm_fn_25 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(AllBinaryGameCanvas, 'buildGameInit', 1, jm_fn_25)
 AllBinaryGameCanvas.cleanupGame = =>
   self.logUtil\putF(self.commonStrings.START, self, self.commonStrings.CLEANUP)
   progressCanvas = ProgressCanvasFactory.getInstance()
@@ -1005,17 +1022,19 @@ AllBinaryGameCanvas.loadResourceLoadingLevel = (resourceLoadingLevel) =>
   gameInitializedEvent\setResourceLoadingLevel(resourceLoadingLevel)
   GameInitializedEventHandler.getInstance()\fireEvent(gameInitializedEvent)
   return
-jm_fn_26 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ResourceLoadingLevel'))
-java_overload(AllBinaryGameCanvas, 'loadResourceLoadingLevel', 1, jm_fn_26)
+do
+  jm_fn_26 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ResourceLoadingLevel'))
+  java_overload(AllBinaryGameCanvas, 'loadResourceLoadingLevel', 1, jm_fn_26)
 AllBinaryGameCanvas.loadResources = (level) =>
   gameInitializedEvent = GameInitializationUtil.getInstance().EVENT
   gameInitializedEvent\setLevel(level)
   GameInitializedEventHandler.getInstance()\fireEvent(gameInitializedEvent)
   return
-jm_fn_27 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AllBinaryGameCanvas, 'loadResources', 1, jm_fn_27)
+do
+  jm_fn_27 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AllBinaryGameCanvas, 'loadResources', 1, jm_fn_27)
 AllBinaryGameCanvas.updateColor = =>
   return
 java_overload(AllBinaryGameCanvas, 'updateColor', 0)
@@ -1055,9 +1074,10 @@ AllBinaryGameCanvas.buildGame = (portion) =>
   self.colorFillPaintable\setBasicColorP(self.gameLayerManager\getBackgroundBasicColor())
   self.gameBehavior\buildGame(self)
   return
-jm_fn_28 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AllBinaryGameCanvas, 'buildGame', 1, jm_fn_28)
+do
+  jm_fn_28 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AllBinaryGameCanvas, 'buildGame', 1, jm_fn_28)
 AllBinaryGameCanvas.buildGame2 = =>
   PreLogUtil.put(tostring(StringMaker.new()\append(self.gameInputStrings.ENABLE_PLAYER_GAME_INPUTS)\appendint(self.localPlayerGameInputList\size())), self, self.BUILD_GAME)
   playerGameInput = nil
@@ -1071,15 +1091,17 @@ java_overload(AllBinaryGameCanvas, 'buildGame2', 0)
 AllBinaryGameCanvas.addKeyInputListener = (playerGameInput) =>
   GameKeyEventHandler.getInstance()\addListenerForPlayer(playerGameInput, playerGameInput\getPlayerInputId())
   return
-jm_fn_29 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PlayerGameInput'))
-java_overload(AllBinaryGameCanvas, 'addKeyInputListener', 1, jm_fn_29)
+do
+  jm_fn_29 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PlayerGameInput'))
+  java_overload(AllBinaryGameCanvas, 'addKeyInputListener', 1, jm_fn_29)
 AllBinaryGameCanvas.setGameCanvasStartListener = (gameCanvasStartListener) =>
   self.gameCanvasStartListener = gameCanvasStartListener
   return
-jm_fn_30 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'DemoPaintableInterface'))
-java_overload(AllBinaryGameCanvas, 'setGameCanvasStartListener', 1, jm_fn_30)
+do
+  jm_fn_30 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'DemoPaintableInterface'))
+  java_overload(AllBinaryGameCanvas, 'setGameCanvasStartListener', 1, jm_fn_30)
 AllBinaryGameCanvas.loadState = =>
   self.logUtil\putF(self.commonStrings.START, self, self.commonStrings.LOAD)
   hashtable = self\getLoadStateHashtable()
@@ -1098,9 +1120,10 @@ AllBinaryGameCanvas.setLoadStateHashtable = (hashtable) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(self.commonLabels.START_LABEL)\append(self.stringUtil\toString(hashtable))), self, 'setLoadStateHashtable')
   self.hashtable = hashtable
   return
-jm_fn_31 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ABHashtable'))
-java_overload(AllBinaryGameCanvas, 'setLoadStateHashtable', 1, jm_fn_31)
+do
+  jm_fn_31 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ABHashtable'))
+  java_overload(AllBinaryGameCanvas, 'setLoadStateHashtable', 1, jm_fn_31)
 AllBinaryGameCanvas.getCurrentStateHashtable = =>
   hashtable = self.stdUtil\createHashtable()
   level = self.gameLayerManager\getGameInfo()\getCurrentLevel()
@@ -1111,23 +1134,26 @@ java_overload(AllBinaryGameCanvas, 'getCurrentStateHashtable', 0)
 AllBinaryGameCanvas.paintGameOver = (graphics) =>
   ForcedLogUtil.log(self.commonStrings.NOT_IMPLEMENTED, self)
   return
-jm_fn_32 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(AllBinaryGameCanvas, 'paintGameOver', 1, jm_fn_32)
+do
+  jm_fn_32 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(AllBinaryGameCanvas, 'paintGameOver', 1, jm_fn_32)
 AllBinaryGameCanvas.draw = (graphics) =>
   self.colorFillPaintable\paint(graphics)
   self.basicSetColorUtil\setBasicColorP(graphics, self.gameLayerManager\getForegroundBasicColor())
   self.gameSpecificPaintable\paint(graphics)
   return
-jm_fn_33 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(AllBinaryGameCanvas, 'draw', 1, jm_fn_33)
+do
+  jm_fn_33 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(AllBinaryGameCanvas, 'draw', 1, jm_fn_33)
 AllBinaryGameCanvas.clear = (graphics) =>
   self.colorFillPaintable\paint(graphics)
   return
-jm_fn_34 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(AllBinaryGameCanvas, 'clear', 1, jm_fn_34)
+do
+  jm_fn_34 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(AllBinaryGameCanvas, 'clear', 1, jm_fn_34)
 AllBinaryGameCanvas.paint = (graphics) =>
   self.myFontProcessor\process(graphics)
   self.baseGameStatistics\nextRefresh()
@@ -1135,14 +1161,16 @@ AllBinaryGameCanvas.paint = (graphics) =>
   self.menuPaintable\paint(graphics)
   self.progressPaintable\paint(graphics)
   return
-jm_fn_35 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(AllBinaryGameCanvas, 'paint', 1, jm_fn_35)
+do
+  jm_fn_35 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(AllBinaryGameCanvas, 'paint', 1, jm_fn_35)
 AllBinaryGameCanvas.paintThreed = (graphics) =>
   return
-jm_fn_36 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(AllBinaryGameCanvas, 'paintThreed', 1, jm_fn_36)
+do
+  jm_fn_36 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(AllBinaryGameCanvas, 'paintThreed', 1, jm_fn_36)
 AllBinaryGameCanvas.processEndLevelIntermissionGameState = =>
   return
 java_overload(AllBinaryGameCanvas, 'processEndLevelIntermissionGameState', 0)
@@ -1152,56 +1180,65 @@ AllBinaryGameCanvas.nonBotPaint = (graphics) =>
   self\paintIntermission(graphics)
   self.touchPaintable\paint(graphics)
   return
-jm_fn_37 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(AllBinaryGameCanvas, 'nonBotPaint', 1, jm_fn_37)
+do
+  jm_fn_37 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(AllBinaryGameCanvas, 'nonBotPaint', 1, jm_fn_37)
 AllBinaryGameCanvas.paintIntermission = (graphics) =>
   return
-jm_fn_38 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(AllBinaryGameCanvas, 'paintIntermission', 1, jm_fn_38)
+do
+  jm_fn_38 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(AllBinaryGameCanvas, 'paintIntermission', 1, jm_fn_38)
 AllBinaryGameCanvas.keyPressed = (keyCode) =>
   self\keyPressedByDevice(keyCode, 0)
   return
-jm_fn_39 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AllBinaryGameCanvas, 'keyPressed', 1, jm_fn_39)
+do
+  jm_fn_39 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AllBinaryGameCanvas, 'keyPressed', 1, jm_fn_39)
 AllBinaryGameCanvas.keyReleased = (keyCode) =>
   self\keyReleasedByDevice(keyCode, 0)
   return
-jm_fn_40 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AllBinaryGameCanvas, 'keyReleased', 1, jm_fn_40)
+do
+  jm_fn_40 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AllBinaryGameCanvas, 'keyReleased', 1, jm_fn_40)
 AllBinaryGameCanvas.keyRepeated = (keyCode) =>
   self\keyRepeatedByDevice(keyCode, 0)
   return
-jm_fn_41 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AllBinaryGameCanvas, 'keyRepeated', 1, jm_fn_41)
+do
+  jm_fn_41 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AllBinaryGameCanvas, 'keyRepeated', 1, jm_fn_41)
 AllBinaryGameCanvas.keyPressedByDevice = (keyCode, deviceId) =>
   self.inputProcessor\keyPressedByDevice(keyCode, deviceId)
   return
-jm_fn_42 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(AllBinaryGameCanvas, 'keyPressedByDevice', 2, jm_fn_42)
+do
+  jm_fn_42 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(AllBinaryGameCanvas, 'keyPressedByDevice', 2, jm_fn_42)
 AllBinaryGameCanvas.keyRepeatedByDevice = (keyCode, deviceId) =>
   if self.isSingleKeyRepeatableProcessing
     self.inputProcessor\keyPressedByDevice(keyCode, deviceId)
   return
-jm_fn_43 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(AllBinaryGameCanvas, 'keyRepeatedByDevice', 2, jm_fn_43)
+do
+  jm_fn_43 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(AllBinaryGameCanvas, 'keyRepeatedByDevice', 2, jm_fn_43)
 AllBinaryGameCanvas.keyReleasedByDevice = (keyCode, deviceId) =>
   self.inputProcessor\keyReleasedByDevice(self, keyCode, deviceId)
   return
-jm_fn_44 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(AllBinaryGameCanvas, 'keyReleasedByDevice', 2, jm_fn_44)
+do
+  jm_fn_44 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(AllBinaryGameCanvas, 'keyReleasedByDevice', 2, jm_fn_44)
 AllBinaryGameCanvas.handleRawKey = (keyCode, deviceId, repeated) =>
   return
-jm_fn_45 = (java_a1, java_a2, java_a3) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'boolean'
-java_overload(AllBinaryGameCanvas, 'handleRawKey', 3, jm_fn_45)
+do
+  jm_fn_45 = (java_a1, java_a2, java_a3) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'boolean'
+  java_overload(AllBinaryGameCanvas, 'handleRawKey', 3, jm_fn_45)
 AllBinaryGameCanvas.endProgress = (isProgress) =>
   portion = 30
   if isProgress and self\isMainCanvas()
@@ -1211,9 +1248,10 @@ AllBinaryGameCanvas.endProgress = (isProgress) =>
     self\getCustomCommandListener()\commandAction(myCommandsFactory.SET_DISPLAYABLE, progressCanvas)
     portion = 4
   return portion
-jm_fn_46 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(AllBinaryGameCanvas, 'endProgress', 1, jm_fn_46)
+do
+  jm_fn_46 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(AllBinaryGameCanvas, 'endProgress', 1, jm_fn_46)
 AllBinaryGameCanvas.processPlayingGame = =>
   self.cheatProcessor\update()
   self.sensorGameUpdateProcessor\getInputSensor()\update()
@@ -1333,9 +1371,10 @@ AllBinaryGameCanvas.setRunning = (running) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, self.SET_RUNNING, e)
   return
-jm_fn_49 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(AllBinaryGameCanvas, 'setRunning', 1, jm_fn_49)
+do
+  jm_fn_49 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(AllBinaryGameCanvas, 'setRunning', 1, jm_fn_49)
 AllBinaryGameCanvas.end_ = =>
   self.screenCapture\endRecording()
   self.baseGameStatistics\add(tostring(StringMaker.new()\append(tostring(self.baseGameStatistics))\append(CommonSeps.getInstance().NEW_LINE)))
@@ -1356,15 +1395,17 @@ java_overload(AllBinaryGameCanvas, 'endGameThread', 0)
 AllBinaryGameCanvas.createHighScore = (score) =>
   gameInfo = self.gameLayerManager\getGameInfo()
   return HighScore.new(0, 'NONE', GameInfo.new(gameInfo\getGameType(), gameInfo\getGameMode(), PlayerTypesFactory.getInstance().PLAYER_TYPE_ONE, 0, 0), score)
-jm_fn_50 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AllBinaryGameCanvas, 'createHighScore', 1, jm_fn_50)
+do
+  jm_fn_50 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AllBinaryGameCanvas, 'createHighScore', 1, jm_fn_50)
 AllBinaryGameCanvas.setHighScore = (abeClientInformation, name, score, autoSubmit, isLast) =>
   self.gameBehavior\setHighScore(abeClientInformation, self, name, score, autoSubmit, isLast)
   return
-jm_fn_51 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface')) and (java_a2 == nil or type(java_a2) == 'string') and type(java_a3) == 'number' and type(java_a4) == 'boolean' and type(java_a5) == 'boolean'
-java_overload(AllBinaryGameCanvas, 'setHighScore', 5, jm_fn_51)
+do
+  jm_fn_51 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface')) and (java_a2 == nil or type(java_a2) == 'string') and type(java_a3) == 'number' and type(java_a4) == 'boolean' and type(java_a5) == 'boolean'
+  java_overload(AllBinaryGameCanvas, 'setHighScore', 5, jm_fn_51)
 AllBinaryGameCanvas.setHighScore2 = (abeClientInformation, name, score, autoSubmit, isLast) =>
   highScore = self\createHighScore(score)
   textBox = HighScoreTextBox.new(self.highScoresFactoryInterface, self.highScoresHelper, abeClientInformation, self.gameLayerManager\getGameInfo(), self\getCustomCommandListener(), name, highScore, self.gameLayerManager\getBackgroundBasicColor(), self.gameLayerManager\getForegroundBasicColor())
@@ -1373,18 +1414,20 @@ AllBinaryGameCanvas.setHighScore2 = (abeClientInformation, name, score, autoSubm
   if autoSubmit
     SecondaryThreadPool.getInstance()\runTask(SaveHighScoreRunnable.new(isLast, textBox))
   return
-jm_fn_52 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface')) and (java_a2 == nil or type(java_a2) == 'string') and type(java_a3) == 'number' and type(java_a4) == 'boolean' and type(java_a5) == 'boolean'
-java_overload(AllBinaryGameCanvas, 'setHighScore2', 5, jm_fn_52)
+do
+  jm_fn_52 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AbeClientInformationInterface')) and (java_a2 == nil or type(java_a2) == 'string') and type(java_a3) == 'number' and type(java_a4) == 'boolean' and type(java_a5) == 'boolean'
+  java_overload(AllBinaryGameCanvas, 'setHighScore2', 5, jm_fn_52)
 AllBinaryGameCanvas.getGameStateTimeHelper = =>
   return self.gameStateTimeHelper
 java_overload(AllBinaryGameCanvas, 'getGameStateTimeHelper', 0)
 AllBinaryGameCanvas.setInitialized = (initialized) =>
   self.initialized = initialized
   return
-jm_fn_53 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(AllBinaryGameCanvas, 'setInitialized', 1, jm_fn_53)
+do
+  jm_fn_53 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(AllBinaryGameCanvas, 'setInitialized', 1, jm_fn_53)
 AllBinaryGameCanvas.isInitialized = =>
   return self.initialized
 java_overload(AllBinaryGameCanvas, 'isInitialized', 0)
@@ -1394,9 +1437,10 @@ java_overload(AllBinaryGameCanvas, 'getSourceId', 0)
 AllBinaryGameCanvas.setProgressPaintable = (paintable) =>
   self.progressPaintable = paintable
   return
-jm_fn_54 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PaintableInterface'))
-java_overload(AllBinaryGameCanvas, 'setProgressPaintable', 1, jm_fn_54)
+do
+  jm_fn_54 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PaintableInterface'))
+  java_overload(AllBinaryGameCanvas, 'setProgressPaintable', 1, jm_fn_54)
 AllBinaryGameCanvas.getStartIntermissionInterface = =>
   return self.startIntermissionInterface
 java_overload(AllBinaryGameCanvas, 'getStartIntermissionInterface', 0)
@@ -1406,27 +1450,30 @@ java_overload(AllBinaryGameCanvas, 'getEndLevelIntermissionInterface', 0)
 AllBinaryGameCanvas.setTouchPaintableP = (paintable) =>
   self.touchPaintable = paintable
   return
-jm_fn_55 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Paintable'))
-java_overload(AllBinaryGameCanvas, 'setTouchPaintableP', 1, jm_fn_55)
+do
+  jm_fn_55 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Paintable'))
+  java_overload(AllBinaryGameCanvas, 'setTouchPaintableP', 1, jm_fn_55)
 AllBinaryGameCanvas.getTouchPaintableP = =>
   return self.touchPaintable
 java_overload(AllBinaryGameCanvas, 'getTouchPaintableP', 0)
 AllBinaryGameCanvas.setEndGamePaintable = (endGamePaintable) =>
   self.endGamePaintable = endGamePaintable
   return
-jm_fn_56 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Paintable'))
-java_overload(AllBinaryGameCanvas, 'setEndGamePaintable', 1, jm_fn_56)
+do
+  jm_fn_56 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Paintable'))
+  java_overload(AllBinaryGameCanvas, 'setEndGamePaintable', 1, jm_fn_56)
 AllBinaryGameCanvas.getEndGamePaintable = =>
   return self.endGamePaintable
 java_overload(AllBinaryGameCanvas, 'getEndGamePaintable', 0)
 AllBinaryGameCanvas.setIntermissionPaintable = (intermissionPaintable) =>
   self.intermissionPaintable = intermissionPaintable
   return
-jm_fn_57 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Paintable'))
-java_overload(AllBinaryGameCanvas, 'setIntermissionPaintable', 1, jm_fn_57)
+do
+  jm_fn_57 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Paintable'))
+  java_overload(AllBinaryGameCanvas, 'setIntermissionPaintable', 1, jm_fn_57)
 AllBinaryGameCanvas.getIntermissionPaintable = =>
   return self.intermissionPaintable
 java_overload(AllBinaryGameCanvas, 'getIntermissionPaintable', 0)
@@ -1436,9 +1483,10 @@ java_overload(AllBinaryGameCanvas, 'getEndGameInfoP', 0)
 AllBinaryGameCanvas.setHighScoresPaintable = (highScoresPaintable) =>
   self.highScoresPaintable = highScoresPaintable
   return
-jm_fn_58 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Paintable'))
-java_overload(AllBinaryGameCanvas, 'setHighScoresPaintable', 1, jm_fn_58)
+do
+  jm_fn_58 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Paintable'))
+  java_overload(AllBinaryGameCanvas, 'setHighScoresPaintable', 1, jm_fn_58)
 AllBinaryGameCanvas.getHighScoresPaintable = =>
   return self.highScoresPaintable
 java_overload(AllBinaryGameCanvas, 'getHighScoresPaintable', 0)
@@ -1456,15 +1504,17 @@ java_overload(AllBinaryGameCanvas, 'clearPlayerGameInputList', 0)
 AllBinaryGameCanvas.addPlayerGameInput = (playerGameInput) =>
   self.localPlayerGameInputList\add(playerGameInput)
   return
-jm_fn_59 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PlayerGameInput'))
-java_overload(AllBinaryGameCanvas, 'addPlayerGameInput', 1, jm_fn_59)
+do
+  jm_fn_59 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PlayerGameInput'))
+  java_overload(AllBinaryGameCanvas, 'addPlayerGameInput', 1, jm_fn_59)
 AllBinaryGameCanvas.setMenuInputProcessor = (menuInputProcessor) =>
   self.menuInputProcessor = menuInputProcessor
   return
-jm_fn_60 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicMenuInputProcessor'))
-java_overload(AllBinaryGameCanvas, 'setMenuInputProcessor', 1, jm_fn_60)
+do
+  jm_fn_60 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicMenuInputProcessor'))
+  java_overload(AllBinaryGameCanvas, 'setMenuInputProcessor', 1, jm_fn_60)
 AllBinaryGameCanvas.getMenuInputProcessor = =>
   return self.menuInputProcessor
 java_overload(AllBinaryGameCanvas, 'getMenuInputProcessor', 0)
@@ -1474,105 +1524,117 @@ java_overload(AllBinaryGameCanvas, 'getMenuForm', 0)
 AllBinaryGameCanvas.setMenuForm = (menuForm) =>
   self.menuForm = menuForm
   return
-jm_fn_61 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ScrollSelectionForm'))
-java_overload(AllBinaryGameCanvas, 'setMenuForm', 1, jm_fn_61)
+do
+  jm_fn_61 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ScrollSelectionForm'))
+  java_overload(AllBinaryGameCanvas, 'setMenuForm', 1, jm_fn_61)
 AllBinaryGameCanvas.getStartLevel = =>
   return self.startLevel
 java_overload(AllBinaryGameCanvas, 'getStartLevel', 0)
 AllBinaryGameCanvas.setStartLevel = (startLevel) =>
   self.startLevel = startLevel
   return
-jm_fn_62 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AllBinaryGameCanvas, 'setStartLevel', 1, jm_fn_62)
+do
+  jm_fn_62 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AllBinaryGameCanvas, 'setStartLevel', 1, jm_fn_62)
 AllBinaryGameCanvas.setTouchButtonsPaintable = (touchButtonsPaintable) =>
   self.touchButtonsPaintable = touchButtonsPaintable
   return
-jm_fn_63 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Paintable'))
-java_overload(AllBinaryGameCanvas, 'setTouchButtonsPaintable', 1, jm_fn_63)
+do
+  jm_fn_63 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Paintable'))
+  java_overload(AllBinaryGameCanvas, 'setTouchButtonsPaintable', 1, jm_fn_63)
 AllBinaryGameCanvas.getTouchButtonsPaintable = =>
   return self.touchButtonsPaintable
 java_overload(AllBinaryGameCanvas, 'getTouchButtonsPaintable', 0)
 AllBinaryGameCanvas.setGameInputProcessor = (gameInputProcessor) =>
   self.gameInputProcessor = gameInputProcessor
   return
-jm_fn_64 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Processor'))
-java_overload(AllBinaryGameCanvas, 'setGameInputProcessor', 1, jm_fn_64)
+do
+  jm_fn_64 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Processor'))
+  java_overload(AllBinaryGameCanvas, 'setGameInputProcessor', 1, jm_fn_64)
 AllBinaryGameCanvas.getGameInputProcessor = =>
   return self.gameInputProcessor
 java_overload(AllBinaryGameCanvas, 'getGameInputProcessor', 0)
 AllBinaryGameCanvas.setEndGameProcessor = (endGameProcessor) =>
   self.endGameProcessor = endGameProcessor
   return
-jm_fn_65 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Processor'))
-java_overload(AllBinaryGameCanvas, 'setEndGameProcessor', 1, jm_fn_65)
+do
+  jm_fn_65 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Processor'))
+  java_overload(AllBinaryGameCanvas, 'setEndGameProcessor', 1, jm_fn_65)
 AllBinaryGameCanvas.getEndGameProcessor = =>
   return self.endGameProcessor
 java_overload(AllBinaryGameCanvas, 'getEndGameProcessor', 0)
 AllBinaryGameCanvas.setEndGameStatePaintable = (endGameStatePaintable) =>
   self.endGameStatePaintable = endGameStatePaintable
   return
-jm_fn_66 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Paintable'))
-java_overload(AllBinaryGameCanvas, 'setEndGameStatePaintable', 1, jm_fn_66)
+do
+  jm_fn_66 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Paintable'))
+  java_overload(AllBinaryGameCanvas, 'setEndGameStatePaintable', 1, jm_fn_66)
 AllBinaryGameCanvas.getEndGameStatePaintable = =>
   return self.endGameStatePaintable
 java_overload(AllBinaryGameCanvas, 'getEndGameStatePaintable', 0)
 AllBinaryGameCanvas.setNonBotPaintableP = (nonBotPaintable) =>
   self.nonBotPaintable = nonBotPaintable
   return
-jm_fn_67 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Paintable'))
-java_overload(AllBinaryGameCanvas, 'setNonBotPaintableP', 1, jm_fn_67)
+do
+  jm_fn_67 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Paintable'))
+  java_overload(AllBinaryGameCanvas, 'setNonBotPaintableP', 1, jm_fn_67)
 AllBinaryGameCanvas.getNonBotPaintableP = =>
   return self.nonBotPaintable
 java_overload(AllBinaryGameCanvas, 'getNonBotPaintableP', 0)
 AllBinaryGameCanvas.setStartIntermissionPaintable = (startIntermissionPaintable) =>
   self.startIntermissionPaintable = startIntermissionPaintable
   return
-jm_fn_68 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'InitUpdatePaintable'))
-java_overload(AllBinaryGameCanvas, 'setStartIntermissionPaintable', 1, jm_fn_68)
+do
+  jm_fn_68 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'InitUpdatePaintable'))
+  java_overload(AllBinaryGameCanvas, 'setStartIntermissionPaintable', 1, jm_fn_68)
 AllBinaryGameCanvas.getStartIntermissionPaintable = =>
   return self.startIntermissionPaintable
 java_overload(AllBinaryGameCanvas, 'getStartIntermissionPaintable', 0)
 AllBinaryGameCanvas.setMainStateProcessor = (mainStateProcessor) =>
   self.mainStateProcessor = mainStateProcessor
   return
-jm_fn_69 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Processor'))
-java_overload(AllBinaryGameCanvas, 'setMainStateProcessor', 1, jm_fn_69)
+do
+  jm_fn_69 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Processor'))
+  java_overload(AllBinaryGameCanvas, 'setMainStateProcessor', 1, jm_fn_69)
 AllBinaryGameCanvas.getMainStateProcessor = =>
   return self.mainStateProcessor
 java_overload(AllBinaryGameCanvas, 'getMainStateProcessor', 0)
 AllBinaryGameCanvas.setProcessGameProcessor = (processGameProcessor) =>
   self.processGameProcessor = processGameProcessor
   return
-jm_fn_70 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Processor'))
-java_overload(AllBinaryGameCanvas, 'setProcessGameProcessor', 1, jm_fn_70)
+do
+  jm_fn_70 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Processor'))
+  java_overload(AllBinaryGameCanvas, 'setProcessGameProcessor', 1, jm_fn_70)
 AllBinaryGameCanvas.getProcessGameProcessor = =>
   return self.processGameProcessor
 java_overload(AllBinaryGameCanvas, 'getProcessGameProcessor', 0)
 AllBinaryGameCanvas.setOpenMenuPaintable = (openMenuPaintable) =>
   self.openMenuPaintable = openMenuPaintable
   return
-jm_fn_71 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Paintable'))
-java_overload(AllBinaryGameCanvas, 'setOpenMenuPaintable', 1, jm_fn_71)
+do
+  jm_fn_71 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Paintable'))
+  java_overload(AllBinaryGameCanvas, 'setOpenMenuPaintable', 1, jm_fn_71)
 AllBinaryGameCanvas.getOpenMenuPaintable = =>
   return self.openMenuPaintable
 java_overload(AllBinaryGameCanvas, 'getOpenMenuPaintable', 0)
 AllBinaryGameCanvas.setPopupMenuInputProcessor = (popupMenuInputProcessor) =>
   self.popupMenuInputProcessor = popupMenuInputProcessor
   return
-jm_fn_72 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicMenuInputProcessor'))
-java_overload(AllBinaryGameCanvas, 'setPopupMenuInputProcessor', 1, jm_fn_72)
+do
+  jm_fn_72 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicMenuInputProcessor'))
+  java_overload(AllBinaryGameCanvas, 'setPopupMenuInputProcessor', 1, jm_fn_72)
 AllBinaryGameCanvas.getPopupMenuInputProcessor = =>
   return self.popupMenuInputProcessor
 java_overload(AllBinaryGameCanvas, 'getPopupMenuInputProcessor', 0)
@@ -1588,36 +1650,40 @@ java_overload(AllBinaryGameCanvas, 'getRawInputProcessor', 0)
 AllBinaryGameCanvas.setInputProcessor = (inputProcessor) =>
   self.inputProcessor = inputProcessor
   return
-jm_fn_73 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'InputProcessor'))
-java_overload(AllBinaryGameCanvas, 'setInputProcessor', 1, jm_fn_73)
+do
+  jm_fn_73 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'InputProcessor'))
+  java_overload(AllBinaryGameCanvas, 'setInputProcessor', 1, jm_fn_73)
 AllBinaryGameCanvas.getInputProcessor = =>
   return self.inputProcessor
 java_overload(AllBinaryGameCanvas, 'getInputProcessor', 0)
 AllBinaryGameCanvas.setMenuPaintable = (menuPaintable) =>
   self.menuPaintable = menuPaintable
   return
-jm_fn_74 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Paintable'))
-java_overload(AllBinaryGameCanvas, 'setMenuPaintable', 1, jm_fn_74)
+do
+  jm_fn_74 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Paintable'))
+  java_overload(AllBinaryGameCanvas, 'setMenuPaintable', 1, jm_fn_74)
 AllBinaryGameCanvas.getMenuPaintable = =>
   return self.menuPaintable
 java_overload(AllBinaryGameCanvas, 'getMenuPaintable', 0)
 AllBinaryGameCanvas.setFormPaintable = (formPaintable) =>
   self.formPaintable = formPaintable
   return
-jm_fn_75 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Paintable'))
-java_overload(AllBinaryGameCanvas, 'setFormPaintable', 1, jm_fn_75)
+do
+  jm_fn_75 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Paintable'))
+  java_overload(AllBinaryGameCanvas, 'setFormPaintable', 1, jm_fn_75)
 AllBinaryGameCanvas.getFormPaintable = =>
   return self.formPaintable
 java_overload(AllBinaryGameCanvas, 'getFormPaintable', 0)
 AllBinaryGameCanvas.setGameSpecificPaintableP = (gameSpecificPaintable) =>
   self.gameSpecificPaintable = gameSpecificPaintable
   return
-jm_fn_76 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Paintable'))
-java_overload(AllBinaryGameCanvas, 'setGameSpecificPaintableP', 1, jm_fn_76)
+do
+  jm_fn_76 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Paintable'))
+  java_overload(AllBinaryGameCanvas, 'setGameSpecificPaintableP', 1, jm_fn_76)
 AllBinaryGameCanvas.getGameSpecificPaintableP = =>
   return self.gameSpecificPaintable
 java_overload(AllBinaryGameCanvas, 'getGameSpecificPaintableP', 0)

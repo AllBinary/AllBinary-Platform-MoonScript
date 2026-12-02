@@ -198,18 +198,20 @@ ConstrainedMotionRectangles.applyMotionRectangleConstraints = (motionRectangles)
       break
   self\setVector(vector)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MotionRectangles'))
-java_overload(ConstrainedMotionRectangles, 'applyMotionRectangleConstraints', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MotionRectangles'))
+  java_overload(ConstrainedMotionRectangles, 'applyMotionRectangleConstraints', 1, jm_fn_3)
 ConstrainedMotionRectangles.getMotionRectangleConstraintsInterface = =>
   return self.motionRectangleConstraintsInterface
 java_overload(ConstrainedMotionRectangles, 'getMotionRectangleConstraintsInterface', 0)
 ConstrainedMotionRectangles.setMotionRectangleConstraintsInterface = (motionRectangleConstraintsInterface) =>
   self.motionRectangleConstraintsInterface = motionRectangleConstraintsInterface
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MotionRectangleConstraintsInterface'))
-java_overload(ConstrainedMotionRectangles, 'setMotionRectangleConstraintsInterface', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MotionRectangleConstraintsInterface'))
+  java_overload(ConstrainedMotionRectangles, 'setMotionRectangleConstraintsInterface', 1, jm_fn_4)
 ConstrainedMotionRectangles.NAME = 'constrainedMotionRectangles_'
 return ConstrainedMotionRectangles
 

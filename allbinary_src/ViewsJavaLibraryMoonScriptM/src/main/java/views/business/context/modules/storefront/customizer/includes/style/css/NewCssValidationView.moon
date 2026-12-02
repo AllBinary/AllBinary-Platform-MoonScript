@@ -238,9 +238,10 @@ NewCssValidationView.toValidationInfoDoc = =>
 java_overload(NewCssValidationView, 'toValidationInfoDoc', 0)
 NewCssValidationView.toValidationInfoNode = (document) =>
   return nil
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(NewCssValidationView, 'toValidationInfoNode', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(NewCssValidationView, 'toValidationInfoNode', 1, jm_fn_5)
 NewCssValidationView.view = =>
   return ValidationOnlyTempUtil.getInstance()\view(self)
 java_overload(NewCssValidationView, 'view', 0)

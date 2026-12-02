@@ -177,9 +177,10 @@ PathFinderGraphHackVisitor.visit = (graph, startPathFindingNodeList, endPathFind
   self\fixEnd(graph, endPathFindingNodeList)
   self\fixOverPassEdges(graph)
   return
-jm_fn_3 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'SimpleWeightedGraph')) and (java_a2 == nil or java_is(java_a2, 'BasicArrayList')) and (java_a3 == nil or java_is(java_a3, 'BasicArrayList'))
-java_overload(PathFinderGraphHackVisitor, 'visit', 3, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'SimpleWeightedGraph')) and (java_a2 == nil or java_is(java_a2, 'BasicArrayList')) and (java_a3 == nil or java_is(java_a3, 'BasicArrayList'))
+  java_overload(PathFinderGraphHackVisitor, 'visit', 3, jm_fn_3)
 PathFinderGraphHackVisitor.fixStart = (graph, startPathFindingNodeList) =>
   geographicMapCellPositionFactory = self.geographicMapInterface\getGeographicMapCellPositionFactory()
   tiledLayer = self.geographicMapInterface\getAllBinaryTiledLayer()
@@ -193,9 +194,10 @@ PathFinderGraphHackVisitor.fixStart = (graph, startPathFindingNodeList) =>
       geographicMapCellPositionNeighbor = geographicMapCellPositionFactory\getAt(column, nextRow)
       graph\removeEdge(geographicMapCellPosition, geographicMapCellPositionNeighbor)
   return
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'SimpleWeightedGraph')) and (java_a2 == nil or java_is(java_a2, 'BasicArrayList'))
-java_overload(PathFinderGraphHackVisitor, 'fixStart', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'SimpleWeightedGraph')) and (java_a2 == nil or java_is(java_a2, 'BasicArrayList'))
+  java_overload(PathFinderGraphHackVisitor, 'fixStart', 2, jm_fn_4)
 PathFinderGraphHackVisitor.fixEnd = (graph, endPathFindingNodeList) =>
   geographicMapCellPositionFactory = self.geographicMapInterface\getGeographicMapCellPositionFactory()
   tiledLayer = self.geographicMapInterface\getAllBinaryTiledLayer()
@@ -210,9 +212,10 @@ PathFinderGraphHackVisitor.fixEnd = (graph, endPathFindingNodeList) =>
       geographicMapCellPositionNeighbor = geographicMapCellPositionFactory\getAt(column, nextRow)
       graph\addEdge(geographicMapCellPosition, geographicMapCellPositionNeighbor)
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'SimpleWeightedGraph')) and (java_a2 == nil or java_is(java_a2, 'BasicArrayList'))
-java_overload(PathFinderGraphHackVisitor, 'fixEnd', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'SimpleWeightedGraph')) and (java_a2 == nil or java_is(java_a2, 'BasicArrayList'))
+  java_overload(PathFinderGraphHackVisitor, 'fixEnd', 2, jm_fn_5)
 PathFinderGraphHackVisitor.fixOverPassEdges = (graph) =>
   geographicMapCellPositionFactory = self.geographicMapInterface\getGeographicMapCellPositionFactory()
   raceTrackGeographicMap = self.geographicMapInterface
@@ -229,9 +232,10 @@ PathFinderGraphHackVisitor.fixOverPassEdges = (graph) =>
     graph\addEdge(overPassGeographicMapCellPosition, rightUnderPassGeographicMapCellPosition)
     graph\addEdge(overPassGeographicMapCellPosition, leftUnderPassGeographicMapCellPosition)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'SimpleWeightedGraph'))
-java_overload(PathFinderGraphHackVisitor, 'fixOverPassEdges', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'SimpleWeightedGraph'))
+  java_overload(PathFinderGraphHackVisitor, 'fixOverPassEdges', 1, jm_fn_6)
 PathFinderGraphHackVisitor.fixPath = (startPathFindingNodeList, endPathFindingNodeList, pathList) =>
   for index = startPathFindingNodeList\size() - 1, 0, -1
     endPathFindingNode = endPathFindingNodeList\get(index)
@@ -242,9 +246,10 @@ PathFinderGraphHackVisitor.fixPath = (startPathFindingNodeList, endPathFindingNo
         pathList\addAt(0, startPathFindingNode.geographicMapCellPosition)
   self\removeOverPassEdges(pathList)
   return
-jm_fn_7 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList')) and (java_a2 == nil or java_is(java_a2, 'BasicArrayList')) and (java_a3 == nil or java_is(java_a3, 'BasicArrayList'))
-java_overload(PathFinderGraphHackVisitor, 'fixPath', 3, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList')) and (java_a2 == nil or java_is(java_a2, 'BasicArrayList')) and (java_a3 == nil or java_is(java_a3, 'BasicArrayList'))
+  java_overload(PathFinderGraphHackVisitor, 'fixPath', 3, jm_fn_7)
 PathFinderGraphHackVisitor.removeOverPassEdges = (pathList) =>
   geographicMapCellPositionFactory = self.geographicMapInterface\getGeographicMapCellPositionFactory()
   raceTrackGeographicMap = self.geographicMapInterface
@@ -256,17 +261,19 @@ PathFinderGraphHackVisitor.removeOverPassEdges = (pathList) =>
     if not rawequal(indexOf, -1)
       pathList\set(indexOf, underPassGeographicMapCellPosition)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(PathFinderGraphHackVisitor, 'removeOverPassEdges', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(PathFinderGraphHackVisitor, 'removeOverPassEdges', 1, jm_fn_8)
 PathFinderGraphHackVisitor.isValid = (graphPath) =>
   if graphPath\getEdgeList()\size() > self.edgeMinimum and graphPath\getWeight() < self.maxPathWeight and graphPath\getWeight() > self.minPathWeight
     return true
   else
     return false
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GraphPath'))
-java_overload(PathFinderGraphHackVisitor, 'isValid', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GraphPath'))
+  java_overload(PathFinderGraphHackVisitor, 'isValid', 1, jm_fn_9)
 return PathFinderGraphHackVisitor
 

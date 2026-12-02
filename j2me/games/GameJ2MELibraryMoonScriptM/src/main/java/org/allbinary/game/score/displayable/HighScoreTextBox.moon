@@ -212,9 +212,10 @@ HighScoreTextBox.initCommands = (cmdListener) =>
   self\addCommand(HighScoreUtil.SUBMIT_TEXTBOX_COMMAND)
   self\setCommandListener(cmdListener)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
-java_overload(HighScoreTextBox, 'initCommands', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
+  java_overload(HighScoreTextBox, 'initCommands', 1, jm_fn_3)
 HighScoreTextBox.open = =>
   self.virtualKeyboardEventHandler\open()
   self.paintable = NullPaintable.getInstance()
@@ -246,9 +247,10 @@ HighScoreTextBox.paint = (graphics) =>
   java_super(CustomTextBox, 'paint', 1)(self, graphics)
   self.paintable\paint(graphics)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(HighScoreTextBox, 'paint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(HighScoreTextBox, 'paint', 1, jm_fn_4)
 HighScoreTextBox.saveHighScore = =>
   self.highScoreUtil\saveHighScore()
   return

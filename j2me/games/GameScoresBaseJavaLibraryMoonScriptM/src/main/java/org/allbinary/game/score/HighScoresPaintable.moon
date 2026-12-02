@@ -189,16 +189,18 @@ HighScoresPaintable.updateMeasurement = (graphics) =>
   self.charHeight = font\getHeight()
   self.myFontProcessor = MyFontProcessor.getInstance()
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(HighScoresPaintable, 'updateMeasurement', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(HighScoresPaintable, 'updateMeasurement', 1, jm_fn_3)
 HighScoresPaintable.onEvent = (eventObject) =>
   colorChangeEvent = eventObject
   self.basicColor = colorChangeEvent\getBasicColorP()
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(HighScoresPaintable, 'onEvent', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(HighScoresPaintable, 'onEvent', 1, jm_fn_4)
 HighScoresPaintable.paint = (graphics) =>
   self.myFontProcessor\process(graphics)
   width = self.displayInfoSingleton\getLastWidth()
@@ -232,23 +234,26 @@ HighScoresPaintable.paint = (graphics) =>
     index = index + 1
     vectorIndex = vectorIndex + 1
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(HighScoresPaintable, 'paint', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(HighScoresPaintable, 'paint', 1, jm_fn_5)
 HighScoresPaintable.setBasicColorP = (basicColor) =>
   self.basicColor = basicColor
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(HighScoresPaintable, 'setBasicColorP', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(HighScoresPaintable, 'setBasicColorP', 1, jm_fn_6)
 HighScoresPaintable.getBasicColorP = =>
   return self.basicColor
 java_overload(HighScoresPaintable, 'getBasicColorP', 0)
 HighScoresPaintable.setHighScores = (highScores) =>
   self.highScores = highScores
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HighScores'))
-java_overload(HighScoresPaintable, 'setHighScores', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HighScores'))
+  java_overload(HighScoresPaintable, 'setHighScores', 1, jm_fn_7)
 return HighScoresPaintable
 

@@ -171,9 +171,10 @@ java_overload(MotionRectanglesResultsEvent, 'getMotionRectangles', 0)
 MotionRectanglesResultsEvent.setMotionRectangles = (motionRectangles) =>
   self.motionRectangles = motionRectangles
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'MotionRectangles'))
-java_overload(MotionRectanglesResultsEvent, 'setMotionRectangles', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'MotionRectangles'))
+  java_overload(MotionRectanglesResultsEvent, 'setMotionRectangles', 1, jm_fn_3)
 MotionRectanglesResultsEvent.getFrame = =>
   return self.frame
 java_overload(MotionRectanglesResultsEvent, 'getFrame', 0)

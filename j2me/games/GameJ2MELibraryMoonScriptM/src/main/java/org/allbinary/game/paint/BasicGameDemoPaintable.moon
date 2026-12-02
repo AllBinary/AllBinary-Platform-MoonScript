@@ -180,24 +180,27 @@ BasicGameDemoPaintable.setState = (state) =>
   else
     self\setCurrentStatePaintable(self.ownershipPaintable)
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(BasicGameDemoPaintable, 'setState', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(BasicGameDemoPaintable, 'setState', 1, jm_fn_3)
 BasicGameDemoPaintable.paint = (graphics) =>
   self\getCurrentStatePaintable()\paint(graphics)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(BasicGameDemoPaintable, 'paint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(BasicGameDemoPaintable, 'paint', 1, jm_fn_4)
 BasicGameDemoPaintable.getHelpPaintableInterface = =>
   return self.helpPaintableInterface
 java_overload(BasicGameDemoPaintable, 'getHelpPaintableInterface', 0)
 BasicGameDemoPaintable.setCurrentStatePaintable = (currentStatePaintable) =>
   self.currentStatePaintable = currentStatePaintable
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Paintable'))
-java_overload(BasicGameDemoPaintable, 'setCurrentStatePaintable', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Paintable'))
+  java_overload(BasicGameDemoPaintable, 'setCurrentStatePaintable', 1, jm_fn_5)
 BasicGameDemoPaintable.getCurrentStatePaintable = =>
   return self.currentStatePaintable
 java_overload(BasicGameDemoPaintable, 'getCurrentStatePaintable', 0)

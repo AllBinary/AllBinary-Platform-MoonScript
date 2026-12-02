@@ -231,9 +231,10 @@ CustomMapGenerator.getCustomType = (column, row, currentType) =>
     if not (rawequal(rtsLayer\getType(), WaypointLayer.getStaticType()))
       return emptyType
   return currentType
-jm_fn_4 = (java_a1, java_a2, java_a3) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(CustomMapGenerator, 'getCustomType', 3, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(CustomMapGenerator, 'getCustomType', 3, jm_fn_4)
 CustomMapGenerator.getCustomMapArray = =>
   return self.customMapArray
 java_overload(CustomMapGenerator, 'getCustomMapArray', 0)

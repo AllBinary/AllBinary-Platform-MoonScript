@@ -165,9 +165,10 @@ CommandTag.new = (...) ->
 CommandTag.setCommand = (command) =>
   self.command = command
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(CommandTag, 'setCommand', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(CommandTag, 'setCommand', 1, jm_fn_3)
 CommandTag.getCommand = =>
   return self.command
 java_overload(CommandTag, 'getCommand', 0)

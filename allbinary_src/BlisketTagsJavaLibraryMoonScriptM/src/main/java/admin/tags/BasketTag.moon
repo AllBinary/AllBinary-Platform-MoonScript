@@ -181,15 +181,17 @@ BasketTag.new = (...) ->
 BasketTag.setCommand = (command) =>
   self.command = command
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(BasketTag, 'setCommand', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(BasketTag, 'setCommand', 1, jm_fn_3)
 BasketTag.setStoreName = (value) =>
   self.storeName = value
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(BasketTag, 'setStoreName', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(BasketTag, 'setStoreName', 1, jm_fn_4)
 BasketTag.isBasketEmpty = =>
   jm_fn_5 = ->
     anyType = BasketHelperFactory.new()\getInstance(self.propertiesHashMap, self.pageContext)

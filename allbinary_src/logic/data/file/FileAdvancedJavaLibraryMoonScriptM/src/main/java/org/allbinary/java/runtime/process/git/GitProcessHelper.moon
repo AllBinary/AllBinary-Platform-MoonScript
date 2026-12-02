@@ -162,7 +162,12 @@ GitProcessHelper.trackedFiles_j3 = (rootAsString, pathspec, suffix) =>
   relativePath = nil
   for index = 0, (output.n or (#output)) - 1
     if rawequal(output[index + 1], 0)
-      relativePath = string.char(table.unpack(output, start, index - start, StandardCharsets.UTF_8))
+      jm_fn_4 = (value) ->
+        parts = {}
+        for index = 1, value.n or (#value)
+          parts[index] = string.char(value[index] & 0xFF)
+        return table.concat(parts)
+      relativePath = (jm_fn_4)(output, start, index - start, StandardCharsets.UTF_8)
       if (suffix == '' or string.sub(relativePath, -#suffix) == suffix)
         files\add(relativePath)
       start = index + 1
@@ -177,7 +182,7 @@ GitProcessHelper.trackedFiles = (...) =>
   return
 GitProcessHelper.trackedFiles__jdispatcher = GitProcessHelper.trackedFiles
 GitProcessHelper.isTracked = (file) =>
-  jm_fn_4 = ->
+  jm_fn_5 = ->
     nativeFile = AbFileNativeUtil.get(file)
     parentFile = nativeFile\getParentFile()
     process = ProcessBuilder.new(self.trackedStrings.GIT_COMMAND, self.trackedStrings.CHANGE_DIRECTORY_OPTION, parentFile\getPath(), self.trackedStrings.LIST_FILES_COMMAND, self.trackedStrings.ERROR_UNMATCH_OPTION, self.trackedStrings.PATHSPEC_SEPARATOR, nativeFile\getName())\redirectErrorStream(true)\start()
@@ -185,7 +190,7 @@ GitProcessHelper.isTracked = (file) =>
     do
       return '__jreturn', rawequal(process\waitFor(), 0)
     return
-  try_ok, try_error, try_value = pcall(jm_fn_4)
+  try_ok, try_error, try_value = pcall(jm_fn_5)
   if not try_ok
     e = try_error
     if type(e) != 'table'

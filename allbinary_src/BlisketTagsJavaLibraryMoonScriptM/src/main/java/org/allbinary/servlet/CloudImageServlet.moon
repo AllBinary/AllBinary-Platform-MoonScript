@@ -210,21 +210,24 @@ CloudImageServlet.processRequest = (request, response) =>
     if not (StreamUtil.getInstance()\close(inputStream))
       response\sendError(HttpServletResponse.SC_NOT_FOUND)
   return
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
-java_overload(CloudImageServlet, 'processRequest', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
+  java_overload(CloudImageServlet, 'processRequest', 2, jm_fn_4)
 CloudImageServlet.doGet = (request, response) =>
   self\processRequest(request, response)
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
-java_overload(CloudImageServlet, 'doGet', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
+  java_overload(CloudImageServlet, 'doGet', 2, jm_fn_5)
 CloudImageServlet.doPost = (request, response) =>
   self\processRequest(request, response)
   return
-jm_fn_6 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
-java_overload(CloudImageServlet, 'doPost', 2, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
+  java_overload(CloudImageServlet, 'doPost', 2, jm_fn_6)
 CloudImageServlet.getServletInfo = =>
   return 'Serves Up Cloud Image'
 java_overload(CloudImageServlet, 'getServletInfo', 0)

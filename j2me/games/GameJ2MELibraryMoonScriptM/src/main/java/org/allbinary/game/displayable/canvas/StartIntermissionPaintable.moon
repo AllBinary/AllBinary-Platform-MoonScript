@@ -225,9 +225,10 @@ StartIntermissionPaintable.updateMeasurement = (graphics) =>
   self.fontHeightP = font\getHeight()
   self.myFontProcessor = MyFontProcessor.getInstance()
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(StartIntermissionPaintable, 'updateMeasurement', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(StartIntermissionPaintable, 'updateMeasurement', 1, jm_fn_3)
 StartIntermissionPaintable.paint = (graphics) =>
   self.myFontProcessor\process(graphics)
   existingFont = graphics\getFont()
@@ -243,9 +244,10 @@ StartIntermissionPaintable.paint = (graphics) =>
   self.hasChanged = false
   self.fontDebugFactory\setFont(existingFont, graphics)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(StartIntermissionPaintable, 'paint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(StartIntermissionPaintable, 'paint', 1, jm_fn_4)
 StartIntermissionPaintable.update = =>
   level = self.gameCanvas\getLayerManager()\getGameInfo()\getCurrentLevel()
   self.stringArray[1] = tostring(StringMaker.new()\append(self.BEGIN_LEVEL)\appendint(level))
@@ -256,9 +258,10 @@ java_overload(StartIntermissionPaintable, 'update', 0)
 StartIntermissionPaintable.setBasicColorP = (basicColor) =>
   self.basicColor = basicColor
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
-java_overload(StartIntermissionPaintable, 'setBasicColorP', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicColor'))
+  java_overload(StartIntermissionPaintable, 'setBasicColorP', 1, jm_fn_5)
 StartIntermissionPaintable.getBasicColorP = =>
   return self.basicColor
 java_overload(StartIntermissionPaintable, 'getBasicColorP', 0)

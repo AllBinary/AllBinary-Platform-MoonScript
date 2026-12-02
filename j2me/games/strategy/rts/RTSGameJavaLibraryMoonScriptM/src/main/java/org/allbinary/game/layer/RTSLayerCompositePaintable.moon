@@ -180,31 +180,35 @@ RTSLayerCompositePaintable.update = (rtsLayer) =>
   else
     self\setDownGradeCost(StringUtil.getInstance().EMPTY_STRING)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
-java_overload(RTSLayerCompositePaintable, 'update', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
+  java_overload(RTSLayerCompositePaintable, 'update', 1, jm_fn_3)
 RTSLayerCompositePaintable.paint = (graphics) =>
   graphics\drawString(self\getDownGradeCost(), self.upgradableRTSLayerHudPaintable.textX, self.upgradableRTSLayerHudPaintable.costY1, 0)
   graphics\drawString(self\getUpgradeCost(), self.upgradableRTSLayerHudPaintable.textX, self.upgradableRTSLayerHudPaintable.costY, 0)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(RTSLayerCompositePaintable, 'paint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(RTSLayerCompositePaintable, 'paint', 1, jm_fn_4)
 RTSLayerCompositePaintable.setUpgradeCost = (upgradeCost) =>
   self.upgradeCost = upgradeCost
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(RTSLayerCompositePaintable, 'setUpgradeCost', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(RTSLayerCompositePaintable, 'setUpgradeCost', 1, jm_fn_5)
 RTSLayerCompositePaintable.getUpgradeCost = =>
   return self.upgradeCost
 java_overload(RTSLayerCompositePaintable, 'getUpgradeCost', 0)
 RTSLayerCompositePaintable.setDownGradeCost = (downGradeCost) =>
   self.downGradeCost = downGradeCost
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(RTSLayerCompositePaintable, 'setDownGradeCost', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(RTSLayerCompositePaintable, 'setDownGradeCost', 1, jm_fn_6)
 RTSLayerCompositePaintable.getDownGradeCost = =>
   return self.downGradeCost
 java_overload(RTSLayerCompositePaintable, 'getDownGradeCost', 0)

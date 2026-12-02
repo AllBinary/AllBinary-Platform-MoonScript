@@ -318,9 +318,10 @@ GenericProfileActionsJPanel.saveJButtonActionPerformed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'saveJButtonActionPerformed', e)
   return
-jm_fn_14 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(GenericProfileActionsJPanel, 'saveJButtonActionPerformed', 1, jm_fn_14)
+do
+  jm_fn_14 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(GenericProfileActionsJPanel, 'saveJButtonActionPerformed', 1, jm_fn_14)
 GenericProfileActionsJPanel.updateProfileActionUI = (profileActionNameString) =>
   self.blankGenericProfileActionJPanel\removeAll()
   if not rawequal(profileActionNameString, nil)
@@ -333,9 +334,10 @@ GenericProfileActionsJPanel.updateProfileActionUI = (profileActionNameString) =>
     layout\setVerticalGroup(layout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGap(0, 256, require('java.lang.Short').MAX_VALUE)\addComponent(self\getGenericProfileActionJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
     self.logUtil\putF('Setting Configuration Profile Actions JPanel', self, 'genericProfileActionsJListValueChanged')
   return
-jm_fn_15 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(GenericProfileActionsJPanel, 'updateProfileActionUI', 1, jm_fn_15)
+do
+  jm_fn_15 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(GenericProfileActionsJPanel, 'updateProfileActionUI', 1, jm_fn_15)
 GenericProfileActionsJPanel.genericProfileActionsJListValueChanged = (evt) =>
   jm_fn_16 = ->
     profileActionNameString = self.genericProfileActionsJList\getSelectedValue()
@@ -348,9 +350,10 @@ GenericProfileActionsJPanel.genericProfileActionsJListValueChanged = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'genericProfileActionsJListValueChanged', e)
   return
-jm_fn_17 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ListSelectionEvent'))
-java_overload(GenericProfileActionsJPanel, 'genericProfileActionsJListValueChanged', 1, jm_fn_17)
+do
+  jm_fn_17 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ListSelectionEvent'))
+  java_overload(GenericProfileActionsJPanel, 'genericProfileActionsJListValueChanged', 1, jm_fn_17)
 GenericProfileActionsJPanel.okNewProfileActionJButtonActionPerformed = (evt) =>
   jm_fn_18 = ->
     newActionName = self.newProfileActionJTextField\getText()
@@ -367,9 +370,10 @@ GenericProfileActionsJPanel.okNewProfileActionJButtonActionPerformed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'okNewProfileActionJButtonActionPerformed', e)
   return
-jm_fn_19 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(GenericProfileActionsJPanel, 'okNewProfileActionJButtonActionPerformed', 1, jm_fn_19)
+do
+  jm_fn_19 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(GenericProfileActionsJPanel, 'okNewProfileActionJButtonActionPerformed', 1, jm_fn_19)
 GenericProfileActionsJPanel.deleteActionJButtonActionPerformed = (evt) =>
   jm_fn_20 = ->
     anyType = self.genericProfileActionsJList\getSelectedValues()
@@ -385,9 +389,10 @@ GenericProfileActionsJPanel.deleteActionJButtonActionPerformed = (evt) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'deleteActionJButtonActionPerformed', e)
   return
-jm_fn_21 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(GenericProfileActionsJPanel, 'deleteActionJButtonActionPerformed', 1, jm_fn_21)
+do
+  jm_fn_21 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(GenericProfileActionsJPanel, 'deleteActionJButtonActionPerformed', 1, jm_fn_21)
 GenericProfileActionsJPanel.selectFirstElement = =>
   self\setModel()
   if self.genericProfileActionsJList\getModel()\getSize() > 0
@@ -404,23 +409,26 @@ java_overload(GenericProfileActionsJPanel, 'getGenericProfileActionJPanel', 0)
 GenericProfileActionsJPanel.setGenericProfileActionJPanel = (genericProfileActionJPanel) =>
   self.genericProfileActionJPanel = genericProfileActionJPanel
   return
-jm_fn_22 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GenericProfileActionJPanel'))
-java_overload(GenericProfileActionsJPanel, 'setGenericProfileActionJPanel', 1, jm_fn_22)
+do
+  jm_fn_22 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GenericProfileActionJPanel'))
+  java_overload(GenericProfileActionsJPanel, 'setGenericProfileActionJPanel', 1, jm_fn_22)
 GenericProfileActionsJPanel.getGenericProfileActions = =>
   return self.genericProfileActions
 java_overload(GenericProfileActionsJPanel, 'getGenericProfileActions', 0)
 GenericProfileActionsJPanel.setGenericProfileActions = (genericProfileActions) =>
   self.genericProfileActions = genericProfileActions
   return
-jm_fn_23 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GenericProfileActions'))
-java_overload(GenericProfileActionsJPanel, 'setGenericProfileActions', 1, jm_fn_23)
+do
+  jm_fn_23 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GenericProfileActions'))
+  java_overload(GenericProfileActionsJPanel, 'setGenericProfileActions', 1, jm_fn_23)
 GenericProfileActionsJPanel.newActionJButtonActionPerformed = (evt) =>
   self.newProfileActionJDialog\setVisible(true)
   return
-jm_fn_24 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-java_overload(GenericProfileActionsJPanel, 'newActionJButtonActionPerformed', 1, jm_fn_24)
+do
+  jm_fn_24 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
+  java_overload(GenericProfileActionsJPanel, 'newActionJButtonActionPerformed', 1, jm_fn_24)
 return GenericProfileActionsJPanel
 

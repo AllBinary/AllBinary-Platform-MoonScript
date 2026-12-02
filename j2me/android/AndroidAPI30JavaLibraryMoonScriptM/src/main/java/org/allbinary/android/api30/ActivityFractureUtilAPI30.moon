@@ -166,9 +166,10 @@ ActivityFractureUtilAPI30.setFullScreen = (activity) =>
   windowInsetsController\hide(WindowInsetsCompat.Type\systemBars())
   windowInsetsController\setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Activity'))
-java_overload(ActivityFractureUtilAPI30, 'setFullScreen', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Activity'))
+  java_overload(ActivityFractureUtilAPI30, 'setFullScreen', 1, jm_fn_3)
 ActivityFractureUtilAPI30.instance30 = ActivityFractureUtilAPI30.new()
 return ActivityFractureUtilAPI30
 

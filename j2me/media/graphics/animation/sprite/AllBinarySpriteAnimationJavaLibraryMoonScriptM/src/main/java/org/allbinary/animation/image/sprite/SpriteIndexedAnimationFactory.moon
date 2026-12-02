@@ -198,13 +198,15 @@ SpriteIndexedAnimationFactory.getInstance = (instanceId) =>
   else
     return SpriteIndexedAnimation.new(sprite, self\getImage(), self.basicColorArray, self.animationBehaviorFactory\getOrCreateInstance())
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(SpriteIndexedAnimationFactory, 'getInstance', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(SpriteIndexedAnimationFactory, 'getInstance', 1, jm_fn_3)
 SpriteIndexedAnimationFactory.getInstanceAnimation = (animationInterface) =>
   return self\getInstance(0)
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Animation'))
-java_overload(SpriteIndexedAnimationFactory, 'getInstanceAnimation', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Animation'))
+  java_overload(SpriteIndexedAnimationFactory, 'getInstanceAnimation', 1, jm_fn_4)
 return SpriteIndexedAnimationFactory
 

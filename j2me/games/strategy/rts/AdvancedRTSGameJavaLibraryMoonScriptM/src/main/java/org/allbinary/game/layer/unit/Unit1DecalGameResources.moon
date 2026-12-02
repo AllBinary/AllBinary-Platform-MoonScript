@@ -191,9 +191,10 @@ Unit1DecalGameResources.new = (...) ->
 Unit1DecalGameResources.append = (ROOT, sizeString) =>
   java_super(BasicGameResources, 'append', 2)(self, ROOT, sizeString)
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string')
-java_overload(Unit1DecalGameResources, 'append', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string')
+  java_overload(Unit1DecalGameResources, 'append', 2, jm_fn_3)
 Unit1DecalGameResources.getString = =>
   if AndroidUtil.isAndroid()
     return GameGraphicsResourceUtil.getInstance()\getStringForFeature(GraphicsFeatureFactory.getInstance().SPRITE_QUARTER_ROTATION_GRAPHICS)

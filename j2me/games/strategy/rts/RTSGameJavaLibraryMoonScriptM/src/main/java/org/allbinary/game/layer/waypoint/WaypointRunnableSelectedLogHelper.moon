@@ -167,15 +167,17 @@ WaypointRunnableSelectedLogHelper.getInstance = ->
 WaypointRunnableSelectedLogHelper.start = (pathFindingLayerInterface) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(pathFindingLayerInterface\getName())\append(self.commonStrings.START_RUNNABLE)), self, self.commonStrings.RUN)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
-java_overload(WaypointRunnableSelectedLogHelper, 'start', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
+  java_overload(WaypointRunnableSelectedLogHelper, 'start', 1, jm_fn_3)
 WaypointRunnableSelectedLogHelper.end_ = (pathFindingLayerInterface) =>
   self.logUtil\putF(tostring(StringMaker.new()\append(pathFindingLayerInterface\getName())\append(self.commonStrings.END_RUNNABLE)), self, self.commonStrings.RUN)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
-java_overload(WaypointRunnableSelectedLogHelper, 'end_', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'PathFindingLayerInterface'))
+  java_overload(WaypointRunnableSelectedLogHelper, 'end_', 1, jm_fn_4)
 WaypointRunnableSelectedLogHelper.instanceC = WaypointRunnableSelectedLogHelper.new()
 return WaypointRunnableSelectedLogHelper
 

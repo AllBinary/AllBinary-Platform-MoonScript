@@ -270,14 +270,16 @@ MapSelectionGameInputProcessor.onInput = (list) =>
         LockedFeatureNotificationUtil.getInstance()\fire()
     list\clear()
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-java_overload(MapSelectionGameInputProcessor, 'onInput', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
+  java_overload(MapSelectionGameInputProcessor, 'onInput', 1, jm_fn_4)
 MapSelectionGameInputProcessor.processInput = (layerManager) =>
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(MapSelectionGameInputProcessor, 'processInput', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(MapSelectionGameInputProcessor, 'processInput', 1, jm_fn_5)
 MapSelectionGameInputProcessor.initInputProcessors = =>
   return
 java_overload(MapSelectionGameInputProcessor, 'initInputProcessors', 0)

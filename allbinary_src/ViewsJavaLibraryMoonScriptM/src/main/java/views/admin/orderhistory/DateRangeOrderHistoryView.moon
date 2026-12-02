@@ -357,9 +357,10 @@ DateRangeOrderHistoryView.toXmlNode = (document) =>
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(DateRangeOrderHistoryView, 'toXmlNode', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(DateRangeOrderHistoryView, 'toXmlNode', 1, jm_fn_5)
 DateRangeOrderHistoryView.isValid = =>
   jm_fn_6 = ->
     isValid = true
@@ -426,9 +427,10 @@ DateRangeOrderHistoryView.toValidationInfoDoc = =>
 java_overload(DateRangeOrderHistoryView, 'toValidationInfoDoc', 0)
 DateRangeOrderHistoryView.toValidationInfoNode = (document) =>
   return nil
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-java_overload(DateRangeOrderHistoryView, 'toValidationInfoNode', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Document'))
+  java_overload(DateRangeOrderHistoryView, 'toValidationInfoNode', 1, jm_fn_7)
 DateRangeOrderHistoryView.validationInfo = =>
   jm_fn_8 = ->
     result = StringMaker.new()

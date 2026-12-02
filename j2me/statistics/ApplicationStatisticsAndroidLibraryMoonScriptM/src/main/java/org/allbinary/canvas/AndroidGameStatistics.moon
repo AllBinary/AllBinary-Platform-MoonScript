@@ -207,9 +207,10 @@ AndroidGameStatistics.initView = (view) =>
   self.view = ViewWrapper.new(view)
   self.totalOnDraws = 0
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'View'))
-java_overload(AndroidGameStatistics, 'initView', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'View'))
+  java_overload(AndroidGameStatistics, 'initView', 1, jm_fn_3)
 AndroidGameStatistics.process = =>
   self.view\postInvalidate()
   return

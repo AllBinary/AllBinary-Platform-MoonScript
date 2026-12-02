@@ -201,18 +201,20 @@ WeaponProperties.new = (...) ->
 WeaponProperties.setReloadTime = (reloadTime) =>
   self.reloadTime = reloadTime
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(WeaponProperties, 'setReloadTime', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(WeaponProperties, 'setReloadTime', 1, jm_fn_3)
 WeaponProperties.getReloadTime = =>
   return self.reloadTime
 java_overload(WeaponProperties, 'getReloadTime', 0)
 WeaponProperties.setTargetingTime = (targetingTime) =>
   self.targetingTime = targetingTime
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(WeaponProperties, 'setTargetingTime', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(WeaponProperties, 'setTargetingTime', 1, jm_fn_4)
 WeaponProperties.getTargetingTime = =>
   return self.targetingTime
 java_overload(WeaponProperties, 'getTargetingTime', 0)
@@ -222,14 +224,16 @@ java_overload(WeaponProperties, 'getSpeed', 0)
 WeaponProperties.setSpeed = (speed) =>
   self.speed = speed
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'BasicDecimal'))
-java_overload(WeaponProperties, 'setSpeed', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'BasicDecimal'))
+  java_overload(WeaponProperties, 'setSpeed', 1, jm_fn_5)
 WeaponProperties.getDamageI = (range) =>
   return self\getDamage() - ((self\getDissipation() * range) / self.speed\getScaled())
-jm_fn_6 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(WeaponProperties, 'getDamageI', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(WeaponProperties, 'getDamageI', 1, jm_fn_6)
 WeaponProperties.toStringArray = =>
   index = 0
   stringArray = java_new_array(nil, 3)

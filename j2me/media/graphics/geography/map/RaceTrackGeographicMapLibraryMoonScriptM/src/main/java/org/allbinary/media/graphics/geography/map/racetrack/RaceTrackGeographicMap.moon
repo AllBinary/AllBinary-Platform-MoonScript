@@ -200,8 +200,9 @@ RaceTrackGeographicMap.isValid = (geographicMapCellPosition) =>
     else
       return false
   return true
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
-java_overload(RaceTrackGeographicMap, 'isValid', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellPosition'))
+  java_overload(RaceTrackGeographicMap, 'isValid', 1, jm_fn_3)
 return RaceTrackGeographicMap
 

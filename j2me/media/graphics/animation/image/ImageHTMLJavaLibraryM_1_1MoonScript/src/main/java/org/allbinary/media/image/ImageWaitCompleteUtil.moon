@@ -191,16 +191,18 @@ ImageWaitCompleteUtil.waitForImage = (image, name) =>
   self.timeDelayHelper\setStartTimeTNT()
   self\waitForATime(image, name, self.timeDelayHelper)
   return
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Image')) and (java_a2 == nil or type(java_a2) == 'string')
-java_overload(ImageWaitCompleteUtil, 'waitForImage', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Image')) and (java_a2 == nil or type(java_a2) == 'string')
+  java_overload(ImageWaitCompleteUtil, 'waitForImage', 2, jm_fn_4)
 ImageWaitCompleteUtil.handleTimeout = (name) =>
   if self.timeDelayHelper\isTimeTNT()
     error(require('java.lang.Exception').new(require('allbinary_java').to_string('isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: ') .. require('allbinary_java').to_string(name)), 0)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(ImageWaitCompleteUtil, 'handleTimeout', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(ImageWaitCompleteUtil, 'handleTimeout', 1, jm_fn_5)
 ImageWaitCompleteUtil.waitForATime = (image, name, timeDelayHelper) =>
   playnImage = image
   playnCoreImage = playnImage\getImage()
@@ -210,9 +212,10 @@ ImageWaitCompleteUtil.waitForATime = (image, name, timeDelayHelper) =>
   if not (image\isReady())
     image\init(image\getImage())
   return
-jm_fn_6 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Image')) and (java_a2 == nil or type(java_a2) == 'string') and (java_a3 == nil or java_is(java_a3, 'TimeDelayHelper'))
-java_overload(ImageWaitCompleteUtil, 'waitForATime', 3, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Image')) and (java_a2 == nil or type(java_a2) == 'string') and (java_a3 == nil or java_is(java_a3, 'TimeDelayHelper'))
+  java_overload(ImageWaitCompleteUtil, 'waitForATime', 3, jm_fn_6)
 ImageWaitCompleteUtil.waitForAll = =>
   self.allTimeDelayHelper\setStartTimeTNT()
   hashtable = GameFeatureImageCacheFactory.getInstance()\getHashtableP()

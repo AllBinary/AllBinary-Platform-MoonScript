@@ -189,23 +189,26 @@ java_overload(AdjustCustomTextAnimation, 'getDx', 0)
 AdjustCustomTextAnimation.setDx = (dx) =>
   self.dx = dx
   return
-jm_fn_3 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AdjustCustomTextAnimation, 'setDx', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AdjustCustomTextAnimation, 'setDx', 1, jm_fn_3)
 AdjustCustomTextAnimation.getDy = =>
   return self.dy
 java_overload(AdjustCustomTextAnimation, 'getDy', 0)
 AdjustCustomTextAnimation.setDy = (dy) =>
   self.dy = dy
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AdjustCustomTextAnimation, 'setDy', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AdjustCustomTextAnimation, 'setDy', 1, jm_fn_4)
 AdjustCustomTextAnimation.paintXY = (graphics, x, y) =>
   java_super(CustomTextAnimation, 'paintXY', 3)(self, graphics, x + self.dx, y + self.dy)
   return
-jm_fn_5 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(AdjustCustomTextAnimation, 'paintXY', 3, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(AdjustCustomTextAnimation, 'paintXY', 3, jm_fn_5)
 return AdjustCustomTextAnimation
 

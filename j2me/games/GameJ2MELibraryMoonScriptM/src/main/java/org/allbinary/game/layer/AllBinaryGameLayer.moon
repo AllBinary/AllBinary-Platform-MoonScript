@@ -230,9 +230,10 @@ AllBinaryGameLayer.new = (...) ->
 AllBinaryGameLayer.set = (gl) =>
   error(require('java.lang.Exception').new(self.commonStrings.NOT_IMPLEMENTED), 0)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL'))
-java_overload(AllBinaryGameLayer, 'set', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL'))
+  java_overload(AllBinaryGameLayer, 'set', 1, jm_fn_4)
 AllBinaryGameLayer.move = =>
   return
 java_overload(AllBinaryGameLayer, 'move', 0)
@@ -242,21 +243,24 @@ java_overload(AllBinaryGameLayer, 'getGameKeyEventList', 0)
 AllBinaryGameLayer.processInput = (allBinaryLayerManager) =>
   error(require('java.lang.Exception').new(self.commonStrings.NOT_IMPLEMENTED), 0)
   return
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(AllBinaryGameLayer, 'processInput', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(AllBinaryGameLayer, 'processInput', 1, jm_fn_5)
 AllBinaryGameLayer.processTick = (allBinaryLayerManager) =>
   error(require('java.lang.Exception').new(self.commonStrings.NOT_IMPLEMENTED), 0)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(AllBinaryGameLayer, 'processTick', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(AllBinaryGameLayer, 'processTick', 1, jm_fn_6)
 AllBinaryGameLayer.onEvent = (eventObject) =>
   ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
   return
-jm_fn_7 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-java_overload(AllBinaryGameLayer, 'onEvent', 1, jm_fn_7)
+do
+  jm_fn_7 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
+  java_overload(AllBinaryGameLayer, 'onEvent', 1, jm_fn_7)
 AllBinaryGameLayer.onViewPositionChangeEvent = =>
   self\onChangeEvent(self.viewPositionEvent)
   return
@@ -267,15 +271,17 @@ AllBinaryGameLayer.onChangeEvent = (layerManagerEvent) =>
   else
     self\setVisible(false)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'ViewPositionEvent'))
-java_overload(AllBinaryGameLayer, 'onChangeEvent', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'ViewPositionEvent'))
+  java_overload(AllBinaryGameLayer, 'onChangeEvent', 1, jm_fn_8)
 AllBinaryGameLayer.paintFirst = (graphics) =>
   self.paintable\paint(graphics)
   return
-jm_fn_9 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(AllBinaryGameLayer, 'paintFirst', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(AllBinaryGameLayer, 'paintFirst', 1, jm_fn_9)
 AllBinaryGameLayer.paintDebug = (graphics) =>
   viewPosition = self\getViewPosition()
   viewX = viewPosition\getX()
@@ -283,22 +289,25 @@ AllBinaryGameLayer.paintDebug = (graphics) =>
   self.basicSetColorUtil\setBasicColorP(graphics, self.RED)
   graphics\drawRect(viewX, viewY, self\getWidth(), self\getHeight())
   return
-jm_fn_10 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(AllBinaryGameLayer, 'paintDebug', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(AllBinaryGameLayer, 'paintDebug', 1, jm_fn_10)
 AllBinaryGameLayer.setWidth = (width) =>
   java_super(AllBinaryLayer, 'setLayerWidth', 1)(self, width)
   self\setHalfWidth(((width) // (1 << (1))))
   return
-jm_fn_11 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AllBinaryGameLayer, 'setWidth', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AllBinaryGameLayer, 'setWidth', 1, jm_fn_11)
 AllBinaryGameLayer.setHeight = (height) =>
   java_super(AllBinaryLayer, 'setLayerHeight', 1)(self, height)
   self\setHalfHeight(((height) // (1 << (1))))
   return
-jm_fn_12 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(AllBinaryGameLayer, 'setHeight', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(AllBinaryGameLayer, 'setHeight', 1, jm_fn_12)
 return AllBinaryGameLayer
 

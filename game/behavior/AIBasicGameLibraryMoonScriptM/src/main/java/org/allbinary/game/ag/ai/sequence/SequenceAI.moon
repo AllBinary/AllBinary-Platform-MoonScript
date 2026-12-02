@@ -188,9 +188,10 @@ SequenceAI.new = (...) ->
 SequenceAI.processAI = (allBinaryLayerManager) =>
   self\getArtificialIntelligenceInterface()[self.index + 1]\processAI(allBinaryLayerManager)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(SequenceAI, 'processAI', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(SequenceAI, 'processAI', 1, jm_fn_3)
 SequenceAI.next = =>
   self.index = self.index + 1
   artificialIntelligenceInterface = self\getSelectedArtificialIntelligenceInterface()
@@ -205,9 +206,10 @@ java_overload(SequenceAI, 'getIndex', 0)
 SequenceAI.setIndex = (index) =>
   self.index = index
   return
-jm_fn_4 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(SequenceAI, 'setIndex', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(SequenceAI, 'setIndex', 1, jm_fn_4)
 SequenceAI.getSelectedArtificialIntelligenceInterface = =>
   return self\getArtificialIntelligenceInterface()[self.index + 1]
 java_overload(SequenceAI, 'getSelectedArtificialIntelligenceInterface', 0)

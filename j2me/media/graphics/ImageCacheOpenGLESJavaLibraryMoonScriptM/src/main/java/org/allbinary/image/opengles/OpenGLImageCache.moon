@@ -206,9 +206,10 @@ OpenGLImageCache.update = (gl) =>
       if not rawequal(openGLESImage, OpenGLESImage.NULL_OPENGL_IMAGE)
         openGLESImage\set(gl)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL10'))
-java_overload(OpenGLImageCache, 'update', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL10'))
+  java_overload(OpenGLImageCache, 'update', 1, jm_fn_4)
 OpenGLImageCache.createImage = (caller, width, height) =>
   textureSize = width
   if height > width
@@ -223,9 +224,10 @@ OpenGLImageCache.createImage = (caller, width, height) =>
     if not rawequal(image, NullImage.NULL_IMAGE)
       self.list\add(image)
   return image
-jm_fn_5 = (java_a1, java_a2, java_a3) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string') and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(OpenGLImageCache, 'createImage', 3, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string') and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(OpenGLImageCache, 'createImage', 3, jm_fn_5)
 OpenGLImageCache.createImageFromInputStream = (key, inputStream) =>
   cachedImage = self.imageCache\getWithKey(key)
   image = self.preResourceImageUtil\encapsulate(cachedImage)
@@ -233,9 +235,10 @@ OpenGLImageCache.createImageFromInputStream = (key, inputStream) =>
     if not rawequal(image, NullImage.NULL_IMAGE)
       self.list\add(image)
   return image
-jm_fn_6 = (java_a1, java_a2) ->
-  return true and (java_a2 == nil or java_is(java_a2, 'InputStream'))
-java_overload(OpenGLImageCache, 'createImageFromInputStream', 2, jm_fn_6)
+do
+  jm_fn_6 = (java_a1, java_a2) ->
+    return true and (java_a2 == nil or java_is(java_a2, 'InputStream'))
+  java_overload(OpenGLImageCache, 'createImageFromInputStream', 2, jm_fn_6)
 OpenGLImageCache.getGlP = =>
   return self.gl
 java_overload(OpenGLImageCache, 'getGlP', 0)
@@ -254,8 +257,9 @@ OpenGLImageCache.init = (image) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, self.commonStrings.INIT, e)
   return
-jm_fn_8 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Image'))
-java_overload(OpenGLImageCache, 'init', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Image'))
+  java_overload(OpenGLImageCache, 'init', 1, jm_fn_8)
 return OpenGLImageCache
 

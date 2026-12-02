@@ -175,23 +175,26 @@ SecretComposite.encrypt = (array) =>
   array = self\mutilate(array)
   self.cipher\init(Cipher.ENCRYPT_MODE, self.secretKey)
   return self.cipher\doFinal(array)
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'B') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
-java_overload(SecretComposite, 'encrypt', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'B') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
+  java_overload(SecretComposite, 'encrypt', 1, jm_fn_3)
 SecretComposite.decrypt = (array) =>
   self.cipher\init(Cipher.DECRYPT_MODE, self.secretKey)
   return self\mutilate(self.cipher\doFinal(array))
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'B') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
-java_overload(SecretComposite, 'decrypt', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'B') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
+  java_overload(SecretComposite, 'decrypt', 1, jm_fn_4)
 SecretComposite.mutilate = (array) =>
   for index = 0, (self.key.n or (#self.key)) - 1
     value = self.key[index + 1]
     if value < 8 and value > 0
       array = self.byteUtil\xorByte(array, value)
   return array
-jm_fn_5 = (java_a1) ->
-  return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'B') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
-java_overload(SecretComposite, 'mutilate', 1, jm_fn_5)
+do
+  jm_fn_5 = (java_a1) ->
+    return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'B') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
+  java_overload(SecretComposite, 'mutilate', 1, jm_fn_5)
 return SecretComposite
 

@@ -201,15 +201,17 @@ CollidableVehicleBehavior.collide = (ownerLayer, collidableInterfaceCompositeInt
   else
     self\collideVehicle(ownerLayer, collidableInterfaceCompositeInterface)
   return
-jm_fn_3 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
-java_overload(CollidableVehicleBehavior, 'collide', 2, jm_fn_3)
+do
+  jm_fn_3 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableCompositeLayer'))
+  java_overload(CollidableVehicleBehavior, 'collide', 2, jm_fn_3)
 CollidableVehicleBehavior.collideInterface = (ownerLayer, collidableInterfaceCompositeInterface) =>
   ForcedLogUtil.log('Don\'t Use Interface Version It Is Slower', self)
   return
-jm_fn_4 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableInterfaceCompositeInterface'))
-java_overload(CollidableVehicleBehavior, 'collideInterface', 2, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'CollidableInterfaceCompositeInterface'))
+  java_overload(CollidableVehicleBehavior, 'collideInterface', 2, jm_fn_4)
 CollidableVehicleBehavior.collideVehicle = (ownerLayer, vehiclePropertiesCompositeInterface) =>
   ownerVehicleLayerInterface = (ownerLayer)
   ownerVehicleProperties = ownerVehicleLayerInterface\getVehicleProperties()
@@ -232,15 +234,17 @@ CollidableVehicleBehavior.collideVehicle = (ownerLayer, vehiclePropertiesComposi
   self\collideFriction(vehiclePropertiesCompositeInterface)
   self.totalImpactVelocity = impactVelocityX + impactVelocityY
   return
-jm_fn_5 = (java_a1, java_a2) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'VehiclePropertiesCompositeInterface'))
-java_overload(CollidableVehicleBehavior, 'collideVehicle', 2, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableCompositeLayer')) and (java_a2 == nil or java_is(java_a2, 'VehiclePropertiesCompositeInterface'))
+  java_overload(CollidableVehicleBehavior, 'collideVehicle', 2, jm_fn_5)
 CollidableVehicleBehavior.collideFriction = (vehiclePropertiesCompositeInterface) =>
   vehicleFrictionProperties = vehiclePropertiesCompositeInterface\getVehicleProperties()\getVehicleFrictionProperties()
   vehiclePropertiesCompositeInterface\getVehicleProperties()\getVehicleFrictionProperties()\friction(vehiclePropertiesCompositeInterface\getVehicleProperties()\getVelocityProperties(), vehicleFrictionProperties\getCrashFrictionNominator())
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'VehiclePropertiesCompositeInterface'))
-java_overload(CollidableVehicleBehavior, 'collideFriction', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'VehiclePropertiesCompositeInterface'))
+  java_overload(CollidableVehicleBehavior, 'collideFriction', 1, jm_fn_6)
 return CollidableVehicleBehavior
 

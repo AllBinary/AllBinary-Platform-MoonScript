@@ -174,9 +174,10 @@ InGameOptionsForm.initCommands = (cmdListener) =>
   self\addCommand(InGameOptionsForm.DEFAULT)
   self\setCommandListener(cmdListener)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
-java_overload(InGameOptionsForm, 'initCommands', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CommandListener'))
+  java_overload(InGameOptionsForm, 'initCommands', 1, jm_fn_3)
 InGameOptionsForm.DISPLAY = Command.new('Options In Game', StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)
 InGameOptionsForm.SAVE = Command.new('Save', StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)
 InGameOptionsForm.DEFAULT = Command.new('Default', StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)

@@ -167,15 +167,17 @@ PaintableComposite.paint = (graphics) =>
   for index = (self.paintableArray.n or (#self.paintableArray)) - 1, 0, -1
     self.paintableArray[index + 1]\paint(graphics)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(PaintableComposite, 'paint', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(PaintableComposite, 'paint', 1, jm_fn_3)
 PaintableComposite.paintThreed = (graphics) =>
   for index = (self.paintableArray.n or (#self.paintableArray)) - 1, 0, -1
     self.paintableArray[index + 1]\paintThreed(graphics)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(PaintableComposite, 'paintThreed', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(PaintableComposite, 'paintThreed', 1, jm_fn_4)
 return PaintableComposite
 

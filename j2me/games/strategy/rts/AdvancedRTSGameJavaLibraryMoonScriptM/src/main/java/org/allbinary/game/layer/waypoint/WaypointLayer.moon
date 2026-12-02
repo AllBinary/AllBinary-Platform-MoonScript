@@ -196,16 +196,18 @@ WaypointLayer.construct = (rtsPlayerLayerInterface) =>
   self.percentCompleteP = 100
   self\initVisibility(rtsPlayerLayerInterface)
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'RTSPlayerLayerInterface'))
-java_overload(WaypointLayer, 'construct', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'RTSPlayerLayerInterface'))
+  java_overload(WaypointLayer, 'construct', 1, jm_fn_3)
 WaypointLayer.paint = (graphics) =>
   if self\isVisible()
     java_super(AdvancedRTSGameLayer, 'paint', 1)(self, graphics)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(WaypointLayer, 'paint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(WaypointLayer, 'paint', 1, jm_fn_4)
 WaypointLayer.processTick = (allBinaryLayerManager) =>
   jm_fn_5 = ->
     self.indexedButShouldBeRotationAnimationInterface\nextFrame()
@@ -217,27 +219,31 @@ WaypointLayer.processTick = (allBinaryLayerManager) =>
       e = require('java.lang.RuntimeException').new(tostring(e))
     self.logUtil\put(self.commonStrings.EXCEPTION, self, 'processTick', e)
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(WaypointLayer, 'processTick', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(WaypointLayer, 'processTick', 1, jm_fn_6)
 WaypointLayer.damage = (damage, damageType) =>
   return
-jm_fn_7 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(WaypointLayer, 'damage', 2, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(WaypointLayer, 'damage', 2, jm_fn_7)
 WaypointLayer.getDamage = (damageType) =>
   return 0
-jm_fn_8 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(WaypointLayer, 'getDamage', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(WaypointLayer, 'getDamage', 1, jm_fn_8)
 WaypointLayer.setDestroyed = (destroyed) =>
   java_super(AdvancedRTSGameLayer, 'setDestroyed', 1)(self, destroyed)
   if self\isDestroyed()
     WaypointCellPositionHistory.getInstance()\removeLayer(self)
   return
-jm_fn_9 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(WaypointLayer, 'setDestroyed', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(WaypointLayer, 'setDestroyed', 1, jm_fn_9)
 WaypointLayer.getType = =>
   return WaypointLayer.getStaticType()
 java_overload(WaypointLayer, 'getType', 0)

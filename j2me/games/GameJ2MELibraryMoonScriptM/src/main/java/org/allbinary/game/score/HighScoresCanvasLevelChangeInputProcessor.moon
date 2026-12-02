@@ -183,9 +183,10 @@ HighScoresCanvasLevelChangeInputProcessor.updateMeasurement = (graphics) =>
   self.fontHeight = font\getHeight()
   self.myFontProcessor = MyFontProcessor.getInstance()
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(HighScoresCanvasLevelChangeInputProcessor, 'updateMeasurement', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(HighScoresCanvasLevelChangeInputProcessor, 'updateMeasurement', 1, jm_fn_3)
 HighScoresCanvasLevelChangeInputProcessor.open = =>
   GameKeyEventHandler.getInstance()\addListener(self)
   return
@@ -214,8 +215,9 @@ HighScoresCanvasLevelChangeInputProcessor.paint = (graphics) =>
   topScoresWidth = (((graphics\getFont()\stringWidth(self.INSTRUCTIONS)) // (1 << (1))))
   graphics\drawString(self.INSTRUCTIONS, (((width) // (1 << (1)))) - topScoresWidth, self.fontHeight * 2, self.anchor)
   return
-jm_fn_4 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(HighScoresCanvasLevelChangeInputProcessor, 'paint', 1, jm_fn_4)
+do
+  jm_fn_4 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(HighScoresCanvasLevelChangeInputProcessor, 'paint', 1, jm_fn_4)
 return HighScoresCanvasLevelChangeInputProcessor
 

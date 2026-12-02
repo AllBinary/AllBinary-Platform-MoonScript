@@ -226,17 +226,19 @@ WeaponLayer.setCollidableInferface = (collidableInferface) =>
   java_super(MultiPlayerGameLayer, 'setCollidableInferface', 1)(self, collidableInferface)
   self.collidableWeaponBehavior = self\getCollidableInferface()
   return
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'CollidableBaseBehavior'))
-java_overload(WeaponLayer, 'setCollidableInferface', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'CollidableBaseBehavior'))
+  java_overload(WeaponLayer, 'setCollidableInferface', 1, jm_fn_3)
 WeaponLayer.initXYZ = (x, y, z) =>
   self.x = x
   self.y = y
   self.z = z
   return
-jm_fn_4 = (java_a1, java_a2, java_a3) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
-java_overload(WeaponLayer, 'initXYZ', 3, jm_fn_4)
+do
+  jm_fn_4 = (java_a1, java_a2, java_a3) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
+  java_overload(WeaponLayer, 'initXYZ', 3, jm_fn_4)
 WeaponLayer.init = (sourceLayerInterface, angle, otherAngle, weaponProperties, scoreable) =>
   self\setWeaponPropertiesP(weaponProperties)
   self\setReadyForExplosion(false)
@@ -251,9 +253,10 @@ WeaponLayer.init = (sourceLayerInterface, angle, otherAngle, weaponProperties, s
   self\setDestroyed(false)
   self.movement\init(weaponProperties\getSpeed(), angle, otherAngle)
   return
-jm_fn_5 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and type(java_a2) == 'number' and type(java_a3) == 'number' and (java_a4 == nil or java_is(java_a4, 'WeaponProperties')) and (java_a5 == nil or java_is(java_a5, 'ScoreableInterface'))
-java_overload(WeaponLayer, 'init', 5, jm_fn_5)
+do
+  jm_fn_5 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and type(java_a2) == 'number' and type(java_a3) == 'number' and (java_a4 == nil or java_is(java_a4, 'WeaponProperties')) and (java_a5 == nil or java_is(java_a5, 'ScoreableInterface'))
+  java_overload(WeaponLayer, 'init', 5, jm_fn_5)
 WeaponLayer.setGroupInterfaces = =>
   basicGroupFactory = BasicGroupFactory.getInstance()
   if rawequal(self.sourceLayerInterface\getGroupInterface()[1], basicGroupFactory.ENEMY)
@@ -282,24 +285,27 @@ WeaponLayer.processTick = (allBinaryLayerManager) =>
   self.movement\process(self)
   self.totalDamage = self.totalDamage + (self.weaponProperties\getDissipation())
   return
-jm_fn_6 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-java_overload(WeaponLayer, 'processTick', 1, jm_fn_6)
+do
+  jm_fn_6 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
+  java_overload(WeaponLayer, 'processTick', 1, jm_fn_6)
 WeaponLayer.isDestroyed = =>
   return self.destroyed
 java_overload(WeaponLayer, 'isDestroyed', 0)
 WeaponLayer.damage = (damage, damageType) =>
   self.totalDamage = self.totalDamage + (damage * damage)
   return
-jm_fn_7 = (java_a1, java_a2) ->
-  return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-java_overload(WeaponLayer, 'damage', 2, jm_fn_7)
+do
+  jm_fn_7 = (java_a1, java_a2) ->
+    return true and type(java_a1) == 'number' and type(java_a2) == 'number'
+  java_overload(WeaponLayer, 'damage', 2, jm_fn_7)
 WeaponLayer.givePoints = (total) =>
   self.scoreableInterface\addPoints(GameConfigurationUtil.getInstance()\getCompetitionValue() * total)
   return
-jm_fn_8 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(WeaponLayer, 'givePoints', 1, jm_fn_8)
+do
+  jm_fn_8 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(WeaponLayer, 'givePoints', 1, jm_fn_8)
 WeaponLayer.isExhausted = =>
   if self.totalDamage > self\getInitDamage() or self.totalDamage < 0
     return true
@@ -313,27 +319,30 @@ WeaponLayer.getDamage = (damageType) =>
     self\givePoints(total)
     return total
   return 0
-jm_fn_9 = (java_a1) ->
-  return true and type(java_a1) == 'number'
-java_overload(WeaponLayer, 'getDamage', 1, jm_fn_9)
+do
+  jm_fn_9 = (java_a1) ->
+    return true and type(java_a1) == 'number'
+  java_overload(WeaponLayer, 'getDamage', 1, jm_fn_9)
 WeaponLayer.setDestroyed = (destroyed) =>
   self.destroyed = destroyed
   if self\isDestroyed()
     self.scoreableInterface = NoScoreable.getInstance()
     DestroyedLayerProcessor.getInstance()\add(self)
   return
-jm_fn_10 = (java_a1) ->
-  return true and type(java_a1) == 'boolean'
-java_overload(WeaponLayer, 'setDestroyed', 1, jm_fn_10)
+do
+  jm_fn_10 = (java_a1) ->
+    return true and type(java_a1) == 'boolean'
+  java_overload(WeaponLayer, 'setDestroyed', 1, jm_fn_10)
 WeaponLayer.getInitDamage = =>
   return self.initDamage
 java_overload(WeaponLayer, 'getInitDamage', 0)
 WeaponLayer.setAnimationInterface = (animationInterface) =>
   self.animationInterface = animationInterface
   return
-jm_fn_11 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Animation'))
-java_overload(WeaponLayer, 'setAnimationInterface', 1, jm_fn_11)
+do
+  jm_fn_11 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Animation'))
+  java_overload(WeaponLayer, 'setAnimationInterface', 1, jm_fn_11)
 WeaponLayer.getAnimationInterface = =>
   return self.animationInterface
 java_overload(WeaponLayer, 'getAnimationInterface', 0)
@@ -343,9 +352,10 @@ java_overload(WeaponLayer, 'getInitAnimationInterfaceP', 0)
 WeaponLayer.setInitAnimationInterfaceP = (initAnimationInterface) =>
   self.initAnimationInterface = initAnimationInterface
   return
-jm_fn_12 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Animation'))
-java_overload(WeaponLayer, 'setInitAnimationInterfaceP', 1, jm_fn_12)
+do
+  jm_fn_12 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Animation'))
+  java_overload(WeaponLayer, 'setInitAnimationInterfaceP', 1, jm_fn_12)
 WeaponLayer.getDestroyedAnimationInterface = =>
   return self.destroyedAnimationInterface
 java_overload(WeaponLayer, 'getDestroyedAnimationInterface', 0)
@@ -355,32 +365,36 @@ java_overload(WeaponLayer, 'getOwnerLayerInterface', 0)
 WeaponLayer.setOwnerLayerInterface = (sourceLayerInterface) =>
   self.sourceLayerInterface = sourceLayerInterface
   return
-jm_fn_13 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
-java_overload(WeaponLayer, 'setOwnerLayerInterface', 1, jm_fn_13)
+do
+  jm_fn_13 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
+  java_overload(WeaponLayer, 'setOwnerLayerInterface', 1, jm_fn_13)
 WeaponLayer.paint = (graphics) =>
   viewPosition = self\getViewPosition()
   self.animationInterface\paintXY(graphics, viewPosition\getX() - self\getHalfWidth(), viewPosition\getY() - self\getHalfHeight())
   return
-jm_fn_14 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(WeaponLayer, 'paint', 1, jm_fn_14)
+do
+  jm_fn_14 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(WeaponLayer, 'paint', 1, jm_fn_14)
 WeaponLayer.paintThreed = (graphics) =>
   viewPosition = self\getViewPosition()
   self.animationInterface\paintThreedXYZ(graphics, viewPosition\getX() - self\getHalfWidth(), viewPosition\getY() - self\getHalfHeight(), viewPosition\getZ() - self\getHalfDepth())
   return
-jm_fn_15 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-java_overload(WeaponLayer, 'paintThreed', 1, jm_fn_15)
+do
+  jm_fn_15 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
+  java_overload(WeaponLayer, 'paintThreed', 1, jm_fn_15)
 WeaponLayer.getMovement = =>
   return self.movement
 java_overload(WeaponLayer, 'getMovement', 0)
 WeaponLayer.setMovement = (movement) =>
   self.movement = movement
   return
-jm_fn_16 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'Movement'))
-java_overload(WeaponLayer, 'setMovement', 1, jm_fn_16)
+do
+  jm_fn_16 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'Movement'))
+  java_overload(WeaponLayer, 'setMovement', 1, jm_fn_16)
 WeaponLayer.getType = =>
   return WeaponLayer.getStaticType()
 java_overload(WeaponLayer, 'getType', 0)
@@ -392,9 +406,10 @@ java_overload(WeaponLayer, 'getMultiPlayerType', 0)
 WeaponLayer.setWeaponPropertiesP = (weaponProperties) =>
   self.weaponProperties = weaponProperties
   return
-jm_fn_17 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'WeaponProperties'))
-java_overload(WeaponLayer, 'setWeaponPropertiesP', 1, jm_fn_17)
+do
+  jm_fn_17 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'WeaponProperties'))
+  java_overload(WeaponLayer, 'setWeaponPropertiesP', 1, jm_fn_17)
 WeaponLayer.getWeaponPropertiesP = =>
   return self.weaponProperties
 java_overload(WeaponLayer, 'getWeaponPropertiesP', 0)
@@ -404,8 +419,9 @@ java_overload(WeaponLayer, 'implmentsTickableInterface', 0)
 WeaponLayer.set = (gl) =>
   self.initAnimationInterface\set(gl)
   return
-jm_fn_18 = (java_a1) ->
-  return true and (java_a1 == nil or java_is(java_a1, 'GL'))
-java_overload(WeaponLayer, 'set', 1, jm_fn_18)
+do
+  jm_fn_18 = (java_a1) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'GL'))
+  java_overload(WeaponLayer, 'set', 1, jm_fn_18)
 return WeaponLayer
 

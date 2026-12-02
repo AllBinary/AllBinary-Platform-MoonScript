@@ -166,8 +166,9 @@ BasicGenerator.process = (input) =>
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
     self.logUtil\putF('Processing', self, self.commonStrings.PROCESS)
   return input
-jm_fn_3 = (java_a1) ->
-  return true and (java_a1 == nil or type(java_a1) == 'string')
-java_overload(BasicGenerator, 'process', 1, jm_fn_3)
+do
+  jm_fn_3 = (java_a1) ->
+    return true and (java_a1 == nil or type(java_a1) == 'string')
+  java_overload(BasicGenerator, 'process', 1, jm_fn_3)
 return BasicGenerator
 
