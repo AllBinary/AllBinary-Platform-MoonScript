@@ -17,10 +17,13 @@ package.loaded['org.allbinary.logic.visual.transform.info.objectConfig.GenericSt
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -110,6 +113,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -121,25 +127,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -150,22 +177,90 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 GenericStoreTransformInfoObjectConfig.__index = GenericStoreTransformInfoObjectConfig
 GenericStoreTransformInfoObjectConfig.className = 'GenericStoreTransformInfoObjectConfig'
 GenericStoreTransformInfoObjectConfig.javaClassName = 'org.allbinary.logic.visual.transform.info.objectConfig.GenericStoreTransformInfoObjectConfig'
@@ -214,7 +309,7 @@ GenericStoreTransformInfoObjectConfig.generate_j1 = (objectConfigDocument) =>
       stringBuffer\append(self\getTransformInfoInterface()\getName())
     else
       stringBuffer\append('No Owner!?#@')
-    self.logUtil\putF(tostring(stringBuffer), self, 'generate()')
+    self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, 'generate()')
   transformInfoHttpStoreInterface = self\getTransformInfoInterface()
   objectConfigDocumentString = XmlDocumentHelper.toString(objectConfigDocument)
   replaceHashMap = self\createReplaceHashMap(transformInfoHttpStoreInterface, objectConfigDocumentString)
@@ -230,34 +325,34 @@ GenericStoreTransformInfoObjectConfig.createReplaceHashMap = (transformInfoHttpS
 do
   jm_fn_3 = (java_a1, java_a2) ->
     return true and (java_a1 == nil or java_is(java_a1, 'TransformInfoHttp')) and (java_a2 == nil or type(java_a2) == 'string')
-  java_overload(GenericStoreTransformInfoObjectConfig, 'createReplaceHashMap', 2, jm_fn_3)
+  java_overload(GenericStoreTransformInfoObjectConfig, 'createReplaceHashMap', 2, jm_fn_3, 'ClassOrInterfaceType:TransformInfoHttp,ClassOrInterfaceType:String')
 GenericStoreTransformInfoObjectConfig.createHashMap = (transformInfoHttpStoreInterface, objectConfigDocumentString) =>
   hashMap = StdUtil.getInstance()\createHashMap()
   storeName = transformInfoHttpStoreInterface\getStoreName()
   propertiesHashMap = transformInfoHttpStoreInterface\getPropertiesHashMap()
   templateNameOverride = StringUtil.getInstance()\getNonNull(propertiesHashMap\get(TransformInfoData.getInstance().PARTIAL))
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-    self.logUtil\putF(require('allbinary_java').to_string('TemplateNameOverride: ') .. require('allbinary_java').to_string(templateNameOverride), self, 'generate()')
+    self.logUtil\putF('TemplateNameOverride: ' .. require('allbinary_java').to_string(templateNameOverride), self, 'generate()')
   templateNameStringBuffer = StringMaker.new()
   templateNameStringBuffer\append(storeName)
   templateNameStringBuffer\append(templateNameOverride)
   templateNameStringBuffer\append(CommonSeps.getInstance().SPACE)
   templateNameStringBuffer\append(RootTransformInfoData.NAME)
   templateNameKey = TransformInfoObjectConfigData.getInstance().VARKEY + TransformInfoData.getInstance().OWNER
-  if not rawequal(((string.find(objectConfigDocumentString, templateNameKey, 1, true) or 0) - 1), -1)
-    templateInterface = TransformTemplateFactory.getInstance()\getInstance(self.abeClientInformation, tostring(templateNameStringBuffer), transformInfoHttpStoreInterface\getPropertiesHashMap(), transformInfoHttpStoreInterface\getPageContext())
+  if not rawequal(((string.find(objectConfigDocumentString, templateNameKey, 1, true) or 0) - 1), -(1))
+    templateInterface = TransformTemplateFactory.getInstance()\getInstance(self.abeClientInformation, require('allbinary_java').to_string(templateNameStringBuffer), transformInfoHttpStoreInterface\getPropertiesHashMap(), transformInfoHttpStoreInterface\getPageContext())
     selectedTemplate = templateInterface\getName()
     hashMap\put(templateNameKey, selectedTemplate)
   return hashMap
 do
   jm_fn_4 = (java_a1, java_a2) ->
     return true and (java_a1 == nil or java_is(java_a1, 'TransformInfoHttp')) and (java_a2 == nil or type(java_a2) == 'string')
-  java_overload(GenericStoreTransformInfoObjectConfig, 'createHashMap', 2, jm_fn_4)
+  java_overload(GenericStoreTransformInfoObjectConfig, 'createHashMap', 2, jm_fn_4, 'ClassOrInterfaceType:TransformInfoHttp,ClassOrInterfaceType:String')
 GenericStoreTransformInfoObjectConfig.generate_j2 = (objectConfigDocumentString, hashMap) =>
   replace = Replace.new(hashMap)
   newObjectConfigDocument = DomDocumentHelper.create(replace\all(objectConfigDocumentString))
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-    self.logUtil\putF(require('allbinary_java').to_string('Final ObjectConfig: ') .. require('allbinary_java').to_string(XmlDocumentHelper.toString(newObjectConfigDocument)), self, 'generate()')
+    self.logUtil\putF('Final ObjectConfig: ' .. require('allbinary_java').to_string(XmlDocumentHelper.toString(newObjectConfigDocument)), self, 'generate()')
   return newObjectConfigDocument
 GenericStoreTransformInfoObjectConfig.generate = (...) =>
   count = select('#', ...)

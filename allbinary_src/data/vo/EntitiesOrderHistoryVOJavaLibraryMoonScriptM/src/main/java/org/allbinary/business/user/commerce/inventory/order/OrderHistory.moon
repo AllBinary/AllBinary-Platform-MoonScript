@@ -17,10 +17,13 @@ package.loaded['org.allbinary.business.user.commerce.inventory.order.OrderHistor
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -111,6 +114,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -122,25 +128,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -151,39 +178,124 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_super_found = setmetatable({}, {__mode: 'k'})
 local java_super
 java_super = (class_jm, name, count) ->
+  byName = java_super_found[class_jm]
+  byCount = byName and byName[name]
+  found = byCount and byCount[count]
+  if found != nil
+    return found
   mangled = name .. '_j' .. count
   current = class_jm
   while type(current) == 'table'
     method = rawget(current, mangled)
+    if method == nil
+      method = rawget(current, name)
+      if method != nil and method == rawget(current, name .. '__jdispatcher')
+        method = nil
     if method != nil
-      return method
-    method = rawget(current, name)
-    if method != nil and method != rawget(current, name .. '__jdispatcher')
-      return method
+      found = method
+      break
     parent = getmetatable(current)
     index = parent and parent.__index
     if index == current
       index = nil
     current = index
-  return class_jm[name]
+  if found == nil
+    return class_jm[name]
+  if byName == nil
+    byName = {}
+    java_super_found[class_jm] = byName
+  if byCount == nil
+    byCount = {}
+    byName[name] = byCount
+  byCount[count] = found
+  return found
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 OrderHistory.__index = OrderHistory
 OrderHistory.className = 'OrderHistory'
 OrderHistory.javaClassName = 'org.allbinary.business.user.commerce.inventory.order.OrderHistory'
@@ -192,32 +304,32 @@ OrderHistory.java_implements = ' OrderHistoryInterface '
 OrderHistory.java_interfaces = ->
   return {OrderHistoryInterface}
 OrderHistory._init_fields = =>
-  if self.userName == nil
-    self.userName = nil
-  if self.shippingAddress == nil
-    self.shippingAddress = nil
-  if self.billingAddress == nil
-    self.billingAddress = nil
-  if self.payment == nil
-    self.payment = nil
-  if self.shipDate == nil
-    self.shipDate = nil
-  if self.orderDate == nil
-    self.orderDate = nil
-  if self.transDate == nil
-    self.transDate = nil
-  if self.cancelDate == nil
-    self.cancelDate = nil
-  if self.status == nil
-    self.status = nil
-  if self.subTotal == nil
-    self.subTotal = nil
-  if self.shippingCost == nil
-    self.shippingCost = nil
-  if self.taxes == nil
-    self.taxes = nil
-  if self.total == nil
-    self.total = nil
+  if self.userName_pOrderHistory == nil
+    self.userName_pOrderHistory = nil
+  if self.shippingAddress_pOrderHistory == nil
+    self.shippingAddress_pOrderHistory = nil
+  if self.billingAddress_pOrderHistory == nil
+    self.billingAddress_pOrderHistory = nil
+  if self.payment_pOrderHistory == nil
+    self.payment_pOrderHistory = nil
+  if self.shipDate_pOrderHistory == nil
+    self.shipDate_pOrderHistory = nil
+  if self.orderDate_pOrderHistory == nil
+    self.orderDate_pOrderHistory = nil
+  if self.transDate_pOrderHistory == nil
+    self.transDate_pOrderHistory = nil
+  if self.cancelDate_pOrderHistory == nil
+    self.cancelDate_pOrderHistory = nil
+  if self.status_pOrderHistory == nil
+    self.status_pOrderHistory = nil
+  if self.subTotal_pOrderHistory == nil
+    self.subTotal_pOrderHistory = nil
+  if self.shippingCost_pOrderHistory == nil
+    self.shippingCost_pOrderHistory = nil
+  if self.taxes_pOrderHistory == nil
+    self.taxes_pOrderHistory = nil
+  if self.total_pOrderHistory == nil
+    self.total_pOrderHistory = nil
   return
 OrderHistory._jinit = (self, ...) ->
   count = select('#', ...)
@@ -243,19 +355,19 @@ OrderHistory._new1 = (self, basketInterface) ->
 OrderHistory._new2_1 = (self, basketInterface, orderHistory) ->
   java_super_init(Order, self, orderHistory\getStoreName(), basketInterface, orderHistory\getId(), orderHistory\getShippingMethod(), orderHistory\getSpecial(), orderHistory\getPaymentMethod())
   OrderHistory._init_fields(self)
-  self.userName = orderHistory\getUserName()
-  self.shippingAddress = orderHistory\getShippingAddress()
-  self.billingAddress = orderHistory\getBillingAddress()
-  self.payment = orderHistory\getPaymentInfo()
-  self.shipDate = orderHistory\getShipDate()
-  self.orderDate = orderHistory\getOrderDate()
-  self.transDate = orderHistory\getTransDate()
-  self.cancelDate = orderHistory\getCancelDate()
-  self.status = orderHistory\getStatus()
-  self.subTotal = orderHistory\getSubTotal()
-  self.shippingCost = orderHistory\getShippingCost()
-  self.taxes = orderHistory\getTaxes()
-  self.total = orderHistory\getTotal()
+  self.userName_pOrderHistory = orderHistory\getUserName()
+  self.shippingAddress_pOrderHistory = orderHistory\getShippingAddress()
+  self.billingAddress_pOrderHistory = orderHistory\getBillingAddress()
+  self.payment_pOrderHistory = orderHistory\getPaymentInfo()
+  self.shipDate_pOrderHistory = orderHistory\getShipDate()
+  self.orderDate_pOrderHistory = orderHistory\getOrderDate()
+  self.transDate_pOrderHistory = orderHistory\getTransDate()
+  self.cancelDate_pOrderHistory = orderHistory\getCancelDate()
+  self.status_pOrderHistory = orderHistory\getStatus()
+  self.subTotal_pOrderHistory = orderHistory\getSubTotal()
+  self.shippingCost_pOrderHistory = orderHistory\getShippingCost()
+  self.taxes_pOrderHistory = orderHistory\getTaxes()
+  self.total_pOrderHistory = orderHistory\getTotal()
   java_super(Order, 'setUserComments', 1)(self, orderHistory\getUserComments())
   java_super(Order, 'setUserCancelComments', 1)(self, orderHistory\getUserCancelComments())
   java_super(Order, 'setStoreComments', 1)(self, orderHistory\getStoreComments())
@@ -264,172 +376,172 @@ OrderHistory._new2_1 = (self, basketInterface, orderHistory) ->
 OrderHistory._new2_2 = (self, basketInterface, orderHistoryHashMap) ->
   java_super_init(Order, self, orderHistoryHashMap\get(StoreFrontData.getInstance().NAME), basketInterface, orderHistoryHashMap\get(OrderData.ID), orderHistoryHashMap\get(ShippingMethodData.NAME), orderHistoryHashMap\get(EntryData.getInstance().SPECIAL), orderHistoryHashMap\get(PaymentData.METHOD))
   OrderHistory._init_fields(self)
-  self.shippingAddress = StreetAddress.new(orderHistoryHashMap\get(ShippingAddressData.NAME), orderHistoryHashMap\get(ShippingAddressData.STREET), orderHistoryHashMap\get(ShippingAddressData.CITY), orderHistoryHashMap\get(ShippingAddressData.STATE), orderHistoryHashMap\get(ShippingAddressData.CODE), orderHistoryHashMap\get(ShippingAddressData.COUNTRY))
-  self.billingAddress = StreetAddress.new(orderHistoryHashMap\get(BillingAddressData.NAME), orderHistoryHashMap\get(BillingAddressData.STREET), orderHistoryHashMap\get(BillingAddressData.CITY), orderHistoryHashMap\get(BillingAddressData.STATE), orderHistoryHashMap\get(BillingAddressData.CODE), orderHistoryHashMap\get(BillingAddressData.COUNTRY))
-  self.payment = Payment.new(orderHistoryHashMap)
-  self.userName = orderHistoryHashMap\get(UserData.USERNAME)
-  self.orderDate = orderHistoryHashMap\get(OrderHistoryData.ORDERDATE)
-  self.shipDate = orderHistoryHashMap\get(OrderHistoryData.SHIPPEDDATE)
-  self.transDate = orderHistoryHashMap\get(OrderHistoryData.TRANSDATE)
-  self.cancelDate = orderHistoryHashMap\get(OrderHistoryData.CANCELDATE)
-  self.status = orderHistoryHashMap\get(OrderHistoryData.STATUS)
-  self.subTotal = Money.new(orderHistoryHashMap\get(OrderHistoryData.SUBTOTAL))
-  self.total = Money.new(orderHistoryHashMap\get(OrderHistoryData.TOTAL))
-  self.shippingCost = Money.new(orderHistoryHashMap\get(OrderHistoryData.SHIPPINGCOST))
-  self.taxes = Money.new(orderHistoryHashMap\get(OrderHistoryData.TAX))
+  self.shippingAddress_pOrderHistory = StreetAddress.new(orderHistoryHashMap\get(ShippingAddressData.NAME), orderHistoryHashMap\get(ShippingAddressData.STREET), orderHistoryHashMap\get(ShippingAddressData.CITY), orderHistoryHashMap\get(ShippingAddressData.STATE), orderHistoryHashMap\get(ShippingAddressData.CODE), orderHistoryHashMap\get(ShippingAddressData.COUNTRY))
+  self.billingAddress_pOrderHistory = StreetAddress.new(orderHistoryHashMap\get(BillingAddressData.NAME), orderHistoryHashMap\get(BillingAddressData.STREET), orderHistoryHashMap\get(BillingAddressData.CITY), orderHistoryHashMap\get(BillingAddressData.STATE), orderHistoryHashMap\get(BillingAddressData.CODE), orderHistoryHashMap\get(BillingAddressData.COUNTRY))
+  self.payment_pOrderHistory = Payment.new(orderHistoryHashMap)
+  self.userName_pOrderHistory = orderHistoryHashMap\get(UserData.USERNAME)
+  self.orderDate_pOrderHistory = orderHistoryHashMap\get(OrderHistoryData.ORDERDATE)
+  self.shipDate_pOrderHistory = orderHistoryHashMap\get(OrderHistoryData.SHIPPEDDATE)
+  self.transDate_pOrderHistory = orderHistoryHashMap\get(OrderHistoryData.TRANSDATE)
+  self.cancelDate_pOrderHistory = orderHistoryHashMap\get(OrderHistoryData.CANCELDATE)
+  self.status_pOrderHistory = orderHistoryHashMap\get(OrderHistoryData.STATUS)
+  self.subTotal_pOrderHistory = Money.new(orderHistoryHashMap\get(OrderHistoryData.SUBTOTAL))
+  self.total_pOrderHistory = Money.new(orderHistoryHashMap\get(OrderHistoryData.TOTAL))
+  self.shippingCost_pOrderHistory = Money.new(orderHistoryHashMap\get(OrderHistoryData.SHIPPINGCOST))
+  self.taxes_pOrderHistory = Money.new(orderHistoryHashMap\get(OrderHistoryData.TAX))
   java_super(Order, 'setUserComments', 1)(self, orderHistoryHashMap\get(OrderData.CUSTOMERCOMMENT))
   java_super(Order, 'setUserCancelComments', 1)(self, orderHistoryHashMap\get(OrderData.CUSTOMERCANCELCOMMENT))
   java_super(Order, 'setStoreComments', 1)(self, orderHistoryHashMap\get(OrderData.STORECOMMENT))
   java_super(Order, 'setStoreCancelComments', 1)(self, orderHistoryHashMap\get(OrderData.STORECANCELCOMMENT))
   return self
 OrderHistory.setUserName = (value) =>
-  self.userName = value
+  self.userName_pOrderHistory = value
   return
 do
   jm_fn_3 = (java_a1) ->
     return true and (java_a1 == nil or type(java_a1) == 'string')
-  java_overload(OrderHistory, 'setUserName', 1, jm_fn_3)
+  java_overload(OrderHistory, 'setUserName', 1, jm_fn_3, 'ClassOrInterfaceType:String')
 OrderHistory.setDefaultShippingAddress = (shippingAddress) =>
-  self.shippingAddress = shippingAddress
+  self.shippingAddress_pOrderHistory = shippingAddress
   return
 do
   jm_fn_4 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'StreetAddress'))
-  java_overload(OrderHistory, 'setDefaultShippingAddress', 1, jm_fn_4)
+  java_overload(OrderHistory, 'setDefaultShippingAddress', 1, jm_fn_4, 'ClassOrInterfaceType:StreetAddress')
 OrderHistory.setBillingAddress = (billingAddress) =>
-  self.billingAddress = billingAddress
+  self.billingAddress_pOrderHistory = billingAddress
   return
 do
   jm_fn_5 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'StreetAddress'))
-  java_overload(OrderHistory, 'setBillingAddress', 1, jm_fn_5)
+  java_overload(OrderHistory, 'setBillingAddress', 1, jm_fn_5, 'ClassOrInterfaceType:StreetAddress')
 OrderHistory.setPaymentInfo = (payment) =>
-  self.payment = payment
+  self.payment_pOrderHistory = payment
   return
 do
   jm_fn_6 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'Payment'))
-  java_overload(OrderHistory, 'setPaymentInfo', 1, jm_fn_6)
+  java_overload(OrderHistory, 'setPaymentInfo', 1, jm_fn_6, 'ClassOrInterfaceType:Payment')
 OrderHistory.setShipDate = (value) =>
-  self.shipDate = value
+  self.shipDate_pOrderHistory = value
   return
 do
   jm_fn_7 = (java_a1) ->
     return true and (java_a1 == nil or type(java_a1) == 'string')
-  java_overload(OrderHistory, 'setShipDate', 1, jm_fn_7)
+  java_overload(OrderHistory, 'setShipDate', 1, jm_fn_7, 'ClassOrInterfaceType:String')
 OrderHistory.setOrderDate = (value) =>
-  self.orderDate = value
+  self.orderDate_pOrderHistory = value
   return
 do
   jm_fn_8 = (java_a1) ->
     return true and (java_a1 == nil or type(java_a1) == 'string')
-  java_overload(OrderHistory, 'setOrderDate', 1, jm_fn_8)
+  java_overload(OrderHistory, 'setOrderDate', 1, jm_fn_8, 'ClassOrInterfaceType:String')
 OrderHistory.setTransDate = (value) =>
-  self.transDate = value
+  self.transDate_pOrderHistory = value
   return
 do
   jm_fn_9 = (java_a1) ->
     return true and (java_a1 == nil or type(java_a1) == 'string')
-  java_overload(OrderHistory, 'setTransDate', 1, jm_fn_9)
+  java_overload(OrderHistory, 'setTransDate', 1, jm_fn_9, 'ClassOrInterfaceType:String')
 OrderHistory.setCancelDate = (value) =>
-  self.cancelDate = value
+  self.cancelDate_pOrderHistory = value
   return
 do
   jm_fn_10 = (java_a1) ->
     return true and (java_a1 == nil or type(java_a1) == 'string')
-  java_overload(OrderHistory, 'setCancelDate', 1, jm_fn_10)
+  java_overload(OrderHistory, 'setCancelDate', 1, jm_fn_10, 'ClassOrInterfaceType:String')
 OrderHistory.setStatus = (value) =>
-  self.status = value
+  self.status_pOrderHistory = value
   return
 do
   jm_fn_11 = (java_a1) ->
     return true and (java_a1 == nil or type(java_a1) == 'string')
-  java_overload(OrderHistory, 'setStatus', 1, jm_fn_11)
+  java_overload(OrderHistory, 'setStatus', 1, jm_fn_11, 'ClassOrInterfaceType:String')
 OrderHistory.setSubTotal = (value) =>
-  self.subTotal = value
+  self.subTotal_pOrderHistory = value
   return
 do
   jm_fn_12 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'Money'))
-  java_overload(OrderHistory, 'setSubTotal', 1, jm_fn_12)
+  java_overload(OrderHistory, 'setSubTotal', 1, jm_fn_12, 'ClassOrInterfaceType:Money')
 OrderHistory.setShippingCost = (value) =>
-  self.shippingCost = value
+  self.shippingCost_pOrderHistory = value
   return
 do
   jm_fn_13 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'Money'))
-  java_overload(OrderHistory, 'setShippingCost', 1, jm_fn_13)
+  java_overload(OrderHistory, 'setShippingCost', 1, jm_fn_13, 'ClassOrInterfaceType:Money')
 OrderHistory.setTaxes = (value) =>
-  self.taxes = value
+  self.taxes_pOrderHistory = value
   return
 do
   jm_fn_14 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'Money'))
-  java_overload(OrderHistory, 'setTaxes', 1, jm_fn_14)
+  java_overload(OrderHistory, 'setTaxes', 1, jm_fn_14, 'ClassOrInterfaceType:Money')
 OrderHistory.setTotal = (value) =>
-  self.total = value
+  self.total_pOrderHistory = value
   return
 do
   jm_fn_15 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'Money'))
-  java_overload(OrderHistory, 'setTotal', 1, jm_fn_15)
+  java_overload(OrderHistory, 'setTotal', 1, jm_fn_15, 'ClassOrInterfaceType:Money')
 OrderHistory.getUserName = =>
-  return self.userName
-java_overload(OrderHistory, 'getUserName', 0)
+  return self.userName_pOrderHistory
+java_overload(OrderHistory, 'getUserName', 0, nil, '')
 OrderHistory.getShippingAddress = =>
-  return self.shippingAddress
-java_overload(OrderHistory, 'getShippingAddress', 0)
+  return self.shippingAddress_pOrderHistory
+java_overload(OrderHistory, 'getShippingAddress', 0, nil, '')
 OrderHistory.getBillingAddress = =>
-  return self.billingAddress
-java_overload(OrderHistory, 'getBillingAddress', 0)
+  return self.billingAddress_pOrderHistory
+java_overload(OrderHistory, 'getBillingAddress', 0, nil, '')
 OrderHistory.getPaymentInfo = =>
-  return self.payment
-java_overload(OrderHistory, 'getPaymentInfo', 0)
+  return self.payment_pOrderHistory
+java_overload(OrderHistory, 'getPaymentInfo', 0, nil, '')
 OrderHistory.getShipDate = =>
-  return self.shipDate
-java_overload(OrderHistory, 'getShipDate', 0)
+  return self.shipDate_pOrderHistory
+java_overload(OrderHistory, 'getShipDate', 0, nil, '')
 OrderHistory.getOrderDate = =>
-  return self.orderDate
-java_overload(OrderHistory, 'getOrderDate', 0)
+  return self.orderDate_pOrderHistory
+java_overload(OrderHistory, 'getOrderDate', 0, nil, '')
 OrderHistory.getTransDate = =>
-  return self.transDate
-java_overload(OrderHistory, 'getTransDate', 0)
+  return self.transDate_pOrderHistory
+java_overload(OrderHistory, 'getTransDate', 0, nil, '')
 OrderHistory.getCancelDate = =>
-  return self.cancelDate
-java_overload(OrderHistory, 'getCancelDate', 0)
+  return self.cancelDate_pOrderHistory
+java_overload(OrderHistory, 'getCancelDate', 0, nil, '')
 OrderHistory.getStatus = =>
-  return self.status
-java_overload(OrderHistory, 'getStatus', 0)
+  return self.status_pOrderHistory
+java_overload(OrderHistory, 'getStatus', 0, nil, '')
 OrderHistory.getSubTotal = =>
-  return self.subTotal
-java_overload(OrderHistory, 'getSubTotal', 0)
+  return self.subTotal_pOrderHistory
+java_overload(OrderHistory, 'getSubTotal', 0, nil, '')
 OrderHistory.getShippingCost = =>
-  return self.shippingCost
-java_overload(OrderHistory, 'getShippingCost', 0)
+  return self.shippingCost_pOrderHistory
+java_overload(OrderHistory, 'getShippingCost', 0, nil, '')
 OrderHistory.getTaxes = =>
-  return self.taxes
-java_overload(OrderHistory, 'getTaxes', 0)
+  return self.taxes_pOrderHistory
+java_overload(OrderHistory, 'getTaxes', 0, nil, '')
 OrderHistory.getTotal = =>
-  return self.total
-java_overload(OrderHistory, 'getTotal', 0)
+  return self.total_pOrderHistory
+java_overload(OrderHistory, 'getTotal', 0, nil, '')
 OrderHistory.toHashMap = =>
   hashMap = StdUtil.getInstance()\createHashMap()
-  hashMap\put(UserData.USERNAME, self.userName)
-  hashMap\put(OrderHistoryData.ORDERDATE, self.orderDate)
-  hashMap\put(OrderHistoryData.SHIPPEDDATE, self.shipDate)
-  hashMap\put(OrderHistoryData.TRANSDATE, self.transDate)
-  hashMap\put(OrderHistoryData.CANCELDATE, self.cancelDate)
-  hashMap\put(OrderHistoryData.ORDERDATEFORMATTED, tostring(Date.new(require('allbinary_java').number_value(self.orderDate, 'longValue'))))
-  hashMap\put(OrderHistoryData.SHIPPEDDATEFORMATTED, tostring(Date.new(require('allbinary_java').number_value(self.shipDate, 'longValue'))))
-  hashMap\put(OrderHistoryData.TRANSDATEFORMATTED, tostring(Date.new(require('allbinary_java').number_value(self.transDate, 'longValue'))))
-  hashMap\put(OrderHistoryData.CANCELDATEFORMATTED, tostring(Date.new(require('allbinary_java').number_value(self.cancelDate, 'longValue'))))
-  hashMap\put(OrderHistoryData.STATUS, self.status)
-  hashMap\put(OrderHistoryData.SUBTOTAL, tostring(self.subTotal))
-  hashMap\put(OrderHistoryData.TOTAL, tostring(self.total))
-  hashMap\put(OrderHistoryData.SHIPPINGCOST, tostring(self.shippingCost))
-  hashMap\put(OrderHistoryData.TAX, tostring(self.taxes))
+  hashMap\put(UserData.USERNAME, self.userName_pOrderHistory)
+  hashMap\put(OrderHistoryData.ORDERDATE, self.orderDate_pOrderHistory)
+  hashMap\put(OrderHistoryData.SHIPPEDDATE, self.shipDate_pOrderHistory)
+  hashMap\put(OrderHistoryData.TRANSDATE, self.transDate_pOrderHistory)
+  hashMap\put(OrderHistoryData.CANCELDATE, self.cancelDate_pOrderHistory)
+  hashMap\put(OrderHistoryData.ORDERDATEFORMATTED, require('allbinary_java').to_string(Date.new(require('allbinary_java').number_value(self.orderDate_pOrderHistory, 'longValue'))))
+  hashMap\put(OrderHistoryData.SHIPPEDDATEFORMATTED, require('allbinary_java').to_string(Date.new(require('allbinary_java').number_value(self.shipDate_pOrderHistory, 'longValue'))))
+  hashMap\put(OrderHistoryData.TRANSDATEFORMATTED, require('allbinary_java').to_string(Date.new(require('allbinary_java').number_value(self.transDate_pOrderHistory, 'longValue'))))
+  hashMap\put(OrderHistoryData.CANCELDATEFORMATTED, require('allbinary_java').to_string(Date.new(require('allbinary_java').number_value(self.cancelDate_pOrderHistory, 'longValue'))))
+  hashMap\put(OrderHistoryData.STATUS, self.status_pOrderHistory)
+  hashMap\put(OrderHistoryData.SUBTOTAL, require('allbinary_java').to_string(self.subTotal_pOrderHistory))
+  hashMap\put(OrderHistoryData.TOTAL, require('allbinary_java').to_string(self.total_pOrderHistory))
+  hashMap\put(OrderHistoryData.SHIPPINGCOST, require('allbinary_java').to_string(self.shippingCost_pOrderHistory))
+  hashMap\put(OrderHistoryData.TAX, require('allbinary_java').to_string(self.taxes_pOrderHistory))
   return hashMap
-java_overload(OrderHistory, 'toHashMap', 0)
+java_overload(OrderHistory, 'toHashMap', 0, nil, '')
 OrderHistory.toXmlNode = (document) =>
   hashMap = self\toHashMap()
   keySet = hashMap\keySet()
@@ -438,12 +550,12 @@ OrderHistory.toXmlNode = (document) =>
   node = document\createElement(OrderHistoryData.ORDERHISTORY)
   node\appendChild(java_super(Order, 'toXmlNode', 1)(self, document))
   billingAddressNode = document\createElement(BillingAddressData.BILLINGADDRESS)
-  billingAddressNode\appendChild(self.billingAddress\toXmlNode(document))
+  billingAddressNode\appendChild(self.billingAddress_pOrderHistory\toXmlNode(document))
   shippingAddressNode = document\createElement(ShippingAddressData.SHIPPINGADDRESS)
-  shippingAddressNode\appendChild(self.shippingAddress\toXmlNode(document))
+  shippingAddressNode\appendChild(self.shippingAddress_pOrderHistory\toXmlNode(document))
   node\appendChild(billingAddressNode)
   node\appendChild(shippingAddressNode)
-  node\appendChild(self.payment\toXmlNode(document))
+  node\appendChild(self.payment_pOrderHistory\toXmlNode(document))
   for i = 0, size - 1
     name = keyArray[i + 1]
     value = hashMap\get(name)
@@ -453,9 +565,9 @@ OrderHistory.toXmlNode = (document) =>
 do
   jm_fn_16 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-  java_overload(OrderHistory, 'toXmlNode', 1, jm_fn_16)
+  java_overload(OrderHistory, 'toXmlNode', 1, jm_fn_16, 'ClassOrInterfaceType:Document')
 OrderHistory.getPaymentMethod = =>
   return java_super(Order, 'getPaymentMethod', 0)(self)
-java_overload(OrderHistory, 'getPaymentMethod', 0)
+java_overload(OrderHistory, 'getPaymentMethod', 0, nil, '')
 return OrderHistory
 

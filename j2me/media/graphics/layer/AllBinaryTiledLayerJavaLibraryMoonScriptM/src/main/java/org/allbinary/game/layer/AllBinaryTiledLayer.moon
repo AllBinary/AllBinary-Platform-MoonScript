@@ -17,10 +17,13 @@ package.loaded['org.allbinary.game.layer.AllBinaryTiledLayer'] = AllBinaryTiledL
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -94,6 +97,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -105,25 +111,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -134,39 +161,124 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_super_found = setmetatable({}, {__mode: 'k'})
 local java_super
 java_super = (class_jm, name, count) ->
+  byName = java_super_found[class_jm]
+  byCount = byName and byName[name]
+  found = byCount and byCount[count]
+  if found != nil
+    return found
   mangled = name .. '_j' .. count
   current = class_jm
   while type(current) == 'table'
     method = rawget(current, mangled)
+    if method == nil
+      method = rawget(current, name)
+      if method != nil and method == rawget(current, name .. '__jdispatcher')
+        method = nil
     if method != nil
-      return method
-    method = rawget(current, name)
-    if method != nil and method != rawget(current, name .. '__jdispatcher')
-      return method
+      found = method
+      break
     parent = getmetatable(current)
     index = parent and parent.__index
     if index == current
       index = nil
     current = index
-  return class_jm[name]
+  if found == nil
+    return class_jm[name]
+  if byName == nil
+    byName = {}
+    java_super_found[class_jm] = byName
+  if byCount == nil
+    byCount = {}
+    byName[name] = byCount
+  byCount[count] = found
+  return found
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 AllBinaryTiledLayer.__index = AllBinaryTiledLayer
 AllBinaryTiledLayer.className = 'AllBinaryTiledLayer'
 AllBinaryTiledLayer.javaClassName = 'org.allbinary.game.layer.AllBinaryTiledLayer'
@@ -175,34 +287,34 @@ AllBinaryTiledLayer.java_implements = ' NamedInterface PaintableInterface '
 AllBinaryTiledLayer.java_interfaces = ->
   return {NamedInterface, PaintableInterface}
 AllBinaryTiledLayer._init_fields = =>
-  if self.cellWidth == nil
-    self.cellWidth = 0
-  if self.cellHeight == nil
-    self.cellHeight = 0
-  if self.halfWidth == nil
-    self.halfWidth = 0
-  if self.halfHeight == nil
-    self.halfHeight = 0
-  if self.halfCellWidth == nil
-    self.halfCellWidth = 0
-  if self.halfCellHeight == nil
-    self.halfCellHeight = 0
-  if self.dataId == nil
-    self.dataId = nil
+  if self.cellWidth_pAllBinaryTiledLayer == nil
+    self.cellWidth_pAllBinaryTiledLayer = 0
+  if self.cellHeight_pAllBinaryTiledLayer == nil
+    self.cellHeight_pAllBinaryTiledLayer = 0
+  if self.halfWidth_pAllBinaryTiledLayer == nil
+    self.halfWidth_pAllBinaryTiledLayer = 0
+  if self.halfHeight_pAllBinaryTiledLayer == nil
+    self.halfHeight_pAllBinaryTiledLayer = 0
+  if self.halfCellWidth_pAllBinaryTiledLayer == nil
+    self.halfCellWidth_pAllBinaryTiledLayer = 0
+  if self.halfCellHeight_pAllBinaryTiledLayer == nil
+    self.halfCellHeight_pAllBinaryTiledLayer = 0
+  if self.dataId_pAllBinaryTiledLayer == nil
+    self.dataId_pAllBinaryTiledLayer = nil
   return
 AllBinaryTiledLayer._jinit = (self, dataId, width, height, cellWidth, cellHeight) ->
   java_super_init(Layer, self, 0, 0)
   AllBinaryTiledLayer._init_fields(self)
-  self.dataId = dataId
+  self.dataId_pAllBinaryTiledLayer = dataId
   self\setLayerWidth(width)
   self\setLayerHeight(height)
   java_super(Layer, 'setPosition', 3)(self, 0, 0, 0)
-  self.cellWidth = cellWidth
-  self.cellHeight = cellHeight
-  self.halfWidth = (((self\getWidth()) // (1 << (1))))
-  self.halfHeight = (((self\getHeight()) // (1 << (1))))
-  self.halfCellWidth = (((cellWidth) // (1 << (1))))
-  self.halfCellHeight = (((cellHeight) // (1 << (1))))
+  self.cellWidth_pAllBinaryTiledLayer = cellWidth
+  self.cellHeight_pAllBinaryTiledLayer = cellHeight
+  self.halfWidth_pAllBinaryTiledLayer = (((self\getWidth()) // (1 << ((1) & 31))))
+  self.halfHeight_pAllBinaryTiledLayer = (((self\getHeight()) // (1 << ((1) & 31))))
+  self.halfCellWidth_pAllBinaryTiledLayer = (((cellWidth) // (1 << ((1) & 31))))
+  self.halfCellHeight_pAllBinaryTiledLayer = (((cellHeight) // (1 << ((1) & 31))))
   return self
 AllBinaryTiledLayer.new = (...) ->
   self = setmetatable({}, AllBinaryTiledLayer)
@@ -218,7 +330,7 @@ AllBinaryTiledLayer.setCells = (mapTwoDArray) =>
   stringBuffer\appendint(self\getRows())
   stringBuffer\append(' columns: ')
   stringBuffer\appendint(self\getColumns())
-  self.logUtil\putF(tostring(stringBuffer), self, 'setCells')
+  self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, 'setCells')
   rows = self\getRows()
   columns = self\getColumns()
   for col = 0, columns - 1
@@ -228,7 +340,7 @@ AllBinaryTiledLayer.setCells = (mapTwoDArray) =>
 do
   jm_fn_3 = (java_a1) ->
     return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
-  java_overload(AllBinaryTiledLayer, 'setCells', 1, jm_fn_3)
+  java_overload(AllBinaryTiledLayer, 'setCells', 1, jm_fn_3, 'ArrayType:[ArrayType:')
 AllBinaryTiledLayer.updateCells = (mapTwoDArray, fromTileId, toTileId) =>
   rows = self\getRows()
   columns = self\getColumns()
@@ -241,70 +353,70 @@ AllBinaryTiledLayer.updateCells = (mapTwoDArray, fromTileId, toTileId) =>
 do
   jm_fn_4 = (java_a1, java_a2, java_a3) ->
     return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table'))) and type(java_a2) == 'number' and type(java_a3) == 'number'
-  java_overload(AllBinaryTiledLayer, 'updateCells', 3, jm_fn_4)
+  java_overload(AllBinaryTiledLayer, 'updateCells', 3, jm_fn_4, 'ArrayType:[ArrayType:,INT:,INT:')
 AllBinaryTiledLayer.getName = =>
   return (getmetatable(self).javaClassName or getmetatable(self).className)
-java_overload(AllBinaryTiledLayer, 'getName', 0)
+java_overload(AllBinaryTiledLayer, 'getName', 0, nil, '')
 AllBinaryTiledLayer.paint = (graphics) =>
   return
 do
   jm_fn_5 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-  java_overload(AllBinaryTiledLayer, 'paint', 1, jm_fn_5)
+  java_overload(AllBinaryTiledLayer, 'paint', 1, jm_fn_5, 'ClassOrInterfaceType:Graphics')
 AllBinaryTiledLayer.paintThreed = (graphics) =>
   return
 do
   jm_fn_6 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-  java_overload(AllBinaryTiledLayer, 'paintThreed', 1, jm_fn_6)
+  java_overload(AllBinaryTiledLayer, 'paintThreed', 1, jm_fn_6, 'ClassOrInterfaceType:Graphics')
 AllBinaryTiledLayer.getX2 = =>
-  return self.x + self\getWidth()
-java_overload(AllBinaryTiledLayer, 'getX2', 0)
+  return (((self.x + self\getWidth()) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+java_overload(AllBinaryTiledLayer, 'getX2', 0, nil, '')
 AllBinaryTiledLayer.getY2 = =>
-  return self.y + self\getHeight()
-java_overload(AllBinaryTiledLayer, 'getY2', 0)
+  return (((self.y + self\getHeight()) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+java_overload(AllBinaryTiledLayer, 'getY2', 0, nil, '')
 AllBinaryTiledLayer.getZ2 = =>
-  return java_int((self.z + self\getDepth()))
-java_overload(AllBinaryTiledLayer, 'getZ2', 0)
+  return ((((self.z + self\getDepth())) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+java_overload(AllBinaryTiledLayer, 'getZ2', 0, nil, '')
 AllBinaryTiledLayer.getCellWidth = =>
-  return self.cellWidth
-java_overload(AllBinaryTiledLayer, 'getCellWidth', 0)
+  return self.cellWidth_pAllBinaryTiledLayer
+java_overload(AllBinaryTiledLayer, 'getCellWidth', 0, nil, '')
 AllBinaryTiledLayer.getCellHeight = =>
-  return self.cellHeight
-java_overload(AllBinaryTiledLayer, 'getCellHeight', 0)
+  return self.cellHeight_pAllBinaryTiledLayer
+java_overload(AllBinaryTiledLayer, 'getCellHeight', 0, nil, '')
 AllBinaryTiledLayer.getCell = (col, row) =>
-  return -1
+  return -(1)
 do
   jm_fn_7 = (java_a1, java_a2) ->
     return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-  java_overload(AllBinaryTiledLayer, 'getCell', 2, jm_fn_7)
+  java_overload(AllBinaryTiledLayer, 'getCell', 2, jm_fn_7, 'INT:,INT:')
 AllBinaryTiledLayer.getColumns = =>
-  return -1
-java_overload(AllBinaryTiledLayer, 'getColumns', 0)
+  return -(1)
+java_overload(AllBinaryTiledLayer, 'getColumns', 0, nil, '')
 AllBinaryTiledLayer.getRows = =>
-  return -1
-java_overload(AllBinaryTiledLayer, 'getRows', 0)
+  return -(1)
+java_overload(AllBinaryTiledLayer, 'getRows', 0, nil, '')
 AllBinaryTiledLayer.setCell = (col, row, tileIndex) =>
   return
 do
   jm_fn_8 = (java_a1, java_a2, java_a3) ->
     return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
-  java_overload(AllBinaryTiledLayer, 'setCell', 3, jm_fn_8)
+  java_overload(AllBinaryTiledLayer, 'setCell', 3, jm_fn_8, 'INT:,INT:,INT:')
 AllBinaryTiledLayer.getHalfWidth = =>
-  return self.halfWidth
-java_overload(AllBinaryTiledLayer, 'getHalfWidth', 0)
+  return self.halfWidth_pAllBinaryTiledLayer
+java_overload(AllBinaryTiledLayer, 'getHalfWidth', 0, nil, '')
 AllBinaryTiledLayer.getHalfHeight = =>
-  return self.halfHeight
-java_overload(AllBinaryTiledLayer, 'getHalfHeight', 0)
+  return self.halfHeight_pAllBinaryTiledLayer
+java_overload(AllBinaryTiledLayer, 'getHalfHeight', 0, nil, '')
 AllBinaryTiledLayer.getDataId = =>
-  return self.dataId
-java_overload(AllBinaryTiledLayer, 'getDataId', 0)
+  return self.dataId_pAllBinaryTiledLayer
+java_overload(AllBinaryTiledLayer, 'getDataId', 0, nil, '')
 AllBinaryTiledLayer.getHalfCellWidth = =>
-  return self.halfCellWidth
-java_overload(AllBinaryTiledLayer, 'getHalfCellWidth', 0)
+  return self.halfCellWidth_pAllBinaryTiledLayer
+java_overload(AllBinaryTiledLayer, 'getHalfCellWidth', 0, nil, '')
 AllBinaryTiledLayer.getHalfCellHeight = =>
-  return self.halfCellHeight
-java_overload(AllBinaryTiledLayer, 'getHalfCellHeight', 0)
+  return self.halfCellHeight_pAllBinaryTiledLayer
+java_overload(AllBinaryTiledLayer, 'getHalfCellHeight', 0, nil, '')
 AllBinaryTiledLayer.isOnTileLayer = (column, row) =>
   if self\getColumns() > column and self\getRows() > row and row >= 0 and column >= 0
     return true
@@ -314,12 +426,12 @@ AllBinaryTiledLayer.isOnTileLayer = (column, row) =>
 do
   jm_fn_9 = (java_a1, java_a2) ->
     return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-  java_overload(AllBinaryTiledLayer, 'isOnTileLayer', 2, jm_fn_9)
+  java_overload(AllBinaryTiledLayer, 'isOnTileLayer', 2, jm_fn_9, 'INT:,INT:')
 AllBinaryTiledLayer.getAnimatedTile = (animationTileIndex) =>
   return animationTileIndex
 do
   jm_fn_10 = (java_a1) ->
     return true and type(java_a1) == 'number'
-  java_overload(AllBinaryTiledLayer, 'getAnimatedTile', 1, jm_fn_10)
+  java_overload(AllBinaryTiledLayer, 'getAnimatedTile', 1, jm_fn_10, 'INT:')
 return AllBinaryTiledLayer
 

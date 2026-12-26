@@ -17,10 +17,13 @@ package.loaded['org.allbinary.image.opengles.OpenGLESGL11VBOImage'] = OpenGLESGL
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -44,10 +47,11 @@ OpenGLESImage = require('org.allbinary.image.opengles.OpenGLESImage')
 local java_new_array
 java_new_array = (default, size, ...) ->
   array = {n: size}
-  for index = 1, size
-    if select('#', ...) > 0
+  if select('#', ...) > 0
+    for index = 1, size
       array[index] = java_new_array(default, ...)
-    else
+  else
+    for index = 1, size
       array[index] = default
   return array
 local java_typed_array
@@ -112,6 +116,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -123,25 +130,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -152,74 +180,159 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_super_found = setmetatable({}, {__mode: 'k'})
 local java_super
 java_super = (class_jm, name, count) ->
+  byName = java_super_found[class_jm]
+  byCount = byName and byName[name]
+  found = byCount and byCount[count]
+  if found != nil
+    return found
   mangled = name .. '_j' .. count
   current = class_jm
   while type(current) == 'table'
     method = rawget(current, mangled)
+    if method == nil
+      method = rawget(current, name)
+      if method != nil and method == rawget(current, name .. '__jdispatcher')
+        method = nil
     if method != nil
-      return method
-    method = rawget(current, name)
-    if method != nil and method != rawget(current, name .. '__jdispatcher')
-      return method
+      found = method
+      break
     parent = getmetatable(current)
     index = parent and parent.__index
     if index == current
       index = nil
     current = index
-  return class_jm[name]
+  if found == nil
+    return class_jm[name]
+  if byName == nil
+    byName = {}
+    java_super_found[class_jm] = byName
+  if byCount == nil
+    byCount = {}
+    byName[name] = byCount
+  byCount[count] = found
+  return found
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 OpenGLESGL11VBOImage.__index = OpenGLESGL11VBOImage
 OpenGLESGL11VBOImage.className = 'OpenGLESGL11VBOImage'
 OpenGLESGL11VBOImage.javaClassName = 'org.allbinary.image.opengles.OpenGLESGL11VBOImage'
 setmetatable(OpenGLESGL11VBOImage, {__index: OpenGLESImage})
 OpenGLESGL11VBOImage._init_fields = =>
-  self.glUtil = GLUtil.getInstance()
-  self.textureVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2)\order(ByteOrder.nativeOrder())\asFloatBuffer()
+  self.glUtil_pOpenGLESGL11VBOImage = GLUtil.getInstance()
+  self.textureVertexFloatBuffer_pOpenGLESGL11VBOImage = ByteBuffer.allocateDirect(4 * 4 * 2)\order(ByteOrder.nativeOrder())\asFloatBuffer()
   self.regionRectangleFloatArray = {jt: 'F', 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0}
   self.regionRectangleVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 3)\order(ByteOrder.nativeOrder())\asFloatBuffer()
-  self.regionTextureRectangleFloatArray = java_typed_array('F', java_new_array(0.0, 8))
-  self.regionTextureVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2)\order(ByteOrder.nativeOrder())\asFloatBuffer()
+  self.regionTextureRectangleFloatArray_pOpenGLESGL11VBOImage = java_typed_array('F', java_new_array(0.0, 8))
+  self.regionTextureVertexFloatBuffer_pOpenGLESGL11VBOImage = ByteBuffer.allocateDirect(4 * 4 * 2)\order(ByteOrder.nativeOrder())\asFloatBuffer()
   return
 OpenGLESGL11VBOImage._jinit = (self, image, bitmapFactory, textureFactory) ->
   java_super_init(OpenGLESImage, self, image, bitmapFactory, textureFactory)
   OpenGLESGL11VBOImage._init_fields(self)
   self\initVertices()
   self.regionRectangleVertexFloatBuffer\put(FloatBuffer.wrap(self.regionRectangleFloatArray))
-  self.regionTextureVertexFloatBuffer\put(FloatBuffer.wrap(self.regionTextureRectangleFloatArray))
+  self.regionTextureVertexFloatBuffer_pOpenGLESGL11VBOImage\put(FloatBuffer.wrap(self.regionTextureRectangleFloatArray_pOpenGLESGL11VBOImage))
   return self
 OpenGLESGL11VBOImage.new = (...) ->
   self = setmetatable({}, OpenGLESGL11VBOImage)
   OpenGLESGL11VBOImage._jinit(self, ...)
   return self
 OpenGLESGL11VBOImage.initVertices = =>
-  self.textureVertexFloatBuffer\put(0.0)
-  self.textureVertexFloatBuffer\put(1.0)
-  self.textureVertexFloatBuffer\put(1.0)
-  self.textureVertexFloatBuffer\put(1.0)
-  self.textureVertexFloatBuffer\put(0.0)
-  self.textureVertexFloatBuffer\put(0.0)
-  self.textureVertexFloatBuffer\put(1.0)
-  self.textureVertexFloatBuffer\put(0.0)
-  self.textureVertexFloatBuffer\rewind()
+  self.textureVertexFloatBuffer_pOpenGLESGL11VBOImage\put(0.0)
+  self.textureVertexFloatBuffer_pOpenGLESGL11VBOImage\put(1.0)
+  self.textureVertexFloatBuffer_pOpenGLESGL11VBOImage\put(1.0)
+  self.textureVertexFloatBuffer_pOpenGLESGL11VBOImage\put(1.0)
+  self.textureVertexFloatBuffer_pOpenGLESGL11VBOImage\put(0.0)
+  self.textureVertexFloatBuffer_pOpenGLESGL11VBOImage\put(0.0)
+  self.textureVertexFloatBuffer_pOpenGLESGL11VBOImage\put(1.0)
+  self.textureVertexFloatBuffer_pOpenGLESGL11VBOImage\put(0.0)
+  self.textureVertexFloatBuffer_pOpenGLESGL11VBOImage\rewind()
   return
-java_overload(OpenGLESGL11VBOImage, 'initVertices', 0)
+java_overload(OpenGLESGL11VBOImage, 'initVertices', 0, nil, '')
 OpenGLESGL11VBOImage.set = (gl) =>
   gl10 = gl
   if java_super(OpenGLESImage, 'initTexture', 1)(self, gl10)
@@ -230,32 +343,36 @@ OpenGLESGL11VBOImage.set = (gl) =>
 do
   jm_fn_3 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'GL'))
-  java_overload(OpenGLESGL11VBOImage, 'set', 1, jm_fn_3)
+  java_overload(OpenGLESGL11VBOImage, 'set', 1, jm_fn_3, 'ClassOrInterfaceType:GL')
 OpenGLESGL11VBOImage.drawRegion = (gl, viewHeight, x_src, y_src, width, height, x, y, z) =>
+  x_src = x_src + 0.0
+  y_src = y_src + 0.0
+  width = width + 0.0
+  height = height + 0.0
   self.regionRectangleFloatArray[1] = (x + 0.0)
-  self.regionRectangleFloatArray[8] = (viewHeight - y + 0.0)
+  self.regionRectangleFloatArray[8] = ((((viewHeight - y) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) + 0.0)
   self.regionRectangleFloatArray[2] = self.regionRectangleFloatArray[8] - height
   self.regionRectangleFloatArray[4] = (x + 0.0) + width
   self.regionRectangleFloatArray[5] = self.regionRectangleFloatArray[2]
   self.regionRectangleFloatArray[7] = (x + 0.0)
   self.regionRectangleFloatArray[10] = self.regionRectangleFloatArray[4]
   self.regionRectangleFloatArray[11] = self.regionRectangleFloatArray[8]
-  self.regionTextureRectangleFloatArray[1] = x_src / self\getWidth()
-  self.regionTextureRectangleFloatArray[2] = (y_src + height) / self\getHeight()
-  self.regionTextureRectangleFloatArray[3] = (x_src + width) / self\getWidth()
-  self.regionTextureRectangleFloatArray[4] = self.regionTextureRectangleFloatArray[2]
-  self.regionTextureRectangleFloatArray[5] = self.regionTextureRectangleFloatArray[1]
-  self.regionTextureRectangleFloatArray[6] = y_src / self\getHeight()
-  self.regionTextureRectangleFloatArray[7] = self.regionTextureRectangleFloatArray[3]
-  self.regionTextureRectangleFloatArray[8] = self.regionTextureRectangleFloatArray[6]
-  self.glUtil\position(self.regionRectangleVertexFloatBuffer, 0)
+  self.regionTextureRectangleFloatArray_pOpenGLESGL11VBOImage[1] = x_src / (self\getWidth() + 0.0)
+  self.regionTextureRectangleFloatArray_pOpenGLESGL11VBOImage[2] = (y_src + height) / (self\getHeight() + 0.0)
+  self.regionTextureRectangleFloatArray_pOpenGLESGL11VBOImage[3] = (x_src + width) / (self\getWidth() + 0.0)
+  self.regionTextureRectangleFloatArray_pOpenGLESGL11VBOImage[4] = self.regionTextureRectangleFloatArray_pOpenGLESGL11VBOImage[2]
+  self.regionTextureRectangleFloatArray_pOpenGLESGL11VBOImage[5] = self.regionTextureRectangleFloatArray_pOpenGLESGL11VBOImage[1]
+  self.regionTextureRectangleFloatArray_pOpenGLESGL11VBOImage[6] = y_src / (self\getHeight() + 0.0)
+  self.regionTextureRectangleFloatArray_pOpenGLESGL11VBOImage[7] = self.regionTextureRectangleFloatArray_pOpenGLESGL11VBOImage[3]
+  self.regionTextureRectangleFloatArray_pOpenGLESGL11VBOImage[8] = self.regionTextureRectangleFloatArray_pOpenGLESGL11VBOImage[6]
+  self.glUtil_pOpenGLESGL11VBOImage\position(self.regionRectangleVertexFloatBuffer, 0)
   gl\glVertexPointer(3, GL10.GL_FLOAT, 0, self.regionRectangleVertexFloatBuffer)
   gl\glEnableClientState(GL10.GL_VERTEX_ARRAY)
   gl\glEnable(GL10.GL_TEXTURE_2D)
   gl\glBindTexture(GL10.GL_TEXTURE_2D, self.openGLESImageProperties.textureID)
   gl\glEnableClientState(GL10.GL_TEXTURE_COORD_ARRAY)
-  self.glUtil\position(self.regionTextureVertexFloatBuffer, 0)
-  gl\glTexCoordPointer(2, GL10.GL_FLOAT, 0, self.regionTextureVertexFloatBuffer)
+  self.glUtil_pOpenGLESGL11VBOImage\position(self.regionTextureVertexFloatBuffer_pOpenGLESGL11VBOImage, 0)
+  gl\glTexCoordPointer(2, GL10.GL_FLOAT, 0, self.regionTextureVertexFloatBuffer_pOpenGLESGL11VBOImage)
   gl\glDrawArrays(GL10.GL_TRIANGLE_STRIP, 0, 4)
   gl\glDisableClientState(GL10.GL_VERTEX_ARRAY)
   gl\glDisableClientState(GL10.GL_TEXTURE_COORD_ARRAY)
@@ -264,24 +381,24 @@ OpenGLESGL11VBOImage.drawRegion = (gl, viewHeight, x_src, y_src, width, height, 
 do
   jm_fn_4 = (java_a1, java_a2, java_a3, java_a4, java_a5, java_a6, java_a7, java_a8, java_a9) ->
     return true and (java_a1 == nil or java_is(java_a1, 'GL10')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number' and type(java_a5) == 'number' and type(java_a6) == 'number' and type(java_a7) == 'number' and type(java_a8) == 'number' and type(java_a9) == 'number'
-  java_overload(OpenGLESGL11VBOImage, 'drawRegion', 9, jm_fn_4)
+  java_overload(OpenGLESGL11VBOImage, 'drawRegion', 9, jm_fn_4, 'ClassOrInterfaceType:GL10,INT:,FLOAT:,FLOAT:,FLOAT:,FLOAT:,INT:,INT:,INT:')
 OpenGLESGL11VBOImage.draw = (gl, x, y, z) =>
   self.regionRectangleFloatArray[1] = (x + 0.0)
-  self.regionRectangleFloatArray[8] = ((DisplayInfoSingleton.getInstance()\getLastHeight() - y) + 0.0)
-  self.regionRectangleFloatArray[2] = self.regionRectangleFloatArray[8] - self\getHeight()
-  self.regionRectangleFloatArray[4] = ((x + self\getWidth()) + 0.0)
+  self.regionRectangleFloatArray[8] = (((((DisplayInfoSingleton.getInstance()\getLastHeight() - y) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + 0.0)
+  self.regionRectangleFloatArray[2] = self.regionRectangleFloatArray[8] - (self\getHeight() + 0.0)
+  self.regionRectangleFloatArray[4] = (((((x + self\getWidth()) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + 0.0)
   self.regionRectangleFloatArray[5] = self.regionRectangleFloatArray[2]
   self.regionRectangleFloatArray[7] = (x + 0.0)
   self.regionRectangleFloatArray[10] = self.regionRectangleFloatArray[4]
   self.regionRectangleFloatArray[11] = self.regionRectangleFloatArray[8]
-  self.glUtil\position(self.regionRectangleVertexFloatBuffer, 0)
+  self.glUtil_pOpenGLESGL11VBOImage\position(self.regionRectangleVertexFloatBuffer, 0)
   gl\glVertexPointer(3, GL10.GL_FLOAT, 0, self.regionRectangleVertexFloatBuffer)
   gl\glEnableClientState(GL10.GL_VERTEX_ARRAY)
   gl\glEnable(GL10.GL_TEXTURE_2D)
   gl\glBindTexture(GL10.GL_TEXTURE_2D, self.openGLESImageProperties.textureID)
   gl\glEnableClientState(GL10.GL_TEXTURE_COORD_ARRAY)
-  self.glUtil\position(self.textureVertexFloatBuffer, 0)
-  gl\glTexCoordPointer(2, GL10.GL_FLOAT, 0, self.textureVertexFloatBuffer)
+  self.glUtil_pOpenGLESGL11VBOImage\position(self.textureVertexFloatBuffer_pOpenGLESGL11VBOImage, 0)
+  gl\glTexCoordPointer(2, GL10.GL_FLOAT, 0, self.textureVertexFloatBuffer_pOpenGLESGL11VBOImage)
   gl\glDrawArrays(GL10.GL_TRIANGLE_STRIP, 0, 4)
   gl\glDisableClientState(GL10.GL_VERTEX_ARRAY)
   gl\glDisableClientState(GL10.GL_TEXTURE_COORD_ARRAY)
@@ -290,6 +407,6 @@ OpenGLESGL11VBOImage.draw = (gl, x, y, z) =>
 do
   jm_fn_5 = (java_a1, java_a2, java_a3, java_a4) ->
     return true and (java_a1 == nil or java_is(java_a1, 'GL10')) and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-  java_overload(OpenGLESGL11VBOImage, 'draw', 4, jm_fn_5)
+  java_overload(OpenGLESGL11VBOImage, 'draw', 4, jm_fn_5, 'ClassOrInterfaceType:GL10,INT:,INT:,INT:')
 return OpenGLESGL11VBOImage
 

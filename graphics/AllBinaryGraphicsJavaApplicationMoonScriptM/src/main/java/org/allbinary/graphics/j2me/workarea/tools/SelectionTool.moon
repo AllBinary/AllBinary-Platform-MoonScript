@@ -17,10 +17,13 @@ package.loaded['org.allbinary.graphics.j2me.workarea.tools.SelectionTool'] = Sel
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -49,22 +52,90 @@ GraphicItemInterface = require('org.allbinary.graphics.j2me.workarea.tools.Graph
 LinesGraphicItem = java_lazy('org.allbinary.graphics.j2me.workarea.tools.LinesGraphicItem')
 MouseStrings = java_lazy('org.allbinary.graphics.j2me.workarea.tools.MouseStrings')
 Points = java_lazy('org.allbinary.graphics.j2me.workarea.tools.Points')
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 SelectionTool.__index = SelectionTool
 SelectionTool.className = 'SelectionTool'
 SelectionTool.javaClassName = 'org.allbinary.graphics.j2me.workarea.tools.SelectionTool'
@@ -73,19 +144,19 @@ SelectionTool.java_interfaces = ->
   return {GraphicItemInterface}
 SelectionTool._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.commonStrings = CommonStrings.getInstance()
-  if self.canvasJPanel == nil
-    self.canvasJPanel = nil
-  self.active = true
-  if self.controlIdDown == nil
-    self.controlIdDown = false
-  self.rectColor = Color.new(require('allbinary_java').number_value(BasicColorFactory.getInstance().RED, 'intValue'))
-  self.startPoint = PointFactory.getInstance().ZERO_ZERO
-  self.endPoint = self.startPoint
+  self.commonStrings_pSelectionTool = CommonStrings.getInstance()
+  if self.canvasJPanel_pSelectionTool == nil
+    self.canvasJPanel_pSelectionTool = nil
+  self.active_pSelectionTool = true
+  if self.controlIdDown_pSelectionTool == nil
+    self.controlIdDown_pSelectionTool = false
+  self.rectColor_pSelectionTool = Color.new(require('allbinary_java').number_value(BasicColorFactory.getInstance().RED, 'intValue'))
+  self.startPoint_pSelectionTool = PointFactory.getInstance().ZERO_ZERO
+  self.endPoint_pSelectionTool = self.startPoint_pSelectionTool
   return
 SelectionTool._jinit = (self, canvasJPanel) ->
   SelectionTool._init_fields(self)
-  self.canvasJPanel = canvasJPanel
+  self.canvasJPanel_pSelectionTool = canvasJPanel
   return self
 SelectionTool.new = (...) ->
   self = setmetatable({}, SelectionTool)
@@ -102,7 +173,7 @@ SelectionTool.setPointsInterface = (points) =>
 SelectionTool.isValid = =>
   return true
 SelectionTool.isActive = =>
-  return self.active
+  return self.active_pSelectionTool
 SelectionTool.deactivate = =>
   return
 SelectionTool.activate = =>
@@ -112,51 +183,55 @@ SelectionTool.setFulcrumPoint = (point) =>
 SelectionTool.translate = (x, y) =>
   return
 SelectionTool.setRotate = (theta) =>
+  theta = theta + 0.0
   return
 SelectionTool.addRotate = (theta) =>
+  theta = theta + 0.0
   return
 SelectionTool.setAngle = (angle) =>
+  angle = angle + 0.0
   return
 SelectionTool.addAngle = (angle) =>
+  angle = angle + 0.0
   return
 SelectionTool.getAngle = =>
   return 0.0
 SelectionTool.makeSelection = =>
   xRect = self\getXRect()
-  xRect2 = math.abs(self.endPoint\getX() - self.startPoint\getX()) + xRect
+  xRect2 = ((((((math.abs((((self.endPoint_pSelectionTool\getX() - self.startPoint_pSelectionTool\getX()) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) + xRect) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
   yRect = self\getYRect()
-  yRect2 = math.abs(self.endPoint\getY() - self.startPoint\getY()) + yRect
-  hashMap = self.canvasJPanel\getGraphicItemHashMap()
+  yRect2 = ((((((math.abs((((self.endPoint_pSelectionTool\getY() - self.startPoint_pSelectionTool\getY()) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) + yRect) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+  hashMap = self.canvasJPanel_pSelectionTool\getGraphicItemHashMap()
   graphicItemArray = hashMap\keySet()\toArray()
   size = (graphicItemArray.n or (#graphicItemArray))
   for index = 0, size - 1
     item = hashMap\get(graphicItemArray[index + 1])
     if rawequal(item\getName(), LinesGraphicItem.getStaticName())
-      if RectangleCollisionPointUtil.allPointsInsideCell(xRect, yRect, xRect2, yRect2, item\getPointsInterface()\getPoints(), self.canvasJPanel\getXPixelsPerWorkAreaPixel(), self.canvasJPanel\getYPixelsPerWorkAreaPixel())
+      if RectangleCollisionPointUtil.allPointsInsideCell(xRect, yRect, xRect2, yRect2, item\getPointsInterface()\getPoints(), self.canvasJPanel_pSelectionTool\getXPixelsPerWorkAreaPixel(), self.canvasJPanel_pSelectionTool\getYPixelsPerWorkAreaPixel())
         item\setColor(Color.YELLOW)
         item\activate()
-      elseif not (self.controlIdDown)
+      elseif not (self.controlIdDown_pSelectionTool)
         item\setColor(Color.WHITE)
         item\deactivate()
   return
 SelectionTool.getXRect = =>
-  xDiff = self.endPoint\getX() - self.startPoint\getX()
-  xRect = self.startPoint\getX()
+  xDiff = (((self.endPoint_pSelectionTool\getX() - self.startPoint_pSelectionTool\getX()) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+  xRect = self.startPoint_pSelectionTool\getX()
   if xDiff < 0
-    xRect = self.endPoint\getX()
+    xRect = self.endPoint_pSelectionTool\getX()
   return xRect
 SelectionTool.getYRect = =>
-  yDiff = self.endPoint\getY() - self.startPoint\getY()
-  yRect = self.startPoint\getY()
+  yDiff = (((self.endPoint_pSelectionTool\getY() - self.startPoint_pSelectionTool\getY()) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+  yRect = self.startPoint_pSelectionTool\getY()
   if yDiff < 0
-    yRect = self.endPoint\getY()
+    yRect = self.endPoint_pSelectionTool\getY()
   return yRect
 SelectionTool.paint = (g, canvasAngle, dimension, x, y) =>
-  g\setColor(self.rectColor)
+  g\setColor(self.rectColor_pSelectionTool)
   xRect = self\getXRect()
-  width = math.abs(self.endPoint\getX() - self.startPoint\getX())
+  width = (((math.abs((((self.endPoint_pSelectionTool\getX() - self.startPoint_pSelectionTool\getX()) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
   yRect = self\getYRect()
-  height = math.abs(self.endPoint\getY() - self.startPoint\getY())
+  height = (((math.abs((((self.endPoint_pSelectionTool\getY() - self.startPoint_pSelectionTool\getY()) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
   g\drawRect(xRect, yRect, width, height)
   return
 SelectionTool.toDom = (canvasDom) =>
@@ -178,26 +253,26 @@ SelectionTool.mouseEntered = (mouseEvent) =>
 SelectionTool.mouseExited = (mouseEvent) =>
   return
 SelectionTool.mousePressed = (mouseEvent, xPixelsPerCell, yPixelsPerCell) =>
-  self.logUtil\putF(self.commonStrings.START, self, MouseStrings.getInstance().MOUSE_PRESSED)
-  self.startPoint = PointFactory.getInstance()\createXY(mouseEvent\getX(), mouseEvent\getY())
-  self.endPoint = self.startPoint
+  self.logUtil\putF(self.commonStrings_pSelectionTool.START, self, MouseStrings.getInstance().MOUSE_PRESSED)
+  self.startPoint_pSelectionTool = PointFactory.getInstance()\createXY(mouseEvent\getX(), mouseEvent\getY())
+  self.endPoint_pSelectionTool = self.startPoint_pSelectionTool
   return
 SelectionTool.mouseReleased = (mouseEvent, xPixelsPerCell, yPixelsPerCell) =>
-  self.logUtil\putF(self.commonStrings.START, self, MouseStrings.getInstance().MOUSE_RELEASED)
-  self.endPoint = PointFactory.getInstance()\createXY(mouseEvent\getX(), mouseEvent\getY())
-  self.active = false
+  self.logUtil\putF(self.commonStrings_pSelectionTool.START, self, MouseStrings.getInstance().MOUSE_RELEASED)
+  self.endPoint_pSelectionTool = PointFactory.getInstance()\createXY(mouseEvent\getX(), mouseEvent\getY())
+  self.active_pSelectionTool = false
   self\makeSelection()
   return
 SelectionTool.mouseDragged = (mouseEvent, xPixelsPerCell, yPixelsPerCell) =>
-  self.endPoint = PointFactory.getInstance()\createXY(mouseEvent\getX(), mouseEvent\getY())
+  self.endPoint_pSelectionTool = PointFactory.getInstance()\createXY(mouseEvent\getX(), mouseEvent\getY())
   return
 SelectionTool.keyPressed = (keyEvent) =>
   if rawequal(keyEvent\getKeyCode(), keyEvent.VK_CONTROL)
-    self.controlIdDown = true
+    self.controlIdDown_pSelectionTool = true
   return
 SelectionTool.keyReleased = (keyEvent) =>
   if rawequal(keyEvent\getKeyCode(), keyEvent.VK_CONTROL)
-    self.controlIdDown = false
+    self.controlIdDown_pSelectionTool = false
   return
 SelectionTool.keyTyped = (keyEvent) =>
   return

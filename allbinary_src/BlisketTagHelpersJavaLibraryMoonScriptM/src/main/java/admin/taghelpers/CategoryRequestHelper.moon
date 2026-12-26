@@ -17,10 +17,13 @@ package.loaded['admin.taghelpers.CategoryRequestHelper'] = CategoryRequestHelper
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -133,6 +136,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -144,25 +150,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -173,22 +200,90 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 CategoryRequestHelper.__index = CategoryRequestHelper
 CategoryRequestHelper.className = 'CategoryRequestHelper'
 CategoryRequestHelper.javaClassName = 'admin.taghelpers.CategoryRequestHelper'
@@ -221,11 +316,14 @@ CategoryRequestHelper._jinit = (self, hashMap, pageContext) ->
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)
-      self.logUtil\put(self.commonStrings.EXCEPTION, self, 'CategoryRequestHelper()', e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)
+        self.logUtil\put(self.commonStrings.EXCEPTION, self, 'CategoryRequestHelper()', e)
+  if not try_ok
+    error(try_error, 0)
   return self
 CategoryRequestHelper.new = (...) ->
   self = setmetatable({}, CategoryRequestHelper)
@@ -272,13 +370,16 @@ CategoryRequestHelper.getXmlData = =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_5)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)
-      self.logUtil\put(self.commonStrings.EXCEPTION, self, 'getXmlData()', e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)
+        self.logUtil\put(self.commonStrings.EXCEPTION, self, 'getXmlData()', e)
+  if not try_ok
+    error(try_error, 0)
   return
-java_overload(CategoryRequestHelper, 'getXmlData', 0)
+java_overload(CategoryRequestHelper, 'getXmlData', 0, nil, '')
 CategoryRequestHelper.setCategoryLoader = (requestNode) =>
   storeNameNode = DomSearchHelper.getNode(StoreFrontData.getInstance().NAME, requestNode\getChildNodes())
   if not rawequal(storeNameNode, nil)
@@ -291,12 +392,12 @@ CategoryRequestHelper.setCategoryLoader = (requestNode) =>
       storeCategoryFactory = StoreCategoryFactory.new(self.transformInfoInterface)
       self.categoryLoaderInterface = CategoryLoaderFactory.getInstance(storeCategoryFactory)
     else
-      error(require('java.lang.Exception').new(require('allbinary_java').to_string('Store Name Error: ') .. require('allbinary_java').to_string(storeName)), 0)
+      error(require('java.lang.Exception').new('Store Name Error: ' .. require('allbinary_java').to_string(storeName)), 0)
   return
 do
   jm_fn_6 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'Node'))
-  java_overload(CategoryRequestHelper, 'setCategoryLoader', 1, jm_fn_6)
+  java_overload(CategoryRequestHelper, 'setCategoryLoader', 1, jm_fn_6, 'ClassOrInterfaceType:Node')
 CategoryRequestHelper.insert = =>
   jm_fn_7 = ->
     success = 'Successfully Added the following to the Category table'
@@ -310,20 +411,23 @@ CategoryRequestHelper.insert = =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_7)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    error = 'Failed to add item to Category'
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
-      self.logUtil\put(self.commonStrings.EXCEPTION, self, 'insert()', e)
-    return error
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      error = 'Failed to add item to Category'
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
+        self.logUtil\put(self.commonStrings.EXCEPTION, self, 'insert()', e)
+      return error
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-java_overload(CategoryRequestHelper, 'insert', 0)
+java_overload(CategoryRequestHelper, 'insert', 0, nil, '')
 CategoryRequestHelper.delete = =>
   jm_fn_8 = ->
-    success = require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('Successfully Removed ') .. require('allbinary_java').to_string(CategoryData.getInstance().NAME)) .. require('allbinary_java').to_string('=')) .. require('allbinary_java').to_string(self.childCategoryInterface\getPath())
+    success = 'Successfully Removed ' .. require('allbinary_java').to_string(CategoryData.getInstance().NAME) .. '=' .. require('allbinary_java').to_string(self.childCategoryInterface\getPath())
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGS)
       self.logUtil\putF('Deleting', self, 'delete()')
     self.categoryLoaderInterface\delete(self.categoryInterface, self.childCategoryInterface)
@@ -334,31 +438,37 @@ CategoryRequestHelper.delete = =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_8)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    jm_fn_9 = ->
-      error = require('allbinary_java').to_string('Failed to remove category: ') .. require('allbinary_java').to_string(self.childCategoryInterface\getPath())
-      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
-        self.logUtil\put(self.commonStrings.EXCEPTION, self, 'delete()', e)
-      do
-        return '__jreturn', error
-      return
-    try_ok_jm10, try_error_jm11, try_value_jm12 = pcall(jm_fn_9)
-    if not try_ok_jm10
-      e2 = try_error_jm11
-      if type(e2) != 'table'
-        e2 = require('java.lang.RuntimeException').new(tostring(e2))
-      error = 'Failed to remove category and show the path of the failed category'
-      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
-        self.logUtil\put(self.commonStrings.EXCEPTION, self, 'delete()', e2)
-      return error
-    if try_ok_jm10 and try_error_jm11 == '__jreturn'
-      return try_value_jm12
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      jm_fn_9 = ->
+        error = 'Failed to remove category: ' .. require('allbinary_java').to_string(self.childCategoryInterface\getPath())
+        if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
+          self.logUtil\put(self.commonStrings.EXCEPTION, self, 'delete()', e)
+        do
+          return '__jreturn', error
+        return
+      try_ok_jm10, try_error_jm11, try_value_jm12 = pcall(jm_fn_9)
+      if not try_ok_jm10
+        try_error_jm11 = require('allbinary_java').throwable(try_error_jm11)
+        if require('allbinary_java').catches(try_error_jm11, 'Exception')
+          try_ok_jm10 = true
+          e2 = try_error_jm11
+          error = 'Failed to remove category and show the path of the failed category'
+          if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
+            self.logUtil\put(self.commonStrings.EXCEPTION, self, 'delete()', e2)
+          return error
+      if not try_ok_jm10
+        error(try_error_jm11, 0)
+      if try_ok_jm10 and try_error_jm11 == '__jreturn'
+        return try_value_jm12
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-java_overload(CategoryRequestHelper, 'delete', 0)
+java_overload(CategoryRequestHelper, 'delete', 0, nil, '')
 CategoryRequestHelper.viewCategory = =>
   jm_fn_13 = ->
     document = CategoryComponent.new(self.childCategoryInterface)\toXmlDoc()
@@ -370,17 +480,20 @@ CategoryRequestHelper.viewCategory = =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_13)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    error = 'Failed to get Category'
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
-      self.logUtil\put(self.commonStrings.EXCEPTION, self, 'viewCategory()', e)
-    return error
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      error = 'Failed to get Category'
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
+        self.logUtil\put(self.commonStrings.EXCEPTION, self, 'viewCategory()', e)
+      return error
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-java_overload(CategoryRequestHelper, 'viewCategory', 0)
+java_overload(CategoryRequestHelper, 'viewCategory', 0, nil, '')
 CategoryRequestHelper.viewCategories = =>
   jm_fn_14 = ->
     success = StringUtil.getInstance().EMPTY_STRING
@@ -391,17 +504,20 @@ CategoryRequestHelper.viewCategories = =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_14)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    error = 'Failed to view Categories table'
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
-      self.logUtil\put(self.commonStrings.EXCEPTION, self, 'viewCategories()', e)
-    return error
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      error = 'Failed to view Categories table'
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
+        self.logUtil\put(self.commonStrings.EXCEPTION, self, 'viewCategories()', e)
+      return error
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-java_overload(CategoryRequestHelper, 'viewCategories', 0)
+java_overload(CategoryRequestHelper, 'viewCategories', 0, nil, '')
 CategoryRequestHelper.update = =>
   jm_fn_15 = ->
     success = 'New Item Successfully added'
@@ -412,17 +528,20 @@ CategoryRequestHelper.update = =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_15)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    error = 'Failed to add Item'
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
-      self.logUtil\put(self.commonStrings.EXCEPTION, self, 'update()', e)
-    return error
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      error = 'Failed to add Item'
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
+        self.logUtil\put(self.commonStrings.EXCEPTION, self, 'update()', e)
+      return error
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-java_overload(CategoryRequestHelper, 'update', 0)
-CategoryRequestHelper.categoryRequest = tostring(StringMaker.new()\append('<')\append(CategoryData.getInstance().REQUEST)\append('>'))
+java_overload(CategoryRequestHelper, 'update', 0, nil, '')
+CategoryRequestHelper.categoryRequest = require('allbinary_java').to_string(StringMaker.new()\append('<')\append(CategoryData.getInstance().REQUEST)\append('>'))
 return CategoryRequestHelper
 

@@ -17,10 +17,13 @@ package.loaded['org.allbinary.logic.communication.http.request.session.Weblisket
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -123,22 +126,90 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 WeblisketSession.__index = WeblisketSession
 WeblisketSession.className = 'WeblisketSession'
 WeblisketSession.javaClassName = 'org.allbinary.logic.communication.http.request.session.WeblisketSession'
@@ -146,8 +217,8 @@ WeblisketSession.java_implements = ' WeblisketSessionInterface '
 WeblisketSession.java_interfaces = ->
   return {WeblisketSessionInterface}
 WeblisketSession._init_fields = =>
-  if self.session == nil
-    self.session = nil
+  if self.session_pWeblisketSession == nil
+    self.session_pWeblisketSession = nil
   return
 WeblisketSession._jinit = (self, ...) ->
   count = select('#', ...)
@@ -171,54 +242,54 @@ WeblisketSession._new2_2 = (self, hashMap, httpServletRequest) ->
   WeblisketSession._init_fields(self)
   propertiesHashMap = hashMap
   request = httpServletRequest
-  self.session = request\getSession(true)
+  self.session_pWeblisketSession = request\getSession(true)
   if rawequal(self\getStoreName(), nil)
     self\setStoreName(propertiesHashMap\get(StoreFrontData.getInstance().NAME))
   return self
 WeblisketSession.getId = =>
-  return self.session\getId()
+  return self.session_pWeblisketSession\getId()
 WeblisketSession.setPassword = (password) =>
-  self.session\setAttribute(UserData.PASSWORD, password)
+  self.session_pWeblisketSession\setAttribute(UserData.PASSWORD, password)
   return
 WeblisketSession.setUserName = (userName) =>
-  self.session\setAttribute(UserData.USERNAME, userName)
+  self.session_pWeblisketSession\setAttribute(UserData.USERNAME, userName)
   return
 WeblisketSession.setPaymentMethod = (value) =>
-  self.session\setAttribute(tostring(PaymentGatewayData.NAME), value)
+  self.session_pWeblisketSession\setAttribute(require('allbinary_java').to_string(PaymentGatewayData.NAME), value)
   return
 WeblisketSession.setAuthenticated_j0 = =>
-  self.session\setAttribute(WeblisketSessionData.AUTHENTICATED, BooleanFactory.getInstance().TRUE_STRING)
+  self.session_pWeblisketSession\setAttribute(WeblisketSessionData.AUTHENTICATED, BooleanFactory.getInstance().TRUE_STRING)
   return
 WeblisketSession.setRole = (aRole) =>
-  self.session\setAttribute(tostring(UserRoleData.NAME), aRole)
+  self.session_pWeblisketSession\setAttribute(UserRoleData.NAME, aRole)
   return
 WeblisketSession.setAttempts = (value) =>
-  self.session\setAttribute(WeblisketSessionData.ATTEMPTS, value)
+  self.session_pWeblisketSession\setAttribute(WeblisketSessionData.ATTEMPTS, value)
   return
 WeblisketSession.setTimeout = (value) =>
-  self.session\setAttribute(WeblisketSessionData.TIMEOUT, value)
+  self.session_pWeblisketSession\setAttribute(WeblisketSessionData.TIMEOUT, value)
   return
 WeblisketSession.setStoreName = (value) =>
-  self.session\setAttribute(StoreFrontData.getInstance().NAME, value)
+  self.session_pWeblisketSession\setAttribute(StoreFrontData.getInstance().NAME, value)
   return
 WeblisketSession.getWebAppPath = =>
-  return self.session\getAttribute(GLOBALS2.WEBAPPPATH)
+  return self.session_pWeblisketSession\getAttribute(GLOBALS2.WEBAPPPATH)
 WeblisketSession.getUserName = =>
-  return self.session\getAttribute(UserData.USERNAME)
+  return self.session_pWeblisketSession\getAttribute(UserData.USERNAME)
 WeblisketSession.getPassword = =>
-  return self.session\getAttribute(UserData.PASSWORD)
+  return self.session_pWeblisketSession\getAttribute(UserData.PASSWORD)
 WeblisketSession.getPaymentMethod = =>
-  return self.session\getAttribute(tostring(PaymentGatewayData.NAME))
+  return self.session_pWeblisketSession\getAttribute(require('allbinary_java').to_string(PaymentGatewayData.NAME))
 WeblisketSession.getAuthentication = =>
-  return self.session\getAttribute(WeblisketSessionData.AUTHENTICATED)
+  return self.session_pWeblisketSession\getAttribute(WeblisketSessionData.AUTHENTICATED)
 WeblisketSession.getAttempts = =>
-  return self.session\getAttribute(WeblisketSessionData.ATTEMPTS)
+  return self.session_pWeblisketSession\getAttribute(WeblisketSessionData.ATTEMPTS)
 WeblisketSession.getTimeout = =>
-  return self.session\getAttribute(WeblisketSessionData.TIMEOUT)
+  return self.session_pWeblisketSession\getAttribute(WeblisketSessionData.TIMEOUT)
 WeblisketSession.getStoreName = =>
-  return self.session\getAttribute(StoreFrontData.getInstance().NAME)
+  return self.session_pWeblisketSession\getAttribute(StoreFrontData.getInstance().NAME)
 WeblisketSession.getRole = =>
-  userRole = self.session\getAttribute(tostring(UserRoleData.NAME))
+  userRole = self.session_pWeblisketSession\getAttribute(UserRoleData.NAME)
   if not rawequal(userRole, nil)
     return UserRoleB.getRole(userRole\getBasicUserRole()\getRole())
   else
@@ -228,16 +299,16 @@ WeblisketSession.getOrder = =>
   storeFrontInterface = StoreFrontFactory.getInstance(self\getStoreName())
   basketName = storeFrontInterface\getBasketName()
   if not (StringValidationUtil.getInstance()\isEmpty(basketName))
-    orderInterface = self.session\getAttribute(basketName)
+    orderInterface = self.session_pWeblisketSession\getAttribute(basketName)
     if rawequal(orderInterface, nil)
       orderInterface = Order.new(Basket.new())
-    self.session\setAttribute(basketName, orderInterface)
+    self.session_pWeblisketSession\setAttribute(basketName, orderInterface)
     return orderInterface
   else
     error(require('java.lang.Exception').new('Basket Name Not Found'), 0)
   return
 WeblisketSession.setAuthenticated_j1 = (value) =>
-  self.session\setAttribute(WeblisketSessionData.AUTHENTICATED, BooleanFactory.getInstance().FALSE_STRING)
+  self.session_pWeblisketSession\setAttribute(WeblisketSessionData.AUTHENTICATED, BooleanFactory.getInstance().FALSE_STRING)
   return
 WeblisketSession.setAuthenticated = (...) =>
   count = select('#', ...)
@@ -249,20 +320,20 @@ WeblisketSession.setAuthenticated = (...) =>
   return
 WeblisketSession.setAuthenticated__jdispatcher = WeblisketSession.setAuthenticated
 WeblisketSession.clear = =>
-  self.session\removeAttribute(WeblisketSessionData.AUTHENTICATED)
-  self.session\removeAttribute(WeblisketSessionData.TIMEOUT)
-  self.session\removeAttribute(tostring(UserRoleData.NAME))
-  self.session\removeAttribute(UserData.USERNAME)
+  self.session_pWeblisketSession\removeAttribute(WeblisketSessionData.AUTHENTICATED)
+  self.session_pWeblisketSession\removeAttribute(WeblisketSessionData.TIMEOUT)
+  self.session_pWeblisketSession\removeAttribute(UserRoleData.NAME)
+  self.session_pWeblisketSession\removeAttribute(UserData.USERNAME)
   return
 WeblisketSession.getCreationTime = =>
-  return self.session\getCreationTime()
+  return self.session_pWeblisketSession\getCreationTime()
 WeblisketSession.getLastAccessedTime = =>
-  return self.session\getLastAccessedTime()
+  return self.session_pWeblisketSession\getLastAccessedTime()
 WeblisketSession.removeBasket = =>
   storeFrontInterface = StoreFrontFactory.getInstance(self\getStoreName())
   basketName = storeFrontInterface\getBasketName()
   if not (StringValidationUtil.getInstance()\isEmpty(basketName))
-    self.session\removeAttribute(basketName)
+    self.session_pWeblisketSession\removeAttribute(basketName)
   return
 return WeblisketSession
 

@@ -17,10 +17,13 @@ package.loaded['org.allbinary.game.input.MapSelectionGameInputProcessor'] = MapS
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -109,6 +112,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -120,25 +126,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -149,22 +176,90 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 MapSelectionGameInputProcessor.__index = MapSelectionGameInputProcessor
 MapSelectionGameInputProcessor.className = 'MapSelectionGameInputProcessor'
 MapSelectionGameInputProcessor.javaClassName = 'org.allbinary.game.input.MapSelectionGameInputProcessor'
@@ -179,13 +274,13 @@ MapSelectionRunnable.javaClassName = 'org.allbinary.game.input.MapSelectionGameI
 setmetatable(MapSelectionRunnable, {__index: ABRunnable})
 MapSelectionGameInputProcessor.MapSelectionRunnable = MapSelectionRunnable
 MapSelectionRunnable._init_fields = =>
-  if self.inputProcessor == nil
-    self.inputProcessor = nil
+  if self.inputProcessor_pMapSelectionRunnable == nil
+    self.inputProcessor_pMapSelectionRunnable = nil
   return
 MapSelectionRunnable._jinit = (self, inputProcessor) ->
   java_super_init(ABRunnable, self)
   MapSelectionRunnable._init_fields(self)
-  self.inputProcessor = inputProcessor
+  self.inputProcessor_pMapSelectionRunnable = inputProcessor
   return self
 MapSelectionRunnable.new = (...) ->
   self = setmetatable({}, MapSelectionRunnable)
@@ -199,47 +294,50 @@ MapSelectionRunnable.run = =>
   jm_fn_3 = ->
     self\setRunning(true)
     SecondaryPlayerQueueFactory.getInstance()\add(SelectSound.getInstance())
-    track = self.inputProcessor.preGameSelectorPaintable\getPreGameSelectionForm()\getSelectedIndex() + 1
-    wave = self.inputProcessor.raceTrackGeographicMapInterfaceFactoryInterface\getFirstWaveWithTrack(track)
-    self.inputProcessor.gameCanvas\getLayerManager()\getGameInfo()\setCurrentLevel(wave)
-    self.inputProcessor.gameCanvas\buildGameInit(false)
-    GameKeyEventHandler.getInstance()\removeListener(self.inputProcessor\getPlayerGameInput())
+    track = (((self.inputProcessor_pMapSelectionRunnable.preGameSelectorPaintable_pMapSelectionGameInputProcessor\getPreGameSelectionForm()\getSelectedIndex() + 1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+    wave = self.inputProcessor_pMapSelectionRunnable.raceTrackGeographicMapInterfaceFactoryInterface_pMapSelectionGameInputProcessor\getFirstWaveWithTrack(track)
+    self.inputProcessor_pMapSelectionRunnable.gameCanvas_pMapSelectionGameInputProcessor\getLayerManager()\getGameInfo()\setCurrentLevel(wave)
+    self.inputProcessor_pMapSelectionRunnable.gameCanvas_pMapSelectionGameInputProcessor\buildGameInit(false)
+    GameKeyEventHandler.getInstance()\removeListener(self.inputProcessor_pMapSelectionRunnable\getPlayerGameInput())
     self\setRunning(false)
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self\setRunning(false)
-    logUtil = LogUtil.getInstance()
-    commonStrings = CommonStrings.getInstance()
-    logUtil\put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self\setRunning(false)
+      logUtil = LogUtil.getInstance()
+      commonStrings = CommonStrings.getInstance()
+      logUtil\put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
+  if not try_ok
+    error(try_error, 0)
   return
-java_overload(MapSelectionRunnable, 'run', 0)
+java_overload(MapSelectionRunnable, 'run', 0, nil, '')
 MapSelectionGameInputProcessor._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  if self.gameCanvas == nil
-    self.gameCanvas = nil
-  if self.raceTrackGeographicMapInterfaceFactoryInterface == nil
-    self.raceTrackGeographicMapInterfaceFactoryInterface = nil
-  if self.preGameSelectorPaintable == nil
-    self.preGameSelectorPaintable = nil
-  self.inputTimeHelper = TimeDelayHelper.new(650)
-  if self.playerGameInput == nil
-    self.playerGameInput = nil
-  if self.lockedIndex == nil
-    self.lockedIndex = 0
-  self.abRunnable = MapSelectionRunnable.newEnclosed(self, self)
+  if self.gameCanvas_pMapSelectionGameInputProcessor == nil
+    self.gameCanvas_pMapSelectionGameInputProcessor = nil
+  if self.raceTrackGeographicMapInterfaceFactoryInterface_pMapSelectionGameInputProcessor == nil
+    self.raceTrackGeographicMapInterfaceFactoryInterface_pMapSelectionGameInputProcessor = nil
+  if self.preGameSelectorPaintable_pMapSelectionGameInputProcessor == nil
+    self.preGameSelectorPaintable_pMapSelectionGameInputProcessor = nil
+  self.inputTimeHelper_pMapSelectionGameInputProcessor = TimeDelayHelper.new(650)
+  if self.playerGameInput_pMapSelectionGameInputProcessor == nil
+    self.playerGameInput_pMapSelectionGameInputProcessor = nil
+  if self.lockedIndex_pMapSelectionGameInputProcessor == nil
+    self.lockedIndex_pMapSelectionGameInputProcessor = 0
+  self.abRunnable_pMapSelectionGameInputProcessor = MapSelectionRunnable.newEnclosed(self, self)
   return
 MapSelectionGameInputProcessor._jinit = (self, gameCanvas, raceTrackGeographicMapInterfaceFactoryInterface, mapSelectorPaintable, lockedIndex) ->
   java_super_init(Processor, self)
   MapSelectionGameInputProcessor._init_fields(self)
-  self.gameCanvas = gameCanvas
-  self.raceTrackGeographicMapInterfaceFactoryInterface = raceTrackGeographicMapInterfaceFactoryInterface
-  self.preGameSelectorPaintable = mapSelectorPaintable
-  self.playerGameInput = GameInputProcessorComposite.new('Map Selection', self)
-  self.lockedIndex = lockedIndex
+  self.gameCanvas_pMapSelectionGameInputProcessor = gameCanvas
+  self.raceTrackGeographicMapInterfaceFactoryInterface_pMapSelectionGameInputProcessor = raceTrackGeographicMapInterfaceFactoryInterface
+  self.preGameSelectorPaintable_pMapSelectionGameInputProcessor = mapSelectorPaintable
+  self.playerGameInput_pMapSelectionGameInputProcessor = GameInputProcessorComposite.new('Map Selection', self)
+  self.lockedIndex_pMapSelectionGameInputProcessor = lockedIndex
   return self
 MapSelectionGameInputProcessor.new = (...) ->
   self = setmetatable({}, MapSelectionGameInputProcessor)
@@ -248,23 +346,23 @@ MapSelectionGameInputProcessor.new = (...) ->
 MapSelectionGameInputProcessor.process = =>
   self\getPlayerGameInput()\update()
   return
-java_overload(MapSelectionGameInputProcessor, 'process', 0)
+java_overload(MapSelectionGameInputProcessor, 'process', 0, nil, '')
 MapSelectionGameInputProcessor.onInput = (list) =>
   size = list\size()
   for index = 0, size - 1
     anyType = list\get(index)
     key = GameKeyEventUtil.getKey(anyType)
     if rawequal(key, Canvas.LEFT) or rawequal(key, Canvas.RIGHT) or rawequal(key, Canvas.UP) or rawequal(key, Canvas.DOWN)
-      if self.inputTimeHelper\isTimeTNT()
+      if self.inputTimeHelper_pMapSelectionGameInputProcessor\isTimeTNT()
         SecondaryPlayerQueueFactory.getInstance()\add(SelectSound.getInstance())
-        self.preGameSelectorPaintable\getPreGameSelectionForm()\processInputKey(key)
+        self.preGameSelectorPaintable_pMapSelectionGameInputProcessor\getPreGameSelectionForm()\processInputKey(key)
         break
     elseif rawequal(key, Canvas.KEY_NUM0)
-      selectedIndex = self.preGameSelectorPaintable\getPreGameSelectionForm()\getSelectedIndex()
-      if selectedIndex < self.lockedIndex or (not (LockedUtil.getInstance()\isLocked()))
-        if not (self.abRunnable\isRunning())
-          self.abRunnable\setRunning(true)
-          ThreadObjectUtil.getInstance()\processThread(self.abRunnable)
+      selectedIndex = self.preGameSelectorPaintable_pMapSelectionGameInputProcessor\getPreGameSelectionForm()\getSelectedIndex()
+      if selectedIndex < self.lockedIndex_pMapSelectionGameInputProcessor or (not (LockedUtil.getInstance()\isLocked()))
+        if not (self.abRunnable_pMapSelectionGameInputProcessor\isRunning())
+          self.abRunnable_pMapSelectionGameInputProcessor\setRunning(true)
+          ThreadObjectUtil.getInstance()\processThread(self.abRunnable_pMapSelectionGameInputProcessor)
         break
       else
         LockedFeatureNotificationUtil.getInstance()\fire()
@@ -273,21 +371,21 @@ MapSelectionGameInputProcessor.onInput = (list) =>
 do
   jm_fn_4 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-  java_overload(MapSelectionGameInputProcessor, 'onInput', 1, jm_fn_4)
+  java_overload(MapSelectionGameInputProcessor, 'onInput', 1, jm_fn_4, 'ClassOrInterfaceType:BasicArrayList')
 MapSelectionGameInputProcessor.processInput = (layerManager) =>
   return
 do
   jm_fn_5 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-  java_overload(MapSelectionGameInputProcessor, 'processInput', 1, jm_fn_5)
+  java_overload(MapSelectionGameInputProcessor, 'processInput', 1, jm_fn_5, 'ClassOrInterfaceType:AllBinaryLayerManager')
 MapSelectionGameInputProcessor.initInputProcessors = =>
   return
-java_overload(MapSelectionGameInputProcessor, 'initInputProcessors', 0)
+java_overload(MapSelectionGameInputProcessor, 'initInputProcessors', 0, nil, '')
 MapSelectionGameInputProcessor.getName = =>
-  return tostring(self)
-java_overload(MapSelectionGameInputProcessor, 'getName', 0)
+  return require('allbinary_java').to_string(self)
+java_overload(MapSelectionGameInputProcessor, 'getName', 0, nil, '')
 MapSelectionGameInputProcessor.getPlayerGameInput = =>
-  return self.playerGameInput
-java_overload(MapSelectionGameInputProcessor, 'getPlayerGameInput', 0)
+  return self.playerGameInput_pMapSelectionGameInputProcessor
+java_overload(MapSelectionGameInputProcessor, 'getPlayerGameInput', 0, nil, '')
 return MapSelectionGameInputProcessor
 

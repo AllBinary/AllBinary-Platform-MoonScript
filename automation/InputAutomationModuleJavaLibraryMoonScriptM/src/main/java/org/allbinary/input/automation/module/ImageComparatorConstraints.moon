@@ -17,10 +17,13 @@ package.loaded['org.allbinary.input.automation.module.ImageComparatorConstraints
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -112,22 +115,90 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 ImageComparatorConstraints.__index = ImageComparatorConstraints
 ImageComparatorConstraints.className = 'ImageComparatorConstraints'
 ImageComparatorConstraints.javaClassName = 'org.allbinary.input.automation.module.ImageComparatorConstraints'
@@ -136,16 +207,16 @@ ImageComparatorConstraints.java_interfaces = ->
   return {ImageComparatorConstraintsInterface}
 ImageComparatorConstraints._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  if self.avoidVector == nil
-    self.avoidVector = nil
-  if self.maxNonMatchingPixelDeltas == nil
-    self.maxNonMatchingPixelDeltas = 0
-  if self.doImageComparisonEveryNthFrame == nil
-    self.doImageComparisonEveryNthFrame = 0
+  if self.avoidVector_pImageComparatorConstraints == nil
+    self.avoidVector_pImageComparatorConstraints = nil
+  if self.maxNonMatchingPixelDeltas_pImageComparatorConstraints == nil
+    self.maxNonMatchingPixelDeltas_pImageComparatorConstraints = 0
+  if self.doImageComparisonEveryNthFrame_pImageComparatorConstraints == nil
+    self.doImageComparisonEveryNthFrame_pImageComparatorConstraints = 0
   return
 ImageComparatorConstraints._jinit = (self, doImageComparisonEveryNthFrame) ->
   ImageComparatorConstraints._init_fields(self)
-  self.doImageComparisonEveryNthFrame = doImageComparisonEveryNthFrame
+  self.doImageComparisonEveryNthFrame_pImageComparatorConstraints = doImageComparisonEveryNthFrame
   self\setAvoidVector(BasicArrayListD.new())
   return self
 ImageComparatorConstraints.new = (...) ->
@@ -153,7 +224,7 @@ ImageComparatorConstraints.new = (...) ->
   ImageComparatorConstraints._jinit(self, ...)
   return self
 ImageComparatorConstraints.getAvoidVector = =>
-  return self.avoidVector
+  return self.avoidVector_pImageComparatorConstraints
 ImageComparatorConstraints.isColorAllowed = (frame, point, color) =>
   error(require('java.lang.RuntimeException').new(), 0)
   return
@@ -189,16 +260,16 @@ ImageComparatorConstraints.isCollisionWithAvoidRectangles_j1 = (...) =>
     return ImageComparatorConstraints.isCollisionWithAvoidRectangles_j1_1(self, ...)
   return ImageComparatorConstraints.isCollisionWithAvoidRectangles_j1_2(self, ...)
 ImageComparatorConstraints.setAvoidVector = (avoidVector) =>
-  self.avoidVector = avoidVector
+  self.avoidVector_pImageComparatorConstraints = avoidVector
   return
 ImageComparatorConstraints.getMaxNonMatchingPixelDeltas = =>
-  return self.maxNonMatchingPixelDeltas
+  return self.maxNonMatchingPixelDeltas_pImageComparatorConstraints
 ImageComparatorConstraints.setMaxNonMatchingPixelDeltas = (maxNonMatchingPixelDeltas) =>
-  self.maxNonMatchingPixelDeltas = maxNonMatchingPixelDeltas
+  self.maxNonMatchingPixelDeltas_pImageComparatorConstraints = maxNonMatchingPixelDeltas
   return
 ImageComparatorConstraints.isFrameAllowed = (frame) =>
-  remainder = (math.fmod((frame + 1), self.doImageComparisonEveryNthFrame))
-  self.logUtil\putF(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(' Frame: ') .. require('allbinary_java').to_string(frame)) .. require('allbinary_java').to_string(' remainder: ')) .. require('allbinary_java').to_string(remainder)) .. require('allbinary_java').to_string(' this.doImageComparisonEveryNthFrame: ')) .. require('allbinary_java').to_string(self.doImageComparisonEveryNthFrame), self, 'isCollisionWithAvoidRectangles')
+  remainder = (java_irem(((((frame + 1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)), self.doImageComparisonEveryNthFrame_pImageComparatorConstraints))
+  self.logUtil\putF(' Frame: ' .. require('allbinary_java').to_string(frame) .. ' remainder: ' .. require('allbinary_java').to_string(remainder) .. ' this.doImageComparisonEveryNthFrame: ' .. require('allbinary_java').to_string(self.doImageComparisonEveryNthFrame_pImageComparatorConstraints), self, 'isCollisionWithAvoidRectangles')
   if rawequal(remainder, 0)
     return true
   else
@@ -212,7 +283,7 @@ ImageComparatorConstraints.log = =>
   size = avoidVector\size()
   for index = 0, size - 1
     avoidRectangle = avoidVector\get(index)
-    self.logUtil\putF(require('allbinary_java').to_string('Avoid Rectangle: ') .. require('allbinary_java').to_string(avoidRectangle), self, 'log')
+    self.logUtil\putF('Avoid Rectangle: ' .. require('allbinary_java').to_string(avoidRectangle), self, 'log')
   return
 return ImageComparatorConstraints
 

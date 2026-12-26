@@ -17,10 +17,13 @@ package.loaded['org.allbinary.media.image.ImageScaleUtil'] = ImageScaleUtil
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -36,32 +39,100 @@ ImageCache = java_lazy('org.allbinary.image.ImageCache')
 LogUtil = java_lazy('org.allbinary.logic.communication.log.LogUtil')
 CommonStrings = java_lazy('org.allbinary.string.CommonStrings')
 ImageCopyUtil = java_lazy('org.allbinary.media.image.ImageCopyUtil')
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 ImageScaleUtil.__index = ImageScaleUtil
 ImageScaleUtil.className = 'ImageScaleUtil'
 ImageScaleUtil.javaClassName = 'org.allbinary.media.image.ImageScaleUtil'
 ImageScaleUtil._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.commonStrings = CommonStrings.getInstance()
-  self.imageCopyUtil = ImageCopyUtil.getInstance()
-  self.gameFeatureFactory = GameFeatureFactory.getInstance()
-  self.features = Features.getInstance()
-  self.NO_COPY = 'SWT should not copy images after initial loading as the alpha is not honored'
+  self.commonStrings_pImageScaleUtil = CommonStrings.getInstance()
+  self.imageCopyUtil_pImageScaleUtil = ImageCopyUtil.getInstance()
+  self.gameFeatureFactory_pImageScaleUtil = GameFeatureFactory.getInstance()
+  self.features_pImageScaleUtil = Features.getInstance()
+  self.NO_COPY_pImageScaleUtil = 'SWT should not copy images after initial loading as the alpha is not honored'
   return
 ImageScaleUtil.getInstance = ->
   return ImageScaleUtil.instance_f
@@ -73,24 +144,40 @@ ImageScaleUtil.new = (...) ->
   ImageScaleUtil._jinit(self, ...)
   return self
 ImageScaleUtil.createImage2 = (imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached) =>
+  scaleNominatorX = scaleNominatorX + 0.0
+  scaleDenominatorX = scaleDenominatorX + 0.0
+  scaleNominatorY = scaleNominatorY + 0.0
+  scaleDenominatorY = scaleDenominatorY + 0.0
   return self\createImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, true)
 ImageScaleUtil.createImage3 = (imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, mutable) =>
-  if not (self.features\isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION))
-    self.logUtil\putF(self.NO_COPY, self, self.commonStrings.CONSTRUCTOR)
+  scaleNominatorX = scaleNominatorX + 0.0
+  scaleDenominatorX = scaleDenominatorX + 0.0
+  scaleNominatorY = scaleNominatorY + 0.0
+  scaleDenominatorY = scaleDenominatorY + 0.0
+  if not (self.features_pImageScaleUtil\isFeature(self.gameFeatureFactory_pImageScaleUtil.POST_IMAGE_LOADING_MODIFICATION))
+    self.logUtil\putF(self.NO_COPY_pImageScaleUtil, self, self.commonStrings_pImageScaleUtil.CONSTRUCTOR)
     return originalImage
   width = originalImage\getWidth()
   height = originalImage\getHeight()
   scaleX = scaleNominatorX / scaleDenominatorX
   scaleY = scaleNominatorY / scaleDenominatorY
-  scaledImage = self.imageCopyUtil\createImageWH(originalImage, java_int((scaleX * (width + 0.0))), java_int((scaleY * (height + 0.0))), mutable)
+  scaledImage = self.imageCopyUtil_pImageScaleUtil\createImageWH(originalImage, java_int((scaleX * (width + 0.0))), java_int((scaleY * (height + 0.0))), mutable)
   return scaledImage
 ImageScaleUtil.scale2 = (originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY) =>
+  scaleX = scaleX + 0.0
+  scaleY = scaleY + 0.0
+  maxScaleX = maxScaleX + 0.0
+  maxScaleY = maxScaleY + 0.0
   self\scale(originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY, true)
   return
 ImageScaleUtil.scale = (originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY, mutable) =>
+  scaleX = scaleX + 0.0
+  scaleY = scaleY + 0.0
+  maxScaleX = maxScaleX + 0.0
+  maxScaleY = maxScaleY + 0.0
   width = originalImage\getWidth()
   height = originalImage\getHeight()
-  scaledImage = self.imageCopyUtil\createImageWH(originalImage, java_int((scaleX * (width + 0.0))), java_int((scaleY * (height + 0.0))), mutable)
+  scaledImage = self.imageCopyUtil_pImageScaleUtil\createImageWH(originalImage, java_int((scaleX * (width + 0.0))), java_int((scaleY * (height + 0.0))), mutable)
   originalImageArray[1] = scaledImage
   return
 ImageScaleUtil.instance_f = ImageScaleUtil.new()

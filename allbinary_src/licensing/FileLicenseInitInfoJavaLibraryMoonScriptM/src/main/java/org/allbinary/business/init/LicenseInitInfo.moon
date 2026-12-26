@@ -17,10 +17,13 @@ package.loaded['org.allbinary.business.init.LicenseInitInfo'] = LicenseInitInfo
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -34,28 +37,96 @@ NoDebug = java_lazy('org.allbinary.debug.NoDebug')
 StringUtil = java_lazy('org.allbinary.logic.string.StringUtil')
 BasicArrayList = java_lazy('org.allbinary.util.BasicArrayList')
 BasicArrayListD = java_lazy('org.allbinary.util.BasicArrayListD')
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 LicenseInitInfo.__index = LicenseInitInfo
 LicenseInitInfo.className = 'LicenseInitInfo'
 LicenseInitInfo.javaClassName = 'org.allbinary.business.init.LicenseInitInfo'
 LicenseInitInfo._init_fields = =>
-  self.id = StringUtil.getInstance().EMPTY_STRING
-  self.serverVector = BasicArrayListD.new()
+  self.id_pLicenseInitInfo = StringUtil.getInstance().EMPTY_STRING
+  self.serverVector_pLicenseInitInfo = BasicArrayListD.new()
   return
 LicenseInitInfo._jinit = (self) ->
   LicenseInitInfo._init_fields(self)
@@ -65,28 +136,28 @@ LicenseInitInfo.new = (...) ->
   LicenseInitInfo._jinit(self, ...)
   return self
 LicenseInitInfo.getLicenseId = =>
-  return self.id
+  return self.id_pLicenseInitInfo
 LicenseInitInfo.getServer = (index) =>
-  return self.serverVector.objectArray[index + 1]
+  return self.serverVector_pLicenseInitInfo.objectArray[index + 1]
 LicenseInitInfo.getNumberOfServers = =>
-  return self.serverVector\size()
+  return self.serverVector_pLicenseInitInfo\size()
 LicenseInitInfo.setLicenseId = (value) =>
-  self.id = value
+  self.id_pLicenseInitInfo = value
   return
 LicenseInitInfo.clearServers = =>
-  self.serverVector = BasicArrayListD.new()
+  self.serverVector_pLicenseInitInfo = BasicArrayListD.new()
   return
 LicenseInitInfo.setServer = (value, index) =>
-  self.serverVector\addAt(index, value)
+  self.serverVector_pLicenseInitInfo\addAt(index, value)
   return
 LicenseInitInfo.addServer = (value) =>
-  self.serverVector\add(value)
+  self.serverVector_pLicenseInitInfo\add(value)
   return
 LicenseInitInfo.getServerList = =>
-  return self.serverVector
+  return self.serverVector_pLicenseInitInfo
 LicenseInitInfo.setServerList = (servers) =>
   if rawequal(DebugFactory.getInstance(), NoDebug.getInstance())
-    self.serverVector = servers
+    self.serverVector_pLicenseInitInfo = servers
   return
 return LicenseInitInfo
 

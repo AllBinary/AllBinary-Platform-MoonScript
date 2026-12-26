@@ -17,10 +17,13 @@ package.loaded['org.allbinary.business.user.role.UserRoleFactory'] = UserRoleFac
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -48,44 +51,112 @@ WholesaleUserFactory = java_lazy('org.allbinary.business.user.modules.customer.w
 BasicUserRoleFactory = java_lazy('org.allbinary.business.user.role.BasicUserRoleFactory')
 UserRole = java_lazy('org.allbinary.business.user.role.UserRole')
 UserRoleB = java_lazy('org.allbinary.business.user.role.UserRoleB')
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 UserRoleFactory.__index = UserRoleFactory
 UserRoleFactory.className = 'UserRoleFactory'
 UserRoleFactory.javaClassName = 'org.allbinary.business.user.role.UserRoleFactory'
 UserRoleFactory._init_fields = =>
-  self.basicUserRoleFactory = BasicUserRoleFactory.getInstance()
-  self.INSTALLER = UserRoleB.new(self.basicUserRoleFactory.INSTALLER, nil)
-  self.ADMINISTRATOR = UserRoleB.new(self.basicUserRoleFactory.ADMINISTRATOR, AdminUserFactory.new())
-  self.CUSTOMER = UserRoleB.new(self.basicUserRoleFactory.CUSTOMER, UserFactory.new())
-  self.SUBSCRIBERCUSTOMER = UserRoleB.new(self.basicUserRoleFactory.SUBSCRIBERCUSTOMER, SubscriberUserFactory.new())
-  self.WHOLESALECUSTOMER = UserRoleB.new(self.basicUserRoleFactory.WHOLESALECUSTOMER, WholesaleUserFactory.new())
-  self.STOREMANAGER = UserRoleB.new(self.basicUserRoleFactory.STOREMANAGER, StoreAdminUserFactory.new())
-  self.PRODUCTMANAGER = UserRoleB.new(self.basicUserRoleFactory.PRODUCTMANAGER, ProductStoreAdminUserFactory.new())
-  self.CUSTOMERMANAGER = UserRoleB.new(self.basicUserRoleFactory.CUSTOMERMANAGER, CustomerStoreAdminUserFactory.new())
-  self.PAYMENTMANAGER = UserRoleB.new(self.basicUserRoleFactory.PAYMENTMANAGER, PaymentStoreAdminUserFactory.new())
-  self.ORDERMANAGER = UserRoleB.new(self.basicUserRoleFactory.ORDERMANAGER, OrderStoreAdminUserFactory.new())
-  self.WEBMANAGER = UserRoleB.new(self.basicUserRoleFactory.WEBMANAGER, WebStoreAdminUserFactory.new())
-  self.REVIEWER = UserRoleB.new(self.basicUserRoleFactory.REVIEWER, ReviewOrderStoreAdminUserFactory.new())
-  self.SHIPPING = UserRoleB.new(self.basicUserRoleFactory.SHIPPING, ShipOrderStoreAdminUserFactory.new())
-  self.ADJUSTER = UserRoleB.new(self.basicUserRoleFactory.ADJUSTER, AdjustOrderStoreAdminUserFactory.new())
-  self.WORKFLOWEDITOR = UserRoleB.new(self.basicUserRoleFactory.WORKFLOWEDITOR, WorkflowEditorWebStoreAdminUserFactory.new())
-  self.WIZARD = UserRoleB.new(self.basicUserRoleFactory.WIZARD, WizardWebStoreAdminUserFactory.new())
-  self.VIEWEDITOR = UserRoleB.new(self.basicUserRoleFactory.VIEWEDITOR, ViewEditorWebStoreAdminUserFactory.new())
+  self.basicUserRoleFactory_pUserRoleFactory = BasicUserRoleFactory.getInstance()
+  self.INSTALLER = UserRoleB.new(self.basicUserRoleFactory_pUserRoleFactory.INSTALLER, nil)
+  self.ADMINISTRATOR = UserRoleB.new(self.basicUserRoleFactory_pUserRoleFactory.ADMINISTRATOR, AdminUserFactory.new())
+  self.CUSTOMER = UserRoleB.new(self.basicUserRoleFactory_pUserRoleFactory.CUSTOMER, UserFactory.new())
+  self.SUBSCRIBERCUSTOMER = UserRoleB.new(self.basicUserRoleFactory_pUserRoleFactory.SUBSCRIBERCUSTOMER, SubscriberUserFactory.new())
+  self.WHOLESALECUSTOMER = UserRoleB.new(self.basicUserRoleFactory_pUserRoleFactory.WHOLESALECUSTOMER, WholesaleUserFactory.new())
+  self.STOREMANAGER = UserRoleB.new(self.basicUserRoleFactory_pUserRoleFactory.STOREMANAGER, StoreAdminUserFactory.new())
+  self.PRODUCTMANAGER = UserRoleB.new(self.basicUserRoleFactory_pUserRoleFactory.PRODUCTMANAGER, ProductStoreAdminUserFactory.new())
+  self.CUSTOMERMANAGER = UserRoleB.new(self.basicUserRoleFactory_pUserRoleFactory.CUSTOMERMANAGER, CustomerStoreAdminUserFactory.new())
+  self.PAYMENTMANAGER = UserRoleB.new(self.basicUserRoleFactory_pUserRoleFactory.PAYMENTMANAGER, PaymentStoreAdminUserFactory.new())
+  self.ORDERMANAGER = UserRoleB.new(self.basicUserRoleFactory_pUserRoleFactory.ORDERMANAGER, OrderStoreAdminUserFactory.new())
+  self.WEBMANAGER = UserRoleB.new(self.basicUserRoleFactory_pUserRoleFactory.WEBMANAGER, WebStoreAdminUserFactory.new())
+  self.REVIEWER = UserRoleB.new(self.basicUserRoleFactory_pUserRoleFactory.REVIEWER, ReviewOrderStoreAdminUserFactory.new())
+  self.SHIPPING = UserRoleB.new(self.basicUserRoleFactory_pUserRoleFactory.SHIPPING, ShipOrderStoreAdminUserFactory.new())
+  self.ADJUSTER = UserRoleB.new(self.basicUserRoleFactory_pUserRoleFactory.ADJUSTER, AdjustOrderStoreAdminUserFactory.new())
+  self.WORKFLOWEDITOR = UserRoleB.new(self.basicUserRoleFactory_pUserRoleFactory.WORKFLOWEDITOR, WorkflowEditorWebStoreAdminUserFactory.new())
+  self.WIZARD = UserRoleB.new(self.basicUserRoleFactory_pUserRoleFactory.WIZARD, WizardWebStoreAdminUserFactory.new())
+  self.VIEWEDITOR = UserRoleB.new(self.basicUserRoleFactory_pUserRoleFactory.VIEWEDITOR, ViewEditorWebStoreAdminUserFactory.new())
   return
 UserRoleFactory._jinit = (self) ->
   UserRoleFactory._init_fields(self)

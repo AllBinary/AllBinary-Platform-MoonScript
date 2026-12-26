@@ -17,10 +17,13 @@ package.loaded['org.allbinary.game.ai.path.BasicAIProcessor'] = BasicAIProcessor
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -39,47 +42,115 @@ GeographicMapCellPosition = java_lazy('org.allbinary.media.graphics.geography.ma
 GeographicMapDirectionUtil = java_lazy('org.allbinary.media.graphics.geography.map.GeographicMapDirectionUtil')
 GeographicMapCellPathHistoryInfo = java_lazy('org.allbinary.media.graphics.geography.pathfinding.GeographicMapCellPathHistoryInfo')
 BasicDirectionAIHelper = java_lazy('org.allbinary.game.ai.path.BasicDirectionAIHelper')
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 BasicAIProcessor.__index = BasicAIProcessor
 BasicAIProcessor.className = 'BasicAIProcessor'
 BasicAIProcessor.javaClassName = 'org.allbinary.game.ai.path.BasicAIProcessor'
 BasicAIProcessor._init_fields = =>
-  if self.name_f == nil
-    self.name_f = nil
-  if self.geographicMapCellHistory == nil
-    self.geographicMapCellHistory = nil
-  if self.geographicMapCellPositionBasicArrayList == nil
-    self.geographicMapCellPositionBasicArrayList = nil
-  if self.geographicMapCellPathHistoryInfo == nil
-    self.geographicMapCellPathHistoryInfo = nil
-  if self.basicAI == nil
-    self.basicAI = nil
-  self.geographicMapDirectionUtil = GeographicMapDirectionUtil.getInstance()
+  if self.name_f_pBasicAIProcessor == nil
+    self.name_f_pBasicAIProcessor = nil
+  if self.geographicMapCellHistory_pBasicAIProcessor == nil
+    self.geographicMapCellHistory_pBasicAIProcessor = nil
+  if self.geographicMapCellPositionBasicArrayList_pBasicAIProcessor == nil
+    self.geographicMapCellPositionBasicArrayList_pBasicAIProcessor = nil
+  if self.geographicMapCellPathHistoryInfo_pBasicAIProcessor == nil
+    self.geographicMapCellPathHistoryInfo_pBasicAIProcessor = nil
+  if self.basicAI_pBasicAIProcessor == nil
+    self.basicAI_pBasicAIProcessor = nil
+  self.geographicMapDirectionUtil_pBasicAIProcessor = GeographicMapDirectionUtil.getInstance()
   return
 BasicAIProcessor._jinit = (self, name, geographicMapCellHistory, geographicMapCellPathHistoryInfo, chosenPathList, angleInfo, seed) ->
   BasicAIProcessor._init_fields(self)
-  self.name_f = name
-  self.geographicMapCellHistory = geographicMapCellHistory
-  self.geographicMapCellPositionBasicArrayList = chosenPathList
-  self.geographicMapCellPathHistoryInfo = geographicMapCellPathHistoryInfo
+  self.name_f_pBasicAIProcessor = name
+  self.geographicMapCellHistory_pBasicAIProcessor = geographicMapCellHistory
+  self.geographicMapCellPositionBasicArrayList_pBasicAIProcessor = chosenPathList
+  self.geographicMapCellPathHistoryInfo_pBasicAIProcessor = geographicMapCellPathHistoryInfo
   self\setName(name)
   self\setNewPath(geographicMapCellHistory, chosenPathList)
-  self.basicAI = BasicDirectionAIHelper.new(self\getName(), angleInfo)
+  self.basicAI_pBasicAIProcessor = BasicDirectionAIHelper.new(self\getName(), angleInfo)
   return self
 BasicAIProcessor.new = (...) ->
   self = setmetatable({}, BasicAIProcessor)
@@ -87,50 +158,50 @@ BasicAIProcessor.new = (...) ->
   return self
 BasicAIProcessor.setNewPath = (geographicMapCellHistory, chosenPathList) =>
   self\setGeographicMapCellHistory(geographicMapCellHistory)
-  self.geographicMapCellPositionBasicArrayList = chosenPathList
+  self.geographicMapCellPositionBasicArrayList_pBasicAIProcessor = chosenPathList
   self\init()
   return
 BasicAIProcessor.init = =>
-  self.geographicMapCellPathHistoryInfo = GeographicMapCellPathHistoryInfo.new()
-  self.geographicMapCellPathHistoryInfo\setPreviousOnPathGeographicMapCellPosition(self.geographicMapCellPositionBasicArrayList\get(self.geographicMapCellPositionBasicArrayList\size() - 1))
-  self.geographicMapCellPathHistoryInfo\setNextOnPathGeographicMapCellPosition(self.geographicMapCellPositionBasicArrayList\get(self.geographicMapCellPositionBasicArrayList\size() - 1))
+  self.geographicMapCellPathHistoryInfo_pBasicAIProcessor = GeographicMapCellPathHistoryInfo.new()
+  self.geographicMapCellPathHistoryInfo_pBasicAIProcessor\setPreviousOnPathGeographicMapCellPosition(self.geographicMapCellPositionBasicArrayList_pBasicAIProcessor\get(self.geographicMapCellPositionBasicArrayList_pBasicAIProcessor\size() - 1))
+  self.geographicMapCellPathHistoryInfo_pBasicAIProcessor\setNextOnPathGeographicMapCellPosition(self.geographicMapCellPositionBasicArrayList_pBasicAIProcessor\get(self.geographicMapCellPositionBasicArrayList_pBasicAIProcessor\size() - 1))
   self\update()
   return
 BasicAIProcessor.goTowardNextChosenOnPathPosition = (currentGeographicMapCellPosition) =>
-  keyDirection = -1
-  goToGeographicMapCellPosition = self.geographicMapCellPathHistoryInfo\getNextChosenOnPathGeographicMapCellPosition()
-  geographicMapDirectionData = self.geographicMapDirectionUtil\getDirectionFromCellPositionToAdjacentCellPosition(currentGeographicMapCellPosition, goToGeographicMapCellPosition)
+  keyDirection = -(1)
+  goToGeographicMapCellPosition = self.geographicMapCellPathHistoryInfo_pBasicAIProcessor\getNextChosenOnPathGeographicMapCellPosition()
+  geographicMapDirectionData = self.geographicMapDirectionUtil_pBasicAIProcessor\getDirectionFromCellPositionToAdjacentCellPosition(currentGeographicMapCellPosition, goToGeographicMapCellPosition)
   if rawequal(geographicMapDirectionData, DirectionFactory.getInstance().NOT_BORDERED_WITH)
-    geographicMapDirectionData = self.geographicMapDirectionUtil\getDirectionFromCellPositionToCellPosition(currentGeographicMapCellPosition, goToGeographicMapCellPosition)
-  keyDirection = self.basicAI\getAIKeyPressedFromDirection(geographicMapDirectionData)
+    geographicMapDirectionData = self.geographicMapDirectionUtil_pBasicAIProcessor\getDirectionFromCellPositionToCellPosition(currentGeographicMapCellPosition, goToGeographicMapCellPosition)
+  keyDirection = self.basicAI_pBasicAIProcessor\getAIKeyPressedFromDirection(geographicMapDirectionData)
   return keyDirection
 BasicAIProcessor.update = =>
-  self.geographicMapCellPathHistoryInfo\setNextUnvisitedOnPathGeographicMapCellPosition(self\getGeographicMapCellHistory()\getFirstUnvisited())
-  self.geographicMapCellPathHistoryInfo\setNextChosenOnPathGeographicMapCellPosition(self.geographicMapCellPathHistoryInfo\getNextUnvisitedOnPathGeographicMapCellPosition())
+  self.geographicMapCellPathHistoryInfo_pBasicAIProcessor\setNextUnvisitedOnPathGeographicMapCellPosition(self\getGeographicMapCellHistory()\getFirstUnvisited())
+  self.geographicMapCellPathHistoryInfo_pBasicAIProcessor\setNextChosenOnPathGeographicMapCellPosition(self.geographicMapCellPathHistoryInfo_pBasicAIProcessor\getNextUnvisitedOnPathGeographicMapCellPosition())
   return
 BasicAIProcessor.processAI = (myManager, currentGeographicMapCellPosition) =>
-  keyDirection = -1
-  if self.geographicMapCellPositionBasicArrayList\contains(currentGeographicMapCellPosition)
+  keyDirection = -(1)
+  if self.geographicMapCellPositionBasicArrayList_pBasicAIProcessor\contains(currentGeographicMapCellPosition)
     self\update()
     keyDirection = self\goTowardNextChosenOnPathPosition(currentGeographicMapCellPosition)
-    self.geographicMapCellPathHistoryInfo\setPreviousOnPathGeographicMapCellPosition(currentGeographicMapCellPosition)
+    self.geographicMapCellPathHistoryInfo_pBasicAIProcessor\setPreviousOnPathGeographicMapCellPosition(currentGeographicMapCellPosition)
   else
     keyDirection = self\goTowardNextChosenOnPathPosition(currentGeographicMapCellPosition)
   return keyDirection
 BasicAIProcessor.getName = =>
-  return self.name_f
+  return self.name_f_pBasicAIProcessor
 BasicAIProcessor.setName = (name) =>
-  self.name_f = name
+  self.name_f_pBasicAIProcessor = name
   return
 BasicAIProcessor.getGeographicMapCellPathHistoryInfo = =>
-  return self.geographicMapCellPathHistoryInfo
+  return self.geographicMapCellPathHistoryInfo_pBasicAIProcessor
 BasicAIProcessor.setGeographicMapCellPathHistoryInfo = (geographicMapCellPathHistoryInfo) =>
-  self.geographicMapCellPathHistoryInfo = geographicMapCellPathHistoryInfo
+  self.geographicMapCellPathHistoryInfo_pBasicAIProcessor = geographicMapCellPathHistoryInfo
   return
 BasicAIProcessor.getGeographicMapCellHistory = =>
-  return self.geographicMapCellHistory
+  return self.geographicMapCellHistory_pBasicAIProcessor
 BasicAIProcessor.setGeographicMapCellHistory = (geographicMapCellHistory) =>
-  self.geographicMapCellHistory = geographicMapCellHistory
+  self.geographicMapCellHistory_pBasicAIProcessor = geographicMapCellHistory
   return
 return BasicAIProcessor
 

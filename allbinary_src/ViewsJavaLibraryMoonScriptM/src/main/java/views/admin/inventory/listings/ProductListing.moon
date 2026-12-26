@@ -17,10 +17,13 @@ package.loaded['views.admin.inventory.listings.ProductListing'] = ProductListing
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -142,22 +145,90 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 ProductListing.__index = ProductListing
 ProductListing.className = 'ProductListing'
 ProductListing.javaClassName = 'views.admin.inventory.listings.ProductListing'
@@ -203,7 +274,7 @@ ProductListing.getHashSet = (storeFront) =>
   return keywordHashSet
 ProductListing.savePage = (file, data) =>
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING)
-    self.logUtil\putF(require('allbinary_java').to_string('Creating File: ') .. require('allbinary_java').to_string(file), self, 'generateAll()')
+    self.logUtil\putF('Creating File: ' .. require('allbinary_java').to_string(file), self, 'generateAll()')
   newFile = AbFile.createAbFile(file)
   if newFile\exists()
     newFile\delete()
@@ -214,9 +285,9 @@ ProductListing.savePage = (file, data) =>
     idOutData\flush()
     StreamUtil.getInstance()\close(idOutData)
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING)
-      self.logUtil\putF(require('allbinary_java').to_string('Wrote Total Bytes: ') .. require('allbinary_java').to_string(newFile\length()), self, 'generateAll()')
+      self.logUtil\putF('Wrote Total Bytes: ' .. require('allbinary_java').to_string(newFile\length()), self, 'generateAll()')
   else
-    error(require('java.lang.Exception').new(require('allbinary_java').to_string('Could Not Create: ') .. require('allbinary_java').to_string(file)), 0)
+    error(require('java.lang.Exception').new('Could Not Create: ' .. require('allbinary_java').to_string(file)), 0)
   return
 ProductListing.create = (keywordData, keywordFilenameHashMap, vector, staticPath) =>
   stringBuffer = StringMaker.new()
@@ -235,20 +306,20 @@ ProductListing.create = (keywordData, keywordFilenameHashMap, vector, staticPath
     if rawequal(productListingPages[index + 1], nil)
       break
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING)
-      self.logUtil\putF(require('allbinary_java').to_string('Saving Listing: ') .. require('allbinary_java').to_string(index), self, 'generateAll()')
+      self.logUtil\putF('Saving Listing: ' .. require('allbinary_java').to_string(index), self, 'generateAll()')
     indexStr = StringUtil.getInstance().EMPTY_STRING
     if index > 0
-      indexStr = tostring(index)
+      indexStr = require('allbinary_java').to_string(index)
     keywordFilenameHashMap\put(keywordData, require('allbinary_java').to_string(pageName) .. require('allbinary_java').to_string(indexStr))
     stringBuffer\delete(0, stringBuffer\length())
-    stringBuffer\append(tostring(staticPath))
+    stringBuffer\append(require('allbinary_java').to_string(staticPath))
     stringBuffer\append(pageName)
     stringBuffer\append(indexStr)
     stringBuffer\append(AbPathData.getInstance().EXTENSION_SEP)
     stringBuffer\append(InputOutputTypeData.getInstance().DEFAULT)
-    file = tostring(stringBuffer)
+    file = require('allbinary_java').to_string(stringBuffer)
     if not (self.directory\create(staticPath))
-      error(require('java.lang.Exception').new(require('allbinary_java').to_string('Could Not Create Directory: ') .. require('allbinary_java').to_string(staticPath)), 0)
+      error(require('java.lang.Exception').new('Could Not Create Directory: ' .. require('allbinary_java').to_string(staticPath)), 0)
     self\savePage(file, productListingPages[index + 1])
   return
 ProductListing.addStaticPageInfoToDatabase = (storeFront, keywordFilenameHashMap) =>
@@ -272,9 +343,9 @@ ProductListing.generateAll_j0 = =>
     stringBuffer\append(storeFront\getName())
     stringBuffer\append(AbPathData.getInstance().SEPARATOR)
     stringBuffer\append(storeFront\getStaticPath())
-    staticPath = AbPath.new(tostring(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
+    staticPath = AbPath.new(require('allbinary_java').to_string(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING)
-      self.logUtil\putF(require('allbinary_java').to_string('Store Static Pages Path: ') .. require('allbinary_java').to_string(staticPath), self, 'generateAll()')
+      self.logUtil\putF('Store Static Pages Path: ' .. require('allbinary_java').to_string(staticPath), self, 'generateAll()')
     keywordHashSet = self\getHashSet(storeFront)
     keywordArray = keywordHashSet\toArray()
     size = (keywordArray.n or (#keywordArray))
@@ -285,7 +356,7 @@ ProductListing.generateAll_j0 = =>
       stringBuffer\append(storeFront\getName())
       stringBuffer\append(' Store Not Found')
       do
-        return '__jreturn', tostring(stringBuffer)
+        return '__jreturn', require('allbinary_java').to_string(stringBuffer)
     inventorySearchUtil = InventorySearchUtil.getInstance()
     vector = inventorySearchUtil\getBasicItemIdColumn(self.searchRequest)
     for index = 0, size - 1
@@ -300,14 +371,17 @@ ProductListing.generateAll_j0 = =>
     stringBuffer\append(storeFront\getPackageLocation())
     stringBuffer\append(self.INVENTORY)
     do
-      return '__jreturn', tostring(stringBuffer)
+      return '__jreturn', require('allbinary_java').to_string(stringBuffer)
     return
   try_ok, try_error, try_value = pcall(jm_fn_5)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    error(e, 0)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      error(e, 0)
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
@@ -332,14 +406,17 @@ ProductListing.generateAll_j1 = (storeName) =>
         return '__jreturn', 'Generation Failed No Store Specified<br/>'
     stringBuffer\append('All Static Pages Generated<br/>')
     do
-      return '__jreturn', tostring(stringBuffer)
+      return '__jreturn', require('allbinary_java').to_string(stringBuffer)
     return
   try_ok, try_error, try_value = pcall(jm_fn_6)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    error(e, 0)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      error(e, 0)
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return

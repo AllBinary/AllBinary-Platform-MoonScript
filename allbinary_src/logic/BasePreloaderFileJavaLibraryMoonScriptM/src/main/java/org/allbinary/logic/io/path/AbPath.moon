@@ -17,10 +17,13 @@ package.loaded['org.allbinary.logic.io.path.AbPath'] = AbPath
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -55,35 +58,103 @@ java_exception = (className, message, cause) ->
       return tostring(self.message)
     return self.className
   return setmetatable(exception, {__tostring: jm_fn_3})
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 AbPath.__index = AbPath
 AbPath.className = 'AbPath'
 AbPath.javaClassName = 'org.allbinary.logic.io.path.AbPath'
 AbPath._init_fields = =>
-  self.commonSeps = CommonSeps.getInstance()
-  self.abPathData = AbPathData.getInstance()
-  self.abPathUtil = PathUtil.getInstance()
-  self.EMPTY_STRING = StringUtil.getInstance().EMPTY_STRING
-  self.schema = self.EMPTY_STRING
-  self.path = self.EMPTY_STRING
-  self.nameP = self.EMPTY_STRING
-  self.hasSchemaP = false
-  self.numberOfSeps = 0
+  self.commonSeps_pAbPath = CommonSeps.getInstance()
+  self.abPathData_pAbPath = AbPathData.getInstance()
+  self.abPathUtil_pAbPath = PathUtil.getInstance()
+  self.EMPTY_STRING_pAbPath = StringUtil.getInstance().EMPTY_STRING
+  self.schema = self.EMPTY_STRING_pAbPath
+  self.path_pAbPath = self.EMPTY_STRING_pAbPath
+  self.nameP = self.EMPTY_STRING_pAbPath
+  self.hasSchemaP_pAbPath = false
+  self.numberOfSeps_pAbPath = 0
   return
 AbPath.createAbPath = ->
   jm_fn_4 = ->
@@ -93,10 +164,13 @@ AbPath.createAbPath = ->
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    ex = try_error
-    if type(ex) != 'table'
-      ex = require('java.lang.RuntimeException').new(tostring(ex))
-    error(require('java.lang.RuntimeException').new(), 0)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      ex = try_error
+      error(require('java.lang.RuntimeException').new(), 0)
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
@@ -106,7 +180,7 @@ AbPath._jinit = (self, aPath, name) ->
   if not (stringValidationUtil\isEmpty(aPath))
     self.schema = self\getSchema(aPath)
     self.nameP = name
-    self.path = self.abPathUtil\adjustEnd(self.abPathUtil\adjust(self\getPathFromPath(aPath)))
+    self.path_pAbPath = self.abPathUtil_pAbPath\adjustEnd(self.abPathUtil_pAbPath\adjust(self\getPathFromPath(aPath)))
   else
     self\init()
     if not (stringValidationUtil\isEmpty(name))
@@ -117,32 +191,32 @@ AbPath.new = (...) ->
   AbPath._jinit(self, ...)
   return self
 AbPath.init = =>
-  self.schema = self.EMPTY_STRING
-  self\setPath(self.abPathData.SEPARATOR)
-  self.nameP = self.EMPTY_STRING
+  self.schema = self.EMPTY_STRING_pAbPath
+  self\setPath(self.abPathData_pAbPath.SEPARATOR)
+  self.nameP = self.EMPTY_STRING_pAbPath
   return
 AbPath.getSchema = (aPath) =>
-  beginIndex = ((string.find(aPath, self.commonSeps.COLON, 1, true) or 0) - 1)
+  beginIndex = ((string.find(aPath, self.commonSeps_pAbPath.COLON, 1, true) or 0) - 1)
   if beginIndex >= 0
-    self.hasSchemaP = true
+    self.hasSchemaP_pAbPath = true
     return string.sub(aPath, (0) + 1, beginIndex)
-  self.hasSchemaP = false
-  return self.EMPTY_STRING
+  self.hasSchemaP_pAbPath = false
+  return self.EMPTY_STRING_pAbPath
 AbPath.hasSchema = =>
-  return self.hasSchemaP
+  return self.hasSchemaP_pAbPath
 AbPath.getPathFromPath = (aPath) =>
   filePathData = FilePathData.getInstance()
   tempPath = aPath
   if not (self\hasSchema())
-    tempPath = self.abPathUtil\adjustStart(tempPath)
+    tempPath = self.abPathUtil_pAbPath\adjustStart(tempPath)
   else
-    beginIndex = ((string.find(tempPath, self.commonSeps.COLON, 1, true) or 0) - 1)
+    beginIndex = ((string.find(tempPath, self.commonSeps_pAbPath.COLON, 1, true) or 0) - 1)
     if beginIndex >= 0
-      beginIndex = beginIndex + 1
-      while rawequal(string.sub(tempPath, (beginIndex) + 1, (beginIndex) + 1), self.abPathData.SEPARATORCHAR) or rawequal(string.sub(tempPath, (beginIndex) + 1, (beginIndex) + 1), filePathData.SEPARATORCHAR)
-        beginIndex = beginIndex + 1
-        self.numberOfSeps = self.numberOfSeps + 1
-        if self.numberOfSeps > 2
+      beginIndex = (((beginIndex + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+      while rawequal(string.sub(tempPath, (beginIndex) + 1, (beginIndex) + 1), self.abPathData_pAbPath.SEPARATORCHAR) or rawequal(string.sub(tempPath, (beginIndex) + 1, (beginIndex) + 1), filePathData.SEPARATORCHAR)
+        beginIndex = (((beginIndex + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+        self.numberOfSeps_pAbPath = (((self.numberOfSeps_pAbPath + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+        if self.numberOfSeps_pAbPath > 2
           error(require('java.lang.Exception').new('Should Not Have More Than Two Seps'), 0)
       tempPath = string.sub(tempPath, (beginIndex) + 1, #tempPath)
   return tempPath
@@ -158,7 +232,7 @@ AbPath.toString = =>
     stringBuffer\append(AbPath.NETWORK_SEP)
   stringBuffer\append(self\getPath())
   stringBuffer\append(self.nameP)
-  return tostring(stringBuffer)
+  return require('allbinary_java').to_string(stringBuffer)
 AbPath.__tostring = (self) ->
   return self\toString()
 AbPath.toFileSystemString = =>
@@ -166,18 +240,18 @@ AbPath.toFileSystemString = =>
     filePathData = FilePathData.getInstance()
     stringBuffer = StringMaker.new()
     stringBuffer\append(self.schema)
-    stringBuffer\append(self.commonSeps.COLON)
+    stringBuffer\append(self.commonSeps_pAbPath.COLON)
     stringBuffer\append(filePathData.PATH_START)
     stringBuffer\append(FilePathUtil.adjust(self\getPath()))
     stringBuffer\append(self.nameP)
-    return tostring(stringBuffer)
+    return require('allbinary_java').to_string(stringBuffer)
   else
     return require('allbinary_java').to_string(FilePathUtil.adjust(self\getPath())) .. require('allbinary_java').to_string(self.nameP)
   return
 AbPath.getPath = =>
-  return self.path
+  return self.path_pAbPath
 AbPath.setPath = (path) =>
-  self.path = path
+  self.path_pAbPath = path
   return
 AbPath.NETWORK_SEP = ':/'
 return AbPath

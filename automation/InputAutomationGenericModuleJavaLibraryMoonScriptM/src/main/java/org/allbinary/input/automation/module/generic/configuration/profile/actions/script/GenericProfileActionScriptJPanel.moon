@@ -17,10 +17,13 @@ package.loaded['org.allbinary.input.automation.module.generic.configuration.prof
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -46,6 +49,19 @@ JPanel = java_lazy('javax.swing.JPanel')
 JScrollPane = java_lazy('javax.swing.JScrollPane')
 JTree = java_lazy('javax.swing.JTree')
 GenericProfileActionScript = java_lazy('org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScript')
+local java_instanceof_interface
+java_instanceof_interface = (interface, wanted, depth) ->
+  interface = java_real(interface)
+  if interface == wanted
+    return true
+  if type(interface) != 'table' or depth > 32
+    return false
+  interfaces = rawget(interface, 'java_interfaces')
+  if interfaces != nil
+    for _, each in pairs(interfaces())
+      if java_instanceof_interface(each, wanted, depth + 1)
+        return true
+  return false
 local java_instanceof
 java_instanceof = (object, class_jm) ->
   class_jm = java_real(class_jm)
@@ -53,8 +69,13 @@ java_instanceof = (object, class_jm) ->
   while metatable
     if metatable == class_jm
       return true
+    interfaces = rawget(metatable, 'java_interfaces')
+    if interfaces != nil
+      for _, each in pairs(interfaces())
+        if java_instanceof_interface(each, class_jm, 0)
+          return true
     parent = getmetatable(metatable)
-    metatable = parent and parent.__index
+    metatable = parent and java_real(parent.__index)
   return false
 local java_is_interface
 java_is_interface = (interface, name, depth) ->
@@ -114,6 +135,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -125,25 +149,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -154,22 +199,90 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 GenericProfileActionScriptJPanel.__index = GenericProfileActionScriptJPanel
 GenericProfileActionScriptJPanel.className = 'GenericProfileActionScriptJPanel'
 GenericProfileActionScriptJPanel.javaClassName = 'org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScriptJPanel'
@@ -179,19 +292,19 @@ GenericProfileActionScriptJPanel.java_interfaces = ->
   return {JTreeInterface}
 GenericProfileActionScriptJPanel._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.commonStrings = CommonStrings.getInstance()
-  self.defaultMutableTreeNode = DefaultMutableTreeNode.new('Root')
-  if self.genericProfileActionScript == nil
-    self.genericProfileActionScript = nil
-  if self.actionScriptJTree == nil
-    self.actionScriptJTree = nil
-  if self.jScrollPane1 == nil
-    self.jScrollPane1 = nil
+  self.commonStrings_pGenericProfileActionScriptJPanel = CommonStrings.getInstance()
+  self.defaultMutableTreeNode_pGenericProfileActionScriptJPanel = DefaultMutableTreeNode.new('Root')
+  if self.genericProfileActionScript_pGenericProfileActionScriptJPanel == nil
+    self.genericProfileActionScript_pGenericProfileActionScriptJPanel = nil
+  if self.actionScriptJTree_pGenericProfileActionScriptJPanel == nil
+    self.actionScriptJTree_pGenericProfileActionScriptJPanel = nil
+  if self.jScrollPane1_pGenericProfileActionScriptJPanel == nil
+    self.jScrollPane1_pGenericProfileActionScriptJPanel = nil
   return
 GenericProfileActionScriptJPanel._jinit = (self) ->
   java_super_init(JPanel, self)
   GenericProfileActionScriptJPanel._init_fields(self)
-  self.logUtil\putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
+  self.logUtil\putF(self.commonStrings_pGenericProfileActionScriptJPanel.START, self, self.commonStrings_pGenericProfileActionScriptJPanel.CONSTRUCTOR)
   self\initComponents()
   return self
 GenericProfileActionScriptJPanel.new = (...) ->
@@ -204,32 +317,32 @@ GenericProfileActionScriptJPanel.updateJTree = =>
   self\repaint()
   self.logUtil\putF('Updated UI', self, 'updateJTree')
   return
-java_overload(GenericProfileActionScriptJPanel, 'updateJTree', 0)
+java_overload(GenericProfileActionScriptJPanel, 'updateJTree', 0, nil, '')
 GenericProfileActionScriptJPanel.getGenericProfileActionScript = =>
-  return self.genericProfileActionScript
-java_overload(GenericProfileActionScriptJPanel, 'getGenericProfileActionScript', 0)
+  return self.genericProfileActionScript_pGenericProfileActionScriptJPanel
+java_overload(GenericProfileActionScriptJPanel, 'getGenericProfileActionScript', 0, nil, '')
 GenericProfileActionScriptJPanel.setGenericProfileActionScript = (genericProfileActionScript) =>
-  self.genericProfileActionScript = genericProfileActionScript
+  self.genericProfileActionScript_pGenericProfileActionScriptJPanel = genericProfileActionScript
   return
 do
   jm_fn_3 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'GenericProfileActionScript'))
-  java_overload(GenericProfileActionScriptJPanel, 'setGenericProfileActionScript', 1, jm_fn_3)
+  java_overload(GenericProfileActionScriptJPanel, 'setGenericProfileActionScript', 1, jm_fn_3, 'ClassOrInterfaceType:GenericProfileActionScript')
 GenericProfileActionScriptJPanel.getActionScriptJTree = =>
-  return self.actionScriptJTree
-java_overload(GenericProfileActionScriptJPanel, 'getActionScriptJTree', 0)
+  return self.actionScriptJTree_pGenericProfileActionScriptJPanel
+java_overload(GenericProfileActionScriptJPanel, 'getActionScriptJTree', 0, nil, '')
 GenericProfileActionScriptJPanel.setActionScriptJTree = (actionScriptJTree) =>
-  self.actionScriptJTree = actionScriptJTree
+  self.actionScriptJTree_pGenericProfileActionScriptJPanel = actionScriptJTree
   return
 do
   jm_fn_4 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'JTree'))
-  java_overload(GenericProfileActionScriptJPanel, 'setActionScriptJTree', 1, jm_fn_4)
+  java_overload(GenericProfileActionScriptJPanel, 'setActionScriptJTree', 1, jm_fn_4, 'ClassOrInterfaceType:JTree')
 GenericProfileActionScriptJPanel.initComponents = =>
-  self.jScrollPane1 = JScrollPane.new()
-  self.actionScriptJTree = JTree.new()
+  self.jScrollPane1_pGenericProfileActionScriptJPanel = JScrollPane.new()
+  self.actionScriptJTree_pGenericProfileActionScriptJPanel = JTree.new()
   self\setLayout(GridLayout.new(1, 0))
-  self.actionScriptJTree\setPreferredSize(Dimension.new(500, 500))
+  self.actionScriptJTree_pGenericProfileActionScriptJPanel\setPreferredSize(Dimension.new(500, 500))
   jm_fn_5 = ->
     java_outer_self = self
     o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index: MouseAdapter})
@@ -238,19 +351,19 @@ GenericProfileActionScriptJPanel.initComponents = =>
       return
     jm_fn_6 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-    java_overload(o, 'mouseClicked', 1, jm_fn_6)
+    java_overload(o, 'mouseClicked', 1, jm_fn_6, 'ClassOrInterfaceType:MouseEvent')
     o.mouseReleased = (evt) =>
       (self.actionScriptJTreeMouseReleased and self or java_outer_self)\actionScriptJTreeMouseReleased(evt)
       return
     jm_fn_7 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-    java_overload(o, 'mouseReleased', 1, jm_fn_7)
+    java_overload(o, 'mouseReleased', 1, jm_fn_7, 'ClassOrInterfaceType:MouseEvent')
     return o
-  self.actionScriptJTree\addMouseListener((jm_fn_5)())
-  self.jScrollPane1\setViewportView(self.actionScriptJTree)
-  self\add(self.jScrollPane1)
+  self.actionScriptJTree_pGenericProfileActionScriptJPanel\addMouseListener((jm_fn_5)())
+  self.jScrollPane1_pGenericProfileActionScriptJPanel\setViewportView(self.actionScriptJTree_pGenericProfileActionScriptJPanel)
+  self\add(self.jScrollPane1_pGenericProfileActionScriptJPanel)
   return
-java_overload(GenericProfileActionScriptJPanel, 'initComponents', 0)
+java_overload(GenericProfileActionScriptJPanel, 'initComponents', 0, nil, '')
 GenericProfileActionScriptJPanel.actionScriptJTreeMouseReleased = (evt) =>
   button = evt\getButton()
   if rawequal(button, MouseEvent.BUTTON3)
@@ -265,12 +378,12 @@ GenericProfileActionScriptJPanel.actionScriptJTreeMouseReleased = (evt) =>
 do
   jm_fn_8 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-  java_overload(GenericProfileActionScriptJPanel, 'actionScriptJTreeMouseReleased', 1, jm_fn_8)
+  java_overload(GenericProfileActionScriptJPanel, 'actionScriptJTreeMouseReleased', 1, jm_fn_8, 'ClassOrInterfaceType:MouseEvent')
 GenericProfileActionScriptJPanel.actionScriptJTreeMouseClicked = (evt) =>
   return
 do
   jm_fn_9 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-  java_overload(GenericProfileActionScriptJPanel, 'actionScriptJTreeMouseClicked', 1, jm_fn_9)
+  java_overload(GenericProfileActionScriptJPanel, 'actionScriptJTreeMouseClicked', 1, jm_fn_9, 'ClassOrInterfaceType:MouseEvent')
 return GenericProfileActionScriptJPanel
 

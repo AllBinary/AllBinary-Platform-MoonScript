@@ -17,10 +17,13 @@ package.loaded['org.allbinary.logic.communication.http.request.RequestParams'] =
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -98,32 +101,100 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 RequestParams.__index = RequestParams
 RequestParams.className = 'RequestParams'
 RequestParams.javaClassName = 'org.allbinary.logic.communication.http.request.RequestParams'
 RequestParams._init_fields = =>
   self.logUtil = LogUtil.getInstance()
   self.commonStrings = CommonStrings.getInstance()
-  if self.map == nil
-    self.map = nil
-  self.KEY = 'Key: '
-  self.VALUE = ' Value: '
+  if self.map_pRequestParams == nil
+    self.map_pRequestParams = nil
+  self.KEY_pRequestParams = 'Key: '
+  self.VALUE_pRequestParams = ' Value: '
   return
 RequestParams._jinit = (self, ...) ->
   count = select('#', ...)
@@ -148,65 +219,68 @@ RequestParams._new0 = (self) ->
   return self
 RequestParams._new1_1 = (self, request) ->
   RequestParams._init_fields(self)
-  self.map = request\getParameterMap()
-  self.logUtil\putF(require('allbinary_java').to_string('RequestParams Size: ') .. require('allbinary_java').to_string(self\getMap()\keySet()\size()), self, self.commonStrings.CONSTRUCTOR)
+  self.map_pRequestParams = request\getParameterMap()
+  self.logUtil\putF('RequestParams Size: ' .. require('allbinary_java').to_string(self\getMap()\keySet()\size()), self, self.commonStrings.CONSTRUCTOR)
   return self
 RequestParams._new1_2 = (self, pageContext) ->
   RequestParams._init_fields(self)
-  self.map = pageContext\getRequest()\getParameterMap()
-  self.logUtil\putF(require('allbinary_java').to_string('Request Params Size: ') .. require('allbinary_java').to_string(self\getMap()\keySet()\size()), self, self.commonStrings.CONSTRUCTOR)
+  self.map_pRequestParams = pageContext\getRequest()\getParameterMap()
+  self.logUtil\putF('Request Params Size: ' .. require('allbinary_java').to_string(self\getMap()\keySet()\size()), self, self.commonStrings.CONSTRUCTOR)
   return self
 RequestParams.setMap = (map) =>
-  self.map = map
+  self.map_pRequestParams = map
   return
 RequestParams.getMap = =>
-  return self.map
+  return self.map_pRequestParams
 RequestParams.toXmlNode = (document) =>
   jm_fn_3 = ->
     node = document\createElement(RequestData.REQUEST)
     stringBuffer = StringMaker.new()
-    keys = self.map\keySet()
+    keys = self.map_pRequestParams\keySet()
     keyArray = keys\toArray()
     size = (keyArray.n or (#keyArray))
     for i = 0, size - 1
       key = keyArray[i + 1]
-      values = self.map\get(key)
+      values = self.map_pRequestParams\get(key)
       stringBuffer\delete(0, stringBuffer\length())
-      stringBuffer\append(self.KEY)
+      stringBuffer\append(self.KEY_pRequestParams)
       stringBuffer\append(key)
-      stringBuffer\append(self.VALUE)
+      stringBuffer\append(self.VALUE_pRequestParams)
       stringBuffer\append(values[1])
-      self.logUtil\putF(tostring(stringBuffer), self, 'toXmlNode(document)')
+      self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, 'toXmlNode(document)')
       node\appendChild(ModDomHelper.createNameValueNodes(document, RequestData.PARAMETER, tostring(key), tostring(values[1])))
     do
       return '__jreturn', node
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, 'toXmlNode(document)', e)
-    return nil
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings.EXCEPTION, self, 'toXmlNode(document)', e)
+      return nil
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
 RequestParams.toHashMap = =>
   hashMap = StdUtil.getInstance()\createHashMap()
-  keys = self.map\keySet()
+  keys = self.map_pRequestParams\keySet()
   keyArray = keys\toArray()
   size = (keyArray.n or (#keyArray))
   stringBuffer = StringMaker.new()
   for i = 0, size - 1
     key = keyArray[i + 1]
-    values = self.map\get(key)
+    values = self.map_pRequestParams\get(key)
     hashMap\put(tostring(key), tostring(values[1]))
   stringBuffer\delete(0, stringBuffer\length())
   stringBuffer\append('RequestParams: ')
-  stringBuffer\append(tostring(self.map))
+  stringBuffer\append(require('allbinary_java').to_string(self.map_pRequestParams))
   stringBuffer\append('\ntoHashMap: ')
-  stringBuffer\append(tostring(hashMap))
-  self.logUtil\putF(tostring(stringBuffer), self, 'toHashMap()')
+  stringBuffer\append(require('allbinary_java').to_string(hashMap))
+  self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, 'toHashMap()')
   return hashMap
 return RequestParams
 

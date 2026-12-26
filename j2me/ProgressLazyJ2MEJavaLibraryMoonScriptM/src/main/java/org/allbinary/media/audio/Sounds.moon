@@ -17,10 +17,13 @@ package.loaded['org.allbinary.media.audio.Sounds'] = Sounds
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -40,46 +43,114 @@ SmallIntegerSingletonFactory = java_lazy('org.allbinary.logic.math.SmallIntegerS
 Sound = java_lazy('org.allbinary.media.audio.Sound')
 SoundStrings = java_lazy('org.allbinary.media.audio.SoundStrings')
 SoundsFactoryInterface = java_lazy('org.allbinary.media.audio.SoundsFactoryInterface')
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 Sounds.__index = Sounds
 Sounds.className = 'Sounds'
 Sounds.javaClassName = 'org.allbinary.media.audio.Sounds'
 Sounds._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.commonStrings = CommonStrings.getInstance()
-  self.soundStrings = SoundStrings.getInstance()
-  if self.soundsFactoryInterface == nil
-    self.soundsFactoryInterface = nil
+  self.commonStrings_pSounds = CommonStrings.getInstance()
+  self.soundStrings_pSounds = SoundStrings.getInstance()
+  if self.soundsFactoryInterface_pSounds == nil
+    self.soundsFactoryInterface_pSounds = nil
   return
 Sounds._jinit = (self, soundsFactoryInterface) ->
   Sounds._init_fields(self)
-  self.soundsFactoryInterface = soundsFactoryInterface
+  self.soundsFactoryInterface_pSounds = soundsFactoryInterface
   return self
 Sounds.new = (...) ->
   self = setmetatable({}, Sounds)
   Sounds._jinit(self, ...)
   return self
 Sounds.init = =>
-  self.logUtil\putF(self.commonStrings.START, self, self.commonStrings.INIT)
+  self.logUtil\putF(self.commonStrings_pSounds.START, self, self.commonStrings_pSounds.INIT)
   commonLabels = CommonLabels.getInstance()
   progressCanvas = ProgressCanvasFactory.getInstance()
-  self.soundsFactoryInterface\init()
-  soundInterfaceArray = self.soundsFactoryInterface\getSoundInterfaceArray()
+  self.soundsFactoryInterface_pSounds\init()
+  soundInterfaceArray = self.soundsFactoryInterface_pSounds\getSoundInterfaceArray()
   smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
   indexInteger = nil
   indexString = nil
@@ -88,21 +159,21 @@ Sounds.init = =>
     soundInterface = soundInterfaceArray[i + 1]
     if not rawequal(soundInterface, nil)
       indexInteger = smallIntegerSingletonFactory\getAt(i)
-      indexString = tostring(indexInteger)
+      indexString = require('allbinary_java').to_string(indexInteger)
       stringBuffer\delete(0, stringBuffer\length())
       stringBuffer\append(commonLabels.INDEX_LABEL)
       stringBuffer\append(indexString)
-      stringBuffer\append(self.soundStrings.SOUND)
-      stringBuffer\append((getmetatable(soundInterface).javaClassName or getmetatable(soundInterface).className))
-      self.logUtil\putF(tostring(stringBuffer), self, self.commonStrings.INIT)
+      stringBuffer\append(self.soundStrings_pSounds.SOUND)
+      stringBuffer\append((require('allbinary_java').get_class(soundInterface).javaClassName or require('allbinary_java').get_class(soundInterface).className))
+      self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, self.commonStrings_pSounds.INIT)
       soundInterface\init()
-      progressCanvas\addNormalPortion(100, tostring(StringMaker.new()\append(self.soundStrings.INIT_SOUND)\append(indexString)))
-  self.soundsFactoryInterface\setInitialized(true)
-  self.logUtil\putF(self.commonStrings.END, self, self.commonStrings.INIT)
+      progressCanvas\addNormalPortion(100, require('allbinary_java').to_string(StringMaker.new()\append(self.soundStrings_pSounds.INIT_SOUND)\append(indexString)))
+  self.soundsFactoryInterface_pSounds\setInitialized(true)
+  self.logUtil\putF(self.commonStrings_pSounds.END, self, self.commonStrings_pSounds.INIT)
   return
 Sounds.stopAll = =>
-  self.logUtil\putF(self.commonStrings.START, self, self.soundStrings.STOP_ALL)
-  soundInterfaceArray = self.soundsFactoryInterface\getSoundInterfaceArray()
+  self.logUtil\putF(self.commonStrings_pSounds.START, self, self.soundStrings_pSounds.STOP_ALL)
+  soundInterfaceArray = self.soundsFactoryInterface_pSounds\getSoundInterfaceArray()
   progressCanvas = ProgressCanvasFactory.getInstance()
   player = nil
   for index = 0, (soundInterfaceArray.n or (#soundInterfaceArray)) - 1
@@ -110,11 +181,11 @@ Sounds.stopAll = =>
       player = soundInterfaceArray[index + 1]\getPlayerP()
       if not rawequal(player, nil)
         player\stop()
-        progressCanvas\addPortion(100, self.soundStrings.STOPPING_SOUND, index)
+        progressCanvas\addPortion(100, self.soundStrings_pSounds.STOPPING_SOUND, index)
   return
 Sounds.closeAll = =>
-  self.logUtil\putF(self.commonStrings.START, self, self.soundStrings.CLOSE_ALL)
-  soundInterfaceArray = self.soundsFactoryInterface\getSoundInterfaceArray()
+  self.logUtil\putF(self.commonStrings_pSounds.START, self, self.soundStrings_pSounds.CLOSE_ALL)
+  soundInterfaceArray = self.soundsFactoryInterface_pSounds\getSoundInterfaceArray()
   progressCanvas = ProgressCanvasFactory.getInstance()
   player = nil
   for index = 0, (soundInterfaceArray.n or (#soundInterfaceArray)) - 1
@@ -122,7 +193,7 @@ Sounds.closeAll = =>
       player = soundInterfaceArray[index + 1]\getPlayerP()
       if not rawequal(player, nil)
         player\close()
-        progressCanvas\addPortion(100, self.soundStrings.CLOSING_SOUND, index)
+        progressCanvas\addPortion(100, self.soundStrings_pSounds.CLOSING_SOUND, index)
   return
 return Sounds
 

@@ -17,10 +17,13 @@ package.loaded['org.allbinary.business.init.db.DbConnectionInfo'] = DbConnection
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -33,22 +36,90 @@ AbPathData = java_lazy('org.allbinary.logic.io.path.AbPathData')
 StringMaker = java_lazy('org.allbinary.logic.string.StringMaker')
 CommonSeps = java_lazy('org.allbinary.string.CommonSeps')
 DatabaseConnectionInfoInterface = require('org.allbinary.business.init.db.DatabaseConnectionInfoInterface')
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 DbConnectionInfo.__index = DbConnectionInfo
 DbConnectionInfo.className = 'DbConnectionInfo'
 DbConnectionInfo.javaClassName = 'org.allbinary.business.init.db.DbConnectionInfo'
@@ -56,27 +127,27 @@ DbConnectionInfo.java_implements = ' DatabaseConnectionInfoInterface '
 DbConnectionInfo.java_interfaces = ->
   return {DatabaseConnectionInfoInterface}
 DbConnectionInfo._init_fields = =>
-  if self.jdbcDriver == nil
-    self.jdbcDriver = nil
-  if self.name_f == nil
-    self.name_f = nil
-  if self.userName == nil
-    self.userName = nil
-  if self.password == nil
-    self.password = nil
-  if self.schema == nil
-    self.schema = nil
-  if self.server == nil
-    self.server = nil
-  if self.port == nil
-    self.port = nil
-  if self.url == nil
-    self.url = nil
-  if self.host == nil
-    self.host = nil
-  self.SCHEMA_SEP = '://'
-  self.USER_NAME_KEY = '?user='
-  self.PASSWORD_KEY = '&password='
+  if self.jdbcDriver_pDbConnectionInfo == nil
+    self.jdbcDriver_pDbConnectionInfo = nil
+  if self.name_f_pDbConnectionInfo == nil
+    self.name_f_pDbConnectionInfo = nil
+  if self.userName_pDbConnectionInfo == nil
+    self.userName_pDbConnectionInfo = nil
+  if self.password_pDbConnectionInfo == nil
+    self.password_pDbConnectionInfo = nil
+  if self.schema_pDbConnectionInfo == nil
+    self.schema_pDbConnectionInfo = nil
+  if self.server_pDbConnectionInfo == nil
+    self.server_pDbConnectionInfo = nil
+  if self.port_pDbConnectionInfo == nil
+    self.port_pDbConnectionInfo = nil
+  if self.url_pDbConnectionInfo == nil
+    self.url_pDbConnectionInfo = nil
+  if self.host_pDbConnectionInfo == nil
+    self.host_pDbConnectionInfo = nil
+  self.SCHEMA_SEP_pDbConnectionInfo = '://'
+  self.USER_NAME_KEY_pDbConnectionInfo = '?user='
+  self.PASSWORD_KEY_pDbConnectionInfo = '&password='
   return
 DbConnectionInfo._jinit = (self) ->
   DbConnectionInfo._init_fields(self)
@@ -94,67 +165,67 @@ DbConnectionInfo.updateUrl = =>
   stringBuffer\append(self\getUserName())
   stringBuffer\append(self\getPasswordKey())
   stringBuffer\append(self\getPassword())
-  self.url = tostring(stringBuffer)
+  self.url_pDbConnectionInfo = require('allbinary_java').to_string(stringBuffer)
   return
 DbConnectionInfo.getUrl = =>
-  return self.url
+  return self.url_pDbConnectionInfo
 DbConnectionInfo.getJdbcDriver = =>
-  return self.jdbcDriver
+  return self.jdbcDriver_pDbConnectionInfo
 DbConnectionInfo.getName = =>
-  return self.name_f
+  return self.name_f_pDbConnectionInfo
 DbConnectionInfo.getUserName = =>
-  return self.userName
+  return self.userName_pDbConnectionInfo
 DbConnectionInfo.getPassword = =>
-  return self.password
+  return self.password_pDbConnectionInfo
 DbConnectionInfo.updateHost = =>
   stringBuffer = StringMaker.new()
   stringBuffer\append(self\getSchema())
-  stringBuffer\append(self.SCHEMA_SEP)
+  stringBuffer\append(self.SCHEMA_SEP_pDbConnectionInfo)
   stringBuffer\append(self\getServer())
-  if (not rawequal(self\getPort(), nil)) and self\getPort()\length() > 1
+  if (not rawequal(self\getPort(), nil)) and (#self\getPort()) > 1
     stringBuffer\append(CommonSeps.getInstance().COLON)
     stringBuffer\append(self\getPort())
   stringBuffer\append(AbPathData.getInstance().SEPARATOR)
-  self.host = tostring(stringBuffer)
+  self.host_pDbConnectionInfo = require('allbinary_java').to_string(stringBuffer)
   return
 DbConnectionInfo.getHost = =>
-  return self.host
+  return self.host_pDbConnectionInfo
 DbConnectionInfo.getSchema = =>
-  return self.schema
+  return self.schema_pDbConnectionInfo
 DbConnectionInfo.getServer = =>
-  return self.server
+  return self.server_pDbConnectionInfo
 DbConnectionInfo.getPort = =>
-  return self.port
+  return self.port_pDbConnectionInfo
 DbConnectionInfo.setJdbcDriver = (value) =>
-  self.jdbcDriver = value
+  self.jdbcDriver_pDbConnectionInfo = value
   return
 DbConnectionInfo.setName = (value) =>
-  self.name_f = value
+  self.name_f_pDbConnectionInfo = value
   self\updateUrl()
   return
 DbConnectionInfo.setUserName = (value) =>
-  self.userName = value
+  self.userName_pDbConnectionInfo = value
   self\updateUrl()
   return
 DbConnectionInfo.setPassword = (value) =>
-  self.password = value
+  self.password_pDbConnectionInfo = value
   self\updateUrl()
   return
 DbConnectionInfo.setSchema = (value) =>
-  self.schema = value
+  self.schema_pDbConnectionInfo = value
   self\updateUrl()
   return
 DbConnectionInfo.setServer = (value) =>
-  self.server = value
+  self.server_pDbConnectionInfo = value
   self\updateUrl()
   return
 DbConnectionInfo.setPort = (value) =>
-  self.port = value
+  self.port_pDbConnectionInfo = value
   self\updateUrl()
   return
 DbConnectionInfo.getUserNameKey = =>
-  return self.USER_NAME_KEY
+  return self.USER_NAME_KEY_pDbConnectionInfo
 DbConnectionInfo.getPasswordKey = =>
-  return self.PASSWORD_KEY
+  return self.PASSWORD_KEY_pDbConnectionInfo
 return DbConnectionInfo
 

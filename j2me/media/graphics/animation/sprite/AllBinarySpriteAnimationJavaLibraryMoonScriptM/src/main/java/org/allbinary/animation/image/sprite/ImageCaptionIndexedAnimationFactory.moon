@@ -17,10 +17,13 @@ package.loaded['org.allbinary.animation.image.sprite.ImageCaptionIndexedAnimatio
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -63,22 +66,90 @@ java_exception = (className, message, cause) ->
       return tostring(self.message)
     return self.className
   return setmetatable(exception, {__tostring: jm_fn_3})
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 ImageCaptionIndexedAnimationFactory.__index = ImageCaptionIndexedAnimationFactory
 ImageCaptionIndexedAnimationFactory.className = 'ImageCaptionIndexedAnimationFactory'
 ImageCaptionIndexedAnimationFactory.javaClassName = 'org.allbinary.animation.image.sprite.ImageCaptionIndexedAnimationFactory'
@@ -87,60 +158,60 @@ ImageCaptionIndexedAnimationFactory.java_interfaces = ->
   return {AnimationInterfaceFactoryInterface}
 ImageCaptionIndexedAnimationFactory._init_fields = =>
   self.animationFactoryImageScaleUtil = AnimationFactoryImageScaleUtil.getInstance()
-  self.animationFactorySpriteScaleUtil = AnimationFactorySpriteScaleUtil.getInstance()
-  if self.captionImage == nil
-    self.captionImage = nil
-  if self.spriteMovieImage == nil
-    self.spriteMovieImage = nil
-  if self.frameWidth == nil
-    self.frameWidth = 0
-  if self.frameHeight == nil
-    self.frameHeight = 0
-  if self.captionDx == nil
-    self.captionDx = 0
-  if self.captionDy == nil
-    self.captionDy = 0
-  if self.dx == nil
-    self.dx = 0
-  if self.dy == nil
-    self.dy = 0
-  if self.time == nil
-    self.time = 0
-  if self.soundInterface == nil
-    self.soundInterface = nil
+  self.animationFactorySpriteScaleUtil_pImageCaptionIndexedAnimationFactory = AnimationFactorySpriteScaleUtil.getInstance()
+  if self.captionImage_pImageCaptionIndexedAnimationFactory == nil
+    self.captionImage_pImageCaptionIndexedAnimationFactory = nil
+  if self.spriteMovieImage_pImageCaptionIndexedAnimationFactory == nil
+    self.spriteMovieImage_pImageCaptionIndexedAnimationFactory = nil
+  if self.frameWidth_pImageCaptionIndexedAnimationFactory == nil
+    self.frameWidth_pImageCaptionIndexedAnimationFactory = 0
+  if self.frameHeight_pImageCaptionIndexedAnimationFactory == nil
+    self.frameHeight_pImageCaptionIndexedAnimationFactory = 0
+  if self.captionDx_pImageCaptionIndexedAnimationFactory == nil
+    self.captionDx_pImageCaptionIndexedAnimationFactory = 0
+  if self.captionDy_pImageCaptionIndexedAnimationFactory == nil
+    self.captionDy_pImageCaptionIndexedAnimationFactory = 0
+  if self.dx_pImageCaptionIndexedAnimationFactory == nil
+    self.dx_pImageCaptionIndexedAnimationFactory = 0
+  if self.dy_pImageCaptionIndexedAnimationFactory == nil
+    self.dy_pImageCaptionIndexedAnimationFactory = 0
+  if self.time_pImageCaptionIndexedAnimationFactory == nil
+    self.time_pImageCaptionIndexedAnimationFactory = 0
+  if self.soundInterface_pImageCaptionIndexedAnimationFactory == nil
+    self.soundInterface_pImageCaptionIndexedAnimationFactory = nil
   self.scaleProperties = ScaleProperties.instance_f
-  if self.animationBehaviorFactory == nil
-    self.animationBehaviorFactory = nil
+  if self.animationBehaviorFactory_pImageCaptionIndexedAnimationFactory == nil
+    self.animationBehaviorFactory_pImageCaptionIndexedAnimationFactory = nil
   return
 ImageCaptionIndexedAnimationFactory._jinit = (self, captionImage, spriteMovieImage, soundInterface, frameWidth, frameHeight, captionDx, captionDy, dx, dy, time, animationBehaviorFactory) ->
   ImageCaptionIndexedAnimationFactory._init_fields(self)
   if rawequal(animationBehaviorFactory, AnimationBehaviorFactory.getInstance())
     ForcedLogUtil.log('Using default AnimationBehaviorFactory with IndexedAnimationFactory', self)
-  self.captionImage = captionImage
-  self.spriteMovieImage = spriteMovieImage
-  self.frameWidth = frameWidth
-  self.frameHeight = frameHeight
-  self.captionDx = captionDx
-  self.captionDy = captionDy
-  self.dx = dx
-  self.dy = dy
-  self.time = time
-  self.soundInterface = soundInterface
-  self.animationBehaviorFactory = animationBehaviorFactory
+  self.captionImage_pImageCaptionIndexedAnimationFactory = captionImage
+  self.spriteMovieImage_pImageCaptionIndexedAnimationFactory = spriteMovieImage
+  self.frameWidth_pImageCaptionIndexedAnimationFactory = frameWidth
+  self.frameHeight_pImageCaptionIndexedAnimationFactory = frameHeight
+  self.captionDx_pImageCaptionIndexedAnimationFactory = captionDx
+  self.captionDy_pImageCaptionIndexedAnimationFactory = captionDy
+  self.dx_pImageCaptionIndexedAnimationFactory = dx
+  self.dy_pImageCaptionIndexedAnimationFactory = dy
+  self.time_pImageCaptionIndexedAnimationFactory = time
+  self.soundInterface_pImageCaptionIndexedAnimationFactory = soundInterface
+  self.animationBehaviorFactory_pImageCaptionIndexedAnimationFactory = animationBehaviorFactory
   return self
 ImageCaptionIndexedAnimationFactory.new = (...) ->
   self = setmetatable({}, ImageCaptionIndexedAnimationFactory)
   ImageCaptionIndexedAnimationFactory._jinit(self, ...)
   return self
 ImageCaptionIndexedAnimationFactory.getInstance = (instanceId) =>
-  scaledImage = self.animationFactoryImageScaleUtil\createImage(self.captionImage, self.captionImage\getWidth(), self.captionImage\getHeight(), self.scaleProperties.scaleWidth, self.scaleProperties.scaleHeight)
-  animationInterface = ImageAnimation.new(scaledImage, self.animationBehaviorFactory\getOrCreateInstance())
-  sprite = self.animationFactorySpriteScaleUtil\createImage(self.spriteMovieImage, self.frameWidth, self.frameHeight, self.scaleProperties.scaleWidth, self.scaleProperties.scaleHeight)
-  movieIndexedAnimationInterface = SpriteIndexedAnimation.new(sprite, self.spriteMovieImage, BasicColorUtil.getInstance().ZERO_ARRAY, self.animationBehaviorFactory\getOrCreateInstance())
-  player = self.soundInterface\getPlayerP()
+  scaledImage = self.animationFactoryImageScaleUtil\createImage(self.captionImage_pImageCaptionIndexedAnimationFactory, self.captionImage_pImageCaptionIndexedAnimationFactory\getWidth(), self.captionImage_pImageCaptionIndexedAnimationFactory\getHeight(), self.scaleProperties.scaleWidth, self.scaleProperties.scaleHeight)
+  animationInterface = ImageAnimation.new(scaledImage, self.animationBehaviorFactory_pImageCaptionIndexedAnimationFactory\getOrCreateInstance())
+  sprite = self.animationFactorySpriteScaleUtil_pImageCaptionIndexedAnimationFactory\createImage(self.spriteMovieImage_pImageCaptionIndexedAnimationFactory, self.frameWidth_pImageCaptionIndexedAnimationFactory, self.frameHeight_pImageCaptionIndexedAnimationFactory, self.scaleProperties.scaleWidth, self.scaleProperties.scaleHeight)
+  movieIndexedAnimationInterface = SpriteIndexedAnimation.new(sprite, self.spriteMovieImage_pImageCaptionIndexedAnimationFactory, BasicColorUtil.getInstance().ZERO_ARRAY, self.animationBehaviorFactory_pImageCaptionIndexedAnimationFactory\getOrCreateInstance())
+  player = self.soundInterface_pImageCaptionIndexedAnimationFactory\getPlayerP()
   if rawequal(player, nil)
     error(require('java.lang.Exception').new('Sound Was not Initialized'), 0)
-  return CaptionIndexedAnimation.new(animationInterface, movieIndexedAnimationInterface, player, self.captionDx, self.captionDy, self.dx, self.dy, self.time, self.animationBehaviorFactory\getOrCreateInstance())
+  return CaptionIndexedAnimation.new(animationInterface, movieIndexedAnimationInterface, player, self.captionDx_pImageCaptionIndexedAnimationFactory, self.captionDy_pImageCaptionIndexedAnimationFactory, self.dx_pImageCaptionIndexedAnimationFactory, self.dy_pImageCaptionIndexedAnimationFactory, self.time_pImageCaptionIndexedAnimationFactory, self.animationBehaviorFactory_pImageCaptionIndexedAnimationFactory\getOrCreateInstance())
 ImageCaptionIndexedAnimationFactory.setInitialScale = (scaleProperties) =>
   self.scaleProperties = scaleProperties
   return

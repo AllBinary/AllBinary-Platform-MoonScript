@@ -17,10 +17,13 @@ package.loaded['org.allbinary.business.category.properties.root.store.theme.Root
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -96,22 +99,90 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 RootStoreThemeCategoryPropertiesFactory.__index = RootStoreThemeCategoryPropertiesFactory
 RootStoreThemeCategoryPropertiesFactory.className = 'RootStoreThemeCategoryPropertiesFactory'
 RootStoreThemeCategoryPropertiesFactory.javaClassName = 'org.allbinary.business.category.properties.root.store.theme.RootStoreThemeCategoryPropertiesFactory'
@@ -120,8 +191,8 @@ RootStoreThemeCategoryPropertiesFactory.java_interfaces = ->
   return {CategoryPropertiesFactoryInterface}
 RootStoreThemeCategoryPropertiesFactory._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  if self.categoryPropertiesInterface == nil
-    self.categoryPropertiesInterface = nil
+  if self.categoryPropertiesInterface_pRootStoreThemeCategoryPropertiesFactory == nil
+    self.categoryPropertiesInterface_pRootStoreThemeCategoryPropertiesFactory = nil
   return
 RootStoreThemeCategoryPropertiesFactory._jinit = (self, ...) ->
   count = select('#', ...)
@@ -144,34 +215,37 @@ RootStoreThemeCategoryPropertiesFactory._new2 = (self, ...) ->
   return RootStoreThemeCategoryPropertiesFactory._new2_3(self, ...)
 RootStoreThemeCategoryPropertiesFactory._new1 = (self, transformInfoInterface) ->
   RootStoreThemeCategoryPropertiesFactory._init_fields(self)
-  self.categoryPropertiesInterface = RootStoreThemeCategoryProperties.new(transformInfoInterface)
+  self.categoryPropertiesInterface_pRootStoreThemeCategoryPropertiesFactory = RootStoreThemeCategoryProperties.new(transformInfoInterface)
   return self
 RootStoreThemeCategoryPropertiesFactory._new2_1 = (self, transformInfoInterface, abPath) ->
   RootStoreThemeCategoryPropertiesFactory._init_fields(self)
-  self.categoryPropertiesInterface = RootStoreThemeCategoryProperties.new(transformInfoInterface, abPath)
+  self.categoryPropertiesInterface_pRootStoreThemeCategoryPropertiesFactory = RootStoreThemeCategoryProperties.new(transformInfoInterface, abPath)
   return self
 RootStoreThemeCategoryPropertiesFactory._new2_2 = (self, transformInfoInterface, node) ->
   RootStoreThemeCategoryPropertiesFactory._init_fields(self)
-  self.categoryPropertiesInterface = RootStoreThemeCategoryProperties.new(transformInfoInterface, node)
+  self.categoryPropertiesInterface_pRootStoreThemeCategoryPropertiesFactory = RootStoreThemeCategoryProperties.new(transformInfoInterface, node)
   return self
 RootStoreThemeCategoryPropertiesFactory._new2_3 = (self, transformInfoInterface, categoryPropertiesHashMap) ->
   RootStoreThemeCategoryPropertiesFactory._init_fields(self)
-  self.categoryPropertiesInterface = RootStoreThemeCategoryProperties.new(transformInfoInterface, categoryPropertiesHashMap)
+  self.categoryPropertiesInterface_pRootStoreThemeCategoryPropertiesFactory = RootStoreThemeCategoryProperties.new(transformInfoInterface, categoryPropertiesHashMap)
   return self
 RootStoreThemeCategoryPropertiesFactory.getInstance = =>
   jm_fn_3 = ->
     do
-      return '__jreturn', self.categoryPropertiesInterface
+      return '__jreturn', self.categoryPropertiesInterface_pRootStoreThemeCategoryPropertiesFactory
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    commonStrings = CommonStrings.getInstance()
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)
-      self.logUtil\put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
-    return nil
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      commonStrings = CommonStrings.getInstance()
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)
+        self.logUtil\put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
+      return nil
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return

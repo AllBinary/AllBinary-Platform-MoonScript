@@ -17,10 +17,13 @@ package.loaded['org.allbinary.animation.image.ImageArrayRotationAnimationInfo'] 
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -31,70 +34,138 @@ java_real = (class_jm) ->
   return class_jm
 Image = java_lazy('javax.microedition.lcdui.Image')
 AngleInfo = java_lazy('org.allbinary.math.AngleInfo')
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 ImageArrayRotationAnimationInfo.__index = ImageArrayRotationAnimationInfo
 ImageArrayRotationAnimationInfo.className = 'ImageArrayRotationAnimationInfo'
 ImageArrayRotationAnimationInfo.javaClassName = 'org.allbinary.animation.image.ImageArrayRotationAnimationInfo'
 ImageArrayRotationAnimationInfo._init_fields = =>
-  if self.imageArray == nil
-    self.imageArray = nil
-  if self.angleIncrement == nil
-    self.angleIncrement = 0
-  if self.totalAngle == nil
-    self.totalAngle = 0
-  if self.dx == nil
-    self.dx = 0
-  if self.dy == nil
-    self.dy = 0
+  if self.imageArray_pImageArrayRotationAnimationInfo == nil
+    self.imageArray_pImageArrayRotationAnimationInfo = nil
+  if self.angleIncrement_pImageArrayRotationAnimationInfo == nil
+    self.angleIncrement_pImageArrayRotationAnimationInfo = 0
+  if self.totalAngle_pImageArrayRotationAnimationInfo == nil
+    self.totalAngle_pImageArrayRotationAnimationInfo = 0
+  if self.dx_pImageArrayRotationAnimationInfo == nil
+    self.dx_pImageArrayRotationAnimationInfo = 0
+  if self.dy_pImageArrayRotationAnimationInfo == nil
+    self.dy_pImageArrayRotationAnimationInfo = 0
   return
 ImageArrayRotationAnimationInfo._jinit = (self, imageArray, angleIncrement, totalAngle, dx, dy) ->
   ImageArrayRotationAnimationInfo._init_fields(self)
-  self.imageArray = imageArray
-  self.angleIncrement = angleIncrement
-  self.totalAngle = totalAngle
-  self.dx = dx
-  self.dy = dy
+  self.imageArray_pImageArrayRotationAnimationInfo = imageArray
+  self.angleIncrement_pImageArrayRotationAnimationInfo = angleIncrement
+  self.totalAngle_pImageArrayRotationAnimationInfo = totalAngle
+  self.dx_pImageArrayRotationAnimationInfo = dx
+  self.dy_pImageArrayRotationAnimationInfo = dy
   return self
 ImageArrayRotationAnimationInfo.new = (...) ->
   self = setmetatable({}, ImageArrayRotationAnimationInfo)
   ImageArrayRotationAnimationInfo._jinit(self, ...)
   return self
 ImageArrayRotationAnimationInfo.setImageArray = (imageArray) =>
-  self.imageArray = imageArray
+  self.imageArray_pImageArrayRotationAnimationInfo = imageArray
   return
 ImageArrayRotationAnimationInfo.getImageArray = =>
-  return self.imageArray
+  return self.imageArray_pImageArrayRotationAnimationInfo
 ImageArrayRotationAnimationInfo.getAngleInfoP = =>
-  return AngleInfo.getInstance(self.angleIncrement)
+  return AngleInfo.getInstance((((self.angleIncrement_pImageArrayRotationAnimationInfo) + 0x8000 & 0xFFFF) - 0x8000))
 ImageArrayRotationAnimationInfo.setTotalAngle = (totalAngle) =>
-  self.totalAngle = totalAngle
+  self.totalAngle_pImageArrayRotationAnimationInfo = totalAngle
   return
 ImageArrayRotationAnimationInfo.getTotalAngle = =>
-  return self.totalAngle
+  return self.totalAngle_pImageArrayRotationAnimationInfo
 ImageArrayRotationAnimationInfo.setDx = (dx) =>
-  self.dx = dx
+  self.dx_pImageArrayRotationAnimationInfo = dx
   return
 ImageArrayRotationAnimationInfo.getDx = =>
-  return self.dx
+  return self.dx_pImageArrayRotationAnimationInfo
 ImageArrayRotationAnimationInfo.setDy = (dy) =>
-  self.dy = dy
+  self.dy_pImageArrayRotationAnimationInfo = dy
   return
 ImageArrayRotationAnimationInfo.getDy = =>
-  return self.dy
+  return self.dy_pImageArrayRotationAnimationInfo
 return ImageArrayRotationAnimationInfo
 

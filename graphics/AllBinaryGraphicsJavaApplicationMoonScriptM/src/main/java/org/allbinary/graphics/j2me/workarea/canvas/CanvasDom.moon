@@ -17,10 +17,13 @@ package.loaded['org.allbinary.graphics.j2me.workarea.canvas.CanvasDom'] = Canvas
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -120,35 +123,103 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 CanvasDom.__index = CanvasDom
 CanvasDom.className = 'CanvasDom'
 CanvasDom.javaClassName = 'org.allbinary.graphics.j2me.workarea.canvas.CanvasDom'
 CanvasDom._init_fields = =>
-  self.graphicsStrings = GraphicsStrings.getInstance()
-  if self.graphicItemHashMap == nil
-    self.graphicItemHashMap = nil
-  if self.angle == nil
-    self.angle = 0.0
-  if self.dimension == nil
-    self.dimension = nil
-  if self.grid == nil
-    self.grid = nil
+  self.graphicsStrings_pCanvasDom = GraphicsStrings.getInstance()
+  if self.graphicItemHashMap_pCanvasDom == nil
+    self.graphicItemHashMap_pCanvasDom = nil
+  if self.angle_pCanvasDom == nil
+    self.angle_pCanvasDom = 0.0
+  if self.dimension_pCanvasDom == nil
+    self.dimension_pCanvasDom = nil
+  if self.grid_pCanvasDom == nil
+    self.grid_pCanvasDom = nil
   return
 CanvasDom._jinit = (self, ...) ->
   count = select('#', ...)
@@ -167,12 +238,12 @@ CanvasDom._new1 = (self, ...) ->
   return CanvasDom._new1_2(self, ...)
 CanvasDom._new1_1 = (self, canvasNode) ->
   CanvasDom._init_fields(self)
-  self.grid = Grid.new()
-  self.grid.grid = PointFactory.getInstance()\createXY(0, 0)
-  self.dimension = IntegerDimension.new(0, 0)
+  self.grid_pCanvasDom = Grid.new()
+  self.grid_pCanvasDom.grid = PointFactory.getInstance()\createXY(0, 0)
+  self.dimension_pCanvasDom = IntegerDimension.new(0, 0)
   name = canvasNode\getNodeName()
   if rawequal(((name < CanvasDom.FRAME and (-1)) or (name > CanvasDom.FRAME and 1) or 0), 0)
-    self.graphicItemHashMap = StdUtil.getInstance()\createHashMap()
+    self.graphicItemHashMap_pCanvasDom = StdUtil.getInstance()\createHashMap()
     angleNode = DomHelper.getInstance()\searchNodeList(CanvasDom.ROTATE, canvasNode\getChildNodes())
     angleTextNode = angleNode\getFirstChild()
     angle = (angleTextNode\getNodeValue() + 0.0)
@@ -187,7 +258,7 @@ CanvasDom._new1_1 = (self, canvasNode) ->
     self\setWorkArea(x, y)
     zoomNode = DomHelper.getInstance()\searchNodeList(CanvasDom.ZOOM, canvasNode\getChildNodes())
     zoomTextNode = zoomNode\getFirstChild()
-    self.grid\setZoom(require('allbinary_java').number_value(zoomTextNode\getNodeValue(), 'intValue'))
+    self.grid_pCanvasDom\setZoom(require('allbinary_java').number_value(zoomTextNode\getNodeValue(), 'intValue'))
     gridNode = DomHelper.getInstance()\searchNodeList(CanvasDom.GRID, canvasNode\getChildNodes())
     gridSizeNode = DomHelper.getInstance()\searchNodeList(CanvasDom.SIZE, gridNode\getChildNodes())
     gridXNode = DomHelper.getInstance()\searchNodeList(CanvasDom.X, gridSizeNode\getChildNodes())
@@ -199,45 +270,46 @@ CanvasDom._new1_1 = (self, canvasNode) ->
     self\setGrid(gridX, gridY)
     enableNode = DomHelper.getInstance()\searchNodeList(CanvasDom.ENABLED, gridNode\getChildNodes())
     enableTextNode = enableNode\getFirstChild()
-    self.grid\showGrid(enableTextNode\getNodeValue())
+    self.grid_pCanvasDom\showGrid(enableTextNode\getNodeValue())
     possibleNode = DomHelper.getInstance()\searchNodeList(CanvasDom.POSSIBLE, gridNode\getChildNodes())
     possibleTextNode = possibleNode\getFirstChild()
-    self.grid.isGridPossible_f = possibleTextNode\getNodeValue()
+    self.grid_pCanvasDom.isGridPossible_f = possibleTextNode\getNodeValue()
     graphicItemNodeList = DomHelper.getInstance()\getChildrenWithoutTextNodes(CanvasDom.GRAPHICITEMS, canvasNode\getChildNodes())
     if not rawequal(graphicItemNodeList, nil)
-      self.graphicItemHashMap = GraphicItemFactory.getInstance()\getInstance(graphicItemNodeList)
+      self.graphicItemHashMap_pCanvasDom = GraphicItemFactory.getInstance()\getInstance(graphicItemNodeList)
   else
-    error(require('java.lang.Exception').new(require('allbinary_java').to_string('Frame Element Not Found but Found: ') .. require('allbinary_java').to_string(name)), 0)
+    error(require('java.lang.Exception').new('Frame Element Not Found but Found: ' .. require('allbinary_java').to_string(name)), 0)
   return self
 CanvasDom._new1_2 = (self, canvasJPanel) ->
   CanvasDom._init_fields(self)
-  self.angle = canvasJPanel\getAngle()
-  self.graphicItemHashMap = canvasJPanel\getGraphicItemHashMap()
-  self.dimension = canvasJPanel\getCanvasDimension()
-  self.grid = Grid.new(canvasJPanel\getGrid())
-  self.angle = canvasJPanel\getAngle()
+  self.angle_pCanvasDom = canvasJPanel\getAngle()
+  self.graphicItemHashMap_pCanvasDom = canvasJPanel\getGraphicItemHashMap()
+  self.dimension_pCanvasDom = canvasJPanel\getCanvasDimension()
+  self.grid_pCanvasDom = Grid.new(canvasJPanel\getGrid())
+  self.angle_pCanvasDom = canvasJPanel\getAngle()
   return self
 CanvasDom.getAngle = =>
-  return self.angle
+  return self.angle_pCanvasDom
 CanvasDom.getGraphicItemHashMap = =>
-  return self.graphicItemHashMap
+  return self.graphicItemHashMap_pCanvasDom
 CanvasDom.setAngle = (angle) =>
-  self.angle = angle
+  angle = angle + 0.0
+  self.angle_pCanvasDom = angle
   return
 CanvasDom.setWorkArea = (x, y) =>
   self\setDimension(IntegerDimension.new(x, y))
   return
 CanvasDom.setGrid = (gridX, gridY) =>
-  self.grid.grid = PointFactory.getInstance()\createXY(gridX, gridY)
+  self.grid_pCanvasDom.grid = PointFactory.getInstance()\createXY(gridX, gridY)
   return
 CanvasDom.getPointNode = (point, pointName) =>
   document = WorkAreaJPanel.getDocument()
   pointNode = document\createElement(pointName)
   xNode = document\createElement(CanvasDom.X)
-  xTextNode = document\createTextNode(tostring(point\getX()))
+  xTextNode = document\createTextNode(require('java.lang.Integer').toString(point\getX()))
   xNode\appendChild(xTextNode)
   yNode = document\createElement(CanvasDom.Y)
-  yTextNode = document\createTextNode(tostring(point\getY()))
+  yTextNode = document\createTextNode(require('java.lang.Integer').toString(point\getY()))
   yNode\appendChild(yTextNode)
   pointNode\appendChild(xNode)
   pointNode\appendChild(yNode)
@@ -246,32 +318,32 @@ CanvasDom.toDom = =>
   document = WorkAreaJPanel.getDocument()
   frameNode = document\createElement(CanvasDom.FRAME)
   angleNode = document\createElement(CanvasDom.ROTATE)
-  angleTextNode = document\createTextNode(tostring(self\getAngle()))
+  angleTextNode = document\createTextNode(require('allbinary_java').to_string(self\getAngle()))
   angleNode\appendChild(angleTextNode)
   sizeNode = self\getPointNode(PointFactory.getInstance()\createXY(self\getDimension()\getWidth(), self\getDimension()\getHeight()), CanvasDom.SIZE)
   zoomNode = document\createElement(CanvasDom.ZOOM)
-  zoomTextNode = document\createTextNode(tostring(self\getGrid()\getZoom()))
+  zoomTextNode = document\createTextNode(require('allbinary_java').to_string(self\getGrid()\getZoom()))
   zoomNode\appendChild(zoomTextNode)
   gridNode = document\createElement(CanvasDom.GRID)
   gridSizeNode = self\getPointNode(self\getGrid().grid, CanvasDom.SIZE)
   gridNode\appendChild(gridSizeNode)
   enableNode = document\createElement(CanvasDom.ENABLED)
-  enableTextNode = document\createTextNode(tostring(self\getGrid()\isGridOn()))
+  enableTextNode = document\createTextNode(require('allbinary_java').to_string(self\getGrid()\isGridOn()))
   enableNode\appendChild(enableTextNode)
   gridNode\appendChild(enableNode)
   possibleNode = document\createElement(CanvasDom.POSSIBLE)
-  possibleTextNode = document\createTextNode(tostring(self\getGrid()\isGridPossible()))
+  possibleTextNode = document\createTextNode(require('allbinary_java').to_string(self\getGrid()\isGridPossible()))
   possibleNode\appendChild(possibleTextNode)
   gridNode\appendChild(possibleNode)
   realSizeNode = document\createElement(CanvasDom.REAL_SIZE)
   vectorCenterGenerator = VectorCenterGenerator.new()
   vectorCenterGenerator\calculate(self\getGraphicItemHashMap())
-  widthNode = document\createElement(self.graphicsStrings.WIDTH)
-  widthTextNode = document\createTextNode(tostring(vectorCenterGenerator\getWidth()))
+  widthNode = document\createElement(self.graphicsStrings_pCanvasDom.WIDTH)
+  widthTextNode = document\createTextNode(require('java.lang.Integer').toString(vectorCenterGenerator\getWidth()))
   widthNode\appendChild(widthTextNode)
   realSizeNode\appendChild(widthNode)
-  heightNode = document\createElement(self.graphicsStrings.HEIGHT)
-  heightTextNode = document\createTextNode(tostring(vectorCenterGenerator\getHeight()))
+  heightNode = document\createElement(self.graphicsStrings_pCanvasDom.HEIGHT)
+  heightTextNode = document\createTextNode(require('java.lang.Integer').toString(vectorCenterGenerator\getHeight()))
   heightNode\appendChild(heightTextNode)
   realSizeNode\appendChild(heightNode)
   frameNode\appendChild(angleNode)
@@ -283,19 +355,19 @@ CanvasDom.toDom = =>
   graphicItemArray = self\getGraphicItemHashMap()\keySet()\toArray()
   size = (graphicItemArray.n or (#graphicItemArray))
   for index = 0, size - 1
-    item = self.graphicItemHashMap\get(graphicItemArray[index + 1])
+    item = self.graphicItemHashMap_pCanvasDom\get(graphicItemArray[index + 1])
     if rawequal(item\getName(), LinesGraphicItem.getStaticName())
       if item\isValid()
         graphicItemNode\appendChild(item\toDom(self))
   frameNode\appendChild(graphicItemNode)
   return frameNode
 CanvasDom.getDimension = =>
-  return self.dimension
+  return self.dimension_pCanvasDom
 CanvasDom.setDimension = (dimension) =>
-  self.dimension = dimension
+  self.dimension_pCanvasDom = dimension
   return
 CanvasDom.getGrid = =>
-  return self.grid
+  return self.grid_pCanvasDom
 CanvasDom.FRAME = 'frame'
 CanvasDom.ROTATE = 'rotate'
 CanvasDom.SIZE = 'size'

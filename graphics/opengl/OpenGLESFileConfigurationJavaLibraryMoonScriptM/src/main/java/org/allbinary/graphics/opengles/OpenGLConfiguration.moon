@@ -17,10 +17,13 @@ package.loaded['org.allbinary.graphics.opengles.OpenGLConfiguration'] = OpenGLCo
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -69,35 +72,103 @@ java_exception = (className, message, cause) ->
       return tostring(self.message)
     return self.className
   return setmetatable(exception, {__tostring: jm_fn_3})
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 OpenGLConfiguration.__index = OpenGLConfiguration
 OpenGLConfiguration.className = 'OpenGLConfiguration'
 OpenGLConfiguration.javaClassName = 'org.allbinary.graphics.opengles.OpenGLConfiguration'
 OpenGLConfiguration._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.FILE = 'OpenGLConfiguration.dat'
-  self.commonStrings = CommonStrings.getInstance()
-  self.tsUtil = TsUtil.getInstance()
-  self.opengl = false
-  self.type = OpenGLFeatureFactory.getInstance().OPENGL_AS_GAME_THREAD
-  self.imageColor = OpenGLFeatureFactory.getInstance().IMAGE_COLOR_DEPTH_4444
-  self.color = OpenGLFeatureFactory.getInstance().IMAGE_COLOR_DEPTH_4444
-  self.versionSelector = OpenGLFeatureFactory.getInstance().OPENGL_AUTO_SELECT
+  self.FILE_pOpenGLConfiguration = 'OpenGLConfiguration.dat'
+  self.commonStrings_pOpenGLConfiguration = CommonStrings.getInstance()
+  self.tsUtil_pOpenGLConfiguration = TsUtil.getInstance()
+  self.opengl_pOpenGLConfiguration = false
+  self.type_pOpenGLConfiguration = OpenGLFeatureFactory.getInstance().OPENGL_AS_GAME_THREAD
+  self.imageColor_pOpenGLConfiguration = OpenGLFeatureFactory.getInstance().IMAGE_COLOR_DEPTH_4444
+  self.color_pOpenGLConfiguration = OpenGLFeatureFactory.getInstance().IMAGE_COLOR_DEPTH_4444
+  self.versionSelector_pOpenGLConfiguration = OpenGLFeatureFactory.getInstance().OPENGL_AUTO_SELECT
   return
 OpenGLConfiguration.getInstance = ->
   if rawequal(OpenGLConfiguration.instance_f, NullUtil.getInstance().NULL_OBJECT)
@@ -106,17 +177,20 @@ OpenGLConfiguration.getInstance = ->
 OpenGLConfiguration._jinit = (self) ->
   OpenGLConfiguration._init_fields(self)
   jm_fn_4 = ->
-    if FileFactory.getInstance()\isFile(self.FILE)
+    if FileFactory.getInstance()\isFile(self.FILE_pOpenGLConfiguration)
       self\read()
     else
       self\write()
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings_pOpenGLConfiguration.EXCEPTION, self, self.commonStrings_pOpenGLConfiguration.CONSTRUCTOR, e)
+  if not try_ok
+    error(try_error, 0)
   return self
 OpenGLConfiguration.new = (...) ->
   self = setmetatable({}, OpenGLConfiguration)
@@ -125,7 +199,7 @@ OpenGLConfiguration.new = (...) ->
 OpenGLConfiguration.read = =>
   openGLFeatureFactory = OpenGLFeatureFactory.getInstance()
   fileInputStreamFactory = FileStreamFactory.getInstance()
-  fileInputStream = fileInputStreamFactory\getFileInputStreamInstance(StringUtil.getInstance().EMPTY_STRING, self.FILE)
+  fileInputStream = fileInputStreamFactory\getFileInputStreamInstance(StringUtil.getInstance().EMPTY_STRING, self.FILE_pOpenGLConfiguration)
   dataInputStream = DataInputStream.new(fileInputStream)
   openGLValue = dataInputStream\readInt()
   if rawequal(openGLValue, 0)
@@ -135,45 +209,45 @@ OpenGLConfiguration.read = =>
   else
     error(require('java.lang.Exception').new('Invalid OpenGL Setting'), 0)
   version = dataInputStream\readUTF()
-  if rawequal(self.tsUtil\compareTo(version, openGLFeatureFactory.OPENGL_AUTO_SELECT\getName()), 0)
+  if rawequal(self.tsUtil_pOpenGLConfiguration\compareTo(version, openGLFeatureFactory.OPENGL_AUTO_SELECT\getName()), 0)
     self\setVersionSelector(openGLFeatureFactory.OPENGL_AUTO_SELECT)
-  elseif rawequal(self.tsUtil\compareTo(version, openGLFeatureFactory.OPENGL_MINIMUM\getName()), 0)
+  elseif rawequal(self.tsUtil_pOpenGLConfiguration\compareTo(version, openGLFeatureFactory.OPENGL_MINIMUM\getName()), 0)
     self\setVersionSelector(openGLFeatureFactory.OPENGL_MINIMUM)
   else
-    error(require('java.lang.Exception').new(require('allbinary_java').to_string('OpenGLConfiguration: Error reading version selector: ') .. require('allbinary_java').to_string(version)), 0)
+    error(require('java.lang.Exception').new('OpenGLConfiguration: Error reading version selector: ' .. require('allbinary_java').to_string(version)), 0)
   type = dataInputStream\readUTF()
-  if rawequal(self.tsUtil\compareTo(type, openGLFeatureFactory.OPENGL_AS_GAME_THREAD\getName()), 0)
+  if rawequal(self.tsUtil_pOpenGLConfiguration\compareTo(type, openGLFeatureFactory.OPENGL_AS_GAME_THREAD\getName()), 0)
     self\setType(openGLFeatureFactory.OPENGL_AS_GAME_THREAD)
-  elseif rawequal(self.tsUtil\compareTo(type, openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS\getName()), 0)
+  elseif rawequal(self.tsUtil_pOpenGLConfiguration\compareTo(type, openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS\getName()), 0)
     self\setType(openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)
   else
     error(require('java.lang.Exception').new('OpenGLConfiguration: Error reading image color'), 0)
   imageColor = dataInputStream\readUTF()
-  if rawequal(self.tsUtil\compareTo(imageColor, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444\getName()), 0)
+  if rawequal(self.tsUtil_pOpenGLConfiguration\compareTo(imageColor, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444\getName()), 0)
     self\setImageColor(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)
-  elseif rawequal(self.tsUtil\compareTo(imageColor, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444\getName()), 0)
+  elseif rawequal(self.tsUtil_pOpenGLConfiguration\compareTo(imageColor, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444\getName()), 0)
     self\setImageColor(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)
-  elseif rawequal(self.tsUtil\compareTo(imageColor, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444\getName()), 0)
+  elseif rawequal(self.tsUtil_pOpenGLConfiguration\compareTo(imageColor, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444\getName()), 0)
     self\setImageColor(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)
   else
-    error(require('java.lang.Exception').new(require('allbinary_java').to_string('OpenGLConfiguration: Error reading image color: ') .. require('allbinary_java').to_string(imageColor)), 0)
+    error(require('java.lang.Exception').new('OpenGLConfiguration: Error reading image color: ' .. require('allbinary_java').to_string(imageColor)), 0)
   color = dataInputStream\readUTF()
-  if rawequal(self.tsUtil\compareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444\getName()), 0)
+  if rawequal(self.tsUtil_pOpenGLConfiguration\compareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444\getName()), 0)
     self\setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444)
-  elseif rawequal(self.tsUtil\compareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_565\getName()), 0)
+  elseif rawequal(self.tsUtil_pOpenGLConfiguration\compareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_565\getName()), 0)
     self\setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_565)
-  elseif rawequal(self.tsUtil\compareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888\getName()), 0)
+  elseif rawequal(self.tsUtil_pOpenGLConfiguration\compareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888\getName()), 0)
     self\setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888)
   else
-    error(require('java.lang.Exception').new(require('allbinary_java').to_string('OpenGLConfiguration: Error reading color: ') .. require('allbinary_java').to_string(color)), 0)
-  PreLogUtil.put(require('allbinary_java').to_string('Read Configuration: ') .. require('allbinary_java').to_string(tostring(self)), self, 'read')
+    error(require('java.lang.Exception').new('OpenGLConfiguration: Error reading color: ' .. require('allbinary_java').to_string(color)), 0)
+  PreLogUtil.put('Read Configuration: ' .. require('allbinary_java').to_string(require('allbinary_java').to_string(self)), self, 'read')
   return
 OpenGLConfiguration.write = =>
   closeable = NullCloseable.NULL_CLOSEABLE
   jm_fn_5 = ->
-    PreLogUtil.put(require('allbinary_java').to_string('Write Configuration: ') .. require('allbinary_java').to_string(tostring(self)), self, 'write')
+    PreLogUtil.put('Write Configuration: ' .. require('allbinary_java').to_string(require('allbinary_java').to_string(self)), self, 'write')
     fileInputStreamFactory = FileStreamFactory.getInstance()
-    fileOutputStream = fileInputStreamFactory\getFileOutputStreamInstance(StringUtil.getInstance().EMPTY_STRING, self.FILE)
+    fileOutputStream = fileInputStreamFactory\getFileOutputStreamInstance(StringUtil.getInstance().EMPTY_STRING, self.FILE_pOpenGLConfiguration)
     dataOutputStream = AbDataOutputStream.new(fileOutputStream)
     closeable = dataOutputStream
     if self\isOpenGL()
@@ -188,12 +262,16 @@ OpenGLConfiguration.write = =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_5)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    error(e, 0)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      jm_fn_6 = (e) ->
+        error(e, 0)
+        return
+      try_ok, try_error, try_value = pcall(jm_fn_6, try_error)
   do
     StreamUtil.getInstance()\close(closeable)
+  if not try_ok
+    error(try_error, 0)
   return
 OpenGLConfiguration.init = =>
   features = Features.getInstance()
@@ -202,24 +280,24 @@ OpenGLConfiguration.init = =>
     if self\isOpenGL()
       if features\isFeature(openGLFeatureFactory.OPENGL_2D) or features\isFeature(openGLFeatureFactory.OPENGL_3D) or features\isFeature(openGLFeatureFactory.OPENGL_2D_AND_3D)
         if not (features\isDefault(OpenGLFeatureFactory.getInstance().OPENGL))
-          self.logUtil\putF('Turning on OpenGL as Default', self, self.commonStrings.INIT)
+          self.logUtil\putF('Turning on OpenGL as Default', self, self.commonStrings_pOpenGLConfiguration.INIT)
           features\addDefault(OpenGLFeatureFactory.getInstance().OPENGL)
-          self.logUtil\putF(require('allbinary_java').to_string('Using OpenGL Type Feature: ') .. require('allbinary_java').to_string(self\getType()), self, self.commonStrings.INIT)
+          self.logUtil\putF('Using OpenGL Type Feature: ' .. require('allbinary_java').to_string(self\getType()), self, self.commonStrings_pOpenGLConfiguration.INIT)
           features\addDefault(self\getType())
-          self.logUtil\putF(require('allbinary_java').to_string('Using OpenGL ImageColor Feature: ') .. require('allbinary_java').to_string(self\getImageColor()), self, self.commonStrings.INIT)
+          self.logUtil\putF('Using OpenGL ImageColor Feature: ' .. require('allbinary_java').to_string(self\getImageColor()), self, self.commonStrings_pOpenGLConfiguration.INIT)
           features\addDefault(self\getImageColor())
-          self.logUtil\putF(require('allbinary_java').to_string('Using OpenGL Color Feature: ') .. require('allbinary_java').to_string(self\getColor()), self, self.commonStrings.INIT)
+          self.logUtil\putF('Using OpenGL Color Feature: ' .. require('allbinary_java').to_string(self\getColor()), self, self.commonStrings_pOpenGLConfiguration.INIT)
           features\addDefault(self\getColor())
-          self.logUtil\putF(require('allbinary_java').to_string('Using OpenGL Version Selector Feature: ') .. require('allbinary_java').to_string(self\getVersionSelector()), self, self.commonStrings.INIT)
+          self.logUtil\putF('Using OpenGL Version Selector Feature: ' .. require('allbinary_java').to_string(self\getVersionSelector()), self, self.commonStrings_pOpenGLConfiguration.INIT)
           features\addDefault(self\getVersionSelector())
       else
-        self.logUtil\putF('OpenGL is enabled, but this game does not support OpenGL (Probably from installing with the same package name from a game that had OpenGL available)', self, self.commonStrings.INIT)
+        self.logUtil\putF('OpenGL is enabled, but this game does not support OpenGL (Probably from installing with the same package name from a game that had OpenGL available)', self, self.commonStrings_pOpenGLConfiguration.INIT)
     else
-      self.logUtil\putF('OpenGL is Off', self, self.commonStrings.INIT)
+      self.logUtil\putF('OpenGL is Off', self, self.commonStrings_pOpenGLConfiguration.INIT)
   else
     if self\isOpenGL() and (not (features\isDefault(OpenGLFeatureFactory.getInstance().OPENGL)))
-      PreLogUtil.put('OpenGL is set but not Enabled since statics where not cleared (Reboot or Complete exit is Required)', self, self.commonStrings.INIT)
-  PreLogUtil.put(tostring(self), self, self.commonStrings.INIT)
+      PreLogUtil.put('OpenGL is set but not Enabled since statics where not cleared (Reboot or Complete exit is Required)', self, self.commonStrings_pOpenGLConfiguration.INIT)
+  PreLogUtil.put(require('allbinary_java').to_string(self), self, self.commonStrings_pOpenGLConfiguration.INIT)
   return
 OpenGLConfiguration.update = (gameFeature, colorLocked) =>
   features = Features.getInstance()
@@ -264,30 +342,30 @@ OpenGLConfiguration.update = (gameFeature, colorLocked) =>
     self\write()
   return
 OpenGLConfiguration.setOpenGL = (opengl) =>
-  self.opengl = opengl
+  self.opengl_pOpenGLConfiguration = opengl
   return
 OpenGLConfiguration.isOpenGL = =>
-  return self.opengl
+  return self.opengl_pOpenGLConfiguration
 OpenGLConfiguration.setImageColor = (imageColor) =>
-  self.imageColor = imageColor
+  self.imageColor_pOpenGLConfiguration = imageColor
   return
 OpenGLConfiguration.getImageColor = =>
-  return self.imageColor
+  return self.imageColor_pOpenGLConfiguration
 OpenGLConfiguration.setColor = (color) =>
-  self.color = color
+  self.color_pOpenGLConfiguration = color
   return
 OpenGLConfiguration.getColor = =>
-  return self.color
+  return self.color_pOpenGLConfiguration
 OpenGLConfiguration.setVersionSelector = (versionSelector) =>
-  self.versionSelector = versionSelector
+  self.versionSelector_pOpenGLConfiguration = versionSelector
   return
 OpenGLConfiguration.getVersionSelector = =>
-  return self.versionSelector
+  return self.versionSelector_pOpenGLConfiguration
 OpenGLConfiguration.setType = (type) =>
-  self.type = type
+  self.type_pOpenGLConfiguration = type
   return
 OpenGLConfiguration.getType = =>
-  return self.type
+  return self.type_pOpenGLConfiguration
 OpenGLConfiguration.toString = =>
   stringBuffer = StringMaker.new()
   stringUtil = StringUtil.getInstance()
@@ -301,7 +379,7 @@ OpenGLConfiguration.toString = =>
   stringBuffer\append(stringUtil\toString(self\getImageColor()))
   stringBuffer\append(' Color: ')
   stringBuffer\append(stringUtil\toString(self\getColor()))
-  return tostring(stringBuffer)
+  return require('allbinary_java').to_string(stringBuffer)
 OpenGLConfiguration.__tostring = (self) ->
   return self\toString()
 OpenGLConfiguration.instance_f = NullUtil.getInstance().NULL_OBJECT

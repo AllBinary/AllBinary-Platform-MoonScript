@@ -17,10 +17,13 @@ package.loaded['org.allbinary.android.input.motion.api5.GameInputMotionEventProc
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -42,10 +45,11 @@ GameInputMotionInfoAPI5 = java_lazy('org.allbinary.android.input.motion.api5.Gam
 local java_new_array
 java_new_array = (default, size, ...) ->
   array = {n: size}
-  for index = 1, size
-    if select('#', ...) > 0
+  if select('#', ...) > 0
+    for index = 1, size
       array[index] = java_new_array(default, ...)
-    else
+  else
+    for index = 1, size
       array[index] = default
   return array
 local java_typed_array
@@ -110,6 +114,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -121,25 +128,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -150,33 +178,101 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 GameInputMotionEventProcessorAPI5.__index = GameInputMotionEventProcessorAPI5
 GameInputMotionEventProcessorAPI5.className = 'GameInputMotionEventProcessorAPI5'
 GameInputMotionEventProcessorAPI5.javaClassName = 'org.allbinary.android.input.motion.api5.GameInputMotionEventProcessorAPI5'
 setmetatable(GameInputMotionEventProcessorAPI5, {__index: BaseGameInputMotionEventProcessor})
 GameInputMotionEventProcessorAPI5._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.displayInfo = DisplayInfoSingleton.getInstance()
-  if self.motionRecognizerArray == nil
-    self.motionRecognizerArray = nil
-  if self.TOTAL_MINUS_ONE == nil
-    self.TOTAL_MINUS_ONE = 0
+  self.displayInfo_pGameInputMotionEventProcessorAPI5 = DisplayInfoSingleton.getInstance()
+  if self.motionRecognizerArray_pGameInputMotionEventProcessorAPI5 == nil
+    self.motionRecognizerArray_pGameInputMotionEventProcessorAPI5 = nil
+  if self.TOTAL_MINUS_ONE_pGameInputMotionEventProcessorAPI5 == nil
+    self.TOTAL_MINUS_ONE_pGameInputMotionEventProcessorAPI5 = 0
   return
 GameInputMotionEventProcessorAPI5.getInstance = ->
   if rawequal(GameInputMotionEventProcessorAPI5.instance_f, NullUtil.getInstance().NULL_OBJECT)
@@ -186,17 +282,17 @@ GameInputMotionEventProcessorAPI5._jinit = (self) ->
   java_super_init(BaseGameInputMotionEventProcessor, self)
   GameInputMotionEventProcessorAPI5._init_fields(self)
   size = GameInputMotionInfoAPI5.getInstance().MAX_POINTERS
-  self.motionRecognizerArray = java_new_array(nil, size)
-  self.TOTAL_MINUS_ONE = size
+  self.motionRecognizerArray_pGameInputMotionEventProcessorAPI5 = java_new_array(nil, size)
+  self.TOTAL_MINUS_ONE_pGameInputMotionEventProcessorAPI5 = (((size - 1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
   for index = 0, size - 1
-    self.motionRecognizerArray[index + 1] = AllMotionRecognizer.new()
+    self.motionRecognizerArray_pGameInputMotionEventProcessorAPI5[index + 1] = AllMotionRecognizer.new()
   return self
 GameInputMotionEventProcessorAPI5.new = (...) ->
   self = setmetatable({}, GameInputMotionEventProcessorAPI5)
   GameInputMotionEventProcessorAPI5._jinit(self, ...)
   return self
 GameInputMotionEventProcessorAPI5.isValid = (pointerId) =>
-  if pointerId > self.TOTAL_MINUS_ONE
+  if pointerId > self.TOTAL_MINUS_ONE_pGameInputMotionEventProcessorAPI5
     message = 'Log that the pointer Ids are not what would be expected or Android has more than what I set my stuff to support pointerId: '
     ForcedLogUtil.log(require('allbinary_java').to_string(message) .. require('allbinary_java').to_string(pointerId), self)
     return false
@@ -206,53 +302,71 @@ GameInputMotionEventProcessorAPI5.isValid = (pointerId) =>
 do
   jm_fn_3 = (java_a1) ->
     return true and type(java_a1) == 'number'
-  java_overload(GameInputMotionEventProcessorAPI5, 'isValid', 1, jm_fn_3)
+  java_overload(GameInputMotionEventProcessorAPI5, 'isValid', 1, jm_fn_3, 'INT:')
 GameInputMotionEventProcessorAPI5.process = (motionEvent) =>
   jm_fn_4 = ->
-    action = motionEvent\getAction()
-    total = (self.motionRecognizerArray.n or (#self.motionRecognizerArray))
+    action = motionEvent\getAction() & MotionEvent.ACTION_MASK
+    total = (self.motionRecognizerArray_pGameInputMotionEventProcessorAPI5.n or (#self.motionRecognizerArray_pGameInputMotionEventProcessorAPI5))
     if total > motionEvent\getPointerCount()
       total = motionEvent\getPointerCount()
     else
       message = 'Log that Android has more pointers than I have expected so increase it motionEvent.getPointerCount(): '
       ForcedLogUtil.log(require('allbinary_java').to_string(message) .. require('allbinary_java').to_string(motionEvent\getPointerCount()), self)
-    totalMinusOne = total - 1
+    totalMinusOne = (((total - 1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+    if rawequal(action, MotionEvent.ACTION_POINTER_DOWN) or rawequal(action, MotionEvent.ACTION_POINTER_UP)
+      pointerIndex = (((motionEvent\getAction() & MotionEvent.ACTION_POINTER_ID_MASK)) // (1 << ((MotionEvent.ACTION_POINTER_ID_SHIFT) & 31)))
+      pointerId = motionEvent\getPointerId(pointerIndex)
+      if self\isValid(pointerId)
+        scalableListener = self.displayInfo_pGameInputMotionEventProcessorAPI5\getScalableListener()
+        x = java_int(((motionEvent\getX(pointerIndex) - self.displayInfo_pGameInputMotionEventProcessorAPI5\getLeft()) / scalableListener\getRatio(self.displayInfo_pGameInputMotionEventProcessorAPI5\getRatio())))
+        y = java_int(((motionEvent\getY(pointerIndex) - self.displayInfo_pGameInputMotionEventProcessorAPI5\getTop()) / scalableListener\getRatio(self.displayInfo_pGameInputMotionEventProcessorAPI5\getRatio())))
+        if rawequal(action, MotionEvent.ACTION_POINTER_DOWN)
+          self.motionRecognizerArray_pGameInputMotionEventProcessorAPI5[pointerId + 1]\processStartMotionEvent(x, y, motionEvent\getDeviceId(), 0)
+        else
+          self.motionRecognizerArray_pGameInputMotionEventProcessorAPI5[pointerId + 1]\processEndMotionEvent(x, y, motionEvent\getDeviceId(), 0)
+      do
+        return '__jreturn'
     if rawequal(action, MotionEvent.ACTION_DOWN)
       for pointerIndex = totalMinusOne, 0, -1
         pointerId = motionEvent\getPointerId(pointerIndex)
         if self\isValid(pointerId)
-          scalableListener = self.displayInfo\getScalableListener()
-          x = java_int(((motionEvent\getX(pointerIndex) - self.displayInfo\getLeft()) / scalableListener\getRatio(self.displayInfo\getRatio())))
-          y = java_int(((motionEvent\getY(pointerIndex) - self.displayInfo\getTop()) / scalableListener\getRatio(self.displayInfo\getRatio())))
-          self.motionRecognizerArray[pointerId + 1]\processStartMotionEvent(x, y, motionEvent\getDeviceId(), 0)
+          scalableListener = self.displayInfo_pGameInputMotionEventProcessorAPI5\getScalableListener()
+          x = java_int(((motionEvent\getX(pointerIndex) - self.displayInfo_pGameInputMotionEventProcessorAPI5\getLeft()) / scalableListener\getRatio(self.displayInfo_pGameInputMotionEventProcessorAPI5\getRatio())))
+          y = java_int(((motionEvent\getY(pointerIndex) - self.displayInfo_pGameInputMotionEventProcessorAPI5\getTop()) / scalableListener\getRatio(self.displayInfo_pGameInputMotionEventProcessorAPI5\getRatio())))
+          self.motionRecognizerArray_pGameInputMotionEventProcessorAPI5[pointerId + 1]\processStartMotionEvent(x, y, motionEvent\getDeviceId(), 0)
     elseif rawequal(action, MotionEvent.ACTION_UP) or rawequal(action, MotionEvent.ACTION_CANCEL)
       for pointerIndex = totalMinusOne, 0, -1
         pointerId = motionEvent\getPointerId(pointerIndex)
         if self\isValid(pointerId)
-          scalableListener = self.displayInfo\getScalableListener()
-          x = java_int(((motionEvent\getX(pointerIndex) - self.displayInfo\getLeft()) / scalableListener\getRatio(self.displayInfo\getRatio())))
-          y = java_int(((motionEvent\getY(pointerIndex) - self.displayInfo\getTop()) / scalableListener\getRatio(self.displayInfo\getRatio())))
-          self.motionRecognizerArray[pointerId + 1]\processEndMotionEvent(x, y, motionEvent\getDeviceId(), 0)
+          scalableListener = self.displayInfo_pGameInputMotionEventProcessorAPI5\getScalableListener()
+          x = java_int(((motionEvent\getX(pointerIndex) - self.displayInfo_pGameInputMotionEventProcessorAPI5\getLeft()) / scalableListener\getRatio(self.displayInfo_pGameInputMotionEventProcessorAPI5\getRatio())))
+          y = java_int(((motionEvent\getY(pointerIndex) - self.displayInfo_pGameInputMotionEventProcessorAPI5\getTop()) / scalableListener\getRatio(self.displayInfo_pGameInputMotionEventProcessorAPI5\getRatio())))
+          self.motionRecognizerArray_pGameInputMotionEventProcessorAPI5[pointerId + 1]\processEndMotionEvent(x, y, motionEvent\getDeviceId(), 0)
     elseif rawequal(action, MotionEvent.ACTION_MOVE)
       for pointerIndex = totalMinusOne, 0, -1
         pointerId = motionEvent\getPointerId(pointerIndex)
         if self\isValid(pointerId)
-          scalableListener = self.displayInfo\getScalableListener()
-          x = java_int(((motionEvent\getX(pointerIndex) - self.displayInfo\getLeft()) / scalableListener\getRatio(self.displayInfo\getRatio())))
-          y = java_int(((motionEvent\getY(pointerIndex) - self.displayInfo\getTop()) / scalableListener\getRatio(self.displayInfo\getRatio())))
-          self.motionRecognizerArray[pointerId + 1]\processDraggedMotionEvent(x, y, motionEvent\getDeviceId(), 0)
+          scalableListener = self.displayInfo_pGameInputMotionEventProcessorAPI5\getScalableListener()
+          x = java_int(((motionEvent\getX(pointerIndex) - self.displayInfo_pGameInputMotionEventProcessorAPI5\getLeft()) / scalableListener\getRatio(self.displayInfo_pGameInputMotionEventProcessorAPI5\getRatio())))
+          y = java_int(((motionEvent\getY(pointerIndex) - self.displayInfo_pGameInputMotionEventProcessorAPI5\getTop()) / scalableListener\getRatio(self.displayInfo_pGameInputMotionEventProcessorAPI5\getRatio())))
+          self.motionRecognizerArray_pGameInputMotionEventProcessorAPI5[pointerId + 1]\processDraggedMotionEvent(x, y, motionEvent\getDeviceId(), 0)
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
+  if not try_ok
+    error(try_error, 0)
+  if try_ok and try_error == '__jreturn'
+    return try_value
   return
 do
   jm_fn_5 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'MotionEvent'))
-  java_overload(GameInputMotionEventProcessorAPI5, 'process', 1, jm_fn_5)
+  java_overload(GameInputMotionEventProcessorAPI5, 'process', 1, jm_fn_5, 'ClassOrInterfaceType:MotionEvent')
 GameInputMotionEventProcessorAPI5.instance_f = NullUtil.getInstance().NULL_OBJECT
 return GameInputMotionEventProcessorAPI5
 

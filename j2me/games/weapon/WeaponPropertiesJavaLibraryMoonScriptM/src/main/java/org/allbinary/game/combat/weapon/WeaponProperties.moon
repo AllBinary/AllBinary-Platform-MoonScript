@@ -17,10 +17,13 @@ package.loaded['org.allbinary.game.combat.weapon.WeaponProperties'] = WeaponProp
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -38,10 +41,11 @@ SimpleWeaponProperties = require('org.allbinary.game.combat.weapon.SimpleWeaponP
 local java_new_array
 java_new_array = (default, size, ...) ->
   array = {n: size}
-  for index = 1, size
-    if select('#', ...) > 0
+  if select('#', ...) > 0
+    for index = 1, size
       array[index] = java_new_array(default, ...)
-    else
+  else
+    for index = 1, size
       array[index] = default
   return array
 local java_typed_array
@@ -106,6 +110,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -117,25 +124,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -146,129 +174,203 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 WeaponProperties.__index = WeaponProperties
 WeaponProperties.className = 'WeaponProperties'
 WeaponProperties.javaClassName = 'org.allbinary.game.combat.weapon.WeaponProperties'
 setmetatable(WeaponProperties, {__index: SimpleWeaponProperties})
 WeaponProperties._init_fields = =>
-  if self.reloadTime == nil
-    self.reloadTime = 0
-  if self.targetingTime == nil
-    self.targetingTime = 0
-  self.speed = BasicDecimal.ZERO_BIGDECIMAL
-  self.MAX = 10240
-  self.ZERO = 0
+  if self.reloadTime_pWeaponProperties == nil
+    self.reloadTime_pWeaponProperties = 0
+  if self.targetingTime_pWeaponProperties == nil
+    self.targetingTime_pWeaponProperties = 0
+  self.speed_pWeaponProperties = BasicDecimal.ZERO_BIGDECIMAL
+  self.MAX_pWeaponProperties = 10240
+  self.ZERO_pWeaponProperties = 0
   return
 WeaponProperties._jinit = (self, reloadTime, targetingTime, speed, damage, dissipation) ->
   java_super_init(SimpleWeaponProperties, self)
   WeaponProperties._init_fields(self)
-  if speed < self.MAX and (not rawequal(speed, 0)) and (not (WeaponProperties.messageSent))
+  if speed < self.MAX_pWeaponProperties and (not rawequal(speed, 0)) and (not (WeaponProperties.messageSent))
     MESSAGE = 'Danger Danger Danger: Speed probably to slow if using 1 degree calculations as velocity for a single axis could be below 1024: '
     commonStrings = CommonStrings.getInstance()
-    PreLogUtil.put(tostring(StringMaker.new()\append(MESSAGE)\appendlong(speed)), self, commonStrings.CONSTRUCTOR)
+    PreLogUtil.put(require('allbinary_java').to_string(StringMaker.new()\append(MESSAGE)\appendlong(speed)), self, commonStrings.CONSTRUCTOR)
     WeaponProperties.messageSent = true
   self\setReloadTime(reloadTime)
   self\setTargetingTime(targetingTime)
   self\setDamage(damage)
   self\setDissipation(dissipation)
   self\setSpeed(BasicDecimal.new(speed))
-  if not rawequal(dissipation, self.ZERO)
-    unscaledDamage = self.speed\getUnscaled() * damage
-    scaledDissipation = dissipation * self.speed\getScaledFactorValue()
-    value = (java_idiv(unscaledDamage, scaledDissipation))
-    self\setRange(java_idiv((value * 9), 10))
+  if not rawequal(dissipation, self.ZERO_pWeaponProperties)
+    unscaledDamage = self.speed_pWeaponProperties\getUnscaled() * damage
+    scaledDissipation = (((dissipation * self.speed_pWeaponProperties\getScaledFactorValue()) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+    value = (java_ldiv(unscaledDamage, scaledDissipation))
+    self\setRange(java_idiv(((((value * 9)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), 10))
   return self
 WeaponProperties.new = (...) ->
   self = setmetatable({}, WeaponProperties)
   WeaponProperties._jinit(self, ...)
   return self
 WeaponProperties.setReloadTime = (reloadTime) =>
-  self.reloadTime = reloadTime
+  self.reloadTime_pWeaponProperties = reloadTime
   return
 do
   jm_fn_3 = (java_a1) ->
     return true and type(java_a1) == 'number'
-  java_overload(WeaponProperties, 'setReloadTime', 1, jm_fn_3)
+  java_overload(WeaponProperties, 'setReloadTime', 1, jm_fn_3, 'LONG:')
 WeaponProperties.getReloadTime = =>
-  return self.reloadTime
-java_overload(WeaponProperties, 'getReloadTime', 0)
+  return self.reloadTime_pWeaponProperties
+java_overload(WeaponProperties, 'getReloadTime', 0, nil, '')
 WeaponProperties.setTargetingTime = (targetingTime) =>
-  self.targetingTime = targetingTime
+  self.targetingTime_pWeaponProperties = targetingTime
   return
 do
   jm_fn_4 = (java_a1) ->
     return true and type(java_a1) == 'number'
-  java_overload(WeaponProperties, 'setTargetingTime', 1, jm_fn_4)
+  java_overload(WeaponProperties, 'setTargetingTime', 1, jm_fn_4, 'LONG:')
 WeaponProperties.getTargetingTime = =>
-  return self.targetingTime
-java_overload(WeaponProperties, 'getTargetingTime', 0)
+  return self.targetingTime_pWeaponProperties
+java_overload(WeaponProperties, 'getTargetingTime', 0, nil, '')
 WeaponProperties.getSpeed = =>
-  return self.speed
-java_overload(WeaponProperties, 'getSpeed', 0)
+  return self.speed_pWeaponProperties
+java_overload(WeaponProperties, 'getSpeed', 0, nil, '')
 WeaponProperties.setSpeed = (speed) =>
-  self.speed = speed
+  self.speed_pWeaponProperties = speed
   return
 do
   jm_fn_5 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'BasicDecimal'))
-  java_overload(WeaponProperties, 'setSpeed', 1, jm_fn_5)
+  java_overload(WeaponProperties, 'setSpeed', 1, jm_fn_5, 'ClassOrInterfaceType:BasicDecimal')
 WeaponProperties.getDamageI = (range) =>
-  return self\getDamage() - ((self\getDissipation() * range) / self.speed\getScaled())
+  return (((self\getDamage() - (java_idiv(((((self\getDissipation() * range) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)), self.speed_pWeaponProperties\getScaled()))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 do
   jm_fn_6 = (java_a1) ->
     return true and type(java_a1) == 'number'
-  java_overload(WeaponProperties, 'getDamageI', 1, jm_fn_6)
+  java_overload(WeaponProperties, 'getDamageI', 1, jm_fn_6, 'INT:')
 WeaponProperties.toStringArray = =>
   index = 0
   stringArray = java_new_array(nil, 3)
   stringBuffer = StringMaker.new()
-  jm_fn_7 = ->
-    value = index
-    index = value + 1
-    return value
-  stringArray[(jm_fn_7)() + 1] = tostring(stringBuffer\append(WeaponProperties.DAMAGE)\appendint(java_int(self\getDamage())))
+  do
+    jm_fn_7 = ->
+      java_v = index
+      index = (((java_v + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+      return java_v
+    java_a, java_i = stringArray, (jm_fn_7)()
+    java_a[java_i + 1] = require('allbinary_java').to_string(stringBuffer\append(WeaponProperties.DAMAGE)\appendint(self\getDamage()))
   stringBuffer\delete(0, stringBuffer\length())
-  jm_fn_8 = ->
-    value = index
-    index = value + 1
-    return value
-  stringArray[(jm_fn_8)() + 1] = tostring(stringBuffer\append(WeaponProperties.RANGE)\appendint(java_int(self\getRange())))
+  do
+    jm_fn_8 = ->
+      java_v = index
+      index = (((java_v + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+      return java_v
+    java_a, java_i = stringArray, (jm_fn_8)()
+    java_a[java_i + 1] = require('allbinary_java').to_string(stringBuffer\append(WeaponProperties.RANGE)\appendint(self\getRange()))
   stringBuffer\delete(0, stringBuffer\length())
-  jm_fn_9 = ->
-    value = index
-    index = value + 1
-    return value
-  stringArray[(jm_fn_9)() + 1] = tostring(stringBuffer\append(WeaponProperties.RELOAD)\appendlong(self\getReloadTime()))
+  do
+    jm_fn_9 = ->
+      java_v = index
+      index = (((java_v + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+      return java_v
+    java_a, java_i = stringArray, (jm_fn_9)()
+    java_a[java_i + 1] = require('allbinary_java').to_string(stringBuffer\append(WeaponProperties.RELOAD)\appendlong(self\getReloadTime()))
   return stringArray
-java_overload(WeaponProperties, 'toStringArray', 0)
+java_overload(WeaponProperties, 'toStringArray', 0, nil, '')
 WeaponProperties.toString = =>
   stringBuffer = StringMaker.new()
-  stringBuffer\append(WeaponProperties.DAMAGE)\appendint(java_int(self\getDamage()))
+  stringBuffer\append(WeaponProperties.DAMAGE)\appendint(self\getDamage())
   stringBuffer\append(CommonSeps.getInstance().SPACE)
-  stringBuffer\append(WeaponProperties.RANGE)\appendint(java_int(self\getRange()))
+  stringBuffer\append(WeaponProperties.RANGE)\appendint(self\getRange())
   stringBuffer\append(CommonSeps.getInstance().SPACE)
   stringBuffer\append(WeaponProperties.RELOAD)\appendlong(self\getReloadTime())
-  return tostring(stringBuffer)
-java_overload(WeaponProperties, 'toString', 0)
+  return require('allbinary_java').to_string(stringBuffer)
+java_overload(WeaponProperties, 'toString', 0, nil, '')
 WeaponProperties.__tostring = (self) ->
   return self\toString()
-WeaponProperties.NULL_WEAPON_PROPERTIES = WeaponProperties.new(0, 0, 0, 0, 0)
+WeaponProperties.NULL_WEAPON_PROPERTIES = WeaponProperties.new(0, 0, 0, 0, (((0) + 0x8000 & 0xFFFF) - 0x8000))
 WeaponProperties.messageSent = false
 WeaponProperties.DAMAGE = 'Damage: '
 WeaponProperties.RANGE = 'Range: '

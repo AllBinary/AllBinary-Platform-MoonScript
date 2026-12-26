@@ -17,10 +17,13 @@ package.loaded['admin.taghelpers.StoreFrontsRequestHelper'] = StoreFrontsRequest
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -112,6 +115,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -123,25 +129,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -152,22 +179,90 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 StoreFrontsRequestHelper.__index = StoreFrontsRequestHelper
 StoreFrontsRequestHelper.className = 'StoreFrontsRequestHelper'
 StoreFrontsRequestHelper.javaClassName = 'admin.taghelpers.StoreFrontsRequestHelper'
@@ -205,7 +300,7 @@ StoreFrontsRequestHelper.getFormData = =>
   self.storeName = self.weblisketSession\getStoreName()
   self.modifyingStoreFrontInterface = StoreFront.new(self.request)
   return
-java_overload(StoreFrontsRequestHelper, 'getFormData', 0)
+java_overload(StoreFrontsRequestHelper, 'getFormData', 0, nil, '')
 StoreFrontsRequestHelper.update = =>
   jm_fn_3 = ->
     success = 'Updated Successfully'
@@ -218,20 +313,23 @@ StoreFrontsRequestHelper.update = =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    error = 'Failed to update storefronts table'
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
-      self.logUtil\put(self.commonStrings.EXCEPTION, self, 'update()', e)
-    return error
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      error = 'Failed to update storefronts table'
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
+        self.logUtil\put(self.commonStrings.EXCEPTION, self, 'update()', e)
+      return error
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-java_overload(StoreFrontsRequestHelper, 'update', 0)
+java_overload(StoreFrontsRequestHelper, 'update', 0, nil, '')
 StoreFrontsRequestHelper.sendStoreCreatedEmails = =>
-  storeManagerEmailSubject = require('allbinary_java').to_string('Store Manager Nofification For Store: ') .. require('allbinary_java').to_string(self.modifyingStoreFrontInterface\getName())
-  adminEmailSubject = require('allbinary_java').to_string('Admin Notification For Store: ') .. require('allbinary_java').to_string(self.modifyingStoreFrontInterface\getName())
+  storeManagerEmailSubject = 'Store Manager Nofification For Store: ' .. require('allbinary_java').to_string(self.modifyingStoreFrontInterface\getName())
+  adminEmailSubject = 'Admin Notification For Store: ' .. require('allbinary_java').to_string(self.modifyingStoreFrontInterface\getName())
   stringBuffer = StringMaker.new()
   stringBuffer\append('Store Created: ')
   stringBuffer\append(self.modifyingStoreFrontInterface\getName())
@@ -246,7 +344,7 @@ StoreFrontsRequestHelper.sendStoreCreatedEmails = =>
   stringBuffer\append('\n\n')
   stringBuffer\append('UserName: ')
   stringBuffer\append(self.weblisketSession\getUserName())
-  adminEmailTextBody = tostring(stringBuffer)
+  adminEmailTextBody = require('allbinary_java').to_string(stringBuffer)
   adminBasicEmailInfo = AdminEmailInfo.new(adminEmailSubject, adminEmailTextBody)
   storeAdminBasicEmailInfo = StoreEmailInfo.new(self.modifyingStoreFrontInterface, storeManagerEmailSubject, adminEmailTextBody)
   storeAdminEmailInfo = EmailInfo.new(storeAdminBasicEmailInfo)
@@ -256,15 +354,15 @@ StoreFrontsRequestHelper.sendStoreCreatedEmails = =>
   storeAdminUserEmailEventHandler\receiveEmailInfo(UserEmailEventNameData.STORECREATED, storeAdminEmailInfo)
   adminUserEmailEventHandler\receiveEmailInfo(UserEmailEventNameData.STORECREATED, adminEmailInfo)
   return
-java_overload(StoreFrontsRequestHelper, 'sendStoreCreatedEmails', 0)
+java_overload(StoreFrontsRequestHelper, 'sendStoreCreatedEmails', 0, nil, '')
 StoreFrontsRequestHelper.install = =>
   jm_fn_4 = ->
     stringBuffer = StringMaker.new()
     stringBuffer\append('Intall StoreFront Successfully: ')
-    stringBuffer\appendint(java_int(require('allbinary_java').number_value(self.portion\getCurrent(), 'intValue')))
+    stringBuffer\appendint(require('allbinary_java').number_value(self.portion\getCurrent(), 'intValue'))
     stringBuffer\append(' of ')
-    stringBuffer\appendint(java_int(require('allbinary_java').number_value(self.portion\getTotal(), 'intValue')))
-    success = tostring(stringBuffer)
+    stringBuffer\appendint(require('allbinary_java').number_value(self.portion\getTotal(), 'intValue'))
+    success = require('allbinary_java').to_string(stringBuffer)
     self.modifyingStoreFrontInterface\install(require('allbinary_java').number_value(self.portion\getCurrent(), 'intValue'), require('allbinary_java').number_value(self.portion\getTotal(), 'intValue'))
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGS)
       self.logUtil\putF(success, self, 'install()')
@@ -273,17 +371,20 @@ StoreFrontsRequestHelper.install = =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    error = 'Failed to Install storefront'
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
-      self.logUtil\put(self.commonStrings.EXCEPTION, self, 'install()', e)
-    return error
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      error = 'Failed to Install storefront'
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
+        self.logUtil\put(self.commonStrings.EXCEPTION, self, 'install()', e)
+      return error
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-java_overload(StoreFrontsRequestHelper, 'install', 0)
+java_overload(StoreFrontsRequestHelper, 'install', 0, nil, '')
 StoreFrontsRequestHelper.insert = =>
   jm_fn_5 = ->
     success = 'Added Successfully'
@@ -296,17 +397,20 @@ StoreFrontsRequestHelper.insert = =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_5)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    error = 'Failed to add storefront'
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
-      self.logUtil\put(self.commonStrings.EXCEPTION, self, 'insert()', e)
-    return error
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      error = 'Failed to add storefront'
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
+        self.logUtil\put(self.commonStrings.EXCEPTION, self, 'insert()', e)
+      return error
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-java_overload(StoreFrontsRequestHelper, 'insert', 0)
+java_overload(StoreFrontsRequestHelper, 'insert', 0, nil, '')
 StoreFrontsRequestHelper.delete = =>
   jm_fn_6 = ->
     success = 'Delete Successfully'
@@ -318,16 +422,19 @@ StoreFrontsRequestHelper.delete = =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_6)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    error = 'Failed to delete storefronts table'
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
-      self.logUtil\put(self.commonStrings.EXCEPTION, self, 'delete()', e)
-    return error
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      error = 'Failed to delete storefronts table'
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
+        self.logUtil\put(self.commonStrings.EXCEPTION, self, 'delete()', e)
+      return error
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-java_overload(StoreFrontsRequestHelper, 'delete', 0)
+java_overload(StoreFrontsRequestHelper, 'delete', 0, nil, '')
 return StoreFrontsRequestHelper
 

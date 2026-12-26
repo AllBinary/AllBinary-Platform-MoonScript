@@ -17,10 +17,13 @@ package.loaded['org.allbinary.servlet.file.UploadFileServlet'] = UploadFileServl
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -113,6 +116,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -124,25 +130,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -153,22 +180,90 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 UploadFileServlet.__index = UploadFileServlet
 UploadFileServlet.className = 'UploadFileServlet'
 UploadFileServlet.javaClassName = 'org.allbinary.servlet.file.UploadFileServlet'
@@ -178,8 +273,8 @@ UploadFileServlet._init_fields = =>
   self.commonStrings = CommonStrings.getInstance()
   if self.requestHashMap == nil
     self.requestHashMap = nil
-  if self.fileName == nil
-    self.fileName = nil
+  if self.fileName_pUploadFileServlet == nil
+    self.fileName_pUploadFileServlet = nil
   return
 UploadFileServlet._jinit = (self) ->
   java_super_init(HttpServlet, self)
@@ -205,7 +300,7 @@ UploadFileServlet.processRequest = (request, response) =>
       if AuthenticationHelperUtil.getInstance()\isAuthorized(authenticationHelper, filePath)
         self\saveFile(filePath)
         response\setContentType('text/plain')
-        response\getOutputStream()\write({string.byte('OK!', 1, -1)})
+        response\getOutputStream()\write({string.byte(('OK!'), 1, -1)})
       else
         isError = true
         response\sendError(HttpServletResponse.SC_UNAUTHORIZED, 'You are not Authorized')
@@ -215,41 +310,45 @@ UploadFileServlet.processRequest = (request, response) =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEWERROR)
-      self.logUtil\put(self.commonStrings.EXCEPTION, self, 'processRequest()', e)
-    isError = true
-    response\sendError(HttpServletResponse.SC_NOT_FOUND)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      jm_fn_4 = (e) ->
+        if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEWERROR)
+          self.logUtil\put(self.commonStrings.EXCEPTION, self, 'processRequest()', e)
+        isError = true
+        response\sendError(HttpServletResponse.SC_NOT_FOUND)
+        return
+      try_ok, try_error, try_value = pcall(jm_fn_4, try_error)
   do
     if not (isError)
       StreamUtil.getInstance()\close(response\getOutputStream())
     if not (StreamUtil.getInstance()\close(inputStream))
       nil
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
 do
-  jm_fn_4 = (java_a1, java_a2) ->
+  jm_fn_5 = (java_a1, java_a2) ->
     return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
-  java_overload(UploadFileServlet, 'processRequest', 2, jm_fn_4)
+  java_overload(UploadFileServlet, 'processRequest', 2, jm_fn_5, 'ClassOrInterfaceType:HttpServletRequest,ClassOrInterfaceType:HttpServletResponse')
 UploadFileServlet.saveFile = (filePath) =>
   fileOutputStream = nil
-  jm_fn_5 = ->
+  jm_fn_6 = ->
     fileItem = self.requestHashMap\get(FileUploadData.getInstance().FILE_DATA)
     if (not rawequal(fileItem, nil)) and fileItem\getSize() > 1
-      self.fileName = HttpRequestUtil.getInstance()\generateFileName(fileItem\getName())
+      self.fileName_pUploadFileServlet = HttpRequestUtil.getInstance()\generateFileName(fileItem\getName())
       if ('/' == '' or string.sub(filePath, -#'/') == '/') or ('\\' == '' or string.sub(filePath, -#'\\') == '\\')
-        filePath = require('allbinary_java').to_string(filePath) .. require('allbinary_java').to_string(self.fileName)
+        filePath = require('allbinary_java').to_string(filePath) .. require('allbinary_java').to_string(self.fileName_pUploadFileServlet)
       file = AbFile.createAbFile(require('allbinary_java').to_string(URLGLOBALS.getWebappPath()) .. require('allbinary_java').to_string(filePath))
       if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
         stringBuffer = StringMaker.new()
         stringBuffer\append('Uploaded File: ')
-        stringBuffer\append(self.fileName)
+        stringBuffer\append(self.fileName_pUploadFileServlet)
         stringBuffer\append(' New File: ')
         stringBuffer\append(file\getPath())
-        self.logUtil\putF(tostring(stringBuffer), self, 'saveFile()')
+        self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, 'saveFile()')
       HttpFileUploadUtil.log(fileItem)
       byteArray = fileItem\get()
       if file\isFile()
@@ -258,7 +357,7 @@ UploadFileServlet.saveFile = (filePath) =>
       fileOutputStream = AbFileOutputStream.createFromAbFile(file)
       fileOutputStream\write(byteArray)
     return
-  try_ok, try_error, try_value = pcall(jm_fn_5)
+  try_ok, try_error, try_value = pcall(jm_fn_6)
   do
     if not rawequal(fileOutputStream, nil)
       fileOutputStream\close()
@@ -266,25 +365,25 @@ UploadFileServlet.saveFile = (filePath) =>
     error(try_error, 0)
   return
 do
-  jm_fn_6 = (java_a1) ->
+  jm_fn_7 = (java_a1) ->
     return true and (java_a1 == nil or type(java_a1) == 'string')
-  java_overload(UploadFileServlet, 'saveFile', 1, jm_fn_6)
+  java_overload(UploadFileServlet, 'saveFile', 1, jm_fn_7, 'ClassOrInterfaceType:String')
 UploadFileServlet.doGet = (request, response) =>
-  self\processRequest(request, response)
-  return
-do
-  jm_fn_7 = (java_a1, java_a2) ->
-    return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
-  java_overload(UploadFileServlet, 'doGet', 2, jm_fn_7)
-UploadFileServlet.doPost = (request, response) =>
   self\processRequest(request, response)
   return
 do
   jm_fn_8 = (java_a1, java_a2) ->
     return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
-  java_overload(UploadFileServlet, 'doPost', 2, jm_fn_8)
+  java_overload(UploadFileServlet, 'doGet', 2, jm_fn_8, 'ClassOrInterfaceType:HttpServletRequest,ClassOrInterfaceType:HttpServletResponse')
+UploadFileServlet.doPost = (request, response) =>
+  self\processRequest(request, response)
+  return
+do
+  jm_fn_9 = (java_a1, java_a2) ->
+    return true and (java_a1 == nil or java_is(java_a1, 'HttpServletRequest')) and (java_a2 == nil or java_is(java_a2, 'HttpServletResponse'))
+  java_overload(UploadFileServlet, 'doPost', 2, jm_fn_9, 'ClassOrInterfaceType:HttpServletRequest,ClassOrInterfaceType:HttpServletResponse')
 UploadFileServlet.getServletInfo = =>
   return 'Upload Cloud Files'
-java_overload(UploadFileServlet, 'getServletInfo', 0)
+java_overload(UploadFileServlet, 'getServletInfo', 0, nil, '')
 return UploadFileServlet
 

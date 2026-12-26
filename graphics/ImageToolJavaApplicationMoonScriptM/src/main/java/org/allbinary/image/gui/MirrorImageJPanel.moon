@@ -17,10 +17,13 @@ package.loaded['org.allbinary.image.gui.MirrorImageJPanel'] = MirrorImageJPanel
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -49,6 +52,8 @@ JLabel = java_lazy('javax.swing.JLabel')
 JLayeredPane = java_lazy('javax.swing.JLayeredPane')
 JPanel = java_lazy('javax.swing.JPanel')
 JRadioButton = java_lazy('javax.swing.JRadioButton')
+GroupLayout = java_lazy('org.jdesktop.layout.GroupLayout')
+LayoutStyle = java_lazy('org.jdesktop.layout.LayoutStyle')
 local java_is_interface
 java_is_interface = (interface, name, depth) ->
   interface = java_real(interface)
@@ -107,6 +112,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -118,25 +126,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -147,22 +176,90 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 MirrorImageJPanel.__index = MirrorImageJPanel
 MirrorImageJPanel.className = 'MirrorImageJPanel'
 MirrorImageJPanel.javaClassName = 'org.allbinary.image.gui.MirrorImageJPanel'
@@ -172,41 +269,41 @@ MirrorImageJPanel.java_interfaces = ->
   return {ImageProcessorInputCompositeInterface}
 MirrorImageJPanel._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.commonStrings = CommonStrings.getInstance()
-  self.imageStrings = ImageStrings.getInstance()
-  if self.imageProcessorInput == nil
-    self.imageProcessorInput = nil
-  if self.result == nil
-    self.result = nil
-  if self.buttonGroup == nil
-    self.buttonGroup = nil
-  if self.generateJButton == nil
-    self.generateJButton = nil
-  if self.horizontalJCheckBox == nil
-    self.horizontalJCheckBox = nil
-  if self.jLabel2 == nil
-    self.jLabel2 = nil
-  if self.jLayeredPane1 == nil
-    self.jLayeredPane1 = nil
-  if self.jPanel1 == nil
-    self.jPanel1 = nil
-  if self.jPanel2 == nil
-    self.jPanel2 = nil
-  if self.jPanel3 == nil
-    self.jPanel3 = nil
-  if self.renameJRadioButton == nil
-    self.renameJRadioButton = nil
-  if self.verticleJCheckBox == nil
-    self.verticleJCheckBox = nil
-  if self.writeOverOriginalJRadioButton == nil
-    self.writeOverOriginalJRadioButton = nil
+  self.commonStrings_pMirrorImageJPanel = CommonStrings.getInstance()
+  self.imageStrings_pMirrorImageJPanel = ImageStrings.getInstance()
+  if self.imageProcessorInput_pMirrorImageJPanel == nil
+    self.imageProcessorInput_pMirrorImageJPanel = nil
+  if self.result_pMirrorImageJPanel == nil
+    self.result_pMirrorImageJPanel = nil
+  if self.buttonGroup_pMirrorImageJPanel == nil
+    self.buttonGroup_pMirrorImageJPanel = nil
+  if self.generateJButton_pMirrorImageJPanel == nil
+    self.generateJButton_pMirrorImageJPanel = nil
+  if self.horizontalJCheckBox_pMirrorImageJPanel == nil
+    self.horizontalJCheckBox_pMirrorImageJPanel = nil
+  if self.jLabel2_pMirrorImageJPanel == nil
+    self.jLabel2_pMirrorImageJPanel = nil
+  if self.jLayeredPane1_pMirrorImageJPanel == nil
+    self.jLayeredPane1_pMirrorImageJPanel = nil
+  if self.jPanel1_pMirrorImageJPanel == nil
+    self.jPanel1_pMirrorImageJPanel = nil
+  if self.jPanel2_pMirrorImageJPanel == nil
+    self.jPanel2_pMirrorImageJPanel = nil
+  if self.jPanel3_pMirrorImageJPanel == nil
+    self.jPanel3_pMirrorImageJPanel = nil
+  if self.renameJRadioButton_pMirrorImageJPanel == nil
+    self.renameJRadioButton_pMirrorImageJPanel = nil
+  if self.verticleJCheckBox_pMirrorImageJPanel == nil
+    self.verticleJCheckBox_pMirrorImageJPanel = nil
+  if self.writeOverOriginalJRadioButton_pMirrorImageJPanel == nil
+    self.writeOverOriginalJRadioButton_pMirrorImageJPanel = nil
   return
 MirrorImageJPanel._jinit = (self, imageProcessorInput) ->
   java_super_init(JPanel, self)
   MirrorImageJPanel._init_fields(self)
-  self.logUtil\putF('Starting', self, self.commonStrings.CONSTRUCTOR)
+  self.logUtil\putF('Starting', self, self.commonStrings_pMirrorImageJPanel.CONSTRUCTOR)
   self\initComponents()
-  self.imageProcessorInput = imageProcessorInput
+  self.imageProcessorInput_pMirrorImageJPanel = imageProcessorInput
   return self
 MirrorImageJPanel.new = (...) ->
   self = setmetatable({}, MirrorImageJPanel)
@@ -215,72 +312,75 @@ MirrorImageJPanel.new = (...) ->
 MirrorImageJPanel.process = =>
   jm_fn_3 = ->
     java_outer_self = self
-    o = Thread.new and Thread.new() or setmetatable({}, {__index: Thread})
+    o = require('java.lang.Thread').new and require('java.lang.Thread').new() or setmetatable({}, {__index: require('java.lang.Thread')})
     o.run = =>
       logUtil = LogUtil.getInstance()
       jm_fn_4 = ->
         imageProcessorInput = java_outer_self\getImageProcessorInput()
         bufferedImageArray = imageProcessorInput\getBufferedImageArray()
         for index = 0, (bufferedImageArray.n or (#bufferedImageArray)) - 1
-          java_outer_self.result = MirrorImageUtil.getInstance()\getImage(bufferedImageArray[index + 1], java_outer_self.verticleJCheckBox\isSelected(), java_outer_self.horizontalJCheckBox\isSelected())
+          java_outer_self.result_pMirrorImageJPanel = MirrorImageUtil.getInstance()\getImage(bufferedImageArray[index + 1], java_outer_self.verticleJCheckBox_pMirrorImageJPanel\isSelected(), java_outer_self.horizontalJCheckBox_pMirrorImageJPanel\isSelected())
           file = imageProcessorInput\getFiles()[index + 1]
-          if java_outer_self.writeOverOriginalJRadioButton\isSelected()
+          if java_outer_self.writeOverOriginalJRadioButton_pMirrorImageJPanel\isSelected()
             nil
-          elseif java_outer_self.renameJRadioButton\isSelected()
+          elseif java_outer_self.renameJRadioButton_pMirrorImageJPanel\isSelected()
             filePath = file\getAbsolutePath()
-            extensionIndex = ((string.find(filePath, java_outer_self.imageStrings.PNG_EXTENSION, 1, true) or 0) - 1)
-            filePath = require('allbinary_java').to_string(require('allbinary_java').to_string(string.sub(filePath, (0) + 1, extensionIndex)) .. require('allbinary_java').to_string('_mirror')) .. require('allbinary_java').to_string(java_outer_self.imageStrings.PNG_EXTENSION)
-            logUtil\putF(require('allbinary_java').to_string('Renamed File: ') .. require('allbinary_java').to_string(filePath), self, java_outer_self.commonStrings.RUN)
+            extensionIndex = ((string.find(filePath, java_outer_self.imageStrings_pMirrorImageJPanel.PNG_EXTENSION, 1, true) or 0) - 1)
+            filePath = require('allbinary_java').to_string(string.sub(filePath, (0) + 1, extensionIndex)) .. '_mirror' .. require('allbinary_java').to_string(java_outer_self.imageStrings_pMirrorImageJPanel.PNG_EXTENSION)
+            logUtil\putF('Renamed File: ' .. require('allbinary_java').to_string(filePath), self, java_outer_self.commonStrings_pMirrorImageJPanel.RUN)
             file = File.new(filePath)
-          isWritten = ImageIO.write(java_outer_self.result, java_outer_self.imageStrings.PNG, file)
-          logUtil\putF(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('File: ') .. require('allbinary_java').to_string(file)) .. require('allbinary_java').to_string(' Wrote: ')) .. require('allbinary_java').to_string(isWritten), self, java_outer_self.commonStrings.RUN)
+          isWritten = ImageIO.write(java_outer_self.result_pMirrorImageJPanel, java_outer_self.imageStrings_pMirrorImageJPanel.PNG, file)
+          logUtil\putF('File: ' .. require('allbinary_java').to_string(file) .. ' Wrote: ' .. require('allbinary_java').to_string(isWritten), self, java_outer_self.commonStrings_pMirrorImageJPanel.RUN)
           java_outer_self\getParent()\repaint()
         return
       try_ok, try_error, try_value = pcall(jm_fn_4)
       if not try_ok
-        e = try_error
-        if type(e) != 'table'
-          e = require('java.lang.RuntimeException').new(tostring(e))
-        logUtil\put(java_outer_self.commonStrings.EXCEPTION, self, java_outer_self.commonStrings.RUN, e)
+        try_error = require('allbinary_java').throwable(try_error)
+        if require('allbinary_java').catches(try_error, 'Exception')
+          try_ok = true
+          e = try_error
+          logUtil\put(java_outer_self.commonStrings_pMirrorImageJPanel.EXCEPTION, self, java_outer_self.commonStrings_pMirrorImageJPanel.RUN, e)
+      if not try_ok
+        error(try_error, 0)
       return
-    java_overload(o, 'run', 0)
+    java_overload(o, 'run', 0, nil, '')
     return o
   (jm_fn_3)()\start()
   return
-java_overload(MirrorImageJPanel, 'process', 0)
+java_overload(MirrorImageJPanel, 'process', 0, nil, '')
 MirrorImageJPanel.initComponents = =>
-  self.jLayeredPane1 = JLayeredPane.new()
-  self.buttonGroup = ButtonGroup.new()
+  self.jLayeredPane1_pMirrorImageJPanel = JLayeredPane.new()
+  self.buttonGroup_pMirrorImageJPanel = ButtonGroup.new()
   jm_fn_5 = ->
     java_outer_self = self
     o = JPanel.new and JPanel.new() or setmetatable({}, {__index: JPanel})
     o.paint = (graphics) =>
-      if not rawequal(java_outer_self.result, nil)
-        graphics\drawImage(java_outer_self.result, 0, 0, java_outer_self.result\getWidth(nil), java_outer_self.result\getHeight(nil), nil)
+      if not rawequal(java_outer_self.result_pMirrorImageJPanel, nil)
+        graphics\drawImage(java_outer_self.result_pMirrorImageJPanel, 0, 0, java_outer_self.result_pMirrorImageJPanel\getWidth(nil), java_outer_self.result_pMirrorImageJPanel\getHeight(nil), nil)
       return
     jm_fn_6 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-    java_overload(o, 'paint', 1, jm_fn_6)
+    java_overload(o, 'paint', 1, jm_fn_6, 'ClassOrInterfaceType:Graphics')
     return o
-  self.jPanel1 = (jm_fn_5)()
-  self.jPanel2 = JPanel.new()
-  self.horizontalJCheckBox = JCheckBox.new()
-  self.verticleJCheckBox = JCheckBox.new()
-  self.generateJButton = JButton.new()
-  self.renameJRadioButton = JRadioButton.new()
-  self.writeOverOriginalJRadioButton = JRadioButton.new()
-  self.jPanel3 = JPanel.new()
-  self.jLabel2 = JLabel.new()
-  jPanel1Layout = GroupLayout.new(self.jPanel1)
-  self.jPanel1\setLayout(jPanel1Layout)
-  jPanel1Layout\setHorizontalGroup(jPanel1Layout\createParallelGroup(require('org.jdesktop.layout.GroupLayout').LEADING)\add(0, 522, require('java.lang.Short').MAX_VALUE))
-  jPanel1Layout\setVerticalGroup(jPanel1Layout\createParallelGroup(require('org.jdesktop.layout.GroupLayout').LEADING)\add(0, 230, require('java.lang.Short').MAX_VALUE))
-  self.horizontalJCheckBox\setSelected(true)
-  self.horizontalJCheckBox\setText('Horizontal')
-  self.horizontalJCheckBox\setEnabled(false)
-  self.verticleJCheckBox\setText('Verticle')
-  self.verticleJCheckBox\setEnabled(false)
-  self.generateJButton\setText('Generate')
+  self.jPanel1_pMirrorImageJPanel = (jm_fn_5)()
+  self.jPanel2_pMirrorImageJPanel = JPanel.new()
+  self.horizontalJCheckBox_pMirrorImageJPanel = JCheckBox.new()
+  self.verticleJCheckBox_pMirrorImageJPanel = JCheckBox.new()
+  self.generateJButton_pMirrorImageJPanel = JButton.new()
+  self.renameJRadioButton_pMirrorImageJPanel = JRadioButton.new()
+  self.writeOverOriginalJRadioButton_pMirrorImageJPanel = JRadioButton.new()
+  self.jPanel3_pMirrorImageJPanel = JPanel.new()
+  self.jLabel2_pMirrorImageJPanel = JLabel.new()
+  jPanel1Layout = GroupLayout.new(self.jPanel1_pMirrorImageJPanel)
+  self.jPanel1_pMirrorImageJPanel\setLayout(jPanel1Layout)
+  jPanel1Layout\setHorizontalGroup(jPanel1Layout\createParallelGroup(GroupLayout.LEADING)\add(0, 522, require('java.lang.Short').MAX_VALUE))
+  jPanel1Layout\setVerticalGroup(jPanel1Layout\createParallelGroup(GroupLayout.LEADING)\add(0, 230, require('java.lang.Short').MAX_VALUE))
+  self.horizontalJCheckBox_pMirrorImageJPanel\setSelected(true)
+  self.horizontalJCheckBox_pMirrorImageJPanel\setText('Horizontal')
+  self.horizontalJCheckBox_pMirrorImageJPanel\setEnabled(false)
+  self.verticleJCheckBox_pMirrorImageJPanel\setText('Verticle')
+  self.verticleJCheckBox_pMirrorImageJPanel\setEnabled(false)
+  self.generateJButton_pMirrorImageJPanel\setText('Generate')
   jm_fn_7 = ->
     java_outer_self = self
     o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index: ActionListener})
@@ -289,10 +389,10 @@ MirrorImageJPanel.initComponents = =>
       return
     jm_fn_8 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-    java_overload(o, 'actionPerformed', 1, jm_fn_8)
+    java_overload(o, 'actionPerformed', 1, jm_fn_8, 'ClassOrInterfaceType:ActionEvent')
     return o
-  self.generateJButton\addActionListener((jm_fn_7)())
-  self.renameJRadioButton\setText('Save As filename_mirror')
+  self.generateJButton_pMirrorImageJPanel\addActionListener((jm_fn_7)())
+  self.renameJRadioButton_pMirrorImageJPanel\setText('Save As filename_mirror')
   jm_fn_9 = ->
     java_outer_self = self
     o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index: ActionListener})
@@ -301,47 +401,47 @@ MirrorImageJPanel.initComponents = =>
       return
     jm_fn_10 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-    java_overload(o, 'actionPerformed', 1, jm_fn_10)
+    java_overload(o, 'actionPerformed', 1, jm_fn_10, 'ClassOrInterfaceType:ActionEvent')
     return o
-  self.renameJRadioButton\addActionListener((jm_fn_9)())
-  self.writeOverOriginalJRadioButton\setText('Write Over Original')
-  jPanel2Layout = GroupLayout.new(self.jPanel2)
-  self.jPanel2\setLayout(jPanel2Layout)
-  jPanel2Layout\setHorizontalGroup(jPanel2Layout\createParallelGroup(require('org.jdesktop.layout.GroupLayout').LEADING)\add(jPanel2Layout\createSequentialGroup()\addContainerGap(require('org.jdesktop.layout.GroupLayout').DEFAULT_SIZE, require('java.lang.Short').MAX_VALUE)\add(self.verticleJCheckBox)\addPreferredGap(require('org.jdesktop.layout.LayoutStyle').UNRELATED)\add(self.horizontalJCheckBox)\addPreferredGap(require('org.jdesktop.layout.LayoutStyle').RELATED)\add(self.writeOverOriginalJRadioButton)\addPreferredGap(require('org.jdesktop.layout.LayoutStyle').UNRELATED)\add(self.renameJRadioButton)\addPreferredGap(require('org.jdesktop.layout.LayoutStyle').RELATED)\add(self.generateJButton)\add(37, 37, 37)))
-  jPanel2Layout\setVerticalGroup(jPanel2Layout\createParallelGroup(require('org.jdesktop.layout.GroupLayout').LEADING)\add(jPanel2Layout\createSequentialGroup()\add(jPanel2Layout\createParallelGroup(require('org.jdesktop.layout.GroupLayout').BASELINE)\add(self.horizontalJCheckBox)\add(self.verticleJCheckBox)\add(self.writeOverOriginalJRadioButton)\add(self.renameJRadioButton)\add(self.generateJButton))\addContainerGap()))
-  self.jLabel2\setText('Results:')
-  jPanel3Layout = GroupLayout.new(self.jPanel3)
-  self.jPanel3\setLayout(jPanel3Layout)
-  jPanel3Layout\setHorizontalGroup(jPanel3Layout\createParallelGroup(require('org.jdesktop.layout.GroupLayout').LEADING)\add(jPanel3Layout\createSequentialGroup()\add(self.jLabel2)\addContainerGap(433, require('java.lang.Short').MAX_VALUE)))
-  jPanel3Layout\setVerticalGroup(jPanel3Layout\createParallelGroup(require('org.jdesktop.layout.GroupLayout').LEADING)\add(self.jLabel2))
+  self.renameJRadioButton_pMirrorImageJPanel\addActionListener((jm_fn_9)())
+  self.writeOverOriginalJRadioButton_pMirrorImageJPanel\setText('Write Over Original')
+  jPanel2Layout = GroupLayout.new(self.jPanel2_pMirrorImageJPanel)
+  self.jPanel2_pMirrorImageJPanel\setLayout(jPanel2Layout)
+  jPanel2Layout\setHorizontalGroup(jPanel2Layout\createParallelGroup(GroupLayout.LEADING)\add(jPanel2Layout\createSequentialGroup()\addContainerGap(GroupLayout.DEFAULT_SIZE, require('java.lang.Short').MAX_VALUE)\add(self.verticleJCheckBox_pMirrorImageJPanel)\addPreferredGap(LayoutStyle.UNRELATED)\add(self.horizontalJCheckBox_pMirrorImageJPanel)\addPreferredGap(LayoutStyle.RELATED)\add(self.writeOverOriginalJRadioButton_pMirrorImageJPanel)\addPreferredGap(LayoutStyle.UNRELATED)\add(self.renameJRadioButton_pMirrorImageJPanel)\addPreferredGap(LayoutStyle.RELATED)\add(self.generateJButton_pMirrorImageJPanel)\add(37, 37, 37)))
+  jPanel2Layout\setVerticalGroup(jPanel2Layout\createParallelGroup(GroupLayout.LEADING)\add(jPanel2Layout\createSequentialGroup()\add(jPanel2Layout\createParallelGroup(GroupLayout.BASELINE)\add(self.horizontalJCheckBox_pMirrorImageJPanel)\add(self.verticleJCheckBox_pMirrorImageJPanel)\add(self.writeOverOriginalJRadioButton_pMirrorImageJPanel)\add(self.renameJRadioButton_pMirrorImageJPanel)\add(self.generateJButton_pMirrorImageJPanel))\addContainerGap()))
+  self.jLabel2_pMirrorImageJPanel\setText('Results:')
+  jPanel3Layout = GroupLayout.new(self.jPanel3_pMirrorImageJPanel)
+  self.jPanel3_pMirrorImageJPanel\setLayout(jPanel3Layout)
+  jPanel3Layout\setHorizontalGroup(jPanel3Layout\createParallelGroup(GroupLayout.LEADING)\add(jPanel3Layout\createSequentialGroup()\add(self.jLabel2_pMirrorImageJPanel)\addContainerGap(433, require('java.lang.Short').MAX_VALUE)))
+  jPanel3Layout\setVerticalGroup(jPanel3Layout\createParallelGroup(GroupLayout.LEADING)\add(self.jLabel2_pMirrorImageJPanel))
   layout = GroupLayout.new(self)
   self\setLayout(layout)
-  layout\setHorizontalGroup(layout\createParallelGroup(require('org.jdesktop.layout.GroupLayout').LEADING)\add(require('org.jdesktop.layout.GroupLayout').TRAILING, layout\createSequentialGroup()\addContainerGap()\add(self.jPanel3, require('org.jdesktop.layout.GroupLayout').DEFAULT_SIZE, require('org.jdesktop.layout.GroupLayout').DEFAULT_SIZE, require('java.lang.Short').MAX_VALUE)\addContainerGap())\add(self.jPanel1, require('org.jdesktop.layout.GroupLayout').DEFAULT_SIZE, require('org.jdesktop.layout.GroupLayout').DEFAULT_SIZE, require('java.lang.Short').MAX_VALUE)\add(layout\createSequentialGroup()\add(self.jPanel2, require('org.jdesktop.layout.GroupLayout').DEFAULT_SIZE, require('org.jdesktop.layout.GroupLayout').DEFAULT_SIZE, require('java.lang.Short').MAX_VALUE)\addContainerGap(require('org.jdesktop.layout.GroupLayout').DEFAULT_SIZE, require('java.lang.Short').MAX_VALUE)))
-  layout\setVerticalGroup(layout\createParallelGroup(require('org.jdesktop.layout.GroupLayout').LEADING)\add(layout\createSequentialGroup()\add(self.jPanel2, require('org.jdesktop.layout.GroupLayout').PREFERRED_SIZE, 25, require('org.jdesktop.layout.GroupLayout').PREFERRED_SIZE)\addPreferredGap(require('org.jdesktop.layout.LayoutStyle').RELATED)\add(self.jPanel3, require('org.jdesktop.layout.GroupLayout').PREFERRED_SIZE, require('org.jdesktop.layout.GroupLayout').DEFAULT_SIZE, require('org.jdesktop.layout.GroupLayout').PREFERRED_SIZE)\addPreferredGap(require('org.jdesktop.layout.LayoutStyle').RELATED)\add(self.jPanel1, require('org.jdesktop.layout.GroupLayout').DEFAULT_SIZE, require('org.jdesktop.layout.GroupLayout').DEFAULT_SIZE, require('java.lang.Short').MAX_VALUE)))
+  layout\setHorizontalGroup(layout\createParallelGroup(GroupLayout.LEADING)\add(GroupLayout.TRAILING, layout\createSequentialGroup()\addContainerGap()\add(self.jPanel3_pMirrorImageJPanel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, require('java.lang.Short').MAX_VALUE)\addContainerGap())\add(self.jPanel1_pMirrorImageJPanel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, require('java.lang.Short').MAX_VALUE)\add(layout\createSequentialGroup()\add(self.jPanel2_pMirrorImageJPanel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, require('java.lang.Short').MAX_VALUE)\addContainerGap(GroupLayout.DEFAULT_SIZE, require('java.lang.Short').MAX_VALUE)))
+  layout\setVerticalGroup(layout\createParallelGroup(GroupLayout.LEADING)\add(layout\createSequentialGroup()\add(self.jPanel2_pMirrorImageJPanel, GroupLayout.PREFERRED_SIZE, 25, GroupLayout.PREFERRED_SIZE)\addPreferredGap(LayoutStyle.RELATED)\add(self.jPanel3_pMirrorImageJPanel, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)\addPreferredGap(LayoutStyle.RELATED)\add(self.jPanel1_pMirrorImageJPanel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, require('java.lang.Short').MAX_VALUE)))
   return
-java_overload(MirrorImageJPanel, 'initComponents', 0)
+java_overload(MirrorImageJPanel, 'initComponents', 0, nil, '')
 MirrorImageJPanel.generateJButtonActionPerformed = (evt) =>
   self\process()
   return
 do
   jm_fn_11 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-  java_overload(MirrorImageJPanel, 'generateJButtonActionPerformed', 1, jm_fn_11)
+  java_overload(MirrorImageJPanel, 'generateJButtonActionPerformed', 1, jm_fn_11, 'ClassOrInterfaceType:ActionEvent')
 MirrorImageJPanel.renameJRadioButtonActionPerformed = (evt) =>
   return
 do
   jm_fn_12 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-  java_overload(MirrorImageJPanel, 'renameJRadioButtonActionPerformed', 1, jm_fn_12)
+  java_overload(MirrorImageJPanel, 'renameJRadioButtonActionPerformed', 1, jm_fn_12, 'ClassOrInterfaceType:ActionEvent')
 MirrorImageJPanel.getImageProcessorInput = =>
-  return self.imageProcessorInput
-java_overload(MirrorImageJPanel, 'getImageProcessorInput', 0)
+  return self.imageProcessorInput_pMirrorImageJPanel
+java_overload(MirrorImageJPanel, 'getImageProcessorInput', 0, nil, '')
 MirrorImageJPanel.setImageProcessorInput = (imageProcessorInput) =>
-  self.imageProcessorInput = imageProcessorInput
+  self.imageProcessorInput_pMirrorImageJPanel = imageProcessorInput
   return
 do
   jm_fn_13 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'ImageProcessorInput'))
-  java_overload(MirrorImageJPanel, 'setImageProcessorInput', 1, jm_fn_13)
+  java_overload(MirrorImageJPanel, 'setImageProcessorInput', 1, jm_fn_13, 'ClassOrInterfaceType:ImageProcessorInput')
 return MirrorImageJPanel
 

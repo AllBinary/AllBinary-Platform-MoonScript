@@ -17,10 +17,13 @@ package.loaded['org.allbinary.graphics.j2me.workarea.tools.ToolJPanel'] = ToolJP
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -96,6 +99,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -107,25 +113,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -136,63 +163,131 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 ToolJPanel.__index = ToolJPanel
 ToolJPanel.className = 'ToolJPanel'
 ToolJPanel.javaClassName = 'org.allbinary.graphics.j2me.workarea.tools.ToolJPanel'
 setmetatable(ToolJPanel, {__index: JPanel})
 ToolJPanel._init_fields = =>
-  if self.arcJButton == nil
-    self.arcJButton = nil
-  if self.charJButton == nil
-    self.charJButton = nil
-  if self.colorJList == nil
-    self.colorJList = nil
-  if self.colorJPanel == nil
-    self.colorJPanel = nil
-  if self.dottedArcJButton == nil
-    self.dottedArcJButton = nil
-  if self.dottedFillArcJButton == nil
-    self.dottedFillArcJButton = nil
-  if self.dottedFillRectJButton == nil
-    self.dottedFillRectJButton = nil
-  if self.dottedFillRountRectJButton == nil
-    self.dottedFillRountRectJButton = nil
-  if self.dottedLineJButton == nil
-    self.dottedLineJButton = nil
-  if self.dottedRectButton == nil
-    self.dottedRectButton = nil
-  if self.fillArcJButton == nil
-    self.fillArcJButton = nil
-  if self.fillRectJButton == nil
-    self.fillRectJButton = nil
-  if self.fillRoundRectJButton == nil
-    self.fillRoundRectJButton = nil
-  if self.imageJButton == nil
-    self.imageJButton = nil
-  if self.lineJButton == nil
-    self.lineJButton = nil
-  if self.rectJButton == nil
-    self.rectJButton = nil
-  if self.roundRectJButton == nil
-    self.roundRectJButton = nil
-  if self.stringJButton == nil
-    self.stringJButton = nil
+  if self.arcJButton_pToolJPanel == nil
+    self.arcJButton_pToolJPanel = nil
+  if self.charJButton_pToolJPanel == nil
+    self.charJButton_pToolJPanel = nil
+  if self.colorJList_pToolJPanel == nil
+    self.colorJList_pToolJPanel = nil
+  if self.colorJPanel_pToolJPanel == nil
+    self.colorJPanel_pToolJPanel = nil
+  if self.dottedArcJButton_pToolJPanel == nil
+    self.dottedArcJButton_pToolJPanel = nil
+  if self.dottedFillArcJButton_pToolJPanel == nil
+    self.dottedFillArcJButton_pToolJPanel = nil
+  if self.dottedFillRectJButton_pToolJPanel == nil
+    self.dottedFillRectJButton_pToolJPanel = nil
+  if self.dottedFillRountRectJButton_pToolJPanel == nil
+    self.dottedFillRountRectJButton_pToolJPanel = nil
+  if self.dottedLineJButton_pToolJPanel == nil
+    self.dottedLineJButton_pToolJPanel = nil
+  if self.dottedRectButton_pToolJPanel == nil
+    self.dottedRectButton_pToolJPanel = nil
+  if self.fillArcJButton_pToolJPanel == nil
+    self.fillArcJButton_pToolJPanel = nil
+  if self.fillRectJButton_pToolJPanel == nil
+    self.fillRectJButton_pToolJPanel = nil
+  if self.fillRoundRectJButton_pToolJPanel == nil
+    self.fillRoundRectJButton_pToolJPanel = nil
+  if self.imageJButton_pToolJPanel == nil
+    self.imageJButton_pToolJPanel = nil
+  if self.lineJButton_pToolJPanel == nil
+    self.lineJButton_pToolJPanel = nil
+  if self.rectJButton_pToolJPanel == nil
+    self.rectJButton_pToolJPanel = nil
+  if self.roundRectJButton_pToolJPanel == nil
+    self.roundRectJButton_pToolJPanel = nil
+  if self.stringJButton_pToolJPanel == nil
+    self.stringJButton_pToolJPanel = nil
   return
 ToolJPanel._jinit = (self) ->
   java_super_init(JPanel, self)
@@ -204,27 +299,27 @@ ToolJPanel.new = (...) ->
   ToolJPanel._jinit(self, ...)
   return self
 ToolJPanel.initComponents = =>
-  self.lineJButton = JButton.new()
-  self.rectJButton = JButton.new()
-  self.arcJButton = JButton.new()
-  self.stringJButton = JButton.new()
-  self.charJButton = JButton.new()
-  self.roundRectJButton = JButton.new()
-  self.imageJButton = JButton.new()
-  self.fillArcJButton = JButton.new()
-  self.fillRectJButton = JButton.new()
-  self.fillRoundRectJButton = JButton.new()
-  self.dottedLineJButton = JButton.new()
-  self.dottedRectButton = JButton.new()
-  self.dottedArcJButton = JButton.new()
-  self.dottedFillRectJButton = JButton.new()
-  self.dottedFillArcJButton = JButton.new()
-  self.dottedFillRountRectJButton = JButton.new()
-  self.colorJPanel = JPanel.new()
-  self.colorJList = JList.new()
+  self.lineJButton_pToolJPanel = JButton.new()
+  self.rectJButton_pToolJPanel = JButton.new()
+  self.arcJButton_pToolJPanel = JButton.new()
+  self.stringJButton_pToolJPanel = JButton.new()
+  self.charJButton_pToolJPanel = JButton.new()
+  self.roundRectJButton_pToolJPanel = JButton.new()
+  self.imageJButton_pToolJPanel = JButton.new()
+  self.fillArcJButton_pToolJPanel = JButton.new()
+  self.fillRectJButton_pToolJPanel = JButton.new()
+  self.fillRoundRectJButton_pToolJPanel = JButton.new()
+  self.dottedLineJButton_pToolJPanel = JButton.new()
+  self.dottedRectButton_pToolJPanel = JButton.new()
+  self.dottedArcJButton_pToolJPanel = JButton.new()
+  self.dottedFillRectJButton_pToolJPanel = JButton.new()
+  self.dottedFillArcJButton_pToolJPanel = JButton.new()
+  self.dottedFillRountRectJButton_pToolJPanel = JButton.new()
+  self.colorJPanel_pToolJPanel = JPanel.new()
+  self.colorJList_pToolJPanel = JList.new()
   self\setLayout(GridLayout.new(17, 1))
-  self.lineJButton\setFont(Font.new('Dialog', 0, 10))
-  self.lineJButton\setText(LinesGraphicItem.getStaticName())
+  self.lineJButton_pToolJPanel\setFont(Font.new('Dialog', 0, 10))
+  self.lineJButton_pToolJPanel\setText(LinesGraphicItem.getStaticName())
   jm_fn_3 = ->
     java_outer_self = self
     o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index: MouseAdapter})
@@ -233,12 +328,12 @@ ToolJPanel.initComponents = =>
       return
     jm_fn_4 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-    java_overload(o, 'mouseClicked', 1, jm_fn_4)
+    java_overload(o, 'mouseClicked', 1, jm_fn_4, 'ClassOrInterfaceType:MouseEvent')
     return o
-  self.lineJButton\addMouseListener((jm_fn_3)())
-  self\add(self.lineJButton)
-  self.rectJButton\setFont(Font.new('Dialog', 0, 10))
-  self.rectJButton\setText('Rect')
+  self.lineJButton_pToolJPanel\addMouseListener((jm_fn_3)())
+  self\add(self.lineJButton_pToolJPanel)
+  self.rectJButton_pToolJPanel\setFont(Font.new('Dialog', 0, 10))
+  self.rectJButton_pToolJPanel\setText('Rect')
   jm_fn_5 = ->
     java_outer_self = self
     o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index: MouseAdapter})
@@ -247,12 +342,12 @@ ToolJPanel.initComponents = =>
       return
     jm_fn_6 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-    java_overload(o, 'mouseClicked', 1, jm_fn_6)
+    java_overload(o, 'mouseClicked', 1, jm_fn_6, 'ClassOrInterfaceType:MouseEvent')
     return o
-  self.rectJButton\addMouseListener((jm_fn_5)())
-  self\add(self.rectJButton)
-  self.arcJButton\setFont(Font.new('Dialog', 0, 10))
-  self.arcJButton\setText('Arc')
+  self.rectJButton_pToolJPanel\addMouseListener((jm_fn_5)())
+  self\add(self.rectJButton_pToolJPanel)
+  self.arcJButton_pToolJPanel\setFont(Font.new('Dialog', 0, 10))
+  self.arcJButton_pToolJPanel\setText('Arc')
   jm_fn_7 = ->
     java_outer_self = self
     o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index: MouseAdapter})
@@ -261,12 +356,12 @@ ToolJPanel.initComponents = =>
       return
     jm_fn_8 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-    java_overload(o, 'mousePressed', 1, jm_fn_8)
+    java_overload(o, 'mousePressed', 1, jm_fn_8, 'ClassOrInterfaceType:MouseEvent')
     return o
-  self.arcJButton\addMouseListener((jm_fn_7)())
-  self\add(self.arcJButton)
-  self.stringJButton\setFont(Font.new('Dialog', 0, 10))
-  self.stringJButton\setText('String')
+  self.arcJButton_pToolJPanel\addMouseListener((jm_fn_7)())
+  self\add(self.arcJButton_pToolJPanel)
+  self.stringJButton_pToolJPanel\setFont(Font.new('Dialog', 0, 10))
+  self.stringJButton_pToolJPanel\setText('String')
   jm_fn_9 = ->
     java_outer_self = self
     o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index: MouseAdapter})
@@ -275,12 +370,12 @@ ToolJPanel.initComponents = =>
       return
     jm_fn_10 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-    java_overload(o, 'mousePressed', 1, jm_fn_10)
+    java_overload(o, 'mousePressed', 1, jm_fn_10, 'ClassOrInterfaceType:MouseEvent')
     return o
-  self.stringJButton\addMouseListener((jm_fn_9)())
-  self\add(self.stringJButton)
-  self.charJButton\setFont(Font.new('Dialog', 0, 10))
-  self.charJButton\setText('Char')
+  self.stringJButton_pToolJPanel\addMouseListener((jm_fn_9)())
+  self\add(self.stringJButton_pToolJPanel)
+  self.charJButton_pToolJPanel\setFont(Font.new('Dialog', 0, 10))
+  self.charJButton_pToolJPanel\setText('Char')
   jm_fn_11 = ->
     java_outer_self = self
     o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index: MouseAdapter})
@@ -289,12 +384,12 @@ ToolJPanel.initComponents = =>
       return
     jm_fn_12 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-    java_overload(o, 'mousePressed', 1, jm_fn_12)
+    java_overload(o, 'mousePressed', 1, jm_fn_12, 'ClassOrInterfaceType:MouseEvent')
     return o
-  self.charJButton\addMouseListener((jm_fn_11)())
-  self\add(self.charJButton)
-  self.roundRectJButton\setFont(Font.new('Dialog', 0, 10))
-  self.roundRectJButton\setText('Round Rect')
+  self.charJButton_pToolJPanel\addMouseListener((jm_fn_11)())
+  self\add(self.charJButton_pToolJPanel)
+  self.roundRectJButton_pToolJPanel\setFont(Font.new('Dialog', 0, 10))
+  self.roundRectJButton_pToolJPanel\setText('Round Rect')
   jm_fn_13 = ->
     java_outer_self = self
     o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index: MouseAdapter})
@@ -303,12 +398,12 @@ ToolJPanel.initComponents = =>
       return
     jm_fn_14 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-    java_overload(o, 'mousePressed', 1, jm_fn_14)
+    java_overload(o, 'mousePressed', 1, jm_fn_14, 'ClassOrInterfaceType:MouseEvent')
     return o
-  self.roundRectJButton\addMouseListener((jm_fn_13)())
-  self\add(self.roundRectJButton)
-  self.imageJButton\setFont(Font.new('Dialog', 0, 10))
-  self.imageJButton\setText('Image')
+  self.roundRectJButton_pToolJPanel\addMouseListener((jm_fn_13)())
+  self\add(self.roundRectJButton_pToolJPanel)
+  self.imageJButton_pToolJPanel\setFont(Font.new('Dialog', 0, 10))
+  self.imageJButton_pToolJPanel\setText('Image')
   jm_fn_15 = ->
     java_outer_self = self
     o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index: MouseAdapter})
@@ -317,12 +412,12 @@ ToolJPanel.initComponents = =>
       return
     jm_fn_16 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-    java_overload(o, 'mousePressed', 1, jm_fn_16)
+    java_overload(o, 'mousePressed', 1, jm_fn_16, 'ClassOrInterfaceType:MouseEvent')
     return o
-  self.imageJButton\addMouseListener((jm_fn_15)())
-  self\add(self.imageJButton)
-  self.fillArcJButton\setFont(Font.new('Dialog', 0, 10))
-  self.fillArcJButton\setText('Fill Arc')
+  self.imageJButton_pToolJPanel\addMouseListener((jm_fn_15)())
+  self\add(self.imageJButton_pToolJPanel)
+  self.fillArcJButton_pToolJPanel\setFont(Font.new('Dialog', 0, 10))
+  self.fillArcJButton_pToolJPanel\setText('Fill Arc')
   jm_fn_17 = ->
     java_outer_self = self
     o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index: MouseAdapter})
@@ -331,12 +426,12 @@ ToolJPanel.initComponents = =>
       return
     jm_fn_18 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-    java_overload(o, 'mousePressed', 1, jm_fn_18)
+    java_overload(o, 'mousePressed', 1, jm_fn_18, 'ClassOrInterfaceType:MouseEvent')
     return o
-  self.fillArcJButton\addMouseListener((jm_fn_17)())
-  self\add(self.fillArcJButton)
-  self.fillRectJButton\setFont(Font.new('Dialog', 0, 10))
-  self.fillRectJButton\setText('Fill Rect')
+  self.fillArcJButton_pToolJPanel\addMouseListener((jm_fn_17)())
+  self\add(self.fillArcJButton_pToolJPanel)
+  self.fillRectJButton_pToolJPanel\setFont(Font.new('Dialog', 0, 10))
+  self.fillRectJButton_pToolJPanel\setText('Fill Rect')
   jm_fn_19 = ->
     java_outer_self = self
     o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index: MouseAdapter})
@@ -345,12 +440,12 @@ ToolJPanel.initComponents = =>
       return
     jm_fn_20 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-    java_overload(o, 'mousePressed', 1, jm_fn_20)
+    java_overload(o, 'mousePressed', 1, jm_fn_20, 'ClassOrInterfaceType:MouseEvent')
     return o
-  self.fillRectJButton\addMouseListener((jm_fn_19)())
-  self\add(self.fillRectJButton)
-  self.fillRoundRectJButton\setFont(Font.new('Dialog', 0, 10))
-  self.fillRoundRectJButton\setText('Fill Rnd Rect')
+  self.fillRectJButton_pToolJPanel\addMouseListener((jm_fn_19)())
+  self\add(self.fillRectJButton_pToolJPanel)
+  self.fillRoundRectJButton_pToolJPanel\setFont(Font.new('Dialog', 0, 10))
+  self.fillRoundRectJButton_pToolJPanel\setText('Fill Rnd Rect')
   jm_fn_21 = ->
     java_outer_self = self
     o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index: MouseAdapter})
@@ -359,12 +454,12 @@ ToolJPanel.initComponents = =>
       return
     jm_fn_22 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-    java_overload(o, 'mousePressed', 1, jm_fn_22)
+    java_overload(o, 'mousePressed', 1, jm_fn_22, 'ClassOrInterfaceType:MouseEvent')
     return o
-  self.fillRoundRectJButton\addMouseListener((jm_fn_21)())
-  self\add(self.fillRoundRectJButton)
-  self.dottedLineJButton\setFont(Font.new('Dialog', 0, 10))
-  self.dottedLineJButton\setText('Dot Line')
+  self.fillRoundRectJButton_pToolJPanel\addMouseListener((jm_fn_21)())
+  self\add(self.fillRoundRectJButton_pToolJPanel)
+  self.dottedLineJButton_pToolJPanel\setFont(Font.new('Dialog', 0, 10))
+  self.dottedLineJButton_pToolJPanel\setText('Dot Line')
   jm_fn_23 = ->
     java_outer_self = self
     o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index: MouseAdapter})
@@ -373,12 +468,12 @@ ToolJPanel.initComponents = =>
       return
     jm_fn_24 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-    java_overload(o, 'mousePressed', 1, jm_fn_24)
+    java_overload(o, 'mousePressed', 1, jm_fn_24, 'ClassOrInterfaceType:MouseEvent')
     return o
-  self.dottedLineJButton\addMouseListener((jm_fn_23)())
-  self\add(self.dottedLineJButton)
-  self.dottedRectButton\setFont(Font.new('Dialog', 0, 10))
-  self.dottedRectButton\setText('Dot Rect')
+  self.dottedLineJButton_pToolJPanel\addMouseListener((jm_fn_23)())
+  self\add(self.dottedLineJButton_pToolJPanel)
+  self.dottedRectButton_pToolJPanel\setFont(Font.new('Dialog', 0, 10))
+  self.dottedRectButton_pToolJPanel\setText('Dot Rect')
   jm_fn_25 = ->
     java_outer_self = self
     o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index: MouseAdapter})
@@ -387,12 +482,12 @@ ToolJPanel.initComponents = =>
       return
     jm_fn_26 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-    java_overload(o, 'mousePressed', 1, jm_fn_26)
+    java_overload(o, 'mousePressed', 1, jm_fn_26, 'ClassOrInterfaceType:MouseEvent')
     return o
-  self.dottedRectButton\addMouseListener((jm_fn_25)())
-  self\add(self.dottedRectButton)
-  self.dottedArcJButton\setFont(Font.new('Dialog', 0, 10))
-  self.dottedArcJButton\setText('Dot Arc')
+  self.dottedRectButton_pToolJPanel\addMouseListener((jm_fn_25)())
+  self\add(self.dottedRectButton_pToolJPanel)
+  self.dottedArcJButton_pToolJPanel\setFont(Font.new('Dialog', 0, 10))
+  self.dottedArcJButton_pToolJPanel\setText('Dot Arc')
   jm_fn_27 = ->
     java_outer_self = self
     o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index: MouseAdapter})
@@ -401,12 +496,12 @@ ToolJPanel.initComponents = =>
       return
     jm_fn_28 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-    java_overload(o, 'mousePressed', 1, jm_fn_28)
+    java_overload(o, 'mousePressed', 1, jm_fn_28, 'ClassOrInterfaceType:MouseEvent')
     return o
-  self.dottedArcJButton\addMouseListener((jm_fn_27)())
-  self\add(self.dottedArcJButton)
-  self.dottedFillRectJButton\setFont(Font.new('Dialog', 0, 10))
-  self.dottedFillRectJButton\setText('Dot Fill Rect')
+  self.dottedArcJButton_pToolJPanel\addMouseListener((jm_fn_27)())
+  self\add(self.dottedArcJButton_pToolJPanel)
+  self.dottedFillRectJButton_pToolJPanel\setFont(Font.new('Dialog', 0, 10))
+  self.dottedFillRectJButton_pToolJPanel\setText('Dot Fill Rect')
   jm_fn_29 = ->
     java_outer_self = self
     o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index: MouseAdapter})
@@ -415,12 +510,12 @@ ToolJPanel.initComponents = =>
       return
     jm_fn_30 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-    java_overload(o, 'mousePressed', 1, jm_fn_30)
+    java_overload(o, 'mousePressed', 1, jm_fn_30, 'ClassOrInterfaceType:MouseEvent')
     return o
-  self.dottedFillRectJButton\addMouseListener((jm_fn_29)())
-  self\add(self.dottedFillRectJButton)
-  self.dottedFillArcJButton\setFont(Font.new('Dialog', 0, 10))
-  self.dottedFillArcJButton\setText('Dot Fill Arc')
+  self.dottedFillRectJButton_pToolJPanel\addMouseListener((jm_fn_29)())
+  self\add(self.dottedFillRectJButton_pToolJPanel)
+  self.dottedFillArcJButton_pToolJPanel\setFont(Font.new('Dialog', 0, 10))
+  self.dottedFillArcJButton_pToolJPanel\setText('Dot Fill Arc')
   jm_fn_31 = ->
     java_outer_self = self
     o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index: MouseAdapter})
@@ -429,12 +524,12 @@ ToolJPanel.initComponents = =>
       return
     jm_fn_32 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-    java_overload(o, 'mousePressed', 1, jm_fn_32)
+    java_overload(o, 'mousePressed', 1, jm_fn_32, 'ClassOrInterfaceType:MouseEvent')
     return o
-  self.dottedFillArcJButton\addMouseListener((jm_fn_31)())
-  self\add(self.dottedFillArcJButton)
-  self.dottedFillRountRectJButton\setFont(Font.new('Dialog', 0, 10))
-  self.dottedFillRountRectJButton\setText('Dot Fill Rnd Rect')
+  self.dottedFillArcJButton_pToolJPanel\addMouseListener((jm_fn_31)())
+  self\add(self.dottedFillArcJButton_pToolJPanel)
+  self.dottedFillRountRectJButton_pToolJPanel\setFont(Font.new('Dialog', 0, 10))
+  self.dottedFillRountRectJButton_pToolJPanel\setText('Dot Fill Rnd Rect')
   jm_fn_33 = ->
     java_outer_self = self
     o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index: MouseAdapter})
@@ -443,126 +538,126 @@ ToolJPanel.initComponents = =>
       return
     jm_fn_34 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-    java_overload(o, 'mousePressed', 1, jm_fn_34)
+    java_overload(o, 'mousePressed', 1, jm_fn_34, 'ClassOrInterfaceType:MouseEvent')
     return o
-  self.dottedFillRountRectJButton\addMouseListener((jm_fn_33)())
-  self\add(self.dottedFillRountRectJButton)
-  self.colorJPanel\setLayout(GridLayout.new(1, 1))
-  self.colorJPanel\add(self.colorJList)
-  self\add(self.colorJPanel)
+  self.dottedFillRountRectJButton_pToolJPanel\addMouseListener((jm_fn_33)())
+  self\add(self.dottedFillRountRectJButton_pToolJPanel)
+  self.colorJPanel_pToolJPanel\setLayout(GridLayout.new(1, 1))
+  self.colorJPanel_pToolJPanel\add(self.colorJList_pToolJPanel)
+  self\add(self.colorJPanel_pToolJPanel)
   return
-java_overload(ToolJPanel, 'initComponents', 0)
+java_overload(ToolJPanel, 'initComponents', 0, nil, '')
 ToolJPanel.dottedFillRountRectJButtonMousePressed = (evt) =>
-  ToolFactory.getInstance()\setSelectedTool(self.dottedFillRountRectJButton\getText())
+  ToolFactory.getInstance()\setSelectedTool(self.dottedFillRountRectJButton_pToolJPanel\getText())
   return
 do
   jm_fn_35 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-  java_overload(ToolJPanel, 'dottedFillRountRectJButtonMousePressed', 1, jm_fn_35)
+  java_overload(ToolJPanel, 'dottedFillRountRectJButtonMousePressed', 1, jm_fn_35, 'ClassOrInterfaceType:MouseEvent')
 ToolJPanel.dottedFillArcJButtonMousePressed = (evt) =>
-  ToolFactory.getInstance()\setSelectedTool(self.dottedFillArcJButton\getText())
+  ToolFactory.getInstance()\setSelectedTool(self.dottedFillArcJButton_pToolJPanel\getText())
   return
 do
   jm_fn_36 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-  java_overload(ToolJPanel, 'dottedFillArcJButtonMousePressed', 1, jm_fn_36)
+  java_overload(ToolJPanel, 'dottedFillArcJButtonMousePressed', 1, jm_fn_36, 'ClassOrInterfaceType:MouseEvent')
 ToolJPanel.dottedFillRectJButtonMousePressed = (evt) =>
-  ToolFactory.getInstance()\setSelectedTool(self.dottedFillRectJButton\getText())
+  ToolFactory.getInstance()\setSelectedTool(self.dottedFillRectJButton_pToolJPanel\getText())
   return
 do
   jm_fn_37 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-  java_overload(ToolJPanel, 'dottedFillRectJButtonMousePressed', 1, jm_fn_37)
+  java_overload(ToolJPanel, 'dottedFillRectJButtonMousePressed', 1, jm_fn_37, 'ClassOrInterfaceType:MouseEvent')
 ToolJPanel.dottedArcJButtonMousePressed = (evt) =>
-  ToolFactory.getInstance()\setSelectedTool(self.dottedArcJButton\getText())
+  ToolFactory.getInstance()\setSelectedTool(self.dottedArcJButton_pToolJPanel\getText())
   return
 do
   jm_fn_38 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-  java_overload(ToolJPanel, 'dottedArcJButtonMousePressed', 1, jm_fn_38)
+  java_overload(ToolJPanel, 'dottedArcJButtonMousePressed', 1, jm_fn_38, 'ClassOrInterfaceType:MouseEvent')
 ToolJPanel.dottedRectButtonMousePressed = (evt) =>
-  ToolFactory.getInstance()\setSelectedTool(self.dottedRectButton\getText())
+  ToolFactory.getInstance()\setSelectedTool(self.dottedRectButton_pToolJPanel\getText())
   return
 do
   jm_fn_39 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-  java_overload(ToolJPanel, 'dottedRectButtonMousePressed', 1, jm_fn_39)
+  java_overload(ToolJPanel, 'dottedRectButtonMousePressed', 1, jm_fn_39, 'ClassOrInterfaceType:MouseEvent')
 ToolJPanel.dottedLineJButtonMousePressed = (evt) =>
-  ToolFactory.getInstance()\setSelectedTool(self.dottedLineJButton\getText())
+  ToolFactory.getInstance()\setSelectedTool(self.dottedLineJButton_pToolJPanel\getText())
   return
 do
   jm_fn_40 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-  java_overload(ToolJPanel, 'dottedLineJButtonMousePressed', 1, jm_fn_40)
+  java_overload(ToolJPanel, 'dottedLineJButtonMousePressed', 1, jm_fn_40, 'ClassOrInterfaceType:MouseEvent')
 ToolJPanel.fillRoundRectJButtonMousePressed = (evt) =>
-  ToolFactory.getInstance()\setSelectedTool(self.fillRoundRectJButton\getText())
+  ToolFactory.getInstance()\setSelectedTool(self.fillRoundRectJButton_pToolJPanel\getText())
   return
 do
   jm_fn_41 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-  java_overload(ToolJPanel, 'fillRoundRectJButtonMousePressed', 1, jm_fn_41)
+  java_overload(ToolJPanel, 'fillRoundRectJButtonMousePressed', 1, jm_fn_41, 'ClassOrInterfaceType:MouseEvent')
 ToolJPanel.fillRectJButtonMousePressed = (evt) =>
-  ToolFactory.getInstance()\setSelectedTool(self.fillRectJButton\getText())
+  ToolFactory.getInstance()\setSelectedTool(self.fillRectJButton_pToolJPanel\getText())
   return
 do
   jm_fn_42 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-  java_overload(ToolJPanel, 'fillRectJButtonMousePressed', 1, jm_fn_42)
+  java_overload(ToolJPanel, 'fillRectJButtonMousePressed', 1, jm_fn_42, 'ClassOrInterfaceType:MouseEvent')
 ToolJPanel.fillArcJButtonMousePressed = (evt) =>
-  ToolFactory.getInstance()\setSelectedTool(self.fillArcJButton\getText())
+  ToolFactory.getInstance()\setSelectedTool(self.fillArcJButton_pToolJPanel\getText())
   return
 do
   jm_fn_43 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-  java_overload(ToolJPanel, 'fillArcJButtonMousePressed', 1, jm_fn_43)
+  java_overload(ToolJPanel, 'fillArcJButtonMousePressed', 1, jm_fn_43, 'ClassOrInterfaceType:MouseEvent')
 ToolJPanel.imageJButtonMousePressed = (evt) =>
-  ToolFactory.getInstance()\setSelectedTool(self.imageJButton\getText())
+  ToolFactory.getInstance()\setSelectedTool(self.imageJButton_pToolJPanel\getText())
   return
 do
   jm_fn_44 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-  java_overload(ToolJPanel, 'imageJButtonMousePressed', 1, jm_fn_44)
+  java_overload(ToolJPanel, 'imageJButtonMousePressed', 1, jm_fn_44, 'ClassOrInterfaceType:MouseEvent')
 ToolJPanel.roundRectJButtonMousePressed = (evt) =>
-  ToolFactory.getInstance()\setSelectedTool(self.roundRectJButton\getText())
+  ToolFactory.getInstance()\setSelectedTool(self.roundRectJButton_pToolJPanel\getText())
   return
 do
   jm_fn_45 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-  java_overload(ToolJPanel, 'roundRectJButtonMousePressed', 1, jm_fn_45)
+  java_overload(ToolJPanel, 'roundRectJButtonMousePressed', 1, jm_fn_45, 'ClassOrInterfaceType:MouseEvent')
 ToolJPanel.charJButtonMousePressed = (evt) =>
-  ToolFactory.getInstance()\setSelectedTool(self.charJButton\getText())
+  ToolFactory.getInstance()\setSelectedTool(self.charJButton_pToolJPanel\getText())
   return
 do
   jm_fn_46 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-  java_overload(ToolJPanel, 'charJButtonMousePressed', 1, jm_fn_46)
+  java_overload(ToolJPanel, 'charJButtonMousePressed', 1, jm_fn_46, 'ClassOrInterfaceType:MouseEvent')
 ToolJPanel.stringJButtonMousePressed = (evt) =>
-  ToolFactory.getInstance()\setSelectedTool(self.stringJButton\getText())
+  ToolFactory.getInstance()\setSelectedTool(self.stringJButton_pToolJPanel\getText())
   return
 do
   jm_fn_47 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-  java_overload(ToolJPanel, 'stringJButtonMousePressed', 1, jm_fn_47)
+  java_overload(ToolJPanel, 'stringJButtonMousePressed', 1, jm_fn_47, 'ClassOrInterfaceType:MouseEvent')
 ToolJPanel.arcJButtonMousePressed = (evt) =>
-  ToolFactory.getInstance()\setSelectedTool(self.arcJButton\getText())
+  ToolFactory.getInstance()\setSelectedTool(self.arcJButton_pToolJPanel\getText())
   return
 do
   jm_fn_48 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-  java_overload(ToolJPanel, 'arcJButtonMousePressed', 1, jm_fn_48)
+  java_overload(ToolJPanel, 'arcJButtonMousePressed', 1, jm_fn_48, 'ClassOrInterfaceType:MouseEvent')
 ToolJPanel.rectJButtonMouseClicked = (evt) =>
-  ToolFactory.getInstance()\setSelectedTool(self.rectJButton\getText())
+  ToolFactory.getInstance()\setSelectedTool(self.rectJButton_pToolJPanel\getText())
   return
 do
   jm_fn_49 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-  java_overload(ToolJPanel, 'rectJButtonMouseClicked', 1, jm_fn_49)
+  java_overload(ToolJPanel, 'rectJButtonMouseClicked', 1, jm_fn_49, 'ClassOrInterfaceType:MouseEvent')
 ToolJPanel.lineJButtonMouseClicked = (evt) =>
-  ToolFactory.getInstance()\setSelectedTool(self.lineJButton\getText())
+  ToolFactory.getInstance()\setSelectedTool(self.lineJButton_pToolJPanel\getText())
   return
 do
   jm_fn_50 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'MouseEvent'))
-  java_overload(ToolJPanel, 'lineJButtonMouseClicked', 1, jm_fn_50)
+  java_overload(ToolJPanel, 'lineJButtonMouseClicked', 1, jm_fn_50, 'ClassOrInterfaceType:MouseEvent')
 return ToolJPanel
 

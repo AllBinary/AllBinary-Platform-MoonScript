@@ -17,10 +17,13 @@ package.loaded['org.allbinary.media.graphics.geography.map.platform.BasicPlatorm
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -95,6 +98,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -106,25 +112,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -135,43 +162,111 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 BasicPlatormGeographicMapCellTypeFactory.__index = BasicPlatormGeographicMapCellTypeFactory
 BasicPlatormGeographicMapCellTypeFactory.className = 'BasicPlatormGeographicMapCellTypeFactory'
 BasicPlatormGeographicMapCellTypeFactory.javaClassName = 'org.allbinary.media.graphics.geography.map.platform.BasicPlatormGeographicMapCellTypeFactory'
 setmetatable(BasicPlatormGeographicMapCellTypeFactory, {__index: GeographicMapCellTypeFactory})
 BasicPlatormGeographicMapCellTypeFactory._init_fields = =>
-  self.enumerationUtil = EnumerationUtil.getInstance()
+  self.enumerationUtil_pBasicPlatormGeographicMapCellTypeFactory = EnumerationUtil.getInstance()
   if self.BLOCK_CELL_TYPE == nil
     self.BLOCK_CELL_TYPE = nil
   if self.JUMP_THRU_CELL_TYPE == nil
     self.JUMP_THRU_CELL_TYPE = nil
   if self.LADDER_CELL_TYPE == nil
     self.LADDER_CELL_TYPE = nil
-  if self.maxTileId == nil
-    self.maxTileId = 0
+  if self.maxTileId_pBasicPlatormGeographicMapCellTypeFactory == nil
+    self.maxTileId_pBasicPlatormGeographicMapCellTypeFactory = 0
   return
 BasicPlatormGeographicMapCellTypeFactory._jinit = (self, tileTypeToTileIdsMap, maxTileId) ->
   java_super_init(GeographicMapCellTypeFactory, self)
   BasicPlatormGeographicMapCellTypeFactory._init_fields(self)
   commonStrings = CommonStrings.getInstance()
   self.logUtil\putF(commonStrings.START, self, commonStrings.INIT)
-  self.maxTileId = maxTileId
+  self.maxTileId_pBasicPlatormGeographicMapCellTypeFactory = maxTileId
   GeographicMapCellType.new(0, 0)
   BLOCK_CELL_TYPE = BasicPlatormGeographicMapCellType.createType(1)
   JUMP_THRU_CELL_TYPE = BLOCK_CELL_TYPE
@@ -183,8 +278,8 @@ BasicPlatormGeographicMapCellTypeFactory._jinit = (self, tileTypeToTileIdsMap, m
   idsWithTypeList = nil
   key = nil
   basicPlatormGeographicMapCellType = nil
-  while self.enumerationUtil\hasMoreElements(enumeration)
-    key = self.enumerationUtil\nextElement(enumeration)
+  while self.enumerationUtil_pBasicPlatormGeographicMapCellTypeFactory\hasMoreElements(enumeration)
+    key = self.enumerationUtil_pBasicPlatormGeographicMapCellTypeFactory\nextElement(enumeration)
     self.logUtil\putF(key, self, commonStrings.INIT)
     idsWithTypeList = tileTypeToTileIdsMap\get(key)
     basicPlatormGeographicMapCellType = BasicPlatormGeographicMapCellType.new(idsWithTypeList)
@@ -197,22 +292,22 @@ BasicPlatormGeographicMapCellTypeFactory._jinit = (self, tileTypeToTileIdsMap, m
   self.BLOCK_CELL_TYPE = BLOCK_CELL_TYPE
   self.JUMP_THRU_CELL_TYPE = JUMP_THRU_CELL_TYPE
   self.LADDER_CELL_TYPE = LADDER_CELL_TYPE
-  GeographicMapCellType.new(self.maxTileId - 1, 0)
-  GeographicMapCellType.new(self.maxTileId - 2, 0)
+  GeographicMapCellType.new((((self.maxTileId_pBasicPlatormGeographicMapCellTypeFactory - 1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), 0)
+  GeographicMapCellType.new((((self.maxTileId_pBasicPlatormGeographicMapCellTypeFactory - 2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), 0)
   return self
 BasicPlatormGeographicMapCellTypeFactory.new = (...) ->
   self = setmetatable({}, BasicPlatormGeographicMapCellTypeFactory)
   BasicPlatormGeographicMapCellTypeFactory._jinit(self, ...)
   return self
 BasicPlatormGeographicMapCellTypeFactory.getStartType = =>
-  return self.maxTileId - 1
-java_overload(BasicPlatormGeographicMapCellTypeFactory, 'getStartType', 0)
+  return (((self.maxTileId_pBasicPlatormGeographicMapCellTypeFactory - 1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+java_overload(BasicPlatormGeographicMapCellTypeFactory, 'getStartType', 0, nil, '')
 BasicPlatormGeographicMapCellTypeFactory.getEndType = =>
-  return self.maxTileId - 2
-java_overload(BasicPlatormGeographicMapCellTypeFactory, 'getEndType', 0)
+  return (((self.maxTileId_pBasicPlatormGeographicMapCellTypeFactory - 2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+java_overload(BasicPlatormGeographicMapCellTypeFactory, 'getEndType', 0, nil, '')
 BasicPlatormGeographicMapCellTypeFactory.getEmptyType = =>
   return 0
-java_overload(BasicPlatormGeographicMapCellTypeFactory, 'getEmptyType', 0)
+java_overload(BasicPlatormGeographicMapCellTypeFactory, 'getEmptyType', 0, nil, '')
 BasicPlatormGeographicMapCellTypeFactory.isPath = (cellType) =>
   if rawequal(cellType\getType(), 0)
     return true
@@ -220,6 +315,6 @@ BasicPlatormGeographicMapCellTypeFactory.isPath = (cellType) =>
 do
   jm_fn_3 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellType'))
-  java_overload(BasicPlatormGeographicMapCellTypeFactory, 'isPath', 1, jm_fn_3)
+  java_overload(BasicPlatormGeographicMapCellTypeFactory, 'isPath', 1, jm_fn_3, 'ClassOrInterfaceType:GeographicMapCellType')
 return BasicPlatormGeographicMapCellTypeFactory
 

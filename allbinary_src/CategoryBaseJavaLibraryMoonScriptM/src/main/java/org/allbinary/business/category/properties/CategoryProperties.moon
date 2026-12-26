@@ -17,10 +17,13 @@ package.loaded['org.allbinary.business.category.properties.CategoryProperties'] 
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -123,22 +126,90 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 CategoryProperties.__index = CategoryProperties
 CategoryProperties.className = 'CategoryProperties'
 CategoryProperties.javaClassName = 'org.allbinary.business.category.properties.CategoryProperties'
@@ -147,8 +218,8 @@ CategoryProperties.java_interfaces = ->
   return {CategoryPropertiesInterface}
 CategoryProperties._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  if self.category == nil
-    self.category = nil
+  if self.category_pCategoryProperties == nil
+    self.category_pCategoryProperties = nil
   return
 CategoryProperties._jinit = (self, ...) ->
   count = select('#', ...)
@@ -169,15 +240,15 @@ CategoryProperties._new1 = (self, ...) ->
   return CategoryProperties._new1_3(self, ...)
 CategoryProperties._new1_1 = (self, name) ->
   CategoryProperties._init_fields(self)
-  self.category = name
+  self.category_pCategoryProperties = name
   return self
 CategoryProperties._new1_2 = (self, node) ->
   CategoryProperties._init_fields(self)
-  self.category = CategoryUtil.getNameFromNode(node)
+  self.category_pCategoryProperties = CategoryUtil.getNameFromNode(node)
   return self
 CategoryProperties._new1_3 = (self, categoryPropertiesHashMap) ->
   CategoryProperties._init_fields(self)
-  self.category = tostring(categoryPropertiesHashMap\get(CategoryData.getInstance().NAME))
+  self.category_pCategoryProperties = tostring(categoryPropertiesHashMap\get(CategoryData.getInstance().NAME))
   return self
 CategoryProperties.isRealRoot = =>
   return false
@@ -186,7 +257,7 @@ CategoryProperties.isRoot = =>
 CategoryProperties.getKey = =>
   return self\getValue()
 CategoryProperties.getValue = =>
-  return self.category
+  return self.category_pCategoryProperties
 CategoryProperties.getPath = (categoryHierarchyInterface) =>
   abPathData = AbPathData.getInstance()
   pathStringBuffer = StringMaker.new()
@@ -198,14 +269,14 @@ CategoryProperties.getPath = (categoryHierarchyInterface) =>
       if nextParentCategoryInterface\getProperties()\isRealRoot()
         break
       if nextParentCategoryInterface\getProperties()\isRoot()
-        list\addAt(0, tostring(nextParentCategoryInterface\getPath()))
+        list\addAt(0, require('allbinary_java').to_string(nextParentCategoryInterface\getPath()))
       else
         pathStringBuffer\delete(0, pathStringBuffer\length())
-        list\addAt(0, tostring(pathStringBuffer\append(abPathData.SEPARATOR)\append(nextParentCategoryInterface\getProperties()\getValue())))
+        list\addAt(0, require('allbinary_java').to_string(pathStringBuffer\append(abPathData.SEPARATOR)\append(nextParentCategoryInterface\getProperties()\getValue())))
       if rawequal(nextParentCategoryInterface, nextParentCategoryInterface\getHierarchy()\getParent())
         break
       nextParentCategoryInterface = nextParentCategoryInterface\getHierarchy()\getParent()
-      depthIndex = depthIndex + 1
+      depthIndex = (((depthIndex + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
       if depthIndex > CategoryProperties.MAXDEPTH
         error(require('java.lang.Exception').new('Probably Major Error'), 0)
   pathStringBuffer\delete(0, pathStringBuffer\length())
@@ -215,28 +286,28 @@ CategoryProperties.getPath = (categoryHierarchyInterface) =>
     pathStringBuffer\append(list\get(index))
   pathStringBuffer\append(abPathData.SEPARATOR)
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().CATEGORY)
-    self.logUtil\putF(require('allbinary_java').to_string('path = ') .. require('allbinary_java').to_string(tostring(pathStringBuffer)), self, 'getPath')
-  return AbPath.new(tostring(pathStringBuffer), StringUtil.getInstance().EMPTY_STRING)
+    self.logUtil\putF('path = ' .. require('allbinary_java').to_string(require('allbinary_java').to_string(pathStringBuffer)), self, 'getPath')
+  return AbPath.new(require('allbinary_java').to_string(pathStringBuffer), StringUtil.getInstance().EMPTY_STRING)
 CategoryProperties.getFileName = =>
   return self\getValue() + AbPathData.getInstance().EXTENSION_SEP + CategoryData.getInstance().UNCRYPTED_EXTENSION
 CategoryProperties.getWebAppPath = =>
   error(require('java.lang.Exception').new('Not Root'), 0)
   return
 CategoryProperties.setValue = (value) =>
-  self.category = value
+  self.category_pCategoryProperties = value
   return
 CategoryProperties.isValid = =>
   returnBoolean = false
-  if StringValidationUtil.getInstance()\isValidRequired(self.category, 1, AbSqlData.MAXSTRING)
+  if StringValidationUtil.getInstance()\isValidRequired(self.category_pCategoryProperties, 1, AbSqlData.MAXSTRING)
     returnBoolean = true
   return returnBoolean
 CategoryProperties.toHashMap = =>
   categoryHashMap = StdUtil.getInstance()\createHashMap()
-  categoryHashMap\put(CategoryData.getInstance().NAME, self.category)
+  categoryHashMap\put(CategoryData.getInstance().NAME, self.category_pCategoryProperties)
   return categoryHashMap
 CategoryProperties.toVector = =>
   categoryVector = BasicArrayListD.new()
-  categoryVector\add(self.category)
+  categoryVector\add(self.category_pCategoryProperties)
   return categoryVector
 CategoryProperties.toValidationInfoDoc = =>
   return nil

@@ -17,10 +17,13 @@ package.loaded['org.allbinary.media.image.ImageModifierUtil'] = ImageModifierUti
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -46,39 +49,108 @@ SwtOpenGLESImageBridge = java_lazy('org.allbinary.media.image.SwtOpenGLESImageBr
 local java_new_array
 java_new_array = (default, size, ...) ->
   array = {n: size}
-  for index = 1, size
-    if select('#', ...) > 0
+  if select('#', ...) > 0
+    for index = 1, size
       array[index] = java_new_array(default, ...)
-    else
+  else
+    for index = 1, size
       array[index] = default
   return array
 local java_typed_array
 java_typed_array = (code, array) ->
   array.jt = code
   return array
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 ImageModifierUtil.__index = ImageModifierUtil
 ImageModifierUtil.className = 'ImageModifierUtil'
 ImageModifierUtil.javaClassName = 'org.allbinary.media.image.ImageModifierUtil'
 ImageModifierUtil._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.imageCopyUtil = ImageCopyUtil.getInstance()
-  self.features = Features.getInstance()
+  self.imageCopyUtil_pImageModifierUtil = ImageCopyUtil.getInstance()
+  self.features_pImageModifierUtil = Features.getInstance()
   return
 ImageModifierUtil._jinit = (self) ->
   ImageModifierUtil._init_fields(self)
@@ -110,17 +182,17 @@ ImageModifierUtil.setColor = (unusedOriginalImage, image, imageIndex, basicColor
     index3 = 0
     for index = 0, width - 1
       for index2 = 0, height - 1
-        index3 = (index2 * imageData.bytesPerLine) + (index * 4)
-        rx = (imageData.data[index3 + 1] & 0xFF) << 16
-        gx = (imageData.data[index3 + 1 + 1] & 0xFF) << 8
+        index3 = ((((index2 * imageData.bytesPerLine) + (index * 4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+        rx = ((((((imageData.data[index3 + 1] & 0xFF)) << ((16) & 31)) + 0x80000000) & 0xffffffff) - 0x80000000)
+        gx = ((((((imageData.data[index3 + 1 + 1] & 0xFF)) << ((8) & 31)) + 0x80000000) & 0xffffffff) - 0x80000000)
         bx = (imageData.data[index3 + 2 + 1] & 0xFF)
         if (not rawequal(rx, 0)) or (not rawequal(gx, 0)) or (not rawequal(bx, 0))
-          imageData.data[index3 + 1] = r
-          imageData.data[index3 + 1 + 1] = g
-          imageData.data[index3 + 2 + 1] = b
+          imageData.data[index3 + 1] = (((r) + 0x80 & 0xFF) - 0x80)
+          imageData.data[index3 + 1 + 1] = (((g) + 0x80 & 0xFF) - 0x80)
+          imageData.data[index3 + 2 + 1] = (((b) + 0x80 & 0xFF) - 0x80)
   return
 ImageModifierUtil.changeColor = (unusedOriginalImage, image, imageIndex, basicColor) =>
-  if self.features\isFeature(OpenGLFeatureFactory.getInstance().OPENGL)
+  if self.features_pImageModifierUtil\isFeature(OpenGLFeatureFactory.getInstance().OPENGL)
     if image\getType() >= OpenGLESImage.TYPE
       openGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image)
       openGLESImage.imageProcessor = ModifierOpenGLESImageProcessor.getInstance()
@@ -146,18 +218,18 @@ ImageModifierUtil.changeColor = (unusedOriginalImage, image, imageIndex, basicCo
   if rawequal(imageData.depth, 24)
     size = (imageData.data.n or (#imageData.data))
     for index = 0, size - 1, 4
-      rx = (imageData.data[index + 1] & 0xFF) << 16
-      gx = (imageData.data[index + 1 + 1] & 0xFF) << 8
+      rx = ((((((imageData.data[index + 1] & 0xFF)) << ((16) & 31)) + 0x80000000) & 0xffffffff) - 0x80000000)
+      gx = ((((((imageData.data[index + 1 + 1] & 0xFF)) << ((8) & 31)) + 0x80000000) & 0xffffffff) - 0x80000000)
       bx = (imageData.data[index + 2 + 1] & 0xFF)
-      rx = java_int(rx * r)
-      gx = java_int(gx * g)
-      bx = java_int(bx * b)
-      imageData.data[index + 1] = rx
-      imageData.data[index + 1 + 1] = gx
-      imageData.data[index + 2 + 1] = bx
+      rx = java_int(rx * (r))
+      gx = java_int(gx * (g))
+      bx = java_int(bx * (b))
+      imageData.data[index + 1] = (((rx) + 0x80 & 0xFF) - 0x80)
+      imageData.data[index + 1 + 1] = (((gx) + 0x80 & 0xFF) - 0x80)
+      imageData.data[index + 2 + 1] = (((bx) + 0x80 & 0xFF) - 0x80)
   return
 ImageModifierUtil.setAlpha = (unusedOriginalImage, image, imageIndex, alphaInt) =>
-  if self.features\isFeature(OpenGLFeatureFactory.getInstance().OPENGL)
+  if self.features_pImageModifierUtil\isFeature(OpenGLFeatureFactory.getInstance().OPENGL)
     if image\getType() >= OpenGLESImage.TYPE
       openGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image)
       openGLESImage.imageProcessor = ModifierOpenGLESImageProcessor.getInstance()
@@ -166,7 +238,7 @@ ImageModifierUtil.setAlpha = (unusedOriginalImage, image, imageIndex, alphaInt) 
   self\setAlphaSWT(image, alphaInt)
   return
 ImageModifierUtil.setAlphaSWT = (image, alphaInt) =>
-  alpha = alphaInt
+  alpha = (((alphaInt) + 0x80 & 0xFF) - 0x80)
   newBufferedImage = nil
   if image\isMutable()
     swtImage = image
@@ -174,7 +246,9 @@ ImageModifierUtil.setAlphaSWT = (image, alphaInt) =>
   else
     swtImage = image
     newBufferedImage = swtImage\getImage()
-  newBufferedImage\getImageData().alpha = alpha
+  do
+    java_o = newBufferedImage\getImageData()
+    java_o.alpha = alpha
   return
 ImageModifierUtil.getImageArray = (originalImageArray) =>
   jm_fn_3 = ->
@@ -183,19 +257,22 @@ ImageModifierUtil.getImageArray = (originalImageArray) =>
     originalImage = nil
     for index = 0, size - 1
       originalImage = originalImageArray[index + 1]
-      image = self.imageCopyUtil\createImage(originalImage)
+      image = self.imageCopyUtil_pImageModifierUtil\createImage(originalImage)
       newImageArray[index + 1] = image
     do
       return '__jreturn', newImageArray
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    commonStrings = CommonStrings.getInstance()
-    PreLogUtil.putOE(commonStrings.EXCEPTION, self, 'getImageArray', e)
-    return originalImageArray
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      commonStrings = CommonStrings.getInstance()
+      PreLogUtil.putOE(commonStrings.EXCEPTION, self, 'getImageArray', e)
+      return originalImageArray
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return

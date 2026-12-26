@@ -17,10 +17,13 @@ package.loaded['org.allbinary.business.advertisement.Advertisement'] = Advertise
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -35,22 +38,90 @@ AdvertisementThumbnailInterface = java_lazy('org.allbinary.business.advertisemen
 Money = java_lazy('org.allbinary.business.user.commerce.money.Money')
 DisplayInBrowserContraintsInterface = java_lazy('org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraintsInterface')
 AdvertisementInterface = require('org.allbinary.business.advertisement.AdvertisementInterface')
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 Advertisement.__index = Advertisement
 Advertisement.className = 'Advertisement'
 Advertisement.javaClassName = 'org.allbinary.business.advertisement.Advertisement'
@@ -58,102 +129,102 @@ Advertisement.java_implements = ' AdvertisementInterface '
 Advertisement.java_interfaces = ->
   return {AdvertisementInterface}
 Advertisement._init_fields = =>
-  if self.artist == nil
-    self.artist = nil
-  if self.artistLink == nil
-    self.artistLink = nil
-  if self.title == nil
-    self.title = nil
-  if self.dateAdded == nil
-    self.dateAdded = nil
-  if self.directory == nil
-    self.directory = nil
-  if self.framedLink == nil
-    self.framedLink = nil
-  if self.rank == nil
-    self.rank = 0
-  if self.listPrice == nil
-    self.listPrice = nil
-  if self.ourPrice == nil
-    self.ourPrice = nil
-  if self.image == nil
-    self.image = nil
-  if self.product == nil
-    self.product = nil
-  if self.thumbnail == nil
-    self.thumbnail = nil
-  if self.displayInBrowserContraintsInterface == nil
-    self.displayInBrowserContraintsInterface = nil
+  if self.artist_pAdvertisement == nil
+    self.artist_pAdvertisement = nil
+  if self.artistLink_pAdvertisement == nil
+    self.artistLink_pAdvertisement = nil
+  if self.title_pAdvertisement == nil
+    self.title_pAdvertisement = nil
+  if self.dateAdded_pAdvertisement == nil
+    self.dateAdded_pAdvertisement = nil
+  if self.directory_pAdvertisement == nil
+    self.directory_pAdvertisement = nil
+  if self.framedLink_pAdvertisement == nil
+    self.framedLink_pAdvertisement = nil
+  if self.rank_pAdvertisement == nil
+    self.rank_pAdvertisement = 0
+  if self.listPrice_pAdvertisement == nil
+    self.listPrice_pAdvertisement = nil
+  if self.ourPrice_pAdvertisement == nil
+    self.ourPrice_pAdvertisement = nil
+  if self.image_pAdvertisement == nil
+    self.image_pAdvertisement = nil
+  if self.product_pAdvertisement == nil
+    self.product_pAdvertisement = nil
+  if self.thumbnail_pAdvertisement == nil
+    self.thumbnail_pAdvertisement = nil
+  if self.displayInBrowserContraintsInterface_pAdvertisement == nil
+    self.displayInBrowserContraintsInterface_pAdvertisement = nil
   return
 Advertisement._jinit = (self) ->
   Advertisement._init_fields(self)
-  self.displayInBrowserContraintsInterface = nil
+  self.displayInBrowserContraintsInterface_pAdvertisement = nil
   return self
 Advertisement.new = (...) ->
   self = setmetatable({}, Advertisement)
   Advertisement._jinit(self, ...)
   return self
 Advertisement.getArtist = =>
-  return self.artist
+  return self.artist_pAdvertisement
 Advertisement.setArtist = (artist) =>
-  self.artist = artist
+  self.artist_pAdvertisement = artist
   return
 Advertisement.getArtistLink = =>
-  return self.artistLink
+  return self.artistLink_pAdvertisement
 Advertisement.setArtistLink = (artistLink) =>
-  self.artistLink = artistLink
+  self.artistLink_pAdvertisement = artistLink
   return
 Advertisement.getTitle = =>
-  return self.title
+  return self.title_pAdvertisement
 Advertisement.setTitle = (title) =>
-  self.title = title
+  self.title_pAdvertisement = title
   return
 Advertisement.getDateAdded = =>
-  return self.dateAdded
+  return self.dateAdded_pAdvertisement
 Advertisement.setDateAdded = (dateAdded) =>
-  self.dateAdded = dateAdded
+  self.dateAdded_pAdvertisement = dateAdded
   return
 Advertisement.getDirectory = =>
-  return self.directory
+  return self.directory_pAdvertisement
 Advertisement.setDirectory = (directory) =>
-  self.directory = directory
+  self.directory_pAdvertisement = directory
   return
 Advertisement.getFramedLink = =>
-  return self.framedLink
+  return self.framedLink_pAdvertisement
 Advertisement.setFramedLink = (framedLink) =>
-  self.framedLink = framedLink
+  self.framedLink_pAdvertisement = framedLink
   return
 Advertisement.getListPrice = =>
-  return self.listPrice
+  return self.listPrice_pAdvertisement
 Advertisement.setListPrice = (listPrice) =>
-  self.listPrice = listPrice
+  self.listPrice_pAdvertisement = listPrice
   return
 Advertisement.getOurPrice = =>
-  return self.ourPrice
+  return self.ourPrice_pAdvertisement
 Advertisement.setOurPrice = (ourPrice) =>
-  self.ourPrice = ourPrice
+  self.ourPrice_pAdvertisement = ourPrice
   return
 Advertisement.getRank = =>
-  return self.rank
+  return self.rank_pAdvertisement
 Advertisement.setRank = (rank) =>
-  self.rank = rank
+  self.rank_pAdvertisement = rank
   return
 Advertisement.getImage = =>
-  return self.image
+  return self.image_pAdvertisement
 Advertisement.setImage = (image) =>
-  self.image = image
+  self.image_pAdvertisement = image
   return
 Advertisement.getProduct = =>
-  return self.product
+  return self.product_pAdvertisement
 Advertisement.setProduct = (product) =>
-  self.product = product
+  self.product_pAdvertisement = product
   return
 Advertisement.getThumbnail = =>
-  return self.thumbnail
+  return self.thumbnail_pAdvertisement
 Advertisement.setThumbnail = (thumbnail) =>
-  self.thumbnail = thumbnail
+  self.thumbnail_pAdvertisement = thumbnail
   return
 Advertisement.getDisplayInBrowserContraintsInterface = =>
-  return self.displayInBrowserContraintsInterface
+  return self.displayInBrowserContraintsInterface_pAdvertisement
 return Advertisement
 

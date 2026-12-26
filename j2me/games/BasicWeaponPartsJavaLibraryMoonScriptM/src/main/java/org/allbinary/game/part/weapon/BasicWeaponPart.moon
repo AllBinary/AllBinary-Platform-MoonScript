@@ -17,10 +17,13 @@ package.loaded['org.allbinary.game.part.weapon.BasicWeaponPart'] = BasicWeaponPa
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -60,22 +63,90 @@ java_exception = (className, message, cause) ->
       return tostring(self.message)
     return self.className
   return setmetatable(exception, {__tostring: jm_fn_3})
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 BasicWeaponPart.__index = BasicWeaponPart
 BasicWeaponPart.className = 'BasicWeaponPart'
 BasicWeaponPart.javaClassName = 'org.allbinary.game.part.weapon.BasicWeaponPart'
@@ -83,10 +154,10 @@ BasicWeaponPart.java_implements = ' PartInterface SalvoInterface '
 BasicWeaponPart.java_interfaces = ->
   return {PartInterface, SalvoInterface}
 BasicWeaponPart._init_fields = =>
-  self.animationInterface = NullAnimationFactory.getFactoryInstance()\getInstance(0)
-  self.ownerLayerInterface = AllBinaryLayer.NULL_ALLBINARY_LAYER
-  self.weaponProperties = WeaponProperties.NULL_WEAPON_PROPERTIES
-  self.scoreableInterface = NoScoreable.getInstance()
+  self.animationInterface_pBasicWeaponPart = NullAnimationFactory.getFactoryInstance()\getInstance(0)
+  self.ownerLayerInterface_pBasicWeaponPart = AllBinaryLayer.NULL_ALLBINARY_LAYER
+  self.weaponProperties_pBasicWeaponPart = WeaponProperties.NULL_WEAPON_PROPERTIES
+  self.scoreableInterface_pBasicWeaponPart = NoScoreable.getInstance()
   self.relativeRelationship = RelativeRelationship.NULL_RELATIVE_RELATIONSHIP
   return
 BasicWeaponPart.createBasicWeaponPart = (animationInterface) ->
@@ -103,37 +174,37 @@ BasicWeaponPart.new = (...) ->
 BasicWeaponPart.init = (sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship) =>
   self\setOwnerLayerInterface(sourceLayerInterface)
   self\setWeaponProperties(weaponProperties)
-  self.scoreableInterface = scoreableInterface
+  self.scoreableInterface_pBasicWeaponPart = scoreableInterface
   self.relativeRelationship = relativeRelationship
   return
 BasicWeaponPart.process = (allbinaryLayerManager, angle, otherAngle) =>
-  self\processScore(allbinaryLayerManager, angle, otherAngle, self\getWeaponProperties(), self.scoreableInterface)
+  self\processScore(allbinaryLayerManager, angle, otherAngle, self\getWeaponProperties(), self.scoreableInterface_pBasicWeaponPart)
   return
 BasicWeaponPart.processScore = (allbinaryLayerManager, angle, otherAngle, weaponProperties, scoreableInterface) =>
   error(require('java.lang.Exception').new(CommonStrings.getInstance().NOT_IMPLEMENTED), 0)
   return
 BasicWeaponPart.getOwnerLayerInterface = =>
-  return self.ownerLayerInterface
+  return self.ownerLayerInterface_pBasicWeaponPart
 BasicWeaponPart.setOwnerLayerInterface = (ownerLayerInterface) =>
-  self.ownerLayerInterface = ownerLayerInterface
+  self.ownerLayerInterface_pBasicWeaponPart = ownerLayerInterface
   return
 BasicWeaponPart.getAnimationInterface = =>
-  return self.animationInterface
+  return self.animationInterface_pBasicWeaponPart
 BasicWeaponPart.setAnimationInterface = (animationInterface) =>
-  self.animationInterface = animationInterface
+  self.animationInterface_pBasicWeaponPart = animationInterface
   return
 BasicWeaponPart.paint = (graphics) =>
   viewPosition = self\getOwnerLayerInterface()\getViewPosition()
   viewX = viewPosition\getX()
   viewY = viewPosition\getY()
-  self.animationInterface\paintXY(graphics, viewX, viewY)
+  self.animationInterface_pBasicWeaponPart\paintXY(graphics, viewX, viewY)
   return
 BasicWeaponPart.paintThreed = (graphics) =>
   return
 BasicWeaponPart.getWeaponProperties = =>
-  return self.weaponProperties
+  return self.weaponProperties_pBasicWeaponPart
 BasicWeaponPart.setWeaponProperties = (weaponProperties) =>
-  self.weaponProperties = weaponProperties
+  self.weaponProperties_pBasicWeaponPart = weaponProperties
   return
 BasicWeaponPart.NULL_BASIC_WEAPON_PART = BasicWeaponPart.createBasicWeaponPart(NullAnimationFactory.getFactoryInstance()\getInstance(0))
 return BasicWeaponPart

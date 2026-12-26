@@ -17,10 +17,13 @@ package.loaded['org.allbinary.logic.system.os.android.AndroidOS'] = AndroidOS
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -92,6 +95,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -103,25 +109,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -132,49 +159,134 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_super_found = setmetatable({}, {__mode: 'k'})
 local java_super
 java_super = (class_jm, name, count) ->
+  byName = java_super_found[class_jm]
+  byCount = byName and byName[name]
+  found = byCount and byCount[count]
+  if found != nil
+    return found
   mangled = name .. '_j' .. count
   current = class_jm
   while type(current) == 'table'
     method = rawget(current, mangled)
+    if method == nil
+      method = rawget(current, name)
+      if method != nil and method == rawget(current, name .. '__jdispatcher')
+        method = nil
     if method != nil
-      return method
-    method = rawget(current, name)
-    if method != nil and method != rawget(current, name .. '__jdispatcher')
-      return method
+      found = method
+      break
     parent = getmetatable(current)
     index = parent and parent.__index
     if index == current
       index = nil
     current = index
-  return class_jm[name]
+  if found == nil
+    return class_jm[name]
+  if byName == nil
+    byName = {}
+    java_super_found[class_jm] = byName
+  if byCount == nil
+    byCount = {}
+    byName[name] = byCount
+  byCount[count] = found
+  return found
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 AndroidOS.__index = AndroidOS
 AndroidOS.className = 'AndroidOS'
 AndroidOS.javaClassName = 'org.allbinary.logic.system.os.android.AndroidOS'
 setmetatable(AndroidOS, {__index: GenericOperatingSystem})
 AndroidOS._init_fields = =>
-  self.stringBuffer = StringMaker.new()
-  self.DEVICE_ID = 'DeviceId'
-  self.DEVICE_SOFTWARE_VERSION = 'DeviceSoftwareVersion'
-  self.LINE_1_NUMBER = 'Line1Number'
-  self.OUYA = 'ouya'
+  self.stringBuffer_pAndroidOS = StringMaker.new()
+  self.DEVICE_ID_pAndroidOS = 'DeviceId'
+  self.DEVICE_SOFTWARE_VERSION_pAndroidOS = 'DeviceSoftwareVersion'
+  self.LINE_1_NUMBER_pAndroidOS = 'Line1Number'
+  self.OUYA_pAndroidOS = 'ouya'
   return
 AndroidOS._jinit = (self) ->
   java_super_init(GenericOperatingSystem, self)
@@ -184,66 +296,66 @@ AndroidOS._jinit = (self) ->
     self.scalable = true
   properties = AndroidSystemProperties.getInstance()
   commonStrings = CommonSeps.getInstance()
-  self.stringBuffer\append(self.DEVICE_ID)
-  self.stringBuffer\append(commonStrings.EQUALS)
-  self.stringBuffer\append(properties\getDeviceId())
-  self.stringBuffer\append(commonStrings.SPACE)
-  self.stringBuffer\append(self.DEVICE_SOFTWARE_VERSION)
-  self.stringBuffer\append(commonStrings.EQUALS)
-  self.stringBuffer\append(properties\getDeviceSoftwareVersion())
-  self.stringBuffer\append(commonStrings.SPACE)
-  self.stringBuffer\append(self.LINE_1_NUMBER)
-  self.stringBuffer\append(commonStrings.EQUALS)
-  self.stringBuffer\append(properties\getLine1Number())
-  self.stringBuffer\append(commonStrings.SPACE)
-  self.stringBuffer\append('NetworkCountryIso')
-  self.stringBuffer\append(commonStrings.EQUALS)
-  self.stringBuffer\append(properties\getNetworkCountryIso())
-  self.stringBuffer\append(commonStrings.SPACE)
-  self.stringBuffer\append('NetworkOperator')
-  self.stringBuffer\append(commonStrings.EQUALS)
-  self.stringBuffer\append(properties\getNetworkOperator())
-  self.stringBuffer\append(commonStrings.SPACE)
-  self.stringBuffer\append('NetworkOperatorName')
-  self.stringBuffer\append(commonStrings.EQUALS)
-  self.stringBuffer\append(properties\getNetworkOperatorName())
-  self.stringBuffer\append(commonStrings.SPACE)
-  self.stringBuffer\append('NetworkType')
-  self.stringBuffer\append(commonStrings.EQUALS)
-  self.stringBuffer\appendint(java_int(properties\getNetworkType()))
-  self.stringBuffer\append(commonStrings.SPACE)
-  self.stringBuffer\append('PhoneType')
-  self.stringBuffer\append(commonStrings.EQUALS)
-  self.stringBuffer\appendint(java_int(properties\getPhoneType()))
-  self.stringBuffer\append(commonStrings.SPACE)
-  self.stringBuffer\append('SimCountryIso')
-  self.stringBuffer\append(commonStrings.EQUALS)
-  self.stringBuffer\append(properties\getSimCountryIso())
-  self.stringBuffer\append(commonStrings.SPACE)
-  self.stringBuffer\append('SimOperator')
-  self.stringBuffer\append(commonStrings.EQUALS)
-  self.stringBuffer\append(properties\getSimOperator())
-  self.stringBuffer\append(commonStrings.SPACE)
-  self.stringBuffer\append('SimOperatorName')
-  self.stringBuffer\append(commonStrings.EQUALS)
-  self.stringBuffer\append(properties\getSimOperatorName())
-  self.stringBuffer\append(commonStrings.SPACE)
-  self.stringBuffer\append('SimSerialNumber')
-  self.stringBuffer\append(commonStrings.EQUALS)
-  self.stringBuffer\append(properties\getSimSerialNumber())
-  self.stringBuffer\append(commonStrings.SPACE)
-  self.stringBuffer\append('SubscriberId')
-  self.stringBuffer\append(commonStrings.EQUALS)
-  self.stringBuffer\append(properties\getSubscriberId())
-  self.stringBuffer\append(commonStrings.SPACE)
-  self.stringBuffer\append('VoiceMailAlphaTag')
-  self.stringBuffer\append(commonStrings.EQUALS)
-  self.stringBuffer\append(properties\getVoiceMailAlphaTag())
-  self.stringBuffer\append(commonStrings.SPACE)
-  self.stringBuffer\append('VoiceMailNumber')
-  self.stringBuffer\append(commonStrings.EQUALS)
-  self.stringBuffer\append(properties\getVoiceMailNumber())
-  self.stringBuffer\append(commonStrings.SPACE)
+  self.stringBuffer_pAndroidOS\append(self.DEVICE_ID_pAndroidOS)
+  self.stringBuffer_pAndroidOS\append(commonStrings.EQUALS)
+  self.stringBuffer_pAndroidOS\append(properties\getDeviceId())
+  self.stringBuffer_pAndroidOS\append(commonStrings.SPACE)
+  self.stringBuffer_pAndroidOS\append(self.DEVICE_SOFTWARE_VERSION_pAndroidOS)
+  self.stringBuffer_pAndroidOS\append(commonStrings.EQUALS)
+  self.stringBuffer_pAndroidOS\append(properties\getDeviceSoftwareVersion())
+  self.stringBuffer_pAndroidOS\append(commonStrings.SPACE)
+  self.stringBuffer_pAndroidOS\append(self.LINE_1_NUMBER_pAndroidOS)
+  self.stringBuffer_pAndroidOS\append(commonStrings.EQUALS)
+  self.stringBuffer_pAndroidOS\append(properties\getLine1Number())
+  self.stringBuffer_pAndroidOS\append(commonStrings.SPACE)
+  self.stringBuffer_pAndroidOS\append('NetworkCountryIso')
+  self.stringBuffer_pAndroidOS\append(commonStrings.EQUALS)
+  self.stringBuffer_pAndroidOS\append(properties\getNetworkCountryIso())
+  self.stringBuffer_pAndroidOS\append(commonStrings.SPACE)
+  self.stringBuffer_pAndroidOS\append('NetworkOperator')
+  self.stringBuffer_pAndroidOS\append(commonStrings.EQUALS)
+  self.stringBuffer_pAndroidOS\append(properties\getNetworkOperator())
+  self.stringBuffer_pAndroidOS\append(commonStrings.SPACE)
+  self.stringBuffer_pAndroidOS\append('NetworkOperatorName')
+  self.stringBuffer_pAndroidOS\append(commonStrings.EQUALS)
+  self.stringBuffer_pAndroidOS\append(properties\getNetworkOperatorName())
+  self.stringBuffer_pAndroidOS\append(commonStrings.SPACE)
+  self.stringBuffer_pAndroidOS\append('NetworkType')
+  self.stringBuffer_pAndroidOS\append(commonStrings.EQUALS)
+  self.stringBuffer_pAndroidOS\appendint(properties\getNetworkType())
+  self.stringBuffer_pAndroidOS\append(commonStrings.SPACE)
+  self.stringBuffer_pAndroidOS\append('PhoneType')
+  self.stringBuffer_pAndroidOS\append(commonStrings.EQUALS)
+  self.stringBuffer_pAndroidOS\appendint(properties\getPhoneType())
+  self.stringBuffer_pAndroidOS\append(commonStrings.SPACE)
+  self.stringBuffer_pAndroidOS\append('SimCountryIso')
+  self.stringBuffer_pAndroidOS\append(commonStrings.EQUALS)
+  self.stringBuffer_pAndroidOS\append(properties\getSimCountryIso())
+  self.stringBuffer_pAndroidOS\append(commonStrings.SPACE)
+  self.stringBuffer_pAndroidOS\append('SimOperator')
+  self.stringBuffer_pAndroidOS\append(commonStrings.EQUALS)
+  self.stringBuffer_pAndroidOS\append(properties\getSimOperator())
+  self.stringBuffer_pAndroidOS\append(commonStrings.SPACE)
+  self.stringBuffer_pAndroidOS\append('SimOperatorName')
+  self.stringBuffer_pAndroidOS\append(commonStrings.EQUALS)
+  self.stringBuffer_pAndroidOS\append(properties\getSimOperatorName())
+  self.stringBuffer_pAndroidOS\append(commonStrings.SPACE)
+  self.stringBuffer_pAndroidOS\append('SimSerialNumber')
+  self.stringBuffer_pAndroidOS\append(commonStrings.EQUALS)
+  self.stringBuffer_pAndroidOS\append(properties\getSimSerialNumber())
+  self.stringBuffer_pAndroidOS\append(commonStrings.SPACE)
+  self.stringBuffer_pAndroidOS\append('SubscriberId')
+  self.stringBuffer_pAndroidOS\append(commonStrings.EQUALS)
+  self.stringBuffer_pAndroidOS\append(properties\getSubscriberId())
+  self.stringBuffer_pAndroidOS\append(commonStrings.SPACE)
+  self.stringBuffer_pAndroidOS\append('VoiceMailAlphaTag')
+  self.stringBuffer_pAndroidOS\append(commonStrings.EQUALS)
+  self.stringBuffer_pAndroidOS\append(properties\getVoiceMailAlphaTag())
+  self.stringBuffer_pAndroidOS\append(commonStrings.SPACE)
+  self.stringBuffer_pAndroidOS\append('VoiceMailNumber')
+  self.stringBuffer_pAndroidOS\append(commonStrings.EQUALS)
+  self.stringBuffer_pAndroidOS\append(properties\getVoiceMailNumber())
+  self.stringBuffer_pAndroidOS\append(commonStrings.SPACE)
   return self
 AndroidOS.new = (...) ->
   self = setmetatable({}, AndroidOS)
@@ -251,24 +363,24 @@ AndroidOS.new = (...) ->
   return self
 AndroidOS.isOverScan = =>
   properties = AndroidSystemProperties.getInstance()
-  if ((string.find(properties\getDevice()\toLowerCase(), self.OUYA, 1, true) or 0) - 1) >= 0
+  if ((string.find(string.lower(properties\getDevice()), self.OUYA_pAndroidOS, 1, true) or 0) - 1) >= 0
     return true
   return false
-java_overload(AndroidOS, 'isOverScan', 0)
+java_overload(AndroidOS, 'isOverScan', 0, nil, '')
 AndroidOS.getOverScanXPercent = =>
   return 90
-java_overload(AndroidOS, 'getOverScanXPercent', 0)
+java_overload(AndroidOS, 'getOverScanXPercent', 0, nil, '')
 AndroidOS.getOverScanYPercent = =>
   return 90
-java_overload(AndroidOS, 'getOverScanYPercent', 0)
+java_overload(AndroidOS, 'getOverScanYPercent', 0, nil, '')
 AndroidOS.toString = =>
   osBuffer = StringMaker.new()
   osBuffer\append(tostring(GenericOperatingSystem))
   osBuffer\append(CommonSeps.getInstance().SPACE)
   osBuffer\append('Other System Info: \n')
-  osBuffer\append(tostring(self.stringBuffer))
-  return tostring(osBuffer)
-java_overload(AndroidOS, 'toString', 0)
+  osBuffer\append(require('allbinary_java').to_string(self.stringBuffer_pAndroidOS))
+  return require('allbinary_java').to_string(osBuffer)
+java_overload(AndroidOS, 'toString', 0, nil, '')
 AndroidOS.__tostring = (self) ->
   return self\toString()
 return AndroidOS

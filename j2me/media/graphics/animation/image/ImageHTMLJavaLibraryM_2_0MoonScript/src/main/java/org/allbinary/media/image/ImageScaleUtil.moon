@@ -17,10 +17,13 @@ package.loaded['org.allbinary.media.image.ImageScaleUtil'] = ImageScaleUtil
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -33,7 +36,7 @@ Image = java_lazy('javax.microedition.lcdui.Image')
 ImageCache = java_lazy('org.allbinary.image.ImageCache')
 PlaynImmutableImage = java_lazy('org.microemu.device.playn.PlaynImmutableImage')
 PlaynMutableImage = java_lazy('org.microemu.device.playn.PlaynMutableImage')
-Canvas = java_lazy('playn.core.Canvas')
+CoreCanvas = java_lazy('playn.core.CoreCanvas')
 CoreImage = java_lazy('playn.core.CoreImage')
 ImageImpl = java_lazy('playn.core.ImageImpl')
 HTMLPlaynUtil = java_lazy('playn.html.HTMLPlaynUtil')
@@ -56,27 +59,95 @@ java_exception = (className, message, cause) ->
       return tostring(self.message)
     return self.className
   return setmetatable(exception, {__tostring: jm_fn_3})
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 ImageScaleUtil.__index = ImageScaleUtil
 ImageScaleUtil.className = 'ImageScaleUtil'
 ImageScaleUtil.javaClassName = 'org.allbinary.media.image.ImageScaleUtil'
 ImageScaleUtil._init_fields = =>
-  self.playnUtil = HTMLPlaynUtil.getInstance()
+  self.playnUtil_pImageScaleUtil = HTMLPlaynUtil.getInstance()
   return
 ImageScaleUtil.getInstance = ->
   return ImageScaleUtil.instance_f
@@ -88,15 +159,27 @@ ImageScaleUtil.new = (...) ->
   ImageScaleUtil._jinit(self, ...)
   return self
 ImageScaleUtil.createImage2 = (imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached) =>
+  scaleNominatorX = scaleNominatorX + 0.0
+  scaleDenominatorX = scaleDenominatorX + 0.0
+  scaleNominatorY = scaleNominatorY + 0.0
+  scaleDenominatorY = scaleDenominatorY + 0.0
   return self\createImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, true)
 ImageScaleUtil.createImage3 = (imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, mutable) =>
+  scaleNominatorX = scaleNominatorX + 0.0
+  scaleDenominatorX = scaleDenominatorX + 0.0
+  scaleNominatorY = scaleNominatorY + 0.0
+  scaleDenominatorY = scaleDenominatorY + 0.0
   scaleX = scaleNominatorX / scaleDenominatorX
   scaleY = scaleNominatorY / scaleDenominatorY
   return self\createImage(imageCache, originalImage, scaleX, scaleY, cached)
 ImageScaleUtil.createImage = (imageCache, originalImage, scaleX, scaleY, cached) =>
+  scaleX = scaleX + 0.0
+  scaleY = scaleY + 0.0
   return self\createImageInternal(originalImage, scaleX, scaleY)
 ImageScaleUtil.createImageInternal = (originalImage, scaleX, scaleY) =>
-  image = ImageCreationUtil.getInstance()\createImageWH(java_int((originalImage\getWidth() * scaleX)), java_int((originalImage\getHeight() * scaleY)))
+  scaleX = scaleX + 0.0
+  scaleY = scaleY + 0.0
+  image = ImageCreationUtil.getInstance()\createImageWH(java_int(((originalImage\getWidth() + 0.0) * scaleX)), java_int(((originalImage\getHeight() + 0.0) * scaleY)))
   if image\isMutable()
     originalPlayNImage = nil
     if originalImage\isMutable()
@@ -107,7 +190,7 @@ ImageScaleUtil.createImageInternal = (originalImage, scaleX, scaleY) =>
       originalPlayNImage = originalHTMLImage\getImage()
     htmlImage = image
     canvasImage = htmlImage\getImage()
-    canvas = self.playnUtil\getCanvas(canvasImage)
+    canvas = self.playnUtil_pImageScaleUtil\getCanvas(canvasImage)
     canvas\drawScale(originalPlayNImage, 0, 0, image\getWidth(), image\getHeight(), 0, 0, originalImage\getWidth(), originalImage\getHeight())
     return image
   else

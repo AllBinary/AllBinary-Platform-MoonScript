@@ -17,10 +17,13 @@ package.loaded['org.allbinary.input.automation.robot.InputRobotFactory'] = Input
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -102,31 +105,99 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 InputRobotFactory.__index = InputRobotFactory
 InputRobotFactory.className = 'InputRobotFactory'
 InputRobotFactory.javaClassName = 'org.allbinary.input.automation.robot.InputRobotFactory'
 InputRobotFactory._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.commonStrings = CommonStrings.getInstance()
-  self.hashtable = StdUtil.getInstance()\createHashtable()
-  if self.helpSetListenerInterface == nil
-    self.helpSetListenerInterface = nil
+  self.commonStrings_pInputRobotFactory = CommonStrings.getInstance()
+  self.hashtable_pInputRobotFactory = StdUtil.getInstance()\createHashtable()
+  if self.helpSetListenerInterface_pInputRobotFactory == nil
+    self.helpSetListenerInterface_pInputRobotFactory = nil
   return
 InputRobotFactory.getInstance = ->
   return InputRobotFactory.inputRobotFactory
@@ -138,35 +209,38 @@ InputRobotFactory._jinit = (self) ->
     inputRobotInterface = nil
     for i = 0, (screens.n or (#screens)) - 1
       inputRobotInterface = InputRobot.new(screens[i + 1])
-      self.logUtil\putF(require('allbinary_java').to_string('Adding Robot: ') .. require('allbinary_java').to_string(inputRobotInterface\getName()), self, 'getRobots')
+      self.logUtil\putF('Adding Robot: ' .. require('allbinary_java').to_string(inputRobotInterface\getName()), self, 'getRobots')
       self\get()\put(inputRobotInterface\getName(), inputRobotInterface)
-    self.logUtil\putF(require('allbinary_java').to_string('Number Of Robots: ') .. require('allbinary_java').to_string(self.hashtable\size()), self, 'getRobots')
+    self.logUtil\putF('Number Of Robots: ' .. require('allbinary_java').to_string(self.hashtable_pInputRobotFactory\size()), self, 'getRobots')
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\putF(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\putF(self.commonStrings_pInputRobotFactory.EXCEPTION, self, self.commonStrings_pInputRobotFactory.CONSTRUCTOR)
+  if not try_ok
+    error(try_error, 0)
   return self
 InputRobotFactory.new = (...) ->
   self = setmetatable({}, InputRobotFactory)
   InputRobotFactory._jinit(self, ...)
   return self
 InputRobotFactory.addListener = (helpSetListenerInterface) =>
-  self.helpSetListenerInterface = helpSetListenerInterface
+  self.helpSetListenerInterface_pInputRobotFactory = helpSetListenerInterface
   return
 InputRobotFactory.add = (inputRobotInterface) =>
-  self.logUtil\putF(require('allbinary_java').to_string('Adding InputRobotInterface: ') .. require('allbinary_java').to_string(inputRobotInterface\getName()), self, 'add')
+  self.logUtil\putF('Adding InputRobotInterface: ' .. require('allbinary_java').to_string(inputRobotInterface\getName()), self, 'add')
   self\get()\put(inputRobotInterface\getName(), inputRobotInterface)
   helpSet = inputRobotInterface\getHelpSet()
-  if not rawequal(self.helpSetListenerInterface, nil)
+  if not rawequal(self.helpSetListenerInterface_pInputRobotFactory, nil)
     if not rawequal(helpSet, nil)
       if not (JavaHelpSetNotifier.isNotified(helpSet))
         helpSetEvent = HelpSetEvent.new(self, helpSet, HelpSetEvent.HELPSET_ADDED)
-        self.helpSetListenerInterface\helpSetAdded(helpSetEvent)
+        self.helpSetListenerInterface_pInputRobotFactory\helpSetAdded(helpSetEvent)
     else
-      self.logUtil\putF(require('allbinary_java').to_string('Null HelpSet For: ') .. require('allbinary_java').to_string(inputRobotInterface\getName()), self, 'add')
+      self.logUtil\putF('Null HelpSet For: ' .. require('allbinary_java').to_string(inputRobotInterface\getName()), self, 'add')
   else
     self.logUtil\putF('No HelpSet Listener', self, 'add')
   return
@@ -189,7 +263,7 @@ InputRobotFactory.loadLibraries = (collection) ->
 InputRobotFactory.loadLibrary = (inputRobotInterface) ->
   logUtil = LogUtil.getInstance()
   if InterfaceUtil.isImplemented(SecuredNativeLibraryInterface, inputRobotInterface)
-    logUtil\putF(require('allbinary_java').to_string('Loading Library: ') .. require('allbinary_java').to_string(inputRobotInterface\getName()), 'InputRobotFactory', 'loadLibraries')
+    logUtil\putF('Loading Library: ' .. require('allbinary_java').to_string(inputRobotInterface\getName()), 'InputRobotFactory', 'loadLibraries')
     securedNativeLibraryInterface = inputRobotInterface
     securedNativeLibraryInterface\load()
   return
@@ -202,15 +276,15 @@ InputRobotFactory.unloadLibraries = =>
   for index = 0, size - 1
     inputRobotInterface = self\get(inputRobotArray[index + 1])
     if InterfaceUtil.isImplemented(SecuredNativeLibraryInterface, inputRobotInterface)
-      self.logUtil\putF(require('allbinary_java').to_string('Unloading Library: ') .. require('allbinary_java').to_string(inputRobotInterface\getName()), self, 'unloadLibraries')
+      self.logUtil\putF('Unloading Library: ' .. require('allbinary_java').to_string(inputRobotInterface\getName()), self, 'unloadLibraries')
       securedNativeLibraryInterface = inputRobotInterface
       securedNativeLibraryInterface\unload()
   return
 InputRobotFactory.get_j0 = =>
-  return self.hashtable
+  return self.hashtable_pInputRobotFactory
 InputRobotFactory.get_j1 = (name) =>
-  self.logUtil\putF(require('allbinary_java').to_string('Getting Robot: ') .. require('allbinary_java').to_string(name), self, 'getRobots')
-  return self.hashtable\get(name)
+  self.logUtil\putF('Getting Robot: ' .. require('allbinary_java').to_string(name), self, 'getRobots')
+  return self.hashtable_pInputRobotFactory\get(name)
 InputRobotFactory.get = (...) =>
   count = select('#', ...)
   if count == 0

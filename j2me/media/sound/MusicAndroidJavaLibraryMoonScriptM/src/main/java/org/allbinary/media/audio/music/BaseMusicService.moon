@@ -5,10 +5,13 @@ package.loaded['org.allbinary.media.audio.music.BaseMusicService'] = BaseMusicSe
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -104,6 +107,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -115,25 +121,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -144,22 +171,90 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 local java_sleep
 java_sleep = (milliseconds) ->
   finish = os.clock() + milliseconds / 1000
@@ -177,19 +272,19 @@ MusicRunnable.javaClassName = 'org.allbinary.media.audio.music.BaseMusicService$
 setmetatable(MusicRunnable, {__index: ARunnable})
 BaseMusicService.MusicRunnable = MusicRunnable
 MusicRunnable._init_fields = =>
-  if self.baseMusicService == nil
-    self.baseMusicService = nil
-  if self.player == nil
-    self.player = nil
-  if self.intent == nil
-    self.intent = nil
+  if self.baseMusicService_pMusicRunnable == nil
+    self.baseMusicService_pMusicRunnable = nil
+  if self.player_pMusicRunnable == nil
+    self.player_pMusicRunnable = nil
+  if self.intent_pMusicRunnable == nil
+    self.intent_pMusicRunnable = nil
   return
 MusicRunnable._jinit = (self, baseMusicService, player, intent) ->
   java_super_init(ARunnable, self)
   MusicRunnable._init_fields(self)
-  self.baseMusicService = baseMusicService
-  self.player = player
-  self.intent = intent
+  self.baseMusicService_pMusicRunnable = baseMusicService
+  self.player_pMusicRunnable = player
+  self.intent_pMusicRunnable = intent
   return self
 MusicRunnable.new = (...) ->
   self = setmetatable({}, MusicRunnable)
@@ -200,29 +295,32 @@ MusicRunnable.run = =>
   commonStrings = CommonStrings.getInstance()
   commonStateStrings = CommonStateStrings.getInstance()
   jm_fn_4 = ->
-    while self.player\isPlaying()
-      logUtil\putF(self.baseMusicService.WAITING_FOR_MUSIC_TO_END, self, commonStateStrings.ON_START_COMMAND)
+    while self.player_pMusicRunnable\isPlaying()
+      logUtil\putF(self.baseMusicService_pMusicRunnable.WAITING_FOR_MUSIC_TO_END_pBaseMusicService, self, commonStateStrings.ON_START_COMMAND)
       require('java.lang.Thread').sleep(1200)
-    self.baseMusicService\onStartCommandIntent(self.intent)
+    self.baseMusicService_pMusicRunnable\onStartCommandIntent(self.intent_pMusicRunnable)
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    logUtil\put(commonStrings.EXCEPTION, self, commonStateStrings.ON_START_COMMAND, e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      logUtil\put(commonStrings.EXCEPTION, self, commonStateStrings.ON_START_COMMAND, e)
+  if not try_ok
+    error(try_error, 0)
   return
-java_overload(MusicRunnable, 'run', 0)
+java_overload(MusicRunnable, 'run', 0, nil, '')
 BaseMusicService._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.commonStrings = CommonStrings.getInstance()
-  self.commonStateStrings = CommonStateStrings.getInstance()
-  self.ALREADY_PLAYING = 'This is one song per music service'
-  self.WAITING_FOR_MUSIC_TO_END = 'Waiting for music to end'
-  self.player = NullAndroidCanvas.NULL_MEDIA_PLAYER
-  self.songId = -1
-  self.leftVolume = -1
-  self.rightVolume = -1
+  self.commonStrings_pBaseMusicService = CommonStrings.getInstance()
+  self.commonStateStrings_pBaseMusicService = CommonStateStrings.getInstance()
+  self.ALREADY_PLAYING_pBaseMusicService = 'This is one song per music service'
+  self.WAITING_FOR_MUSIC_TO_END_pBaseMusicService = 'Waiting for music to end'
+  self.player_pBaseMusicService = NullAndroidCanvas.NULL_MEDIA_PLAYER
+  self.songId_pBaseMusicService = -(1)
+  self.leftVolume_pBaseMusicService = -(1)
+  self.rightVolume_pBaseMusicService = -(1)
   return
 BaseMusicService._jinit = (self) ->
   java_super_init(Service, self)
@@ -231,65 +329,65 @@ BaseMusicService._jinit = (self) ->
 BaseMusicService.new = ->
   return BaseMusicService._jinit(setmetatable({}, BaseMusicService))
 BaseMusicService.onBind = (intent) =>
-  self.logUtil\putF(self.commonStrings.START, self, self.commonStateStrings.BIND)
+  self.logUtil\putF(self.commonStrings_pBaseMusicService.START, self, self.commonStateStrings_pBaseMusicService.BIND)
   return nil
 do
   jm_fn_5 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'Intent'))
-  java_overload(BaseMusicService, 'onBind', 1, jm_fn_5)
+  java_overload(BaseMusicService, 'onBind', 1, jm_fn_5, 'ClassOrInterfaceType:Intent')
 BaseMusicService.onCreate = =>
-  self.logUtil\putF(self.commonStrings.START, self, self.commonStateStrings.CREATE)
+  self.logUtil\putF(self.commonStrings_pBaseMusicService.START, self, self.commonStateStrings_pBaseMusicService.CREATE)
   return
-java_overload(BaseMusicService, 'onCreate', 0)
+java_overload(BaseMusicService, 'onCreate', 0, nil, '')
 BaseMusicService.onDestroy = =>
-  self.logUtil\putF(self.commonStrings.START, self, self.commonStateStrings.DESTROY)
-  if not rawequal(self.player, NullAndroidCanvas.NULL_MEDIA_PLAYER)
-    self.logUtil\putF(self.commonStrings.START, self, self.commonStateStrings.PAUSE)
-    self.player\stop()
-    self.player\reset()
-    self.player\release()
+  self.logUtil\putF(self.commonStrings_pBaseMusicService.START, self, self.commonStateStrings_pBaseMusicService.DESTROY)
+  if not rawequal(self.player_pBaseMusicService, NullAndroidCanvas.NULL_MEDIA_PLAYER)
+    self.logUtil\putF(self.commonStrings_pBaseMusicService.START, self, self.commonStateStrings_pBaseMusicService.PAUSE)
+    self.player_pBaseMusicService\stop()
+    self.player_pBaseMusicService\reset()
+    self.player_pBaseMusicService\release()
   return
-java_overload(BaseMusicService, 'onDestroy', 0)
+java_overload(BaseMusicService, 'onDestroy', 0, nil, '')
 BaseMusicService.pause = =>
-  if not rawequal(self.player, NullAndroidCanvas.NULL_MEDIA_PLAYER)
-    self.logUtil\putF(self.commonStrings.START, self, self.commonStateStrings.PAUSE)
-    self.player\pause()
+  if not rawequal(self.player_pBaseMusicService, NullAndroidCanvas.NULL_MEDIA_PLAYER)
+    self.logUtil\putF(self.commonStrings_pBaseMusicService.START, self, self.commonStateStrings_pBaseMusicService.PAUSE)
+    self.player_pBaseMusicService\pause()
   return
-java_overload(BaseMusicService, 'pause', 0)
+java_overload(BaseMusicService, 'pause', 0, nil, '')
 BaseMusicService.resume = =>
-  if (not rawequal(self.player, NullAndroidCanvas.NULL_MEDIA_PLAYER)) and (not (self.player\isPlaying()))
-    self.logUtil\putF(self.commonStrings.START, self, self.commonStateStrings.RESUME)
-    self.player\start()
+  if (not rawequal(self.player_pBaseMusicService, NullAndroidCanvas.NULL_MEDIA_PLAYER)) and (not (self.player_pBaseMusicService\isPlaying()))
+    self.logUtil\putF(self.commonStrings_pBaseMusicService.START, self, self.commonStateStrings_pBaseMusicService.RESUME)
+    self.player_pBaseMusicService\start()
   return
-java_overload(BaseMusicService, 'resume', 0)
+java_overload(BaseMusicService, 'resume', 0, nil, '')
 BaseMusicService.start = =>
-  self.player = MediaPlayer.create(self, self.songId)
-  self.player\setVolume(((self.leftVolume + 0.0)) / 100.0, ((self.rightVolume + 0.0)) / 100.0)
-  self.player\setLooping(false)
-  self.player\start()
+  self.player_pBaseMusicService = MediaPlayer.create(self, self.songId_pBaseMusicService)
+  self.player_pBaseMusicService\setVolume(((self.leftVolume_pBaseMusicService + 0.0)) / 100.0, ((self.rightVolume_pBaseMusicService + 0.0)) / 100.0)
+  self.player_pBaseMusicService\setLooping(false)
+  self.player_pBaseMusicService\start()
   return
-java_overload(BaseMusicService, 'start', 0)
+java_overload(BaseMusicService, 'start', 0, nil, '')
 BaseMusicService.onStart = (intent, startid) =>
   self\onStartCommandIntent(intent)
-  self.logUtil\putF(self.commonStrings.START, self, self.commonStateStrings.START)
+  self.logUtil\putF(self.commonStrings_pBaseMusicService.START, self, self.commonStateStrings_pBaseMusicService.START)
   return
 do
   jm_fn_6 = (java_a1, java_a2) ->
     return true and (java_a1 == nil or java_is(java_a1, 'Intent')) and type(java_a2) == 'number'
-  java_overload(BaseMusicService, 'onStart', 2, jm_fn_6)
+  java_overload(BaseMusicService, 'onStart', 2, jm_fn_6, 'ClassOrInterfaceType:Intent,INT:')
 BaseMusicService.onStartCommand = (intent, flags, startId) =>
   self\onStartCommandIntent(intent)
   return Service.START_STICKY
 do
   jm_fn_7 = (java_a1, java_a2, java_a3) ->
     return true and (java_a1 == nil or java_is(java_a1, 'Intent')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-  java_overload(BaseMusicService, 'onStartCommand', 3, jm_fn_7)
+  java_overload(BaseMusicService, 'onStartCommand', 3, jm_fn_7, 'ClassOrInterfaceType:Intent,INT:,INT:')
 BaseMusicService.onStartCommandIntent = (intent) =>
-  self.logUtil\putF(self.commonStrings.START, self, self.commonStateStrings.ON_START_COMMAND)
+  self.logUtil\putF(self.commonStrings_pBaseMusicService.START, self, self.commonStateStrings_pBaseMusicService.ON_START_COMMAND)
   musicStrings = MusicStrings.getInstance()
   if not rawequal(intent, nil)
-    command = intent\getIntExtra(self.commonStateStrings.ON_START_COMMAND, -1)
-    self.logUtil\putF(CommonLabels.getInstance().COMMAND_LABEL + command, self, self.commonStateStrings.ON_START_COMMAND)
+    command = intent\getIntExtra(self.commonStateStrings_pBaseMusicService.ON_START_COMMAND, -(1))
+    self.logUtil\putF(CommonLabels.getInstance().COMMAND_LABEL + command, self, self.commonStateStrings_pBaseMusicService.ON_START_COMMAND)
     if rawequal(command, 1)
       self\pause()
       return
@@ -297,16 +395,16 @@ BaseMusicService.onStartCommandIntent = (intent) =>
       self\resume()
       return
     else
-      self.songId = intent\getIntExtra(musicStrings.SONG_EXTRA, -1)
-      self.leftVolume = intent\getIntExtra(musicStrings.LEFT_VOLUME, -1)
-      self.rightVolume = intent\getIntExtra(musicStrings.RIGHT_VOLUME, -1)
+      self.songId_pBaseMusicService = intent\getIntExtra(musicStrings.SONG_EXTRA, -(1))
+      self.leftVolume_pBaseMusicService = intent\getIntExtra(musicStrings.LEFT_VOLUME, -(1))
+      self.rightVolume_pBaseMusicService = intent\getIntExtra(musicStrings.RIGHT_VOLUME, -(1))
   else
     error(require('java.lang.RuntimeException').new('Started service without intent'), 0)
-  if not rawequal(self.songId, -1)
+  if not rawequal(self.songId_pBaseMusicService, -(1))
     collectgarbage()
-    if (not rawequal(self.player, NullAndroidCanvas.NULL_MEDIA_PLAYER)) and self.player\isPlaying()
-      player = self.player
-      self.logUtil\putF(self.ALREADY_PLAYING, self, self.commonStateStrings.ON_START_COMMAND)
+    if (not rawequal(self.player_pBaseMusicService, NullAndroidCanvas.NULL_MEDIA_PLAYER)) and self.player_pBaseMusicService\isPlaying()
+      player = self.player_pBaseMusicService
+      self.logUtil\putF(self.ALREADY_PLAYING_pBaseMusicService, self, self.commonStateStrings_pBaseMusicService.ON_START_COMMAND)
       runnable = MusicRunnable.new(self, player, intent)
       thread = require('java.lang.Thread').new(runnable)
       thread\start()
@@ -316,6 +414,6 @@ BaseMusicService.onStartCommandIntent = (intent) =>
 do
   jm_fn_8 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'Intent'))
-  java_overload(BaseMusicService, 'onStartCommandIntent', 1, jm_fn_8)
+  java_overload(BaseMusicService, 'onStartCommandIntent', 1, jm_fn_8, 'ClassOrInterfaceType:Intent')
 return BaseMusicService
 

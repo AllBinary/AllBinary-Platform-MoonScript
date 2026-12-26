@@ -17,10 +17,13 @@ package.loaded['org.allbinary.game.input.SelectedRTSLayersPlayerGameInput'] = Se
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -67,10 +70,11 @@ SelectedRTSLayersPlayerUpgradeGameInputProcessor = java_lazy('org.allbinary.game
 local java_new_array
 java_new_array = (default, size, ...) ->
   array = {n: size}
-  for index = 1, size
-    if select('#', ...) > 0
+  if select('#', ...) > 0
+    for index = 1, size
       array[index] = java_new_array(default, ...)
-    else
+  else
+    for index = 1, size
       array[index] = default
   return array
 local java_typed_array
@@ -135,6 +139,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -146,25 +153,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -175,57 +203,125 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 SelectedRTSLayersPlayerGameInput.__index = SelectedRTSLayersPlayerGameInput
 SelectedRTSLayersPlayerGameInput.className = 'SelectedRTSLayersPlayerGameInput'
 SelectedRTSLayersPlayerGameInput.javaClassName = 'org.allbinary.game.input.SelectedRTSLayersPlayerGameInput'
 setmetatable(SelectedRTSLayersPlayerGameInput, {__index: PlayerGameInput})
 SelectedRTSLayersPlayerGameInput._init_fields = =>
   self.inputProcessorArray = java_new_array(nil, InputFactory.getInstance().MAX)
-  if self.list == nil
-    self.list = nil
+  if self.list_pSelectedRTSLayersPlayerGameInput == nil
+    self.list_pSelectedRTSLayersPlayerGameInput = nil
   self.isSingleKeyProcessing = Features.getInstance()\isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_REPEAT_PRESS) or Features.getInstance()\isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_PRESS)
-  self.selectedRTSLayersList = BasicArrayListD.new()
-  self.preSelectedRTSLayersList = BasicArrayListD.new()
-  self.paintSelectedRTSLayersList = BasicArrayListUtil.getInstance()\getImmutableInstance()
-  if self.rtsPlayerLayerInterface == nil
-    self.rtsPlayerLayerInterface = nil
-  if self.selectRTSLayerVisitorInterface == nil
-    self.selectRTSLayerVisitorInterface = nil
-  if self.upgradeGameNotificationEvent == nil
-    self.upgradeGameNotificationEvent = nil
-  if self.noMoneyGameNotificationEvent == nil
-    self.noMoneyGameNotificationEvent = nil
-  if self.downgradeGameNotificationEvent == nil
-    self.downgradeGameNotificationEvent = nil
+  self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput = BasicArrayListD.new()
+  self.preSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput = BasicArrayListD.new()
+  self.paintSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput = BasicArrayListUtil.getInstance()\getImmutableInstance()
+  if self.rtsPlayerLayerInterface_pSelectedRTSLayersPlayerGameInput == nil
+    self.rtsPlayerLayerInterface_pSelectedRTSLayersPlayerGameInput = nil
+  if self.selectRTSLayerVisitorInterface_pSelectedRTSLayersPlayerGameInput == nil
+    self.selectRTSLayerVisitorInterface_pSelectedRTSLayersPlayerGameInput = nil
+  if self.upgradeGameNotificationEvent_pSelectedRTSLayersPlayerGameInput == nil
+    self.upgradeGameNotificationEvent_pSelectedRTSLayersPlayerGameInput = nil
+  if self.noMoneyGameNotificationEvent_pSelectedRTSLayersPlayerGameInput == nil
+    self.noMoneyGameNotificationEvent_pSelectedRTSLayersPlayerGameInput = nil
+  if self.downgradeGameNotificationEvent_pSelectedRTSLayersPlayerGameInput == nil
+    self.downgradeGameNotificationEvent_pSelectedRTSLayersPlayerGameInput = nil
   return
 SelectedRTSLayersPlayerGameInput._jinit = (self, towerInfoPaintable, rtsPlayerLayerInterface, list, playerInputId, selectRTSLayerVisitorFactoryInterface) ->
   java_super_init(PlayerGameInput, self, list, BasicArrayListD.new(), playerInputId)
   SelectedRTSLayersPlayerGameInput._init_fields(self)
   self\initInputProcessors()
-  self.rtsPlayerLayerInterface = rtsPlayerLayerInterface
-  self.list = list
-  self.selectRTSLayerVisitorInterface = selectRTSLayerVisitorFactoryInterface\create(self)
+  self.rtsPlayerLayerInterface_pSelectedRTSLayersPlayerGameInput = rtsPlayerLayerInterface
+  self.list_pSelectedRTSLayersPlayerGameInput = list
+  self.selectRTSLayerVisitorInterface_pSelectedRTSLayersPlayerGameInput = selectRTSLayerVisitorFactoryInterface\create(self)
   smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
   basicColorFactory = BasicColorFactory.getInstance()
-  self.upgradeGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().UPGRADE, smallIntegerSingletonFactory\getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-  self.noMoneyGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().NO_MONEY, smallIntegerSingletonFactory\getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-  self.downgradeGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().DOWNGRADE, smallIntegerSingletonFactory\getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
+  self.upgradeGameNotificationEvent_pSelectedRTSLayersPlayerGameInput = GameNotificationEvent.new(self, RTSGameStrings.getInstance().UPGRADE, smallIntegerSingletonFactory\getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
+  self.noMoneyGameNotificationEvent_pSelectedRTSLayersPlayerGameInput = GameNotificationEvent.new(self, RTSGameStrings.getInstance().NO_MONEY, smallIntegerSingletonFactory\getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
+  self.downgradeGameNotificationEvent_pSelectedRTSLayersPlayerGameInput = GameNotificationEvent.new(self, RTSGameStrings.getInstance().DOWNGRADE, smallIntegerSingletonFactory\getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
   return self
 SelectedRTSLayersPlayerGameInput.new = (...) ->
   self = setmetatable({}, SelectedRTSLayersPlayerGameInput)
@@ -234,16 +330,16 @@ SelectedRTSLayersPlayerGameInput.new = (...) ->
 SelectedRTSLayersPlayerGameInput.setAllBinaryGameLayerManager = (allBinaryGameLayerManager) =>
   geographicMapCompositeInterface = allBinaryGameLayerManager
   geographicMapInterface = geographicMapCompositeInterface\getGeographicMapInterface()[1]
-  self.upgradeGameNotificationEvent\setBasicColorP(geographicMapInterface\getForegroundBasicColor())
-  self.noMoneyGameNotificationEvent\setBasicColorP(geographicMapInterface\getForegroundBasicColor())
-  self.downgradeGameNotificationEvent\setBasicColorP(geographicMapInterface\getForegroundBasicColor())
+  self.upgradeGameNotificationEvent_pSelectedRTSLayersPlayerGameInput\setBasicColorP(geographicMapInterface\getForegroundBasicColor())
+  self.noMoneyGameNotificationEvent_pSelectedRTSLayersPlayerGameInput\setBasicColorP(geographicMapInterface\getForegroundBasicColor())
+  self.downgradeGameNotificationEvent_pSelectedRTSLayersPlayerGameInput\setBasicColorP(geographicMapInterface\getForegroundBasicColor())
   return
 do
   jm_fn_3 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager'))
-  java_overload(SelectedRTSLayersPlayerGameInput, 'setAllBinaryGameLayerManager', 1, jm_fn_3)
+  java_overload(SelectedRTSLayersPlayerGameInput, 'setAllBinaryGameLayerManager', 1, jm_fn_3, 'ClassOrInterfaceType:AllBinaryGameLayerManager')
 SelectedRTSLayersPlayerGameInput.isSelected = (rtsLayer) =>
-  if self.selectedRTSLayersList\contains(rtsLayer)
+  if self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput\contains(rtsLayer)
     return true
   else
     return false
@@ -251,73 +347,74 @@ SelectedRTSLayersPlayerGameInput.isSelected = (rtsLayer) =>
 do
   jm_fn_4 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
-  java_overload(SelectedRTSLayersPlayerGameInput, 'isSelected', 1, jm_fn_4)
+  java_overload(SelectedRTSLayersPlayerGameInput, 'isSelected', 1, jm_fn_4, 'ClassOrInterfaceType:RTSLayer')
 SelectedRTSLayersPlayerGameInput.upgrade = =>
   anyChanged = false
-  for index = self.selectedRTSLayersList\size() - 1, 0, -1
-    rtsLayer = self.selectedRTSLayersList\get(index)
+  for index = self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput\size() - 1, 0, -1
+    rtsLayer = self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput\get(index)
     if rtsLayer\isUpgradeable()
-      capital = self.rtsPlayerLayerInterface\getCapital()
+      capital = self.rtsPlayerLayerInterface_pSelectedRTSLayersPlayerGameInput\getCapital()
       upgradeCost = rtsLayer\getUpgradeCost()
       if upgradeCost <= capital\getTotalMoney()
         anyChanged = true
-        self.rtsPlayerLayerInterface\add(UpgradeSound.getInstance())
+        self.rtsPlayerLayerInterface_pSelectedRTSLayersPlayerGameInput\add(UpgradeSound.getInstance())
         rtsLayer\upgrade()
         capital\removeMoney(upgradeCost)
-        if not (self.rtsPlayerLayerInterface\implmentsArtificialIntelligenceCompositeInterface())
-          GameNotificationEventHandler.getInstance()\fireEvent(self.upgradeGameNotificationEvent)
+        if not (self.rtsPlayerLayerInterface_pSelectedRTSLayersPlayerGameInput\implmentsArtificialIntelligenceCompositeInterface())
+          GameNotificationEventHandler.getInstance()\fireEvent(self.upgradeGameNotificationEvent_pSelectedRTSLayersPlayerGameInput)
       else
-        self.rtsPlayerLayerInterface\add(ErrorSound.getInstance())
-        if not (self.rtsPlayerLayerInterface\implmentsArtificialIntelligenceCompositeInterface())
-          GameNotificationEventHandler.getInstance()\fireEvent(self.noMoneyGameNotificationEvent)
+        self.rtsPlayerLayerInterface_pSelectedRTSLayersPlayerGameInput\add(ErrorSound.getInstance())
+        if not (self.rtsPlayerLayerInterface_pSelectedRTSLayersPlayerGameInput\implmentsArtificialIntelligenceCompositeInterface())
+          GameNotificationEventHandler.getInstance()\fireEvent(self.noMoneyGameNotificationEvent_pSelectedRTSLayersPlayerGameInput)
   if anyChanged
-    rtsPlayerGameInput = (self.rtsPlayerLayerInterface\getPlayerGameInput())
+    rtsPlayerGameInput = (self.rtsPlayerLayerInterface_pSelectedRTSLayersPlayerGameInput\getPlayerGameInput())
     rtsPlayerGameInput\updatePaintable()
   return
-java_overload(SelectedRTSLayersPlayerGameInput, 'upgrade', 0)
+java_overload(SelectedRTSLayersPlayerGameInput, 'upgrade', 0, nil, '')
 SelectedRTSLayersPlayerGameInput.downgrade = =>
   anyChanged = false
   do
-    index = self.selectedRTSLayersList\size()
+    index = self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput\size()
     jm_fn_5 = ->
-      index = index - 1
-      return index
+      java_v = (((index - (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+      index = java_v
+      return java_v
     while (jm_fn_5)() >= 0
-      rtsLayer = self.selectedRTSLayersList\get(index)
+      rtsLayer = self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput\get(index)
       if rtsLayer\isDowngradeable()
         anyChanged = true
-        self.rtsPlayerLayerInterface\add(DowngradeSound.getInstance())
+        self.rtsPlayerLayerInterface_pSelectedRTSLayersPlayerGameInput\add(DowngradeSound.getInstance())
         downgradeCost = rtsLayer\getDowngradeCost()
         rtsLayer\downgrade()
-        capital = self.rtsPlayerLayerInterface\getCapital()
+        capital = self.rtsPlayerLayerInterface_pSelectedRTSLayersPlayerGameInput\getCapital()
         capital\addMoney(downgradeCost)
-        if not (self.rtsPlayerLayerInterface\implmentsArtificialIntelligenceCompositeInterface())
-          GameNotificationEventHandler.getInstance()\fireEvent(self.downgradeGameNotificationEvent)
+        if not (self.rtsPlayerLayerInterface_pSelectedRTSLayersPlayerGameInput\implmentsArtificialIntelligenceCompositeInterface())
+          GameNotificationEventHandler.getInstance()\fireEvent(self.downgradeGameNotificationEvent_pSelectedRTSLayersPlayerGameInput)
   if anyChanged
-    rtsPlayerGameInput = (self.rtsPlayerLayerInterface\getPlayerGameInput())
+    rtsPlayerGameInput = (self.rtsPlayerLayerInterface_pSelectedRTSLayersPlayerGameInput\getPlayerGameInput())
     rtsPlayerGameInput\updatePaintable()
   return
-java_overload(SelectedRTSLayersPlayerGameInput, 'downgrade', 0)
+java_overload(SelectedRTSLayersPlayerGameInput, 'downgrade', 0, nil, '')
 SelectedRTSLayersPlayerGameInput.initInputProcessors = =>
   self.inputProcessorArray[Canvas.KEY_NUM1 + 1] = SelectedRTSLayersPlayerUpgradeGameInputProcessor.new(self)
   self.inputProcessorArray[Canvas.KEY_NUM3 + 1] = SelectedRTSLayersPlayerDowngradeGameInputProcessor.new(self)
   GameInputProcessorUtil.init(self.inputProcessorArray)
   return
-java_overload(SelectedRTSLayersPlayerGameInput, 'initInputProcessors', 0)
+java_overload(SelectedRTSLayersPlayerGameInput, 'initInputProcessors', 0, nil, '')
 SelectedRTSLayersPlayerGameInput.processInputKey = (key) =>
-  if not rawequal(self.selectedRTSLayersList, nil)
+  if not rawequal(self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput, nil)
     self.inputProcessorArray[key + 1]\processEvent(AllBinaryGameLayerManager.getNullInstance(), GameKeyEvent.NONE)
   return
 do
   jm_fn_6 = (java_a1) ->
     return true and type(java_a1) == 'number'
-  java_overload(SelectedRTSLayersPlayerGameInput, 'processInputKey', 1, jm_fn_6)
+  java_overload(SelectedRTSLayersPlayerGameInput, 'processInputKey', 1, jm_fn_6, 'INT:')
 SelectedRTSLayersPlayerGameInput.processInput = (layerManager) =>
   jm_fn_7 = ->
-    size = self.list\size()
+    size = self.list_pSelectedRTSLayersPlayerGameInput\size()
     key = 0
     for index = 0, size - 1
-      gameKeyEvent = self.list\get(index)
+      gameKeyEvent = self.list_pSelectedRTSLayersPlayerGameInput\get(index)
       key = gameKeyEvent\getKey()
       self\processInputKey(key)
     if self.isSingleKeyProcessing
@@ -327,99 +424,102 @@ SelectedRTSLayersPlayerGameInput.processInput = (layerManager) =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_7)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.PROCESS_INPUT, e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.PROCESS_INPUT, e)
+  if not try_ok
+    error(try_error, 0)
   return
 do
   jm_fn_8 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-  java_overload(SelectedRTSLayersPlayerGameInput, 'processInput', 1, jm_fn_8)
+  java_overload(SelectedRTSLayersPlayerGameInput, 'processInput', 1, jm_fn_8, 'ClassOrInterfaceType:AllBinaryLayerManager')
 SelectedRTSLayersPlayerGameInput.getSelectedBasicArrayList = =>
-  return self.selectedRTSLayersList
-java_overload(SelectedRTSLayersPlayerGameInput, 'getSelectedBasicArrayList', 0)
+  return self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput
+java_overload(SelectedRTSLayersPlayerGameInput, 'getSelectedBasicArrayList', 0, nil, '')
 SelectedRTSLayersPlayerGameInput.addSelectedRTSLayer = (selectedLayer) =>
-  self.paintSelectedRTSLayersList = BasicArrayListUtil.getInstance()\getImmutableInstance()
+  self.paintSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput = BasicArrayListUtil.getInstance()\getImmutableInstance()
   if rawequal(selectedLayer, CollidableDestroyableDamageableLayer.getNullInstance())
     self\deselectAll()
-    self.selectedRTSLayersList\clear()
+    self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput\clear()
   else
-    if not (self.selectedRTSLayersList\contains(selectedLayer))
-      self.selectedRTSLayersList\add(selectedLayer)
-  self.paintSelectedRTSLayersList = self.selectedRTSLayersList
+    if not (self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput\contains(selectedLayer))
+      self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput\add(selectedLayer)
+  self.paintSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput = self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput
   return
 do
   jm_fn_9 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
-  java_overload(SelectedRTSLayersPlayerGameInput, 'addSelectedRTSLayer', 1, jm_fn_9)
+  java_overload(SelectedRTSLayersPlayerGameInput, 'addSelectedRTSLayer', 1, jm_fn_9, 'ClassOrInterfaceType:RTSLayer')
 SelectedRTSLayersPlayerGameInput.setSelectedRTSLayer = (selectedLayer) =>
   stringBuffer = StringMaker.new()
   stringBuffer\append('Selected Layer: ')
   if not rawequal(selectedLayer, nil)
     stringBuffer\append(selectedLayer\getName())
-  self.logUtil\putF(tostring(stringBuffer), self, 'setSelectedRTSLayer')
-  self.paintSelectedRTSLayersList = BasicArrayListUtil.getInstance()\getImmutableInstance()
-  self.selectRTSLayerVisitorInterface\visit(selectedLayer)
+  self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, 'setSelectedRTSLayer')
+  self.paintSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput = BasicArrayListUtil.getInstance()\getImmutableInstance()
+  self.selectRTSLayerVisitorInterface_pSelectedRTSLayersPlayerGameInput\visit(selectedLayer)
   self\deselectAll()
-  if self.selectedRTSLayersList\size() > 0
+  if self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput\size() > 0
     self\getPreSelectedRTSLayersList()\clear()
     tempList = self\getPreSelectedRTSLayersList()
-    self.preSelectedRTSLayersList = self.selectedRTSLayersList
-    self.selectedRTSLayersList = tempList
-    self.logUtil\putF(tostring(StringMaker.new()\append('Preselected: ')\append(tostring(self.preSelectedRTSLayersList))), self, 'setSelectedRTSLayer')
+    self.preSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput = self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput
+    self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput = tempList
+    self.logUtil\putF(require('allbinary_java').to_string(StringMaker.new()\append('Preselected: ')\append(require('allbinary_java').to_string(self.preSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput))), self, 'setSelectedRTSLayer')
   if not rawequal(selectedLayer, CollidableDestroyableDamageableLayer.getNullInstance())
-    self.selectedRTSLayersList\add(selectedLayer)
-  self.paintSelectedRTSLayersList = self.selectedRTSLayersList
+    self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput\add(selectedLayer)
+  self.paintSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput = self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput
   return
 do
   jm_fn_10 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'CollidableDestroyableDamageableLayer'))
-  java_overload(SelectedRTSLayersPlayerGameInput, 'setSelectedRTSLayer', 1, jm_fn_10)
+  java_overload(SelectedRTSLayersPlayerGameInput, 'setSelectedRTSLayer', 1, jm_fn_10, 'ClassOrInterfaceType:CollidableDestroyableDamageableLayer')
 SelectedRTSLayersPlayerGameInput.getLastSelectedRtsLayer = =>
   if self\isAnyRTSLayerSelected()
-    return self.selectedRTSLayersList\get(self.selectedRTSLayersList\size() - 1)
+    return self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput\get(self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput\size() - 1)
   else
     return CollidableDestroyableDamageableLayer.getNullInstance()
   return
-java_overload(SelectedRTSLayersPlayerGameInput, 'getLastSelectedRtsLayer', 0)
+java_overload(SelectedRTSLayersPlayerGameInput, 'getLastSelectedRtsLayer', 0, nil, '')
 SelectedRTSLayersPlayerGameInput.selectAllPreselected = =>
   stringBuffer = StringMaker.new()
   stringBuffer\append('Select all Preselected: ')
-  stringBuffer\append(tostring(self.preSelectedRTSLayersList))
-  self.logUtil\putF(tostring(stringBuffer), self, 'selectAllPreselected')
-  for index = self.preSelectedRTSLayersList\size() - 1, 0, -1
-    rtsLayer = self.preSelectedRTSLayersList\get(index)
+  stringBuffer\append(require('allbinary_java').to_string(self.preSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput))
+  self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, 'selectAllPreselected')
+  for index = self.preSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput\size() - 1, 0, -1
+    rtsLayer = self.preSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput\get(index)
     rtsLayer\select()
   return
-java_overload(SelectedRTSLayersPlayerGameInput, 'selectAllPreselected', 0)
+java_overload(SelectedRTSLayersPlayerGameInput, 'selectAllPreselected', 0, nil, '')
 SelectedRTSLayersPlayerGameInput.deselectAllPreselected = =>
   stringBuffer = StringMaker.new()
   stringBuffer\append('Deselect all Preselected: ')
-  stringBuffer\append(tostring(self.preSelectedRTSLayersList))
-  self.logUtil\putF(tostring(stringBuffer), self, 'deselectAllPreselected')
-  for index = self.preSelectedRTSLayersList\size() - 1, 0, -1
-    rtsLayer = self.preSelectedRTSLayersList\get(index)
+  stringBuffer\append(require('allbinary_java').to_string(self.preSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput))
+  self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, 'deselectAllPreselected')
+  for index = self.preSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput\size() - 1, 0, -1
+    rtsLayer = self.preSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput\get(index)
     rtsLayer\deselect()
-  self.preSelectedRTSLayersList\clear()
+  self.preSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput\clear()
   return
-java_overload(SelectedRTSLayersPlayerGameInput, 'deselectAllPreselected', 0)
+java_overload(SelectedRTSLayersPlayerGameInput, 'deselectAllPreselected', 0, nil, '')
 SelectedRTSLayersPlayerGameInput.deselectAll = =>
-  for index = self.selectedRTSLayersList\size() - 1, 0, -1
-    rtsLayer = self.selectedRTSLayersList\get(index)
+  for index = self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput\size() - 1, 0, -1
+    rtsLayer = self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput\get(index)
     rtsLayer\deselect()
   return
-java_overload(SelectedRTSLayersPlayerGameInput, 'deselectAll', 0)
+java_overload(SelectedRTSLayersPlayerGameInput, 'deselectAll', 0, nil, '')
 SelectedRTSLayersPlayerGameInput.isAnyRTSLayerSelected = =>
-  if rawequal(self.selectedRTSLayersList\size(), 0)
+  if rawequal(self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput\size(), 0)
     return false
   return true
-java_overload(SelectedRTSLayersPlayerGameInput, 'isAnyRTSLayerSelected', 0)
+java_overload(SelectedRTSLayersPlayerGameInput, 'isAnyRTSLayerSelected', 0, nil, '')
 SelectedRTSLayersPlayerGameInput.getPaintSelectedRTSLayersList = =>
-  return self.paintSelectedRTSLayersList
-java_overload(SelectedRTSLayersPlayerGameInput, 'getPaintSelectedRTSLayersList', 0)
+  return self.paintSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput
+java_overload(SelectedRTSLayersPlayerGameInput, 'getPaintSelectedRTSLayersList', 0, nil, '')
 SelectedRTSLayersPlayerGameInput.getPreSelectedRTSLayersList = =>
-  return self.preSelectedRTSLayersList
-java_overload(SelectedRTSLayersPlayerGameInput, 'getPreSelectedRTSLayersList', 0)
+  return self.preSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput
+java_overload(SelectedRTSLayersPlayerGameInput, 'getPreSelectedRTSLayersList', 0, nil, '')
 return SelectedRTSLayersPlayerGameInput
 

@@ -17,10 +17,13 @@ package.loaded['org.allbinary.input.automation.module.generic.configuration.prof
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -107,6 +110,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -118,25 +124,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -147,55 +174,123 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 GenericProfileActionsJPanel.__index = GenericProfileActionsJPanel
 GenericProfileActionsJPanel.className = 'GenericProfileActionsJPanel'
 GenericProfileActionsJPanel.javaClassName = 'org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionsJPanel'
 setmetatable(GenericProfileActionsJPanel, {__index: JPanel})
 GenericProfileActionsJPanel._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.commonStrings = CommonStrings.getInstance()
-  if self.genericProfileActions == nil
-    self.genericProfileActions = nil
-  if self.genericProfileActionJPanel == nil
-    self.genericProfileActionJPanel = nil
-  if self.blankGenericProfileActionJPanel == nil
-    self.blankGenericProfileActionJPanel = nil
-  if self.deleteActionJButton == nil
-    self.deleteActionJButton = nil
-  if self.genericProfileActionsJList == nil
-    self.genericProfileActionsJList = nil
-  if self.genericProfileActionsJPanel == nil
-    self.genericProfileActionsJPanel = nil
-  if self.genericProfileActionsJScrollPane == nil
-    self.genericProfileActionsJScrollPane = nil
-  if self.newActionJButton == nil
-    self.newActionJButton = nil
-  if self.newProfileActionJDialog == nil
-    self.newProfileActionJDialog = nil
-  if self.newProfileActionJLabel == nil
-    self.newProfileActionJLabel = nil
-  if self.newProfileActionJTextField == nil
-    self.newProfileActionJTextField = nil
-  if self.okNewProfileActionJButton == nil
-    self.okNewProfileActionJButton = nil
-  if self.saveJButton == nil
-    self.saveJButton = nil
+  self.commonStrings_pGenericProfileActionsJPanel = CommonStrings.getInstance()
+  if self.genericProfileActions_pGenericProfileActionsJPanel == nil
+    self.genericProfileActions_pGenericProfileActionsJPanel = nil
+  if self.genericProfileActionJPanel_pGenericProfileActionsJPanel == nil
+    self.genericProfileActionJPanel_pGenericProfileActionsJPanel = nil
+  if self.blankGenericProfileActionJPanel_pGenericProfileActionsJPanel == nil
+    self.blankGenericProfileActionJPanel_pGenericProfileActionsJPanel = nil
+  if self.deleteActionJButton_pGenericProfileActionsJPanel == nil
+    self.deleteActionJButton_pGenericProfileActionsJPanel = nil
+  if self.genericProfileActionsJList_pGenericProfileActionsJPanel == nil
+    self.genericProfileActionsJList_pGenericProfileActionsJPanel = nil
+  if self.genericProfileActionsJPanel_pGenericProfileActionsJPanel == nil
+    self.genericProfileActionsJPanel_pGenericProfileActionsJPanel = nil
+  if self.genericProfileActionsJScrollPane_pGenericProfileActionsJPanel == nil
+    self.genericProfileActionsJScrollPane_pGenericProfileActionsJPanel = nil
+  if self.newActionJButton_pGenericProfileActionsJPanel == nil
+    self.newActionJButton_pGenericProfileActionsJPanel = nil
+  if self.newProfileActionJDialog_pGenericProfileActionsJPanel == nil
+    self.newProfileActionJDialog_pGenericProfileActionsJPanel = nil
+  if self.newProfileActionJLabel_pGenericProfileActionsJPanel == nil
+    self.newProfileActionJLabel_pGenericProfileActionsJPanel = nil
+  if self.newProfileActionJTextField_pGenericProfileActionsJPanel == nil
+    self.newProfileActionJTextField_pGenericProfileActionsJPanel = nil
+  if self.okNewProfileActionJButton_pGenericProfileActionsJPanel == nil
+    self.okNewProfileActionJButton_pGenericProfileActionsJPanel = nil
+  if self.saveJButton_pGenericProfileActionsJPanel == nil
+    self.saveJButton_pGenericProfileActionsJPanel = nil
   return
 GenericProfileActionsJPanel._jinit = (self) ->
   java_super_init(JPanel, self)
@@ -207,21 +302,21 @@ GenericProfileActionsJPanel.new = (...) ->
   GenericProfileActionsJPanel._jinit(self, ...)
   return self
 GenericProfileActionsJPanel.initComponents = =>
-  self.newProfileActionJDialog = JDialog.new()
-  self.newProfileActionJLabel = JLabel.new()
-  self.okNewProfileActionJButton = JButton.new()
-  self.newProfileActionJTextField = JTextField.new()
-  self.genericProfileActionsJPanel = JPanel.new()
-  self.genericProfileActionsJScrollPane = JScrollPane.new()
-  self.genericProfileActionsJList = JList.new()
-  self.newActionJButton = JButton.new()
-  self.deleteActionJButton = JButton.new()
-  self.saveJButton = JButton.new()
-  self.blankGenericProfileActionJPanel = JPanel.new()
-  self.newProfileActionJDialog\setMinimumSize(Dimension.new(250, 150))
-  self.newProfileActionJDialog\setResizable(false)
-  self.newProfileActionJLabel\setText('New Action Name')
-  self.okNewProfileActionJButton\setText('Ok')
+  self.newProfileActionJDialog_pGenericProfileActionsJPanel = JDialog.new()
+  self.newProfileActionJLabel_pGenericProfileActionsJPanel = JLabel.new()
+  self.okNewProfileActionJButton_pGenericProfileActionsJPanel = JButton.new()
+  self.newProfileActionJTextField_pGenericProfileActionsJPanel = JTextField.new()
+  self.genericProfileActionsJPanel_pGenericProfileActionsJPanel = JPanel.new()
+  self.genericProfileActionsJScrollPane_pGenericProfileActionsJPanel = JScrollPane.new()
+  self.genericProfileActionsJList_pGenericProfileActionsJPanel = JList.new()
+  self.newActionJButton_pGenericProfileActionsJPanel = JButton.new()
+  self.deleteActionJButton_pGenericProfileActionsJPanel = JButton.new()
+  self.saveJButton_pGenericProfileActionsJPanel = JButton.new()
+  self.blankGenericProfileActionJPanel_pGenericProfileActionsJPanel = JPanel.new()
+  self.newProfileActionJDialog_pGenericProfileActionsJPanel\setMinimumSize(Dimension.new(250, 150))
+  self.newProfileActionJDialog_pGenericProfileActionsJPanel\setResizable(false)
+  self.newProfileActionJLabel_pGenericProfileActionsJPanel\setText('New Action Name')
+  self.okNewProfileActionJButton_pGenericProfileActionsJPanel\setText('Ok')
   jm_fn_3 = ->
     java_outer_self = self
     o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index: ActionListener})
@@ -230,14 +325,14 @@ GenericProfileActionsJPanel.initComponents = =>
       return
     jm_fn_4 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-    java_overload(o, 'actionPerformed', 1, jm_fn_4)
+    java_overload(o, 'actionPerformed', 1, jm_fn_4, 'ClassOrInterfaceType:ActionEvent')
     return o
-  self.okNewProfileActionJButton\addActionListener((jm_fn_3)())
-  newProfileActionJDialogLayout = GroupLayout.new(self.newProfileActionJDialog\getContentPane())
-  self.newProfileActionJDialog\getContentPane()\setLayout(newProfileActionJDialogLayout)
-  newProfileActionJDialogLayout\setHorizontalGroup(newProfileActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(newProfileActionJDialogLayout\createSequentialGroup()\addGroup(newProfileActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(newProfileActionJDialogLayout\createSequentialGroup()\addGap(93, 93, 93)\addComponent(self.okNewProfileActionJButton))\addGroup(newProfileActionJDialogLayout\createSequentialGroup()\addGap(75, 75, 75)\addComponent(self.newProfileActionJLabel))\addGroup(newProfileActionJDialogLayout\createSequentialGroup()\addGap(29, 29, 29)\addComponent(self.newProfileActionJTextField, GroupLayout.PREFERRED_SIZE, 178, GroupLayout.PREFERRED_SIZE)))\addContainerGap(34, require('java.lang.Short').MAX_VALUE)))
-  newProfileActionJDialogLayout\setVerticalGroup(newProfileActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(GroupLayout.Alignment.TRAILING, newProfileActionJDialogLayout\createSequentialGroup()\addContainerGap()\addComponent(self.newProfileActionJLabel)\addGap(21, 21, 21)\addComponent(self.newProfileActionJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 20, require('java.lang.Short').MAX_VALUE)\addComponent(self.okNewProfileActionJButton)\addContainerGap()))
-  self.genericProfileActionsJPanel\setPreferredSize(Dimension.new(10000, 10000))
+  self.okNewProfileActionJButton_pGenericProfileActionsJPanel\addActionListener((jm_fn_3)())
+  newProfileActionJDialogLayout = GroupLayout.new(self.newProfileActionJDialog_pGenericProfileActionsJPanel\getContentPane())
+  self.newProfileActionJDialog_pGenericProfileActionsJPanel\getContentPane()\setLayout(newProfileActionJDialogLayout)
+  newProfileActionJDialogLayout\setHorizontalGroup(newProfileActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(newProfileActionJDialogLayout\createSequentialGroup()\addGroup(newProfileActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(newProfileActionJDialogLayout\createSequentialGroup()\addGap(93, 93, 93)\addComponent(self.okNewProfileActionJButton_pGenericProfileActionsJPanel))\addGroup(newProfileActionJDialogLayout\createSequentialGroup()\addGap(75, 75, 75)\addComponent(self.newProfileActionJLabel_pGenericProfileActionsJPanel))\addGroup(newProfileActionJDialogLayout\createSequentialGroup()\addGap(29, 29, 29)\addComponent(self.newProfileActionJTextField_pGenericProfileActionsJPanel, GroupLayout.PREFERRED_SIZE, 178, GroupLayout.PREFERRED_SIZE)))\addContainerGap(34, require('java.lang.Short').MAX_VALUE)))
+  newProfileActionJDialogLayout\setVerticalGroup(newProfileActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(GroupLayout.Alignment.TRAILING, newProfileActionJDialogLayout\createSequentialGroup()\addContainerGap()\addComponent(self.newProfileActionJLabel_pGenericProfileActionsJPanel)\addGap(21, 21, 21)\addComponent(self.newProfileActionJTextField_pGenericProfileActionsJPanel, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 20, require('java.lang.Short').MAX_VALUE)\addComponent(self.okNewProfileActionJButton_pGenericProfileActionsJPanel)\addContainerGap()))
+  self.genericProfileActionsJPanel_pGenericProfileActionsJPanel\setPreferredSize(Dimension.new(10000, 10000))
   jm_fn_5 = ->
     java_outer_self = self
     o = ListSelectionListener.new and ListSelectionListener.new() or setmetatable({}, {__index: ListSelectionListener})
@@ -246,11 +341,11 @@ GenericProfileActionsJPanel.initComponents = =>
       return
     jm_fn_6 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'ListSelectionEvent'))
-    java_overload(o, 'valueChanged', 1, jm_fn_6)
+    java_overload(o, 'valueChanged', 1, jm_fn_6, 'ClassOrInterfaceType:ListSelectionEvent')
     return o
-  self.genericProfileActionsJList\addListSelectionListener((jm_fn_5)())
-  self.genericProfileActionsJScrollPane\setViewportView(self.genericProfileActionsJList)
-  self.newActionJButton\setText('New')
+  self.genericProfileActionsJList_pGenericProfileActionsJPanel\addListSelectionListener((jm_fn_5)())
+  self.genericProfileActionsJScrollPane_pGenericProfileActionsJPanel\setViewportView(self.genericProfileActionsJList_pGenericProfileActionsJPanel)
+  self.newActionJButton_pGenericProfileActionsJPanel\setText('New')
   jm_fn_7 = ->
     java_outer_self = self
     o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index: ActionListener})
@@ -259,10 +354,10 @@ GenericProfileActionsJPanel.initComponents = =>
       return
     jm_fn_8 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-    java_overload(o, 'actionPerformed', 1, jm_fn_8)
+    java_overload(o, 'actionPerformed', 1, jm_fn_8, 'ClassOrInterfaceType:ActionEvent')
     return o
-  self.newActionJButton\addActionListener((jm_fn_7)())
-  self.deleteActionJButton\setText('Delete')
+  self.newActionJButton_pGenericProfileActionsJPanel\addActionListener((jm_fn_7)())
+  self.deleteActionJButton_pGenericProfileActionsJPanel\setText('Delete')
   jm_fn_9 = ->
     java_outer_self = self
     o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index: ActionListener})
@@ -271,10 +366,10 @@ GenericProfileActionsJPanel.initComponents = =>
       return
     jm_fn_10 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-    java_overload(o, 'actionPerformed', 1, jm_fn_10)
+    java_overload(o, 'actionPerformed', 1, jm_fn_10, 'ClassOrInterfaceType:ActionEvent')
     return o
-  self.deleteActionJButton\addActionListener((jm_fn_9)())
-  self.saveJButton\setText('Save')
+  self.deleteActionJButton_pGenericProfileActionsJPanel\addActionListener((jm_fn_9)())
+  self.saveJButton_pGenericProfileActionsJPanel\setText('Save')
   jm_fn_11 = ->
     java_outer_self = self
     o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index: ActionListener})
@@ -283,53 +378,56 @@ GenericProfileActionsJPanel.initComponents = =>
       return
     jm_fn_12 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-    java_overload(o, 'actionPerformed', 1, jm_fn_12)
+    java_overload(o, 'actionPerformed', 1, jm_fn_12, 'ClassOrInterfaceType:ActionEvent')
     return o
-  self.saveJButton\addActionListener((jm_fn_11)())
-  self.blankGenericProfileActionJPanel\setMinimumSize(Dimension.new(500, 300))
-  blankGenericProfileActionJPanelLayout = GroupLayout.new(self.blankGenericProfileActionJPanel)
-  self.blankGenericProfileActionJPanel\setLayout(blankGenericProfileActionJPanelLayout)
+  self.saveJButton_pGenericProfileActionsJPanel\addActionListener((jm_fn_11)())
+  self.blankGenericProfileActionJPanel_pGenericProfileActionsJPanel\setMinimumSize(Dimension.new(500, 300))
+  blankGenericProfileActionJPanelLayout = GroupLayout.new(self.blankGenericProfileActionJPanel_pGenericProfileActionsJPanel)
+  self.blankGenericProfileActionJPanel_pGenericProfileActionsJPanel\setLayout(blankGenericProfileActionJPanelLayout)
   blankGenericProfileActionJPanelLayout\setHorizontalGroup(blankGenericProfileActionJPanelLayout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGap(0, 500, require('java.lang.Short').MAX_VALUE))
   blankGenericProfileActionJPanelLayout\setVerticalGroup(blankGenericProfileActionJPanelLayout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGap(0, 296, require('java.lang.Short').MAX_VALUE))
-  genericProfileActionsJPanelLayout = GroupLayout.new(self.genericProfileActionsJPanel)
-  self.genericProfileActionsJPanel\setLayout(genericProfileActionsJPanelLayout)
-  genericProfileActionsJPanelLayout\setHorizontalGroup(genericProfileActionsJPanelLayout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(genericProfileActionsJPanelLayout\createSequentialGroup()\addComponent(self.genericProfileActionsJScrollPane, GroupLayout.PREFERRED_SIZE, 95, GroupLayout.PREFERRED_SIZE)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addComponent(self.blankGenericProfileActionJPanel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, require('java.lang.Short').MAX_VALUE))\addGroup(genericProfileActionsJPanelLayout\createSequentialGroup()\addComponent(self.newActionJButton)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addComponent(self.deleteActionJButton)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addComponent(self.saveJButton)\addContainerGap()))
-  genericProfileActionsJPanelLayout\setVerticalGroup(genericProfileActionsJPanelLayout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(genericProfileActionsJPanelLayout\createSequentialGroup()\addGroup(genericProfileActionsJPanelLayout\createParallelGroup(GroupLayout.Alignment.BASELINE)\addComponent(self.newActionJButton)\addComponent(self.deleteActionJButton)\addComponent(self.saveJButton))\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addGroup(genericProfileActionsJPanelLayout\createParallelGroup(GroupLayout.Alignment.LEADING, false)\addComponent(self.blankGenericProfileActionJPanel, 0, 296, require('java.lang.Short').MAX_VALUE)\addComponent(self.genericProfileActionsJScrollPane, GroupLayout.DEFAULT_SIZE, 296, require('java.lang.Short').MAX_VALUE))\addContainerGap(GroupLayout.DEFAULT_SIZE, require('java.lang.Short').MAX_VALUE)))
+  genericProfileActionsJPanelLayout = GroupLayout.new(self.genericProfileActionsJPanel_pGenericProfileActionsJPanel)
+  self.genericProfileActionsJPanel_pGenericProfileActionsJPanel\setLayout(genericProfileActionsJPanelLayout)
+  genericProfileActionsJPanelLayout\setHorizontalGroup(genericProfileActionsJPanelLayout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(genericProfileActionsJPanelLayout\createSequentialGroup()\addComponent(self.genericProfileActionsJScrollPane_pGenericProfileActionsJPanel, GroupLayout.PREFERRED_SIZE, 95, GroupLayout.PREFERRED_SIZE)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addComponent(self.blankGenericProfileActionJPanel_pGenericProfileActionsJPanel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, require('java.lang.Short').MAX_VALUE))\addGroup(genericProfileActionsJPanelLayout\createSequentialGroup()\addComponent(self.newActionJButton_pGenericProfileActionsJPanel)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addComponent(self.deleteActionJButton_pGenericProfileActionsJPanel)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addComponent(self.saveJButton_pGenericProfileActionsJPanel)\addContainerGap()))
+  genericProfileActionsJPanelLayout\setVerticalGroup(genericProfileActionsJPanelLayout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(genericProfileActionsJPanelLayout\createSequentialGroup()\addGroup(genericProfileActionsJPanelLayout\createParallelGroup(GroupLayout.Alignment.BASELINE)\addComponent(self.newActionJButton_pGenericProfileActionsJPanel)\addComponent(self.deleteActionJButton_pGenericProfileActionsJPanel)\addComponent(self.saveJButton_pGenericProfileActionsJPanel))\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addGroup(genericProfileActionsJPanelLayout\createParallelGroup(GroupLayout.Alignment.LEADING, false)\addComponent(self.blankGenericProfileActionJPanel_pGenericProfileActionsJPanel, 0, 296, require('java.lang.Short').MAX_VALUE)\addComponent(self.genericProfileActionsJScrollPane_pGenericProfileActionsJPanel, GroupLayout.DEFAULT_SIZE, 296, require('java.lang.Short').MAX_VALUE))\addContainerGap(GroupLayout.DEFAULT_SIZE, require('java.lang.Short').MAX_VALUE)))
   layout = GroupLayout.new(self)
   self\setLayout(layout)
-  layout\setHorizontalGroup(layout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(layout\createSequentialGroup()\addComponent(self.genericProfileActionsJPanel, GroupLayout.PREFERRED_SIZE, 596, GroupLayout.PREFERRED_SIZE)\addContainerGap(GroupLayout.DEFAULT_SIZE, require('java.lang.Short').MAX_VALUE)))
-  layout\setVerticalGroup(layout\createParallelGroup(GroupLayout.Alignment.LEADING)\addComponent(self.genericProfileActionsJPanel, GroupLayout.PREFERRED_SIZE, 336, GroupLayout.PREFERRED_SIZE))
+  layout\setHorizontalGroup(layout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(layout\createSequentialGroup()\addComponent(self.genericProfileActionsJPanel_pGenericProfileActionsJPanel, GroupLayout.PREFERRED_SIZE, 596, GroupLayout.PREFERRED_SIZE)\addContainerGap(GroupLayout.DEFAULT_SIZE, require('java.lang.Short').MAX_VALUE)))
+  layout\setVerticalGroup(layout\createParallelGroup(GroupLayout.Alignment.LEADING)\addComponent(self.genericProfileActionsJPanel_pGenericProfileActionsJPanel, GroupLayout.PREFERRED_SIZE, 336, GroupLayout.PREFERRED_SIZE))
   return
-java_overload(GenericProfileActionsJPanel, 'initComponents', 0)
+java_overload(GenericProfileActionsJPanel, 'initComponents', 0, nil, '')
 GenericProfileActionsJPanel.setModel = =>
   defaultListModelHelper = self\getGenericProfileActions()\getDefaultListModelHelper()
   if defaultListModelHelper\getListModel()\getSize() > 0
-    self.genericProfileActionsJList\setModel(defaultListModelHelper\getListModel())
+    self.genericProfileActionsJList_pGenericProfileActionsJPanel\setModel(defaultListModelHelper\getListModel())
   return
-java_overload(GenericProfileActionsJPanel, 'setModel', 0)
+java_overload(GenericProfileActionsJPanel, 'setModel', 0, nil, '')
 GenericProfileActionsJPanel.saveJButtonActionPerformed = (evt) =>
   jm_fn_13 = ->
     self\getGenericProfileActions()\save()
     return
   try_ok, try_error, try_value = pcall(jm_fn_13)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, 'saveJButtonActionPerformed', e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings_pGenericProfileActionsJPanel.EXCEPTION, self, 'saveJButtonActionPerformed', e)
+  if not try_ok
+    error(try_error, 0)
   return
 do
   jm_fn_14 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-  java_overload(GenericProfileActionsJPanel, 'saveJButtonActionPerformed', 1, jm_fn_14)
+  java_overload(GenericProfileActionsJPanel, 'saveJButtonActionPerformed', 1, jm_fn_14, 'ClassOrInterfaceType:ActionEvent')
 GenericProfileActionsJPanel.updateProfileActionUI = (profileActionNameString) =>
-  self.blankGenericProfileActionJPanel\removeAll()
+  self.blankGenericProfileActionJPanel_pGenericProfileActionsJPanel\removeAll()
   if not rawequal(profileActionNameString, nil)
     genericProfileAction = self\getGenericProfileActions()\getAction(profileActionNameString)
     self\setGenericProfileActionJPanel(GenericProfileActionJPanel.new())
     self\getGenericProfileActionJPanel()\setGenericProfileAction(genericProfileAction)
     self\getGenericProfileActionJPanel()\updateProfileActionUI()
-    layout = self.blankGenericProfileActionJPanel\getLayout()
+    layout = self.blankGenericProfileActionJPanel_pGenericProfileActionsJPanel\getLayout()
     layout\setHorizontalGroup(layout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGap(0, 395, require('java.lang.Short').MAX_VALUE)\addComponent(self\getGenericProfileActionJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
     layout\setVerticalGroup(layout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGap(0, 256, require('java.lang.Short').MAX_VALUE)\addComponent(self\getGenericProfileActionJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
     self.logUtil\putF('Setting Configuration Profile Actions JPanel', self, 'genericProfileActionsJListValueChanged')
@@ -337,46 +435,52 @@ GenericProfileActionsJPanel.updateProfileActionUI = (profileActionNameString) =>
 do
   jm_fn_15 = (java_a1) ->
     return true and (java_a1 == nil or type(java_a1) == 'string')
-  java_overload(GenericProfileActionsJPanel, 'updateProfileActionUI', 1, jm_fn_15)
+  java_overload(GenericProfileActionsJPanel, 'updateProfileActionUI', 1, jm_fn_15, 'ClassOrInterfaceType:String')
 GenericProfileActionsJPanel.genericProfileActionsJListValueChanged = (evt) =>
   jm_fn_16 = ->
-    profileActionNameString = self.genericProfileActionsJList\getSelectedValue()
+    profileActionNameString = self.genericProfileActionsJList_pGenericProfileActionsJPanel\getSelectedValue()
     self\updateProfileActionUI(profileActionNameString)
     return
   try_ok, try_error, try_value = pcall(jm_fn_16)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, 'genericProfileActionsJListValueChanged', e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings_pGenericProfileActionsJPanel.EXCEPTION, self, 'genericProfileActionsJListValueChanged', e)
+  if not try_ok
+    error(try_error, 0)
   return
 do
   jm_fn_17 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'ListSelectionEvent'))
-  java_overload(GenericProfileActionsJPanel, 'genericProfileActionsJListValueChanged', 1, jm_fn_17)
+  java_overload(GenericProfileActionsJPanel, 'genericProfileActionsJListValueChanged', 1, jm_fn_17, 'ClassOrInterfaceType:ListSelectionEvent')
 GenericProfileActionsJPanel.okNewProfileActionJButtonActionPerformed = (evt) =>
   jm_fn_18 = ->
-    newActionName = self.newProfileActionJTextField\getText()
+    newActionName = self.newProfileActionJTextField_pGenericProfileActionsJPanel\getText()
     self\getGenericProfileActions()\add(newActionName)
     self\setModel()
-    self.genericProfileActionsJList\setSelectedValue(newActionName, true)
-    self.newProfileActionJDialog\setVisible(false)
+    self.genericProfileActionsJList_pGenericProfileActionsJPanel\setSelectedValue(newActionName, true)
+    self.newProfileActionJDialog_pGenericProfileActionsJPanel\setVisible(false)
     self\updateProfileActionUI(newActionName)
     return
   try_ok, try_error, try_value = pcall(jm_fn_18)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, 'okNewProfileActionJButtonActionPerformed', e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings_pGenericProfileActionsJPanel.EXCEPTION, self, 'okNewProfileActionJButtonActionPerformed', e)
+  if not try_ok
+    error(try_error, 0)
   return
 do
   jm_fn_19 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-  java_overload(GenericProfileActionsJPanel, 'okNewProfileActionJButtonActionPerformed', 1, jm_fn_19)
+  java_overload(GenericProfileActionsJPanel, 'okNewProfileActionJButtonActionPerformed', 1, jm_fn_19, 'ClassOrInterfaceType:ActionEvent')
 GenericProfileActionsJPanel.deleteActionJButtonActionPerformed = (evt) =>
   jm_fn_20 = ->
-    anyType = self.genericProfileActionsJList\getSelectedValues()
+    anyType = self.genericProfileActionsJList_pGenericProfileActionsJPanel\getSelectedValues()
     for index = 0, (anyType.n or (#anyType)) - 1
       nextSelectedValueString = anyType[index + 1]
       self\getGenericProfileActions()\remove(nextSelectedValueString)
@@ -384,51 +488,54 @@ GenericProfileActionsJPanel.deleteActionJButtonActionPerformed = (evt) =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_20)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, 'deleteActionJButtonActionPerformed', e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings_pGenericProfileActionsJPanel.EXCEPTION, self, 'deleteActionJButtonActionPerformed', e)
+  if not try_ok
+    error(try_error, 0)
   return
 do
   jm_fn_21 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-  java_overload(GenericProfileActionsJPanel, 'deleteActionJButtonActionPerformed', 1, jm_fn_21)
+  java_overload(GenericProfileActionsJPanel, 'deleteActionJButtonActionPerformed', 1, jm_fn_21, 'ClassOrInterfaceType:ActionEvent')
 GenericProfileActionsJPanel.selectFirstElement = =>
   self\setModel()
-  if self.genericProfileActionsJList\getModel()\getSize() > 0
-    self.genericProfileActionsJList\setSelectedValue(self.genericProfileActionsJList\getModel()\getElementAt(0), true)
-    self\updateProfileActionUI(self.genericProfileActionsJList\getModel()\getElementAt(0))
+  if self.genericProfileActionsJList_pGenericProfileActionsJPanel\getModel()\getSize() > 0
+    self.genericProfileActionsJList_pGenericProfileActionsJPanel\setSelectedValue(self.genericProfileActionsJList_pGenericProfileActionsJPanel\getModel()\getElementAt(0), true)
+    self\updateProfileActionUI(self.genericProfileActionsJList_pGenericProfileActionsJPanel\getModel()\getElementAt(0))
   else
-    self.blankGenericProfileActionJPanel\removeAll()
-    self.blankGenericProfileActionJPanel\repaint()
+    self.blankGenericProfileActionJPanel_pGenericProfileActionsJPanel\removeAll()
+    self.blankGenericProfileActionJPanel_pGenericProfileActionsJPanel\repaint()
   return
-java_overload(GenericProfileActionsJPanel, 'selectFirstElement', 0)
+java_overload(GenericProfileActionsJPanel, 'selectFirstElement', 0, nil, '')
 GenericProfileActionsJPanel.getGenericProfileActionJPanel = =>
-  return self.genericProfileActionJPanel
-java_overload(GenericProfileActionsJPanel, 'getGenericProfileActionJPanel', 0)
+  return self.genericProfileActionJPanel_pGenericProfileActionsJPanel
+java_overload(GenericProfileActionsJPanel, 'getGenericProfileActionJPanel', 0, nil, '')
 GenericProfileActionsJPanel.setGenericProfileActionJPanel = (genericProfileActionJPanel) =>
-  self.genericProfileActionJPanel = genericProfileActionJPanel
+  self.genericProfileActionJPanel_pGenericProfileActionsJPanel = genericProfileActionJPanel
   return
 do
   jm_fn_22 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'GenericProfileActionJPanel'))
-  java_overload(GenericProfileActionsJPanel, 'setGenericProfileActionJPanel', 1, jm_fn_22)
+  java_overload(GenericProfileActionsJPanel, 'setGenericProfileActionJPanel', 1, jm_fn_22, 'ClassOrInterfaceType:GenericProfileActionJPanel')
 GenericProfileActionsJPanel.getGenericProfileActions = =>
-  return self.genericProfileActions
-java_overload(GenericProfileActionsJPanel, 'getGenericProfileActions', 0)
+  return self.genericProfileActions_pGenericProfileActionsJPanel
+java_overload(GenericProfileActionsJPanel, 'getGenericProfileActions', 0, nil, '')
 GenericProfileActionsJPanel.setGenericProfileActions = (genericProfileActions) =>
-  self.genericProfileActions = genericProfileActions
+  self.genericProfileActions_pGenericProfileActionsJPanel = genericProfileActions
   return
 do
   jm_fn_23 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'GenericProfileActions'))
-  java_overload(GenericProfileActionsJPanel, 'setGenericProfileActions', 1, jm_fn_23)
+  java_overload(GenericProfileActionsJPanel, 'setGenericProfileActions', 1, jm_fn_23, 'ClassOrInterfaceType:GenericProfileActions')
 GenericProfileActionsJPanel.newActionJButtonActionPerformed = (evt) =>
-  self.newProfileActionJDialog\setVisible(true)
+  self.newProfileActionJDialog_pGenericProfileActionsJPanel\setVisible(true)
   return
 do
   jm_fn_24 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-  java_overload(GenericProfileActionsJPanel, 'newActionJButtonActionPerformed', 1, jm_fn_24)
+  java_overload(GenericProfileActionsJPanel, 'newActionJButtonActionPerformed', 1, jm_fn_24, 'ClassOrInterfaceType:ActionEvent')
 return GenericProfileActionsJPanel
 

@@ -5,10 +5,13 @@ package.loaded['org.allbinary.media.audio.AndroidMediaPlayerWrapperListener'] = 
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -82,6 +85,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -93,25 +99,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -122,22 +149,90 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 AndroidMediaPlayerWrapperListener.__index = AndroidMediaPlayerWrapperListener
 AndroidMediaPlayerWrapperListener.className = 'AndroidMediaPlayerWrapperListener'
 AndroidMediaPlayerWrapperListener.javaClassName = 'org.allbinary.media.audio.AndroidMediaPlayerWrapperListener'
@@ -212,14 +307,14 @@ AndroidMediaPlayerOnBufferingUpdateListener.javaClassName = 'org.allbinary.media
 setmetatable(AndroidMediaPlayerOnBufferingUpdateListener, {__index: MediaPlayerOnBufferingUpdateListener})
 AndroidMediaPlayerWrapperListener.AndroidMediaPlayerOnBufferingUpdateListener = AndroidMediaPlayerOnBufferingUpdateListener
 AndroidMediaPlayerOnBufferingUpdateListener._init_fields = =>
-  self.ON_BUFFERING_UPDATE = 'onBufferingUpdate()'
-  if self.androidMediaPlayerWrapperListener == nil
-    self.androidMediaPlayerWrapperListener = nil
+  self.ON_BUFFERING_UPDATE_pAndroidMediaPlayerOnBufferingUpdateListener = 'onBufferingUpdate()'
+  if self.androidMediaPlayerWrapperListener_pAndroidMediaPlayerOnBufferingUpdateListener == nil
+    self.androidMediaPlayerWrapperListener_pAndroidMediaPlayerOnBufferingUpdateListener = nil
   return
 AndroidMediaPlayerOnBufferingUpdateListener._jinit = (self, androidMediaPlayerWrapperListener) ->
   java_super_init(MediaPlayerOnBufferingUpdateListener, self)
   AndroidMediaPlayerOnBufferingUpdateListener._init_fields(self)
-  self.androidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener
+  self.androidMediaPlayerWrapperListener_pAndroidMediaPlayerOnBufferingUpdateListener = androidMediaPlayerWrapperListener
   return self
 AndroidMediaPlayerOnBufferingUpdateListener.new = (...) ->
   self = setmetatable({}, AndroidMediaPlayerOnBufferingUpdateListener)
@@ -231,13 +326,13 @@ AndroidMediaPlayerOnBufferingUpdateListener.newEnclosed = (outer, ...) ->
   return self
 AndroidMediaPlayerOnBufferingUpdateListener.onBufferingUpdate = (mediaPlayer, i) =>
   logUtil = LogUtil.getInstance()
-  logUtil\putF(tostring(StringMaker.new()\append('Update buffer: ')\appendint(i)\append('%')), self, self.ON_BUFFERING_UPDATE)
-  self.androidMediaPlayerWrapperListener.androidMediaPlayerWrapper\update(PlayerListener.DEVICE_UNAVAILABLE)
+  logUtil\putF(require('allbinary_java').to_string(StringMaker.new()\append('Update buffer: ')\appendint(i)\append('%')), self, self.ON_BUFFERING_UPDATE_pAndroidMediaPlayerOnBufferingUpdateListener)
+  self.androidMediaPlayerWrapperListener_pAndroidMediaPlayerOnBufferingUpdateListener.androidMediaPlayerWrapper_pAndroidMediaPlayerWrapperListener\update(PlayerListener.DEVICE_UNAVAILABLE)
   return
 do
   jm_fn_3 = (java_a1, java_a2) ->
     return true and (java_a1 == nil or java_is(java_a1, 'MediaPlayer')) and type(java_a2) == 'number'
-  java_overload(AndroidMediaPlayerOnBufferingUpdateListener, 'onBufferingUpdate', 2, jm_fn_3)
+  java_overload(AndroidMediaPlayerOnBufferingUpdateListener, 'onBufferingUpdate', 2, jm_fn_3, 'ClassOrInterfaceType:MediaPlayer,INT:')
 AndroidMediaPlayerOnPreparedListener = {}
 AndroidMediaPlayerOnPreparedListener.__index = AndroidMediaPlayerOnPreparedListener
 AndroidMediaPlayerOnPreparedListener.className = 'AndroidMediaPlayerOnPreparedListener'
@@ -245,14 +340,14 @@ AndroidMediaPlayerOnPreparedListener.javaClassName = 'org.allbinary.media.audio.
 setmetatable(AndroidMediaPlayerOnPreparedListener, {__index: MediaPlayerOnPreparedListener})
 AndroidMediaPlayerWrapperListener.AndroidMediaPlayerOnPreparedListener = AndroidMediaPlayerOnPreparedListener
 AndroidMediaPlayerOnPreparedListener._init_fields = =>
-  self.ON_PREPARE = 'onPrepare()'
-  if self.androidMediaPlayerWrapperListener == nil
-    self.androidMediaPlayerWrapperListener = nil
+  self.ON_PREPARE_pAndroidMediaPlayerOnPreparedListener = 'onPrepare()'
+  if self.androidMediaPlayerWrapperListener_pAndroidMediaPlayerOnPreparedListener == nil
+    self.androidMediaPlayerWrapperListener_pAndroidMediaPlayerOnPreparedListener = nil
   return
 AndroidMediaPlayerOnPreparedListener._jinit = (self, androidMediaPlayerWrapperListener) ->
   java_super_init(MediaPlayerOnPreparedListener, self)
   AndroidMediaPlayerOnPreparedListener._init_fields(self)
-  self.androidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener
+  self.androidMediaPlayerWrapperListener_pAndroidMediaPlayerOnPreparedListener = androidMediaPlayerWrapperListener
   return self
 AndroidMediaPlayerOnPreparedListener.new = (...) ->
   self = setmetatable({}, AndroidMediaPlayerOnPreparedListener)
@@ -265,13 +360,13 @@ AndroidMediaPlayerOnPreparedListener.newEnclosed = (outer, ...) ->
 AndroidMediaPlayerOnPreparedListener.onPrepared = (mp) =>
   logUtil = LogUtil.getInstance()
   commonStrings = CommonStrings.getInstance()
-  logUtil\putF(commonStrings.START, self, self.ON_PREPARE)
-  self.androidMediaPlayerWrapperListener.androidMediaPlayerWrapper\update(PlayerListener.DEVICE_AVAILABLE)
+  logUtil\putF(commonStrings.START, self, self.ON_PREPARE_pAndroidMediaPlayerOnPreparedListener)
+  self.androidMediaPlayerWrapperListener_pAndroidMediaPlayerOnPreparedListener.androidMediaPlayerWrapper_pAndroidMediaPlayerWrapperListener\update(PlayerListener.DEVICE_AVAILABLE)
   return
 do
   jm_fn_4 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'MediaPlayer'))
-  java_overload(AndroidMediaPlayerOnPreparedListener, 'onPrepared', 1, jm_fn_4)
+  java_overload(AndroidMediaPlayerOnPreparedListener, 'onPrepared', 1, jm_fn_4, 'ClassOrInterfaceType:MediaPlayer')
 AndroidMediaPlayerOnErrorListener = {}
 AndroidMediaPlayerOnErrorListener.__index = AndroidMediaPlayerOnErrorListener
 AndroidMediaPlayerOnErrorListener.className = 'AndroidMediaPlayerOnErrorListener'
@@ -279,14 +374,14 @@ AndroidMediaPlayerOnErrorListener.javaClassName = 'org.allbinary.media.audio.And
 setmetatable(AndroidMediaPlayerOnErrorListener, {__index: MediaPlayerOnErrorListener})
 AndroidMediaPlayerWrapperListener.AndroidMediaPlayerOnErrorListener = AndroidMediaPlayerOnErrorListener
 AndroidMediaPlayerOnErrorListener._init_fields = =>
-  self.ON_ERROR = 'onError()'
-  if self.androidMediaPlayerWrapperListener == nil
-    self.androidMediaPlayerWrapperListener = nil
+  self.ON_ERROR_pAndroidMediaPlayerOnErrorListener = 'onError()'
+  if self.androidMediaPlayerWrapperListener_pAndroidMediaPlayerOnErrorListener == nil
+    self.androidMediaPlayerWrapperListener_pAndroidMediaPlayerOnErrorListener = nil
   return
 AndroidMediaPlayerOnErrorListener._jinit = (self, androidMediaPlayerWrapperListener) ->
   java_super_init(MediaPlayerOnErrorListener, self)
   AndroidMediaPlayerOnErrorListener._init_fields(self)
-  self.androidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener
+  self.androidMediaPlayerWrapperListener_pAndroidMediaPlayerOnErrorListener = androidMediaPlayerWrapperListener
   return self
 AndroidMediaPlayerOnErrorListener.new = (...) ->
   self = setmetatable({}, AndroidMediaPlayerOnErrorListener)
@@ -298,13 +393,13 @@ AndroidMediaPlayerOnErrorListener.newEnclosed = (outer, ...) ->
   return self
 AndroidMediaPlayerOnErrorListener.onError = (mp, what, extra) =>
   logUtil = LogUtil.getInstance()
-  logUtil\putF(tostring(StringMaker.new()\append(CommonLabels.getInstance().START_LABEL)\append('What: ')\appendint(what)\append(' Extra: ')\appendint(extra)), self, self.ON_ERROR)
-  self.androidMediaPlayerWrapperListener.androidMediaPlayerWrapper\update(PlayerListener.ERROR)
+  logUtil\putF(require('allbinary_java').to_string(StringMaker.new()\append(CommonLabels.getInstance().START_LABEL)\append('What: ')\appendint(what)\append(' Extra: ')\appendint(extra)), self, self.ON_ERROR_pAndroidMediaPlayerOnErrorListener)
+  self.androidMediaPlayerWrapperListener_pAndroidMediaPlayerOnErrorListener.androidMediaPlayerWrapper_pAndroidMediaPlayerWrapperListener\update(PlayerListener.ERROR)
   return true
 do
   jm_fn_5 = (java_a1, java_a2, java_a3) ->
     return true and (java_a1 == nil or java_is(java_a1, 'MediaPlayer')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-  java_overload(AndroidMediaPlayerOnErrorListener, 'onError', 3, jm_fn_5)
+  java_overload(AndroidMediaPlayerOnErrorListener, 'onError', 3, jm_fn_5, 'ClassOrInterfaceType:MediaPlayer,INT:,INT:')
 AndroidMediaPlayerOnCompletionListener = {}
 AndroidMediaPlayerOnCompletionListener.__index = AndroidMediaPlayerOnCompletionListener
 AndroidMediaPlayerOnCompletionListener.className = 'AndroidMediaPlayerOnCompletionListener'
@@ -312,14 +407,14 @@ AndroidMediaPlayerOnCompletionListener.javaClassName = 'org.allbinary.media.audi
 setmetatable(AndroidMediaPlayerOnCompletionListener, {__index: MediaPlayerOnCompletionListener})
 AndroidMediaPlayerWrapperListener.AndroidMediaPlayerOnCompletionListener = AndroidMediaPlayerOnCompletionListener
 AndroidMediaPlayerOnCompletionListener._init_fields = =>
-  self.ON_COMPLETE = 'onComplete()'
-  if self.androidMediaPlayerWrapperListener == nil
-    self.androidMediaPlayerWrapperListener = nil
+  self.ON_COMPLETE_pAndroidMediaPlayerOnCompletionListener = 'onComplete()'
+  if self.androidMediaPlayerWrapperListener_pAndroidMediaPlayerOnCompletionListener == nil
+    self.androidMediaPlayerWrapperListener_pAndroidMediaPlayerOnCompletionListener = nil
   return
 AndroidMediaPlayerOnCompletionListener._jinit = (self, androidMediaPlayerWrapperListener) ->
   java_super_init(MediaPlayerOnCompletionListener, self)
   AndroidMediaPlayerOnCompletionListener._init_fields(self)
-  self.androidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener
+  self.androidMediaPlayerWrapperListener_pAndroidMediaPlayerOnCompletionListener = androidMediaPlayerWrapperListener
   return self
 AndroidMediaPlayerOnCompletionListener.new = (...) ->
   self = setmetatable({}, AndroidMediaPlayerOnCompletionListener)
@@ -332,39 +427,42 @@ AndroidMediaPlayerOnCompletionListener.newEnclosed = (outer, ...) ->
 AndroidMediaPlayerOnCompletionListener.onCompletion = (mp) =>
   logUtil = LogUtil.getInstance()
   commonStrings = CommonStrings.getInstance()
-  logUtil\putF(commonStrings.START, self, self.ON_COMPLETE)
-  self.androidMediaPlayerWrapperListener.androidMediaPlayerWrapper\update(PlayerListener.END_OF_MEDIA)
+  logUtil\putF(commonStrings.START, self, self.ON_COMPLETE_pAndroidMediaPlayerOnCompletionListener)
+  self.androidMediaPlayerWrapperListener_pAndroidMediaPlayerOnCompletionListener.androidMediaPlayerWrapper_pAndroidMediaPlayerWrapperListener\update(PlayerListener.END_OF_MEDIA)
   return
 do
   jm_fn_6 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'MediaPlayer'))
-  java_overload(AndroidMediaPlayerOnCompletionListener, 'onCompletion', 1, jm_fn_6)
+  java_overload(AndroidMediaPlayerOnCompletionListener, 'onCompletion', 1, jm_fn_6, 'ClassOrInterfaceType:MediaPlayer')
 AndroidMediaPlayerWrapperListener._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.commonStrings = CommonStrings.getInstance()
-  self.androidMediaPlayerWrapper = AndroidMediaPlayerWrapper.NULL_ANDROID_MEDIA_PLAYER_WRAPPER
-  self.mOnBufferingUpdateListener = AndroidMediaPlayerOnBufferingUpdateListener.newEnclosed(self, self)
-  self.mOnPreparedListener = AndroidMediaPlayerOnPreparedListener.newEnclosed(self, self)
-  self.mOnErrorListener = AndroidMediaPlayerOnErrorListener.newEnclosed(self, self)
-  self.mOnCompletionListener = AndroidMediaPlayerOnCompletionListener.newEnclosed(self, self)
+  self.commonStrings_pAndroidMediaPlayerWrapperListener = CommonStrings.getInstance()
+  self.androidMediaPlayerWrapper_pAndroidMediaPlayerWrapperListener = AndroidMediaPlayerWrapper.NULL_ANDROID_MEDIA_PLAYER_WRAPPER
+  self.mOnBufferingUpdateListener_pAndroidMediaPlayerWrapperListener = AndroidMediaPlayerOnBufferingUpdateListener.newEnclosed(self, self)
+  self.mOnPreparedListener_pAndroidMediaPlayerWrapperListener = AndroidMediaPlayerOnPreparedListener.newEnclosed(self, self)
+  self.mOnErrorListener_pAndroidMediaPlayerWrapperListener = AndroidMediaPlayerOnErrorListener.newEnclosed(self, self)
+  self.mOnCompletionListener_pAndroidMediaPlayerWrapperListener = AndroidMediaPlayerOnCompletionListener.newEnclosed(self, self)
   return
 AndroidMediaPlayerWrapperListener._jinit = (self, androidMediaPlayerWrapper) ->
   AndroidMediaPlayerWrapperListener._init_fields(self)
   jm_fn_7 = ->
-    self.logUtil\putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-    self.androidMediaPlayerWrapper = androidMediaPlayerWrapper
+    self.logUtil\putF(self.commonStrings_pAndroidMediaPlayerWrapperListener.START, self, self.commonStrings_pAndroidMediaPlayerWrapperListener.CONSTRUCTOR)
+    self.androidMediaPlayerWrapper_pAndroidMediaPlayerWrapperListener = androidMediaPlayerWrapper
     mediaPlayer = androidMediaPlayerWrapper\getMediaPlayer()
-    mediaPlayer\setOnCompletionListener(self.mOnCompletionListener)
-    mediaPlayer\setOnBufferingUpdateListener(self.mOnBufferingUpdateListener)
-    mediaPlayer\setOnPreparedListener(self.mOnPreparedListener)
-    mediaPlayer\setOnErrorListener(self.mOnErrorListener)
+    mediaPlayer\setOnCompletionListener(self.mOnCompletionListener_pAndroidMediaPlayerWrapperListener)
+    mediaPlayer\setOnBufferingUpdateListener(self.mOnBufferingUpdateListener_pAndroidMediaPlayerWrapperListener)
+    mediaPlayer\setOnPreparedListener(self.mOnPreparedListener_pAndroidMediaPlayerWrapperListener)
+    mediaPlayer\setOnErrorListener(self.mOnErrorListener_pAndroidMediaPlayerWrapperListener)
     return
   try_ok, try_error, try_value = pcall(jm_fn_7)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings_pAndroidMediaPlayerWrapperListener.EXCEPTION, self, self.commonStrings_pAndroidMediaPlayerWrapperListener.CONSTRUCTOR, e)
+  if not try_ok
+    error(try_error, 0)
   return self
 AndroidMediaPlayerWrapperListener.new = (...) ->
   self = setmetatable({}, AndroidMediaPlayerWrapperListener)

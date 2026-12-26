@@ -17,10 +17,13 @@ package.loaded['org.allbinary.media.graphics.geography.map.BasicGeographicMapUti
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -54,32 +57,101 @@ java_exception = (className, message, cause) ->
 local java_new_array
 java_new_array = (default, size, ...) ->
   array = {n: size}
-  for index = 1, size
-    if select('#', ...) > 0
+  if select('#', ...) > 0
+    for index = 1, size
       array[index] = java_new_array(default, ...)
-    else
+  else
+    for index = 1, size
       array[index] = default
   return array
 local java_typed_array
 java_typed_array = (code, array) ->
   array.jt = code
   return array
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 BasicGeographicMapUtil.__index = BasicGeographicMapUtil
 BasicGeographicMapUtil.className = 'BasicGeographicMapUtil'
 BasicGeographicMapUtil.javaClassName = 'org.allbinary.media.graphics.geography.map.BasicGeographicMapUtil'
@@ -102,9 +174,9 @@ BasicGeographicMapUtil.getBorderingRow = (direction, oldGeographicMapCellPositio
     elseif switch_value == 1
       return oldGeographicMapCellPosition\getRow()
     elseif switch_value == 2
-      return oldGeographicMapCellPosition\getRow() + LOCATION_CHANGE
+      return (((oldGeographicMapCellPosition\getRow() + LOCATION_CHANGE) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
     elseif switch_value == 3
-      return oldGeographicMapCellPosition\getRow() - LOCATION_CHANGE
+      return (((oldGeographicMapCellPosition\getRow() - LOCATION_CHANGE) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
     else
       error(require('java.lang.Exception').new('Only Four Directions'), 0)
   return
@@ -113,9 +185,9 @@ BasicGeographicMapUtil.getBorderingColumn = (direction, oldGeographicMapCellPosi
   do
     switch_value = direction
     if switch_value == 0
-      return oldGeographicMapCellPosition\getColumn() - LOCATION_CHANGE
+      return (((oldGeographicMapCellPosition\getColumn() - LOCATION_CHANGE) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
     elseif switch_value == 1
-      return oldGeographicMapCellPosition\getColumn() + LOCATION_CHANGE
+      return (((oldGeographicMapCellPosition\getColumn() + LOCATION_CHANGE) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
     elseif switch_value == 2
       return oldGeographicMapCellPosition\getColumn()
     elseif switch_value == 3
@@ -141,17 +213,20 @@ BasicGeographicMapUtil.getAllBinaryTiledLayerArray = (geographicMapInterfaceArra
   size = (geographicMapInterfaceArray.n or (#geographicMapInterfaceArray))
   count = 0
   do
-    index = size + startIndex
+    index = (((size + startIndex) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
     jm_fn_4 = ->
-      index = index - 1
-      return index
+      java_v = (((index - (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+      index = java_v
+      return java_v
     while (jm_fn_4)() >= startIndex
       geographicMapInterface = geographicMapInterfaceArray[index + 1]
-      jm_fn_5 = ->
-        value = count
-        count = value + 1
-        return value
-      tiledLayerArray[(jm_fn_5)() + 1] = geographicMapInterface\getAllBinaryTiledLayer()
+      do
+        jm_fn_5 = ->
+          java_v = count
+          count = (((java_v + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+          return java_v
+        java_a, java_i = tiledLayerArray, (jm_fn_5)()
+        java_a[java_i + 1] = geographicMapInterface\getAllBinaryTiledLayer()
   return tiledLayerArray
 BasicGeographicMapUtil.move = (geographicMapInterfaceArray, dx, dy) =>
   geographicMapInterface = nil
@@ -159,8 +234,9 @@ BasicGeographicMapUtil.move = (geographicMapInterfaceArray, dx, dy) =>
   do
     index = size
     jm_fn_6 = ->
-      index = index - 1
-      return index
+      java_v = (((index - (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+      index = java_v
+      return java_v
     while (jm_fn_6)() >= 0
       geographicMapInterface = geographicMapInterfaceArray[index + 1]
       geographicMapInterface\getAllBinaryTiledLayer()\moveDXY(dx, dy)
@@ -171,8 +247,9 @@ BasicGeographicMapUtil.setPosition = (geographicMapInterfaceArray, x, y) =>
   do
     index = size
     jm_fn_7 = ->
-      index = index - 1
-      return index
+      java_v = (((index - (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+      index = java_v
+      return java_v
     while (jm_fn_7)() >= 0
       geographicMapInterface = geographicMapInterfaceArray[index + 1]
       geographicMapInterface\getAllBinaryTiledLayer()\setPosition(x, y, geographicMapInterface\getAllBinaryTiledLayer()\getZP())

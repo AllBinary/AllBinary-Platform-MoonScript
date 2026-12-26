@@ -17,10 +17,13 @@ package.loaded['org.allbinary.business.user.commerce.inventory.item.download.Dow
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -97,52 +100,120 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 DownloadableItem.__index = DownloadableItem
 DownloadableItem.className = 'DownloadableItem'
 DownloadableItem.javaClassName = 'org.allbinary.business.user.commerce.inventory.item.download.DownloadableItem'
 DownloadableItem._init_fields = =>
-  if self.id == nil
-    self.id = nil
-  if self.basicItemId == nil
-    self.basicItemId = nil
-  if self.enabled == nil
-    self.enabled = nil
-  if self.system == nil
-    self.system = nil
-  if self.platform == nil
-    self.platform = nil
-  if self.specialName == nil
-    self.specialName = nil
-  if self.version == nil
-    self.version = nil
-  if self.changes == nil
-    self.changes = nil
-  if self.licenseFile == nil
-    self.licenseFile = nil
-  if self.file == nil
-    self.file = nil
-  if self.size_f == nil
-    self.size_f = nil
-  if self.validTime == nil
-    self.validTime = nil
-  if self.retries == nil
-    self.retries = nil
+  if self.id_pDownloadableItem == nil
+    self.id_pDownloadableItem = nil
+  if self.basicItemId_pDownloadableItem == nil
+    self.basicItemId_pDownloadableItem = nil
+  if self.enabled_pDownloadableItem == nil
+    self.enabled_pDownloadableItem = nil
+  if self.system_pDownloadableItem == nil
+    self.system_pDownloadableItem = nil
+  if self.platform_pDownloadableItem == nil
+    self.platform_pDownloadableItem = nil
+  if self.specialName_pDownloadableItem == nil
+    self.specialName_pDownloadableItem = nil
+  if self.version_pDownloadableItem == nil
+    self.version_pDownloadableItem = nil
+  if self.changes_pDownloadableItem == nil
+    self.changes_pDownloadableItem = nil
+  if self.licenseFile_pDownloadableItem == nil
+    self.licenseFile_pDownloadableItem = nil
+  if self.file_pDownloadableItem == nil
+    self.file_pDownloadableItem = nil
+  if self.size_f_pDownloadableItem == nil
+    self.size_f_pDownloadableItem = nil
+  if self.validTime_pDownloadableItem == nil
+    self.validTime_pDownloadableItem = nil
+  if self.retries_pDownloadableItem == nil
+    self.retries_pDownloadableItem = nil
   return
 DownloadableItem._jinit = (self, ...) ->
   count = select('#', ...)
@@ -162,40 +233,40 @@ DownloadableItem._new1 = (self, ...) ->
 DownloadableItem._new1_1 = (self, id) ->
   DownloadableItem._init_fields(self)
   EMPTY_STRING = StringUtil.getInstance().EMPTY_STRING
-  self.id = ProductIdGenerator.new()\getNext()
-  self.basicItemId = id
-  self.enabled = EntryData.getInstance().YES
-  self.system = 'Java'
-  self.platform = 'Android'
-  self.specialName = EMPTY_STRING
-  self.version = EMPTY_STRING
-  self.changes = EMPTY_STRING
-  self.licenseFile = EMPTY_STRING
-  self.file = EMPTY_STRING
-  self.size_f = tostring(0)
-  self.validTime = tostring(0)
-  self.retries = EMPTY_STRING
+  self.id_pDownloadableItem = ProductIdGenerator.new()\getNext()
+  self.basicItemId_pDownloadableItem = id
+  self.enabled_pDownloadableItem = EntryData.getInstance().YES
+  self.system_pDownloadableItem = 'Java'
+  self.platform_pDownloadableItem = 'Android'
+  self.specialName_pDownloadableItem = EMPTY_STRING
+  self.version_pDownloadableItem = EMPTY_STRING
+  self.changes_pDownloadableItem = EMPTY_STRING
+  self.licenseFile_pDownloadableItem = EMPTY_STRING
+  self.file_pDownloadableItem = EMPTY_STRING
+  self.size_f_pDownloadableItem = require('java.lang.Long').valueOf(0)
+  self.validTime_pDownloadableItem = require('java.lang.Long').valueOf(0)
+  self.retries_pDownloadableItem = EMPTY_STRING
   return self
 DownloadableItem._new1_2 = (self, hashMap) ->
   DownloadableItem._init_fields(self)
-  self.id = hashMap\get(DownloadItemData.ID)
-  self.basicItemId = hashMap\get(BasicItemData.getInstance().ID)
-  self.enabled = hashMap\get(EntryData.getInstance().ENABLE)
-  self.system = hashMap\get(DownloadItemData.SYSTEM)
-  self.platform = hashMap\get(DownloadItemData.PLATFORM)
-  self.specialName = hashMap\get(DownloadItemData.SPECIAL_NAME)
-  self.version = hashMap\get(DownloadItemData.VERSION)
-  self.changes = hashMap\get(DownloadItemData.CHANGES)
-  self.licenseFile = hashMap\get(DownloadItemData.LICENSE_FILE)
-  self.file = hashMap\get(DownloadItemData.FILE)
+  self.id_pDownloadableItem = hashMap\get(DownloadItemData.ID)
+  self.basicItemId_pDownloadableItem = hashMap\get(BasicItemData.getInstance().ID)
+  self.enabled_pDownloadableItem = hashMap\get(EntryData.getInstance().ENABLE)
+  self.system_pDownloadableItem = hashMap\get(DownloadItemData.SYSTEM)
+  self.platform_pDownloadableItem = hashMap\get(DownloadItemData.PLATFORM)
+  self.specialName_pDownloadableItem = hashMap\get(DownloadItemData.SPECIAL_NAME)
+  self.version_pDownloadableItem = hashMap\get(DownloadItemData.VERSION)
+  self.changes_pDownloadableItem = hashMap\get(DownloadItemData.CHANGES)
+  self.licenseFile_pDownloadableItem = hashMap\get(DownloadItemData.LICENSE_FILE)
+  self.file_pDownloadableItem = hashMap\get(DownloadItemData.FILE)
   value = hashMap\get(DownloadItemData.SIZE)
   if not (StringValidationUtil.getInstance()\isEmpty(value))
-    self.size_f = tostring(value)
+    self.size_f_pDownloadableItem = require('java.lang.Long').valueOf(value)
   else
-    self.size_f = 0
+    self.size_f_pDownloadableItem = 0
   validTime = hashMap\get(DownloadItemData.VALID_TIME)
   if not (StringValidationUtil.getInstance()\isEmpty(validTime))
-    self.validTime = tostring(validTime)
+    self.validTime_pDownloadableItem = require('java.lang.Long').valueOf(validTime)
   else
     totalYears = hashMap\get(DownloadItemData.VALID_TIME_YEARS)
     totalMonths = hashMap\get(DownloadItemData.VALID_TIME_MONTHS)
@@ -204,16 +275,16 @@ DownloadableItem._new1_2 = (self, hashMap) ->
     totalMinutes = hashMap\get(DownloadItemData.VALID_TIME_MINUTES)
     totalSeconds = hashMap\get(DownloadItemData.VALID_TIME_SECONDS)
     totalTime = TimeUtil.getInstance()\getTotalTime(totalYears, totalMonths, totalDays, totalHours, totalMinutes, totalSeconds)
-    self.validTime = totalTime
-  self.retries = hashMap\get(DownloadItemData.RETRIES)
+    self.validTime_pDownloadableItem = totalTime
+  self.retries_pDownloadableItem = hashMap\get(DownloadItemData.RETRIES)
   return self
 DownloadableItem.toVector = =>
   calendar = Calendar.getInstance()
-  time = tostring(calendar\getTimeInMillis())
+  time = require('allbinary_java').to_string(calendar\getTimeInMillis())
   values = BasicArrayListD.new()
   values\add(self\getId())
-  values\add(self.basicItemId)
-  values\add(self.enabled)
+  values\add(self.basicItemId_pDownloadableItem)
+  values\add(self.enabled_pDownloadableItem)
   values\add(self\getSpecialName())
   values\add(self\getVersion())
   values\add(self\getChanges())
@@ -221,8 +292,8 @@ DownloadableItem.toVector = =>
   values\add(self\getPlatform())
   values\add(self\getLicenseFile())
   values\add(self\getFile())
-  values\add(tostring(self\getSize()))
-  values\add(tostring(self\getValidTime()))
+  values\add(require('allbinary_java').to_string(self\getSize()))
+  values\add(require('allbinary_java').to_string(self\getValidTime()))
   values\add(self\getRetries())
   values\add(time)
   values\add(time)
@@ -230,8 +301,8 @@ DownloadableItem.toVector = =>
 DownloadableItem.toHashMap = =>
   values = StdUtil.getInstance()\createHashMap()
   values\put(DownloadItemData.ID, self\getId())
-  values\put(BasicItemData.getInstance().ID, self.basicItemId)
-  values\put(EntryData.getInstance().ENABLE, self.enabled)
+  values\put(BasicItemData.getInstance().ID, self.basicItemId_pDownloadableItem)
+  values\put(EntryData.getInstance().ENABLE, self.enabled_pDownloadableItem)
   values\put(DownloadItemData.SYSTEM, self\getSystem())
   values\put(DownloadItemData.PLATFORM, self\getPlatform())
   values\put(DownloadItemData.SPECIAL_NAME, self\getSpecialName())
@@ -239,34 +310,34 @@ DownloadableItem.toHashMap = =>
   values\put(DownloadItemData.CHANGES, self\getChanges())
   values\put(DownloadItemData.LICENSE_FILE, self\getLicenseFile())
   values\put(DownloadItemData.FILE, self\getFile())
-  values\put(DownloadItemData.SIZE, tostring(self\getSize()))
-  values\put(DownloadItemData.VALID_TIME, tostring(self\getValidTime()))
+  values\put(DownloadItemData.SIZE, require('allbinary_java').to_string(self\getSize()))
+  values\put(DownloadItemData.VALID_TIME, require('allbinary_java').to_string(self\getValidTime()))
   values\put(DownloadItemData.RETRIES, self\getRetries())
   calendar = Calendar.getInstance()
-  time = tostring(tostring(calendar\getTimeInMillis()))
+  time = tostring(require('allbinary_java').to_string(calendar\getTimeInMillis()))
   values\put(EntryData.getInstance().LASTMODIFIED, time)
   return values
 DownloadableItem.getId = =>
-  return self.id
+  return self.id_pDownloadableItem
 DownloadableItem.getSystem = =>
-  return self.system
+  return self.system_pDownloadableItem
 DownloadableItem.getPlatform = =>
-  return self.platform
+  return self.platform_pDownloadableItem
 DownloadableItem.getSpecialName = =>
-  return self.specialName
+  return self.specialName_pDownloadableItem
 DownloadableItem.getVersion = =>
-  return self.version
+  return self.version_pDownloadableItem
 DownloadableItem.getChanges = =>
-  return self.changes
+  return self.changes_pDownloadableItem
 DownloadableItem.getLicenseFile = =>
-  return self.licenseFile
+  return self.licenseFile_pDownloadableItem
 DownloadableItem.getFile = =>
-  return self.file
+  return self.file_pDownloadableItem
 DownloadableItem.getSize = =>
-  return self.size_f
+  return self.size_f_pDownloadableItem
 DownloadableItem.getValidTime = =>
-  return self.validTime
+  return self.validTime_pDownloadableItem
 DownloadableItem.getRetries = =>
-  return self.retries
+  return self.retries_pDownloadableItem
 return DownloadableItem
 

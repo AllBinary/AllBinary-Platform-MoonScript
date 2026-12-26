@@ -17,10 +17,13 @@ package.loaded['org.allbinary.math.AngleFactory'] = AngleFactory
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -62,32 +65,101 @@ java_exception = (className, message, cause) ->
 local java_new_array
 java_new_array = (default, size, ...) ->
   array = {n: size}
-  for index = 1, size
-    if select('#', ...) > 0
+  if select('#', ...) > 0
+    for index = 1, size
       array[index] = java_new_array(default, ...)
-    else
+  else
+    for index = 1, size
       array[index] = default
   return array
 local java_typed_array
 java_typed_array = (code, array) ->
   array.jt = code
   return array
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 AngleFactory.__index = AngleFactory
 AngleFactory.className = 'AngleFactory'
 AngleFactory.javaClassName = 'org.allbinary.math.AngleFactory'
@@ -95,9 +167,9 @@ AngleFactory._init_fields = =>
   self.logUtil = LogUtil.getInstance()
   self.TOTAL_ANGLE = 360
   self.QUARTER_TOTAL_ANGLE = 90
-  self.angleArray = java_new_array(nil, self.TOTAL_ANGLE)
-  self.NEGATIVE_ONE = -1
-  self.NOT_ANGLE = NamedAngle.new(self.NEGATIVE_ONE, CommonStrings.getInstance().EMPTY)
+  self.angleArray_pAngleFactory = java_new_array(nil, self.TOTAL_ANGLE)
+  self.NEGATIVE_ONE_pAngleFactory = (((-(1)) + 0x8000 & 0xFFFF) - 0x8000)
+  self.NOT_ANGLE = NamedAngle.new(self.NEGATIVE_ONE_pAngleFactory, CommonStrings.getInstance().EMPTY)
   if self.DOWN == nil
     self.DOWN = nil
   if self.UP == nil
@@ -106,38 +178,38 @@ AngleFactory._init_fields = =>
     self.LEFT = nil
   if self.RIGHT == nil
     self.RIGHT = nil
-  self.frameUtil = FrameUtil.getInstance()
+  self.frameUtil_pAngleFactory = FrameUtil.getInstance()
   return
 AngleFactory.getInstance = ->
   return AngleFactory.instance_f
 AngleFactory._jinit = (self) ->
   AngleFactory._init_fields(self)
   commonPhoneStrings = CommonPhoneStrings.getInstance()
-  total = (self.angleArray.n or (#self.angleArray))
-  self.UP = NamedAngle.new(0, commonPhoneStrings.UP)
-  self.angleArray[1] = self.UP
+  total = ((((self.angleArray_pAngleFactory.n or (#self.angleArray_pAngleFactory))) + 0x8000 & 0xFFFF) - 0x8000)
+  self.UP = NamedAngle.new((((0) + 0x8000 & 0xFFFF) - 0x8000), commonPhoneStrings.UP)
+  self.angleArray_pAngleFactory[1] = self.UP
   for index = 1, 90 - 1
-    self.angleArray[index + 1] = Angle.new(index)
-  self.RIGHT = NamedAngle.new(90, commonPhoneStrings.RIGHT)
-  self.angleArray[91] = self.RIGHT
+    self.angleArray_pAngleFactory[index + 1] = Angle.new((((index) + 0x8000 & 0xFFFF) - 0x8000))
+  self.RIGHT = NamedAngle.new((((90) + 0x8000 & 0xFFFF) - 0x8000), commonPhoneStrings.RIGHT)
+  self.angleArray_pAngleFactory[91] = self.RIGHT
   for index = 91, 180 - 1
-    self.angleArray[index + 1] = Angle.new(index)
-  self.DOWN = NamedAngle.new(180, commonPhoneStrings.DOWN)
-  self.angleArray[181] = self.DOWN
+    self.angleArray_pAngleFactory[index + 1] = Angle.new((((index) + 0x8000 & 0xFFFF) - 0x8000))
+  self.DOWN = NamedAngle.new((((180) + 0x8000 & 0xFFFF) - 0x8000), commonPhoneStrings.DOWN)
+  self.angleArray_pAngleFactory[181] = self.DOWN
   for index = 181, 270 - 1
-    self.angleArray[index + 1] = Angle.new(index)
-  self.LEFT = NamedAngle.new(270, commonPhoneStrings.LEFT)
-  self.angleArray[271] = self.LEFT
+    self.angleArray_pAngleFactory[index + 1] = Angle.new((((index) + 0x8000 & 0xFFFF) - 0x8000))
+  self.LEFT = NamedAngle.new((((270) + 0x8000 & 0xFFFF) - 0x8000), commonPhoneStrings.LEFT)
+  self.angleArray_pAngleFactory[271] = self.LEFT
   for index = 271, total - 1
-    self.angleArray[index + 1] = Angle.new(index)
+    self.angleArray_pAngleFactory[index + 1] = Angle.new((((index) + 0x8000 & 0xFFFF) - 0x8000))
   return self
 AngleFactory.new = (...) ->
   self = setmetatable({}, AngleFactory)
   AngleFactory._jinit(self, ...)
   return self
 AngleFactory.getAt = (index) =>
-  adjustedIndex = java_int(self.frameUtil\adjustAngleToFrameAngle(index))
-  return self.angleArray[adjustedIndex + 1]
+  adjustedIndex = self.frameUtil_pAngleFactory\adjustAngleToFrameAngle(index)
+  return self.angleArray_pAngleFactory[adjustedIndex + 1]
 AngleFactory.getClosestDirection = (angle) =>
   if (angle >= 315 and angle < 360) or (angle >= 0 and angle < 45)
     return self.UP
@@ -155,8 +227,8 @@ AngleFactory.main = (args) ->
   stringMaker = StringMaker.new()
   angleFactory = AngleFactory.getInstance()
   for index = 0, 360 - 1
-    stringMaker\appendint(index)\append(CommonSeps.getInstance().FORWARD_SLASH)\appendshort(java_int(angleFactory\getClosestDirection(index)\getValue()))\append(CommonSeps.getInstance().NEW_LINE)
-  LogUtil.getInstance()\putF(tostring(stringMaker), 'main', 'main')
+    stringMaker\appendint(index)\append(CommonSeps.getInstance().FORWARD_SLASH)\appendshort(angleFactory\getClosestDirection(index)\getValue())\append(CommonSeps.getInstance().NEW_LINE)
+  LogUtil.getInstance()\putF(require('allbinary_java').to_string(stringMaker), 'main', 'main')
   return
 AngleFactory.instance_f = AngleFactory.new()
 return AngleFactory

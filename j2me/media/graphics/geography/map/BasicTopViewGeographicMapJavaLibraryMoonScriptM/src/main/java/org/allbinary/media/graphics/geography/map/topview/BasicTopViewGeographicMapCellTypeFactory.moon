@@ -17,10 +17,13 @@ package.loaded['org.allbinary.media.graphics.geography.map.topview.BasicTopViewG
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -97,6 +100,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -108,25 +114,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -137,22 +164,90 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 BasicTopViewGeographicMapCellTypeFactory.__index = BasicTopViewGeographicMapCellTypeFactory
 BasicTopViewGeographicMapCellTypeFactory.className = 'BasicTopViewGeographicMapCellTypeFactory'
 BasicTopViewGeographicMapCellTypeFactory.javaClassName = 'org.allbinary.media.graphics.geography.map.topview.BasicTopViewGeographicMapCellTypeFactory'
@@ -172,15 +267,15 @@ BasicTopViewGeographicMapCellTypeFactory._init_fields = =>
     self.STAIRS_DOWN_CELL_TYPE = nil
   if self.OTHER_CELL_TYPE == nil
     self.OTHER_CELL_TYPE = nil
-  if self.maxTileId == nil
-    self.maxTileId = 0
+  if self.maxTileId_pBasicTopViewGeographicMapCellTypeFactory == nil
+    self.maxTileId_pBasicTopViewGeographicMapCellTypeFactory = 0
   return
 BasicTopViewGeographicMapCellTypeFactory._jinit = (self, tileTypeToTileIdsMap, maxTileId) ->
   java_super_init(GeographicMapCellTypeFactory, self)
   BasicTopViewGeographicMapCellTypeFactory._init_fields(self)
   commonStrings = CommonStrings.getInstance()
   self.logUtil\putF(commonStrings.START, self, commonStrings.CONSTRUCTOR)
-  self.maxTileId = maxTileId
+  self.maxTileId_pBasicTopViewGeographicMapCellTypeFactory = maxTileId
   basicTopViewGeographicMapStrings = BasicTopViewGeographicMapStrings.getInstance()
   geographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance()
   geographicMapCellTypeArray = geographicMapCellTypeFactory\getGeographicMapCellTypeArray()
@@ -232,12 +327,12 @@ BasicTopViewGeographicMapCellTypeFactory._jinit = (self, tileTypeToTileIdsMap, m
   self.STAIRS_UP_CELL_TYPE = STAIRS_UP_CELL_TYPE
   self.STAIRS_DOWN_CELL_TYPE = STAIRS_DOWN_CELL_TYPE
   self.OTHER_CELL_TYPE = OTHER_CELL_TYPE
-  type = self.maxTileId - 1
+  type = (((self.maxTileId_pBasicTopViewGeographicMapCellTypeFactory - 1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
   if rawequal(geographicMapCellTypeArray[type + 1], nil)
     RaceTrackGeographicMapCellType.new(commonStrings.START, type, 1, 0)
   else
     nil
-  type = self.maxTileId - 2
+  type = (((self.maxTileId_pBasicTopViewGeographicMapCellTypeFactory - 2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
   if rawequal(geographicMapCellTypeArray[type + 1], nil)
     RaceTrackGeographicMapCellType.new(commonStrings.START, type, 1, 0)
   else
@@ -248,14 +343,14 @@ BasicTopViewGeographicMapCellTypeFactory.new = (...) ->
   BasicTopViewGeographicMapCellTypeFactory._jinit(self, ...)
   return self
 BasicTopViewGeographicMapCellTypeFactory.getStartType = =>
-  return self.maxTileId - 1
-java_overload(BasicTopViewGeographicMapCellTypeFactory, 'getStartType', 0)
+  return (((self.maxTileId_pBasicTopViewGeographicMapCellTypeFactory - 1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+java_overload(BasicTopViewGeographicMapCellTypeFactory, 'getStartType', 0, nil, '')
 BasicTopViewGeographicMapCellTypeFactory.getEndType = =>
-  return self.maxTileId - 2
-java_overload(BasicTopViewGeographicMapCellTypeFactory, 'getEndType', 0)
+  return (((self.maxTileId_pBasicTopViewGeographicMapCellTypeFactory - 2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+java_overload(BasicTopViewGeographicMapCellTypeFactory, 'getEndType', 0, nil, '')
 BasicTopViewGeographicMapCellTypeFactory.getEmptyType = =>
   return self.FLOOR_CELL_TYPE\getTypes()[1]
-java_overload(BasicTopViewGeographicMapCellTypeFactory, 'getEmptyType', 0)
+java_overload(BasicTopViewGeographicMapCellTypeFactory, 'getEmptyType', 0, nil, '')
 BasicTopViewGeographicMapCellTypeFactory.isPath = (cellType) =>
   if self.FLOOR_CELL_TYPE\isType(cellType)
     return true
@@ -263,10 +358,10 @@ BasicTopViewGeographicMapCellTypeFactory.isPath = (cellType) =>
 do
   jm_fn_3 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'GeographicMapCellType'))
-  java_overload(BasicTopViewGeographicMapCellTypeFactory, 'isPath', 1, jm_fn_3)
+  java_overload(BasicTopViewGeographicMapCellTypeFactory, 'isPath', 1, jm_fn_3, 'ClassOrInterfaceType:GeographicMapCellType')
 BasicTopViewGeographicMapCellTypeFactory.toString = =>
-  return tostring(StringMaker.new()\append('key: WALL/BLOCK_CELL_TYPE: ')\append(tostring(self.BLOCK_CELL_TYPE))\append('key: FLOOR_CELL_TYPE: ')\append(tostring(self.FLOOR_CELL_TYPE))\append('key: OTHER_CELL_TYPE: ')\append(tostring(self.OTHER_CELL_TYPE))\append('key: OFF_MAP_CELL_TYPE: ')\append(tostring(self.OFF_MAP_CELL_TYPE))\append('key: DOOR_CELL_TYPE: ')\append(tostring(self.DOOR_CELL_TYPE))\append('key: STAIRS_DOWN_CELL_TYPE: ')\append(tostring(self.STAIRS_DOWN_CELL_TYPE))\append('key: STAIRS_UP_CELL_TYPE: ')\append(tostring(self.STAIRS_UP_CELL_TYPE)))
-java_overload(BasicTopViewGeographicMapCellTypeFactory, 'toString', 0)
+  return require('allbinary_java').to_string(StringMaker.new()\append('key: WALL/BLOCK_CELL_TYPE: ')\append(require('allbinary_java').to_string(self.BLOCK_CELL_TYPE))\append('key: FLOOR_CELL_TYPE: ')\append(require('allbinary_java').to_string(self.FLOOR_CELL_TYPE))\append('key: OTHER_CELL_TYPE: ')\append(require('allbinary_java').to_string(self.OTHER_CELL_TYPE))\append('key: OFF_MAP_CELL_TYPE: ')\append(require('allbinary_java').to_string(self.OFF_MAP_CELL_TYPE))\append('key: DOOR_CELL_TYPE: ')\append(require('allbinary_java').to_string(self.DOOR_CELL_TYPE))\append('key: STAIRS_DOWN_CELL_TYPE: ')\append(require('allbinary_java').to_string(self.STAIRS_DOWN_CELL_TYPE))\append('key: STAIRS_UP_CELL_TYPE: ')\append(require('allbinary_java').to_string(self.STAIRS_UP_CELL_TYPE)))
+java_overload(BasicTopViewGeographicMapCellTypeFactory, 'toString', 0, nil, '')
 BasicTopViewGeographicMapCellTypeFactory.__tostring = (self) ->
   return self\toString()
 return BasicTopViewGeographicMapCellTypeFactory

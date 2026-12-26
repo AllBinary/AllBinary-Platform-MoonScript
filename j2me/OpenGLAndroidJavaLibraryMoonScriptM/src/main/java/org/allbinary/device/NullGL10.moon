@@ -17,10 +17,13 @@ package.loaded['org.allbinary.device.NullGL10'] = NullGL10
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -90,22 +93,90 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 NullGL10.__index = NullGL10
 NullGL10.className = 'NullGL10'
 NullGL10.javaClassName = 'org.allbinary.device.NullGL10'
@@ -119,6 +190,7 @@ NullGL10.new = ->
 NullGL10.glActiveTexture = (texture) =>
   return
 NullGL10.glAlphaFunc = (func, ref) =>
+  ref = ref + 0.0
   return
 NullGL10.glAlphaFuncx = (func, ref) =>
   return
@@ -129,10 +201,15 @@ NullGL10.glBlendFunc = (sfactor, dfactor) =>
 NullGL10.glClear = (mask) =>
   return
 NullGL10.glClearColor = (red, green, blue, alpha) =>
+  red = red + 0.0
+  green = green + 0.0
+  blue = blue + 0.0
+  alpha = alpha + 0.0
   return
 NullGL10.glClearColorx = (red, green, blue, alpha) =>
   return
 NullGL10.glClearDepthf = (depth) =>
+  depth = depth + 0.0
   return
 NullGL10.glClearDepthx = (depth) =>
   return
@@ -141,6 +218,10 @@ NullGL10.glClearStencil = (s) =>
 NullGL10.glClientActiveTexture = (texture) =>
   return
 NullGL10.glColor4f = (red, green, blue, alpha) =>
+  red = red + 0.0
+  green = green + 0.0
+  blue = blue + 0.0
+  alpha = alpha + 0.0
   return
 NullGL10.glColor4x = (red, green, blue, alpha) =>
   return
@@ -176,6 +257,8 @@ NullGL10.glDepthFunc = (func) =>
 NullGL10.glDepthMask = (flag) =>
   return
 NullGL10.glDepthRangef = (zNear, zFar) =>
+  zNear = zNear + 0.0
+  zFar = zFar + 0.0
   return
 NullGL10.glDepthRangex = (zNear, zFar) =>
   return
@@ -196,6 +279,7 @@ NullGL10.glFinish = =>
 NullGL10.glFlush = =>
   return
 NullGL10.glFogf = (pname, param) =>
+  param = param + 0.0
   return
 NullGL10.glFogfv_j3 = (pname, params, offset) =>
   return
@@ -228,6 +312,12 @@ NullGL10.glFogxv__jdispatcher = NullGL10.glFogxv
 NullGL10.glFrontFace = (mode) =>
   return
 NullGL10.glFrustumf = (left, right, bottom, top, zNear, zFar) =>
+  left = left + 0.0
+  right = right + 0.0
+  bottom = bottom + 0.0
+  top = top + 0.0
+  zNear = zNear + 0.0
+  zFar = zFar + 0.0
   return
 NullGL10.glFrustumx = (left, right, bottom, top, zNear, zFar) =>
   return
@@ -264,6 +354,7 @@ NullGL10.glGetString = (name) =>
 NullGL10.glHint = (target, mode) =>
   return
 NullGL10.glLightModelf = (pname, param) =>
+  param = param + 0.0
   return
 NullGL10.glLightModelfv_j3 = (pname, params, offset) =>
   return
@@ -294,6 +385,7 @@ NullGL10.glLightModelxv = (...) =>
   return
 NullGL10.glLightModelxv__jdispatcher = NullGL10.glLightModelxv
 NullGL10.glLightf = (light, pname, param) =>
+  param = param + 0.0
   return
 NullGL10.glLightfv_j4 = (light, pname, params, offset) =>
   return
@@ -324,6 +416,7 @@ NullGL10.glLightxv = (...) =>
   return
 NullGL10.glLightxv__jdispatcher = NullGL10.glLightxv
 NullGL10.glLineWidth = (width) =>
+  width = width + 0.0
   return
 NullGL10.glLineWidthx = (width) =>
   return
@@ -358,6 +451,7 @@ NullGL10.glLoadMatrixx__jdispatcher = NullGL10.glLoadMatrixx
 NullGL10.glLogicOp = (opcode) =>
   return
 NullGL10.glMaterialf = (face, pname, param) =>
+  param = param + 0.0
   return
 NullGL10.glMaterialfv_j4 = (face, pname, params, offset) =>
   return
@@ -416,26 +510,42 @@ NullGL10.glMultMatrixx = (...) =>
   return
 NullGL10.glMultMatrixx__jdispatcher = NullGL10.glMultMatrixx
 NullGL10.glMultiTexCoord4f = (target, s, t, r, q) =>
+  s = s + 0.0
+  t = t + 0.0
+  r = r + 0.0
+  q = q + 0.0
   return
 NullGL10.glMultiTexCoord4x = (target, s, t, r, q) =>
   return
 NullGL10.glNormal3f = (nx, ny, nz) =>
+  nx = nx + 0.0
+  ny = ny + 0.0
+  nz = nz + 0.0
   return
 NullGL10.glNormal3x = (nx, ny, nz) =>
   return
 NullGL10.glNormalPointer = (type, stride, pointer) =>
   return
 NullGL10.glOrthof = (left, right, bottom, top, zNear, zFar) =>
+  left = left + 0.0
+  right = right + 0.0
+  bottom = bottom + 0.0
+  top = top + 0.0
+  zNear = zNear + 0.0
+  zFar = zFar + 0.0
   return
 NullGL10.glOrthox = (left, right, bottom, top, zNear, zFar) =>
   return
 NullGL10.glPixelStorei = (pname, param) =>
   return
 NullGL10.glPointSize = (size) =>
+  size = size + 0.0
   return
 NullGL10.glPointSizex = (size) =>
   return
 NullGL10.glPolygonOffset = (factor, units) =>
+  factor = factor + 0.0
+  units = units + 0.0
   return
 NullGL10.glPolygonOffsetx = (factor, units) =>
   return
@@ -446,14 +556,22 @@ NullGL10.glPushMatrix = =>
 NullGL10.glReadPixels = (x, y, width, height, format, type, pixels) =>
   return
 NullGL10.glRotatef = (angle, x, y, z) =>
+  angle = angle + 0.0
+  x = x + 0.0
+  y = y + 0.0
+  z = z + 0.0
   return
 NullGL10.glRotatex = (angle, x, y, z) =>
   return
 NullGL10.glSampleCoverage = (value, invert) =>
+  value = value + 0.0
   return
 NullGL10.glSampleCoveragex = (value, invert) =>
   return
 NullGL10.glScalef = (x, y, z) =>
+  x = x + 0.0
+  y = y + 0.0
+  z = z + 0.0
   return
 NullGL10.glScalex = (x, y, z) =>
   return
@@ -470,6 +588,7 @@ NullGL10.glStencilOp = (fail, zfail, zpass) =>
 NullGL10.glTexCoordPointer = (size, type, stride, pointer) =>
   return
 NullGL10.glTexEnvf = (target, pname, param) =>
+  param = param + 0.0
   return
 NullGL10.glTexEnvfv_j4 = (target, pname, params, offset) =>
   return
@@ -502,12 +621,16 @@ NullGL10.glTexEnvxv__jdispatcher = NullGL10.glTexEnvxv
 NullGL10.glTexImage2D = (target, level, internalformat, width, height, border, format, type, pixels) =>
   return
 NullGL10.glTexParameterf = (target, pname, param) =>
+  param = param + 0.0
   return
 NullGL10.glTexParameterx = (target, pname, param) =>
   return
 NullGL10.glTexSubImage2D = (target, level, xoffset, yoffset, width, height, format, type, pixels) =>
   return
 NullGL10.glTranslatef = (x, y, z) =>
+  x = x + 0.0
+  y = y + 0.0
+  z = z + 0.0
   return
 NullGL10.glTranslatex = (x, y, z) =>
   return

@@ -17,10 +17,13 @@ package.loaded['org.allbinary.logic.visual.transform.info.TransformInfoDomNode']
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -98,31 +101,99 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 TransformInfoDomNode.__index = TransformInfoDomNode
 TransformInfoDomNode.className = 'TransformInfoDomNode'
 TransformInfoDomNode.javaClassName = 'org.allbinary.logic.visual.transform.info.TransformInfoDomNode'
 TransformInfoDomNode._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  if self.transformInfoInterface == nil
-    self.transformInfoInterface = nil
-  if self.mappedName == nil
-    self.mappedName = nil
+  if self.transformInfoInterface_pTransformInfoDomNode == nil
+    self.transformInfoInterface_pTransformInfoDomNode = nil
+  if self.mappedName_pTransformInfoDomNode == nil
+    self.mappedName_pTransformInfoDomNode = nil
   return
 TransformInfoDomNode._jinit = (self, ...) ->
   count = select('#', ...)
@@ -149,7 +220,7 @@ TransformInfoDomNode._new2 = (self, ...) ->
 TransformInfoDomNode._new1_1 = (self, node) ->
   TransformInfoDomNode._init_fields(self)
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-    self.logUtil\putF(require('allbinary_java').to_string('Constructing TransformInfo From TransformInfoDomNode: ') .. require('allbinary_java').to_string(node\getNodeName()), self, 'TransformInfoDomNode(Node node)')
+    self.logUtil\putF('Constructing TransformInfo From TransformInfoDomNode: ' .. require('allbinary_java').to_string(node\getNodeName()), self, 'TransformInfoDomNode(Node node)')
   transformInfoData = TransformInfoData.getInstance()
   attributes = node\getAttributes()
   attrNode = attributes\getNamedItem(transformInfoData.NAME)
@@ -161,9 +232,9 @@ TransformInfoDomNode._new1_1 = (self, node) ->
       stringBuffer\append('Constructing Complete TransformInfo Node For: ')
       stringBuffer\append(name)
       stringBuffer\append(' with ')
-      stringBuffer\appendint(java_int(nodeList\getLength()))
+      stringBuffer\appendint(nodeList\getLength())
       stringBuffer\append(' children')
-      self.logUtil\putF(tostring(stringBuffer), self, 'TransformInfoObjectConfigComponent(Node node)')
+      self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, 'TransformInfoObjectConfigComponent(Node node)')
     objectFileNameNode = DomSearchHelper.getNode(transformInfoData.OBJECTFILENAME, nodeList)
     objectFileName = DomNodeHelper.getTextNodeValue(objectFileNameNode)
     objectConfigFileNameNode = DomSearchHelper.getNode(transformInfoData.OBJECTCONFIGFILENAME, nodeList)
@@ -172,50 +243,50 @@ TransformInfoDomNode._new1_1 = (self, node) ->
     templateFileName = DomNodeHelper.getTextNodeValue(templateFileNameNode)
     dataFileNameNode = DomSearchHelper.getNode(transformInfoData.DATAFILENAME, nodeList)
     dataFileName = DomNodeHelper.getTextNodeValue(dataFileNameNode)
-    self.transformInfoInterface = TransformInfo.new(name, objectFileName, objectConfigFileName, templateFileName, dataFileName)
+    self.transformInfoInterface_pTransformInfoDomNode = TransformInfo.new(name, objectFileName, objectConfigFileName, templateFileName, dataFileName)
   else
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
       stringBuffer = StringMaker.new()
       stringBuffer\append('Constructing Partial TransformInfo Node For: ')
       stringBuffer\append(name)
       stringBuffer\append(' with ')
-      stringBuffer\appendint(java_int(nodeList\getLength()))
+      stringBuffer\appendint(nodeList\getLength())
       stringBuffer\append(' children')
-      self.logUtil\putF(tostring(stringBuffer), self, 'TransformInfoObjectConfigComponent(Node node)')
-    self.transformInfoInterface = TransformInfo.new(name)
+      self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, 'TransformInfoObjectConfigComponent(Node node)')
+    self.transformInfoInterface_pTransformInfoDomNode = TransformInfo.new(name)
   templateAttrNode = attributes\getNamedItem(transformInfoData.MAPPED)
   if not rawequal(templateAttrNode, nil)
-    self.mappedName = templateAttrNode\getValue()
+    self.mappedName_pTransformInfoDomNode = templateAttrNode\getValue()
   else
-    self.mappedName = self\getTransformInfoInterface()\getName()
+    self.mappedName_pTransformInfoDomNode = self\getTransformInfoInterface()\getName()
   return self
 TransformInfoDomNode._new1_2 = (self, transformInfoInterface) ->
   TransformInfoDomNode._init_fields(self)
-  self.transformInfoInterface = transformInfoInterface
-  self.mappedName = transformInfoInterface\getName()
+  self.transformInfoInterface_pTransformInfoDomNode = transformInfoInterface
+  self.mappedName_pTransformInfoDomNode = transformInfoInterface\getName()
   return self
 TransformInfoDomNode._new2_1 = (self, transformInfoInterface, mappedName) ->
   TransformInfoDomNode._init_fields(self)
-  self.transformInfoInterface = transformInfoInterface
-  self.mappedName = mappedName
+  self.transformInfoInterface_pTransformInfoDomNode = transformInfoInterface
+  self.mappedName_pTransformInfoDomNode = mappedName
   return self
 TransformInfoDomNode._new2_2 = (self, name, mappedName) ->
   TransformInfoDomNode._init_fields(self)
-  self.transformInfoInterface = TransformInfo.new(name)
-  self.mappedName = mappedName
+  self.transformInfoInterface_pTransformInfoDomNode = TransformInfo.new(name)
+  self.mappedName_pTransformInfoDomNode = mappedName
   return self
 TransformInfoDomNode.getTransformInfoInterface = =>
-  return self.transformInfoInterface
+  return self.transformInfoInterface_pTransformInfoDomNode
 TransformInfoDomNode.getMappedName = =>
-  return self.mappedName
+  return self.mappedName_pTransformInfoDomNode
 TransformInfoDomNode.getReplaceKey = =>
   stringBuffer = StringMaker.new()
   stringBuffer\append('<transform:component name=\"')
   stringBuffer\append('body')
   stringBuffer\append('\"/>')
-  key = tostring(stringBuffer)
+  key = require('allbinary_java').to_string(stringBuffer)
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-    self.logUtil\putF(require('allbinary_java').to_string('Component Key: ') .. require('allbinary_java').to_string(key), self, 'getReplaceKey()')
+    self.logUtil\putF('Component Key: ' .. require('allbinary_java').to_string(key), self, 'getReplaceKey()')
   return key
 return TransformInfoDomNode
 

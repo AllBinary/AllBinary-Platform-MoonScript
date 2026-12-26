@@ -17,10 +17,13 @@ package.loaded['org.allbinary.business.installer.Initializer'] = Initializer
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -101,97 +104,165 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 Initializer.__index = Initializer
 Initializer.className = 'Initializer'
 Initializer.javaClassName = 'org.allbinary.business.installer.Initializer'
 Initializer._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  if self.userJdbcDriver == nil
-    self.userJdbcDriver = nil
-  if self.userName == nil
-    self.userName = nil
-  if self.userUserName == nil
-    self.userUserName = nil
-  if self.userPassword == nil
-    self.userPassword = nil
-  if self.userSchema == nil
-    self.userSchema = nil
-  if self.userServer == nil
-    self.userServer = nil
-  if self.userPort == nil
-    self.userPort = nil
-  if self.historyJdbcDriver == nil
-    self.historyJdbcDriver = nil
-  if self.historyName == nil
-    self.historyName = nil
-  if self.historyUserName == nil
-    self.historyUserName = nil
-  if self.historyPassword == nil
-    self.historyPassword = nil
-  if self.historySchema == nil
-    self.historySchema = nil
-  if self.historyServer == nil
-    self.historyServer = nil
-  if self.historyPort == nil
-    self.historyPort = nil
-  if self.logJdbcDriver == nil
-    self.logJdbcDriver = nil
-  if self.logName == nil
-    self.logName = nil
-  if self.logUserName == nil
-    self.logUserName = nil
-  if self.logPassword == nil
-    self.logPassword = nil
-  if self.logSchema == nil
-    self.logSchema = nil
-  if self.logServer == nil
-    self.logServer = nil
-  if self.logPort == nil
-    self.logPort = nil
-  if self.inventoryJdbcDriver == nil
-    self.inventoryJdbcDriver = nil
-  if self.inventoryName == nil
-    self.inventoryName = nil
-  if self.inventoryUserName == nil
-    self.inventoryUserName = nil
-  if self.inventoryPassword == nil
-    self.inventoryPassword = nil
-  if self.inventorySchema == nil
-    self.inventorySchema = nil
-  if self.inventoryServer == nil
-    self.inventoryServer = nil
-  if self.inventoryPort == nil
-    self.inventoryPort = nil
-  if self.staticPagesJdbcDriver == nil
-    self.staticPagesJdbcDriver = nil
-  if self.staticPagesName == nil
-    self.staticPagesName = nil
-  if self.staticPagesUserName == nil
-    self.staticPagesUserName = nil
-  if self.staticPagesPassword == nil
-    self.staticPagesPassword = nil
-  if self.staticPagesSchema == nil
-    self.staticPagesSchema = nil
-  if self.staticPagesServer == nil
-    self.staticPagesServer = nil
-  if self.staticPagesPort == nil
-    self.staticPagesPort = nil
+  if self.userJdbcDriver_pInitializer == nil
+    self.userJdbcDriver_pInitializer = nil
+  if self.userName_pInitializer == nil
+    self.userName_pInitializer = nil
+  if self.userUserName_pInitializer == nil
+    self.userUserName_pInitializer = nil
+  if self.userPassword_pInitializer == nil
+    self.userPassword_pInitializer = nil
+  if self.userSchema_pInitializer == nil
+    self.userSchema_pInitializer = nil
+  if self.userServer_pInitializer == nil
+    self.userServer_pInitializer = nil
+  if self.userPort_pInitializer == nil
+    self.userPort_pInitializer = nil
+  if self.historyJdbcDriver_pInitializer == nil
+    self.historyJdbcDriver_pInitializer = nil
+  if self.historyName_pInitializer == nil
+    self.historyName_pInitializer = nil
+  if self.historyUserName_pInitializer == nil
+    self.historyUserName_pInitializer = nil
+  if self.historyPassword_pInitializer == nil
+    self.historyPassword_pInitializer = nil
+  if self.historySchema_pInitializer == nil
+    self.historySchema_pInitializer = nil
+  if self.historyServer_pInitializer == nil
+    self.historyServer_pInitializer = nil
+  if self.historyPort_pInitializer == nil
+    self.historyPort_pInitializer = nil
+  if self.logJdbcDriver_pInitializer == nil
+    self.logJdbcDriver_pInitializer = nil
+  if self.logName_pInitializer == nil
+    self.logName_pInitializer = nil
+  if self.logUserName_pInitializer == nil
+    self.logUserName_pInitializer = nil
+  if self.logPassword_pInitializer == nil
+    self.logPassword_pInitializer = nil
+  if self.logSchema_pInitializer == nil
+    self.logSchema_pInitializer = nil
+  if self.logServer_pInitializer == nil
+    self.logServer_pInitializer = nil
+  if self.logPort_pInitializer == nil
+    self.logPort_pInitializer = nil
+  if self.inventoryJdbcDriver_pInitializer == nil
+    self.inventoryJdbcDriver_pInitializer = nil
+  if self.inventoryName_pInitializer == nil
+    self.inventoryName_pInitializer = nil
+  if self.inventoryUserName_pInitializer == nil
+    self.inventoryUserName_pInitializer = nil
+  if self.inventoryPassword_pInitializer == nil
+    self.inventoryPassword_pInitializer = nil
+  if self.inventorySchema_pInitializer == nil
+    self.inventorySchema_pInitializer = nil
+  if self.inventoryServer_pInitializer == nil
+    self.inventoryServer_pInitializer = nil
+  if self.inventoryPort_pInitializer == nil
+    self.inventoryPort_pInitializer = nil
+  if self.staticPagesJdbcDriver_pInitializer == nil
+    self.staticPagesJdbcDriver_pInitializer = nil
+  if self.staticPagesName_pInitializer == nil
+    self.staticPagesName_pInitializer = nil
+  if self.staticPagesUserName_pInitializer == nil
+    self.staticPagesUserName_pInitializer = nil
+  if self.staticPagesPassword_pInitializer == nil
+    self.staticPagesPassword_pInitializer = nil
+  if self.staticPagesSchema_pInitializer == nil
+    self.staticPagesSchema_pInitializer = nil
+  if self.staticPagesServer_pInitializer == nil
+    self.staticPagesServer_pInitializer = nil
+  if self.staticPagesPort_pInitializer == nil
+    self.staticPagesPort_pInitializer = nil
   return
 Initializer._jinit = (self, ...) ->
   count = select('#', ...)
@@ -224,7 +295,7 @@ Initializer._new1_1 = (self, map) ->
     stringBuffer\append(key)
     stringBuffer\append(' Value: ')
     stringBuffer\append(values[1])
-    self.logUtil\putF(tostring(stringBuffer), self, 'getFormData()')
+    self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, 'getFormData()')
   self\getFormData(hashMap)
   return self
 Initializer._new1_2 = (self, initHashMap) ->
@@ -234,48 +305,51 @@ Initializer._new1_2 = (self, initHashMap) ->
 Initializer.getFormData = (hashMap) =>
   jm_fn_3 = ->
     initializerData = InitializerData.getInstance()
-    self.userJdbcDriver = hashMap\get(initializerData.CUSTOMERJDBCDRIVER)
-    self.userName = hashMap\get(initializerData.CUSTOMERNAME)
-    self.userUserName = hashMap\get(initializerData.CUSTOMERUSERNAME)
-    self.userPassword = hashMap\get(initializerData.CUSTOMERPASSWORD)
-    self.userSchema = hashMap\get(initializerData.CUSTOMERSCHEMA)
-    self.userServer = hashMap\get(initializerData.CUSTOMERSERVER)
-    self.userPort = hashMap\get(initializerData.CUSTOMERPORT)
-    self.historyJdbcDriver = hashMap\get(initializerData.HISTORYJDBCDRIVER)
-    self.historyName = hashMap\get(initializerData.HISTORYNAME)
-    self.historyUserName = hashMap\get(initializerData.HISTORYUSERNAME)
-    self.historyPassword = hashMap\get(initializerData.HISTORYPASSWORD)
-    self.historySchema = hashMap\get(initializerData.HISTORYSCHEMA)
-    self.historyServer = hashMap\get(initializerData.HISTORYSERVER)
-    self.historyPort = hashMap\get(initializerData.HISTORYPORT)
-    self.logJdbcDriver = hashMap\get(initializerData.LOGJDBCDRIVER)
-    self.logName = hashMap\get(initializerData.LOGNAME)
-    self.logUserName = hashMap\get(initializerData.LOGUSERNAME)
-    self.logPassword = hashMap\get(initializerData.LOGPASSWORD)
-    self.logSchema = hashMap\get(initializerData.LOGSCHEMA)
-    self.logServer = hashMap\get(initializerData.LOGSERVER)
-    self.logPort = hashMap\get(initializerData.LOGPORT)
-    self.inventoryJdbcDriver = hashMap\get(initializerData.INVENTORYJDBCDRIVER)
-    self.inventoryName = hashMap\get(initializerData.INVENTORYNAME)
-    self.inventoryUserName = hashMap\get(initializerData.INVENTORYUSERNAME)
-    self.inventoryPassword = hashMap\get(initializerData.INVENTORYPASSWORD)
-    self.inventorySchema = hashMap\get(initializerData.INVENTORYSCHEMA)
-    self.inventoryServer = hashMap\get(initializerData.INVENTORYSERVER)
-    self.inventoryPort = hashMap\get(initializerData.INVENTORYPORT)
-    self.staticPagesJdbcDriver = hashMap\get(initializerData.STATICPAGESJDBCDRIVER)
-    self.staticPagesName = hashMap\get(initializerData.STATICPAGESNAME)
-    self.staticPagesUserName = hashMap\get(initializerData.STATICPAGESUSERNAME)
-    self.staticPagesPassword = hashMap\get(initializerData.STATICPAGESPASSWORD)
-    self.staticPagesSchema = hashMap\get(initializerData.STATICPAGESSCHEMA)
-    self.staticPagesServer = hashMap\get(initializerData.STATICPAGESSERVER)
-    self.staticPagesPort = hashMap\get(initializerData.STATICPAGESPORT)
+    self.userJdbcDriver_pInitializer = hashMap\get(initializerData.CUSTOMERJDBCDRIVER)
+    self.userName_pInitializer = hashMap\get(initializerData.CUSTOMERNAME)
+    self.userUserName_pInitializer = hashMap\get(initializerData.CUSTOMERUSERNAME)
+    self.userPassword_pInitializer = hashMap\get(initializerData.CUSTOMERPASSWORD)
+    self.userSchema_pInitializer = hashMap\get(initializerData.CUSTOMERSCHEMA)
+    self.userServer_pInitializer = hashMap\get(initializerData.CUSTOMERSERVER)
+    self.userPort_pInitializer = hashMap\get(initializerData.CUSTOMERPORT)
+    self.historyJdbcDriver_pInitializer = hashMap\get(initializerData.HISTORYJDBCDRIVER)
+    self.historyName_pInitializer = hashMap\get(initializerData.HISTORYNAME)
+    self.historyUserName_pInitializer = hashMap\get(initializerData.HISTORYUSERNAME)
+    self.historyPassword_pInitializer = hashMap\get(initializerData.HISTORYPASSWORD)
+    self.historySchema_pInitializer = hashMap\get(initializerData.HISTORYSCHEMA)
+    self.historyServer_pInitializer = hashMap\get(initializerData.HISTORYSERVER)
+    self.historyPort_pInitializer = hashMap\get(initializerData.HISTORYPORT)
+    self.logJdbcDriver_pInitializer = hashMap\get(initializerData.LOGJDBCDRIVER)
+    self.logName_pInitializer = hashMap\get(initializerData.LOGNAME)
+    self.logUserName_pInitializer = hashMap\get(initializerData.LOGUSERNAME)
+    self.logPassword_pInitializer = hashMap\get(initializerData.LOGPASSWORD)
+    self.logSchema_pInitializer = hashMap\get(initializerData.LOGSCHEMA)
+    self.logServer_pInitializer = hashMap\get(initializerData.LOGSERVER)
+    self.logPort_pInitializer = hashMap\get(initializerData.LOGPORT)
+    self.inventoryJdbcDriver_pInitializer = hashMap\get(initializerData.INVENTORYJDBCDRIVER)
+    self.inventoryName_pInitializer = hashMap\get(initializerData.INVENTORYNAME)
+    self.inventoryUserName_pInitializer = hashMap\get(initializerData.INVENTORYUSERNAME)
+    self.inventoryPassword_pInitializer = hashMap\get(initializerData.INVENTORYPASSWORD)
+    self.inventorySchema_pInitializer = hashMap\get(initializerData.INVENTORYSCHEMA)
+    self.inventoryServer_pInitializer = hashMap\get(initializerData.INVENTORYSERVER)
+    self.inventoryPort_pInitializer = hashMap\get(initializerData.INVENTORYPORT)
+    self.staticPagesJdbcDriver_pInitializer = hashMap\get(initializerData.STATICPAGESJDBCDRIVER)
+    self.staticPagesName_pInitializer = hashMap\get(initializerData.STATICPAGESNAME)
+    self.staticPagesUserName_pInitializer = hashMap\get(initializerData.STATICPAGESUSERNAME)
+    self.staticPagesPassword_pInitializer = hashMap\get(initializerData.STATICPAGESPASSWORD)
+    self.staticPagesSchema_pInitializer = hashMap\get(initializerData.STATICPAGESSCHEMA)
+    self.staticPagesServer_pInitializer = hashMap\get(initializerData.STATICPAGESSERVER)
+    self.staticPagesPort_pInitializer = hashMap\get(initializerData.STATICPAGESPORT)
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put('Unable to get form data', self, 'getFormData()', e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put('Unable to get form data', self, 'getFormData()', e)
+  if not try_ok
+    error(try_error, 0)
   return
 Initializer.isJdbcDriverValid = (jdbcDriverClassPathString) =>
   jm_fn_4 = ->
@@ -285,58 +359,61 @@ Initializer.isJdbcDriverValid = (jdbcDriverClassPathString) =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().PRELOADERERROR)
-      commonStrings = CommonStrings.getInstance()
-      self.logUtil\put(commonStrings.EXCEPTION, self, commonStrings.IS_VALID, e)
-    return false
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().PRELOADERERROR)
+        commonStrings = CommonStrings.getInstance()
+        self.logUtil\put(commonStrings.EXCEPTION, self, commonStrings.IS_VALID, e)
+      return false
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
 Initializer.isValid = =>
   isValid = true
-  if not (self\isJdbcDriverValid(self.userJdbcDriver))
+  if not (self\isJdbcDriverValid(self.userJdbcDriver_pInitializer))
     isValid = false
   stringValidationUtil = StringValidationUtil.getInstance()
-  if not (stringValidationUtil\isValidRequired(self.userName, Initializer.MIN, Initializer.MAXDB))
+  if not (stringValidationUtil\isValidRequired(self.userName_pInitializer, Initializer.MIN, Initializer.MAXDB))
     isValid = false
-  if not (stringValidationUtil\isValidRequired(self.userUserName, Initializer.MIN, Initializer.MAX))
+  if not (stringValidationUtil\isValidRequired(self.userUserName_pInitializer, Initializer.MIN, Initializer.MAX))
     isValid = false
-  if not (stringValidationUtil\isValidNotRequired(self.userPassword, Initializer.MINPASSWORD, Initializer.MAX))
+  if not (stringValidationUtil\isValidNotRequired(self.userPassword_pInitializer, Initializer.MINPASSWORD, Initializer.MAX))
     isValid = false
-  if not (self\isJdbcDriverValid(self.historyJdbcDriver))
+  if not (self\isJdbcDriverValid(self.historyJdbcDriver_pInitializer))
     isValid = false
-  if not (stringValidationUtil\isValidRequired(self.historyName, Initializer.MIN, Initializer.MAXDB))
+  if not (stringValidationUtil\isValidRequired(self.historyName_pInitializer, Initializer.MIN, Initializer.MAXDB))
     isValid = false
-  if not (stringValidationUtil\isValidRequired(self.historyUserName, Initializer.MIN, Initializer.MAX))
+  if not (stringValidationUtil\isValidRequired(self.historyUserName_pInitializer, Initializer.MIN, Initializer.MAX))
     isValid = false
-  if not (stringValidationUtil\isValidNotRequired(self.historyPassword, Initializer.MINPASSWORD, Initializer.MAX))
+  if not (stringValidationUtil\isValidNotRequired(self.historyPassword_pInitializer, Initializer.MINPASSWORD, Initializer.MAX))
     isValid = false
-  if not (self\isJdbcDriverValid(self.logJdbcDriver))
+  if not (self\isJdbcDriverValid(self.logJdbcDriver_pInitializer))
     isValid = false
-  if not (stringValidationUtil\isValidRequired(self.logName, Initializer.MIN, Initializer.MAXDB))
+  if not (stringValidationUtil\isValidRequired(self.logName_pInitializer, Initializer.MIN, Initializer.MAXDB))
     isValid = false
-  if not (stringValidationUtil\isValidRequired(self.logUserName, Initializer.MIN, Initializer.MAX))
+  if not (stringValidationUtil\isValidRequired(self.logUserName_pInitializer, Initializer.MIN, Initializer.MAX))
     isValid = false
-  if not (stringValidationUtil\isValidNotRequired(self.logPassword, Initializer.MINPASSWORD, Initializer.MAX))
+  if not (stringValidationUtil\isValidNotRequired(self.logPassword_pInitializer, Initializer.MINPASSWORD, Initializer.MAX))
     isValid = false
-  if not (self\isJdbcDriverValid(self.inventoryJdbcDriver))
+  if not (self\isJdbcDriverValid(self.inventoryJdbcDriver_pInitializer))
     isValid = false
-  if not (stringValidationUtil\isValidRequired(self.inventoryName, Initializer.MIN, Initializer.MAXDB))
+  if not (stringValidationUtil\isValidRequired(self.inventoryName_pInitializer, Initializer.MIN, Initializer.MAXDB))
     isValid = false
-  if not (stringValidationUtil\isValidRequired(self.inventoryUserName, Initializer.MIN, Initializer.MAX))
+  if not (stringValidationUtil\isValidRequired(self.inventoryUserName_pInitializer, Initializer.MIN, Initializer.MAX))
     isValid = false
-  if not (stringValidationUtil\isValidNotRequired(self.inventoryPassword, Initializer.MINPASSWORD, Initializer.MAX))
+  if not (stringValidationUtil\isValidNotRequired(self.inventoryPassword_pInitializer, Initializer.MINPASSWORD, Initializer.MAX))
     isValid = false
-  if not (self\isJdbcDriverValid(self.staticPagesJdbcDriver))
+  if not (self\isJdbcDriverValid(self.staticPagesJdbcDriver_pInitializer))
     isValid = false
-  if not (stringValidationUtil\isValidRequired(self.staticPagesName, Initializer.MIN, Initializer.MAXDB))
+  if not (stringValidationUtil\isValidRequired(self.staticPagesName_pInitializer, Initializer.MIN, Initializer.MAXDB))
     isValid = false
-  if not (stringValidationUtil\isValidRequired(self.staticPagesUserName, Initializer.MIN, Initializer.MAX))
+  if not (stringValidationUtil\isValidRequired(self.staticPagesUserName_pInitializer, Initializer.MIN, Initializer.MAX))
     isValid = false
-  if not (stringValidationUtil\isValidNotRequired(self.staticPagesPassword, Initializer.MINPASSWORD, Initializer.MAX))
+  if not (stringValidationUtil\isValidNotRequired(self.staticPagesPassword_pInitializer, Initializer.MINPASSWORD, Initializer.MAX))
     isValid = false
   return isValid
 Initializer.getJdbcDriverValidationInfo = (jdbcDriver) =>
@@ -344,7 +421,7 @@ Initializer.getJdbcDriverValidationInfo = (jdbcDriver) =>
   stringBuffer\append('The JDBC driver (')
   stringBuffer\append(jdbcDriver)
   stringBuffer\append(') you have provided is not valid.<br/>')
-  return tostring(stringBuffer)
+  return require('allbinary_java').to_string(stringBuffer)
 Initializer.getJdbcDriverSolutionInfo = =>
   stringBuffer = StringMaker.new()
   stringBuffer\append('The following describes the possible problems and solutions regarding the Jdbc Driver error(s):<p/>')
@@ -356,109 +433,109 @@ Initializer.getJdbcDriverSolutionInfo = =>
   stringBuffer\append('Solution: Get a JDBC driver. <br/>')
   stringBuffer\append('3. The JDBC driver you specified is not valid.<br/>')
   stringBuffer\append('Solution: Use a valid JDBC driver.<p/>')
-  return tostring(stringBuffer)
+  return require('allbinary_java').to_string(stringBuffer)
 Initializer.getInvalidInfo = =>
   isJdbcDriversValid = true
   stringBuffer = StringMaker.new()
-  if not (self\isJdbcDriverValid(self.userJdbcDriver))
+  if not (self\isJdbcDriverValid(self.userJdbcDriver_pInitializer))
     isJdbcDriversValid = false
-    stringBuffer\append(self\getJdbcDriverValidationInfo(self.userJdbcDriver))
+    stringBuffer\append(self\getJdbcDriverValidationInfo(self.userJdbcDriver_pInitializer))
   stringValidationUtil = StringValidationUtil.getInstance()
-  if not (stringValidationUtil\isValidRequired(self.userName, Initializer.MIN, Initializer.MAXDB))
-    stringBuffer\append(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('User db name should be < ') .. require('allbinary_java').to_string(Initializer.MAXDB)) .. require('allbinary_java').to_string(' and > ')) .. require('allbinary_java').to_string(Initializer.MIN)) .. require('allbinary_java').to_string(' characters in length.<br />'))
-  if not (stringValidationUtil\isValidRequired(self.userUserName, Initializer.MIN, Initializer.MAX))
-    stringBuffer\append(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('User db username should be < ') .. require('allbinary_java').to_string(Initializer.MAX)) .. require('allbinary_java').to_string(' and > ')) .. require('allbinary_java').to_string(Initializer.MIN)) .. require('allbinary_java').to_string(' characters in length.<br />'))
-  if not (stringValidationUtil\isValidNotRequired(self.userPassword, Initializer.MINPASSWORD, Initializer.MAX))
-    stringBuffer\append(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('User DB password should be < ') .. require('allbinary_java').to_string(Initializer.MAX)) .. require('allbinary_java').to_string(' and > ')) .. require('allbinary_java').to_string(Initializer.MINPASSWORD)) .. require('allbinary_java').to_string(' characters in length.<br />'))
-  if not (self\isJdbcDriverValid(self.historyJdbcDriver))
+  if not (stringValidationUtil\isValidRequired(self.userName_pInitializer, Initializer.MIN, Initializer.MAXDB))
+    stringBuffer\append('User db name should be < ' .. require('allbinary_java').to_string(Initializer.MAXDB) .. ' and > ' .. require('allbinary_java').to_string(Initializer.MIN) .. ' characters in length.<br />')
+  if not (stringValidationUtil\isValidRequired(self.userUserName_pInitializer, Initializer.MIN, Initializer.MAX))
+    stringBuffer\append('User db username should be < ' .. require('allbinary_java').to_string(Initializer.MAX) .. ' and > ' .. require('allbinary_java').to_string(Initializer.MIN) .. ' characters in length.<br />')
+  if not (stringValidationUtil\isValidNotRequired(self.userPassword_pInitializer, Initializer.MINPASSWORD, Initializer.MAX))
+    stringBuffer\append('User DB password should be < ' .. require('allbinary_java').to_string(Initializer.MAX) .. ' and > ' .. require('allbinary_java').to_string(Initializer.MINPASSWORD) .. ' characters in length.<br />')
+  if not (self\isJdbcDriverValid(self.historyJdbcDriver_pInitializer))
     isJdbcDriversValid = false
-    stringBuffer\append(self\getJdbcDriverValidationInfo(self.historyJdbcDriver))
-  if not (stringValidationUtil\isValidRequired(self.historyName, Initializer.MIN, Initializer.MAXDB))
-    stringBuffer\append(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('History db should be < ') .. require('allbinary_java').to_string(Initializer.MAXDB)) .. require('allbinary_java').to_string(' and > ')) .. require('allbinary_java').to_string(Initializer.MIN)) .. require('allbinary_java').to_string(' characters in length.<br />'))
-  if not (stringValidationUtil\isValidRequired(self.historyUserName, Initializer.MIN, Initializer.MAX))
-    stringBuffer\append(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('History db username should be < ') .. require('allbinary_java').to_string(Initializer.MAX)) .. require('allbinary_java').to_string(' and > ')) .. require('allbinary_java').to_string(Initializer.MIN)) .. require('allbinary_java').to_string(' characters in length.<br />'))
-  if not (stringValidationUtil\isValidNotRequired(self.historyPassword, Initializer.MINPASSWORD, Initializer.MAX))
-    stringBuffer\append(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('History db password should be < ') .. require('allbinary_java').to_string(Initializer.MAX)) .. require('allbinary_java').to_string(' and > ')) .. require('allbinary_java').to_string(Initializer.MINPASSWORD)) .. require('allbinary_java').to_string(' characters in length.<br />'))
-  if not (self\isJdbcDriverValid(self.logJdbcDriver))
+    stringBuffer\append(self\getJdbcDriverValidationInfo(self.historyJdbcDriver_pInitializer))
+  if not (stringValidationUtil\isValidRequired(self.historyName_pInitializer, Initializer.MIN, Initializer.MAXDB))
+    stringBuffer\append('History db should be < ' .. require('allbinary_java').to_string(Initializer.MAXDB) .. ' and > ' .. require('allbinary_java').to_string(Initializer.MIN) .. ' characters in length.<br />')
+  if not (stringValidationUtil\isValidRequired(self.historyUserName_pInitializer, Initializer.MIN, Initializer.MAX))
+    stringBuffer\append('History db username should be < ' .. require('allbinary_java').to_string(Initializer.MAX) .. ' and > ' .. require('allbinary_java').to_string(Initializer.MIN) .. ' characters in length.<br />')
+  if not (stringValidationUtil\isValidNotRequired(self.historyPassword_pInitializer, Initializer.MINPASSWORD, Initializer.MAX))
+    stringBuffer\append('History db password should be < ' .. require('allbinary_java').to_string(Initializer.MAX) .. ' and > ' .. require('allbinary_java').to_string(Initializer.MINPASSWORD) .. ' characters in length.<br />')
+  if not (self\isJdbcDriverValid(self.logJdbcDriver_pInitializer))
     isJdbcDriversValid = false
-    stringBuffer\append(self\getJdbcDriverValidationInfo(self.logJdbcDriver))
-  if not (stringValidationUtil\isValidRequired(self.logName, Initializer.MIN, Initializer.MAXDB))
-    stringBuffer\append(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('Log db should be < ') .. require('allbinary_java').to_string(Initializer.MAXDB)) .. require('allbinary_java').to_string(' and > ')) .. require('allbinary_java').to_string(Initializer.MIN)) .. require('allbinary_java').to_string(' characters in length.<br />'))
-  if not (stringValidationUtil\isValidRequired(self.logUserName, Initializer.MIN, Initializer.MAX))
-    stringBuffer\append(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('Log db username should be < ') .. require('allbinary_java').to_string(Initializer.MAX)) .. require('allbinary_java').to_string(' and > ')) .. require('allbinary_java').to_string(Initializer.MIN)) .. require('allbinary_java').to_string(' characters in length.<br />'))
-  if not (stringValidationUtil\isValidNotRequired(self.logPassword, Initializer.MINPASSWORD, Initializer.MAX))
-    stringBuffer\append(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('Log db password should be < ') .. require('allbinary_java').to_string(Initializer.MAX)) .. require('allbinary_java').to_string(' and > ')) .. require('allbinary_java').to_string(Initializer.MINPASSWORD)) .. require('allbinary_java').to_string(' characters in length.<br />'))
-  if not (self\isJdbcDriverValid(self.inventoryJdbcDriver))
+    stringBuffer\append(self\getJdbcDriverValidationInfo(self.logJdbcDriver_pInitializer))
+  if not (stringValidationUtil\isValidRequired(self.logName_pInitializer, Initializer.MIN, Initializer.MAXDB))
+    stringBuffer\append('Log db should be < ' .. require('allbinary_java').to_string(Initializer.MAXDB) .. ' and > ' .. require('allbinary_java').to_string(Initializer.MIN) .. ' characters in length.<br />')
+  if not (stringValidationUtil\isValidRequired(self.logUserName_pInitializer, Initializer.MIN, Initializer.MAX))
+    stringBuffer\append('Log db username should be < ' .. require('allbinary_java').to_string(Initializer.MAX) .. ' and > ' .. require('allbinary_java').to_string(Initializer.MIN) .. ' characters in length.<br />')
+  if not (stringValidationUtil\isValidNotRequired(self.logPassword_pInitializer, Initializer.MINPASSWORD, Initializer.MAX))
+    stringBuffer\append('Log db password should be < ' .. require('allbinary_java').to_string(Initializer.MAX) .. ' and > ' .. require('allbinary_java').to_string(Initializer.MINPASSWORD) .. ' characters in length.<br />')
+  if not (self\isJdbcDriverValid(self.inventoryJdbcDriver_pInitializer))
     isJdbcDriversValid = false
-    stringBuffer\append(self\getJdbcDriverValidationInfo(self.inventoryJdbcDriver))
-  if not (stringValidationUtil\isValidRequired(self.inventoryName, Initializer.MIN, Initializer.MAXDB))
-    stringBuffer\append(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('Inventory db should be < ') .. require('allbinary_java').to_string(Initializer.MAXDB)) .. require('allbinary_java').to_string(' and > ')) .. require('allbinary_java').to_string(Initializer.MIN)) .. require('allbinary_java').to_string(' characters in length.<br />'))
-  if not (stringValidationUtil\isValidRequired(self.inventoryUserName, Initializer.MIN, Initializer.MAX))
-    stringBuffer\append(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('Inventory db username should be < ') .. require('allbinary_java').to_string(Initializer.MAX)) .. require('allbinary_java').to_string(' and > ')) .. require('allbinary_java').to_string(Initializer.MIN)) .. require('allbinary_java').to_string(' characters in length.<br />'))
-  if not (stringValidationUtil\isValidNotRequired(self.inventoryPassword, Initializer.MINPASSWORD, Initializer.MAX))
-    stringBuffer\append(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('Inventory DB password should be < ') .. require('allbinary_java').to_string(Initializer.MAX)) .. require('allbinary_java').to_string(' and > ')) .. require('allbinary_java').to_string(Initializer.MINPASSWORD)) .. require('allbinary_java').to_string(' characters in length.<br />'))
-  if not (self\isJdbcDriverValid(self.staticPagesJdbcDriver))
+    stringBuffer\append(self\getJdbcDriverValidationInfo(self.inventoryJdbcDriver_pInitializer))
+  if not (stringValidationUtil\isValidRequired(self.inventoryName_pInitializer, Initializer.MIN, Initializer.MAXDB))
+    stringBuffer\append('Inventory db should be < ' .. require('allbinary_java').to_string(Initializer.MAXDB) .. ' and > ' .. require('allbinary_java').to_string(Initializer.MIN) .. ' characters in length.<br />')
+  if not (stringValidationUtil\isValidRequired(self.inventoryUserName_pInitializer, Initializer.MIN, Initializer.MAX))
+    stringBuffer\append('Inventory db username should be < ' .. require('allbinary_java').to_string(Initializer.MAX) .. ' and > ' .. require('allbinary_java').to_string(Initializer.MIN) .. ' characters in length.<br />')
+  if not (stringValidationUtil\isValidNotRequired(self.inventoryPassword_pInitializer, Initializer.MINPASSWORD, Initializer.MAX))
+    stringBuffer\append('Inventory DB password should be < ' .. require('allbinary_java').to_string(Initializer.MAX) .. ' and > ' .. require('allbinary_java').to_string(Initializer.MINPASSWORD) .. ' characters in length.<br />')
+  if not (self\isJdbcDriverValid(self.staticPagesJdbcDriver_pInitializer))
     isJdbcDriversValid = false
-    stringBuffer\append(self\getJdbcDriverValidationInfo(self.staticPagesJdbcDriver))
-  if not (stringValidationUtil\isValidRequired(self.staticPagesName, Initializer.MIN, Initializer.MAXDB))
-    stringBuffer\append(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('Static Pages db should be < ') .. require('allbinary_java').to_string(Initializer.MAXDB)) .. require('allbinary_java').to_string(' and > ')) .. require('allbinary_java').to_string(Initializer.MIN)) .. require('allbinary_java').to_string(' characters in length.<br />'))
-  if not (stringValidationUtil\isValidRequired(self.staticPagesUserName, Initializer.MIN, Initializer.MAX))
-    stringBuffer\append(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('Static Pages db username should be < ') .. require('allbinary_java').to_string(Initializer.MAX)) .. require('allbinary_java').to_string(' and > ')) .. require('allbinary_java').to_string(Initializer.MIN)) .. require('allbinary_java').to_string(' characters in length.<br />'))
-  if not (stringValidationUtil\isValidNotRequired(self.staticPagesPassword, Initializer.MINPASSWORD, Initializer.MAX))
-    stringBuffer\append(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('Static Pages DB password should be < ') .. require('allbinary_java').to_string(Initializer.MAX)) .. require('allbinary_java').to_string(' and > ')) .. require('allbinary_java').to_string(Initializer.MINPASSWORD)) .. require('allbinary_java').to_string(' characters in length.<br />'))
+    stringBuffer\append(self\getJdbcDriverValidationInfo(self.staticPagesJdbcDriver_pInitializer))
+  if not (stringValidationUtil\isValidRequired(self.staticPagesName_pInitializer, Initializer.MIN, Initializer.MAXDB))
+    stringBuffer\append('Static Pages db should be < ' .. require('allbinary_java').to_string(Initializer.MAXDB) .. ' and > ' .. require('allbinary_java').to_string(Initializer.MIN) .. ' characters in length.<br />')
+  if not (stringValidationUtil\isValidRequired(self.staticPagesUserName_pInitializer, Initializer.MIN, Initializer.MAX))
+    stringBuffer\append('Static Pages db username should be < ' .. require('allbinary_java').to_string(Initializer.MAX) .. ' and > ' .. require('allbinary_java').to_string(Initializer.MIN) .. ' characters in length.<br />')
+  if not (stringValidationUtil\isValidNotRequired(self.staticPagesPassword_pInitializer, Initializer.MINPASSWORD, Initializer.MAX))
+    stringBuffer\append('Static Pages DB password should be < ' .. require('allbinary_java').to_string(Initializer.MAX) .. ' and > ' .. require('allbinary_java').to_string(Initializer.MINPASSWORD) .. ' characters in length.<br />')
   if not (isJdbcDriversValid)
     stringBuffer\append(self\getJdbcDriverSolutionInfo())
-  return tostring(stringBuffer)
+  return require('allbinary_java').to_string(stringBuffer)
 Initializer.set = =>
   self.logUtil\putF('Creating DB connection files', self, 'set()')
   userDbInitInfo = UserDbInitInfo.new(false)
-  userDbInitInfo\setJdbcDriver(self.userJdbcDriver)
-  userDbInitInfo\setName(self.userName)
-  userDbInitInfo\setUserName(self.userUserName)
-  userDbInitInfo\setPassword(self.userPassword)
-  userDbInitInfo\setSchema(self.userSchema)
-  userDbInitInfo\setServer(self.userServer)
-  userDbInitInfo\setPort(self.userPort)
+  userDbInitInfo\setJdbcDriver(self.userJdbcDriver_pInitializer)
+  userDbInitInfo\setName(self.userName_pInitializer)
+  userDbInitInfo\setUserName(self.userUserName_pInitializer)
+  userDbInitInfo\setPassword(self.userPassword_pInitializer)
+  userDbInitInfo\setSchema(self.userSchema_pInitializer)
+  userDbInitInfo\setServer(self.userServer_pInitializer)
+  userDbInitInfo\setPort(self.userPort_pInitializer)
   userDbInitInfo\setHasRead(true)
   userDbInitInfo\write()
   historyDbInitInfo = HistoryDbInitInfo.new(false)
-  historyDbInitInfo\setJdbcDriver(self.historyJdbcDriver)
-  historyDbInitInfo\setName(self.historyName)
-  historyDbInitInfo\setUserName(self.historyUserName)
-  historyDbInitInfo\setPassword(self.historyPassword)
-  historyDbInitInfo\setSchema(self.historySchema)
-  historyDbInitInfo\setServer(self.historyServer)
-  historyDbInitInfo\setPort(self.historyPort)
+  historyDbInitInfo\setJdbcDriver(self.historyJdbcDriver_pInitializer)
+  historyDbInitInfo\setName(self.historyName_pInitializer)
+  historyDbInitInfo\setUserName(self.historyUserName_pInitializer)
+  historyDbInitInfo\setPassword(self.historyPassword_pInitializer)
+  historyDbInitInfo\setSchema(self.historySchema_pInitializer)
+  historyDbInitInfo\setServer(self.historyServer_pInitializer)
+  historyDbInitInfo\setPort(self.historyPort_pInitializer)
   historyDbInitInfo\setHasRead(true)
   historyDbInitInfo\write()
   logDbInitInfo = LogDbInitInfo.new(false)
-  logDbInitInfo\setJdbcDriver(self.logJdbcDriver)
-  logDbInitInfo\setName(self.logName)
-  logDbInitInfo\setUserName(self.logUserName)
-  logDbInitInfo\setPassword(self.logPassword)
-  logDbInitInfo\setSchema(self.logSchema)
-  logDbInitInfo\setServer(self.logServer)
-  logDbInitInfo\setPort(self.logPort)
+  logDbInitInfo\setJdbcDriver(self.logJdbcDriver_pInitializer)
+  logDbInitInfo\setName(self.logName_pInitializer)
+  logDbInitInfo\setUserName(self.logUserName_pInitializer)
+  logDbInitInfo\setPassword(self.logPassword_pInitializer)
+  logDbInitInfo\setSchema(self.logSchema_pInitializer)
+  logDbInitInfo\setServer(self.logServer_pInitializer)
+  logDbInitInfo\setPort(self.logPort_pInitializer)
   logDbInitInfo\setHasRead(true)
   logDbInitInfo\write()
   staticPagesDbInitInfo = StaticPagesDbInitInfo.new(false)
-  staticPagesDbInitInfo\setJdbcDriver(self.staticPagesJdbcDriver)
-  staticPagesDbInitInfo\setName(self.staticPagesName)
-  staticPagesDbInitInfo\setUserName(self.staticPagesUserName)
-  staticPagesDbInitInfo\setPassword(self.staticPagesPassword)
-  staticPagesDbInitInfo\setSchema(self.staticPagesSchema)
-  staticPagesDbInitInfo\setServer(self.staticPagesServer)
-  staticPagesDbInitInfo\setPort(self.staticPagesPort)
+  staticPagesDbInitInfo\setJdbcDriver(self.staticPagesJdbcDriver_pInitializer)
+  staticPagesDbInitInfo\setName(self.staticPagesName_pInitializer)
+  staticPagesDbInitInfo\setUserName(self.staticPagesUserName_pInitializer)
+  staticPagesDbInitInfo\setPassword(self.staticPagesPassword_pInitializer)
+  staticPagesDbInitInfo\setSchema(self.staticPagesSchema_pInitializer)
+  staticPagesDbInitInfo\setServer(self.staticPagesServer_pInitializer)
+  staticPagesDbInitInfo\setPort(self.staticPagesPort_pInitializer)
   staticPagesDbInitInfo\setHasRead(true)
   staticPagesDbInitInfo\write()
   inventoryDbInitInfo = InventoryDbInitInfo.new(false)
-  inventoryDbInitInfo\setJdbcDriver(self.inventoryJdbcDriver)
-  inventoryDbInitInfo\setName(self.inventoryName)
-  inventoryDbInitInfo\setUserName(self.inventoryUserName)
-  inventoryDbInitInfo\setPassword(self.inventoryPassword)
-  inventoryDbInitInfo\setSchema(self.inventorySchema)
-  inventoryDbInitInfo\setServer(self.inventoryServer)
-  inventoryDbInitInfo\setPort(self.inventoryPort)
+  inventoryDbInitInfo\setJdbcDriver(self.inventoryJdbcDriver_pInitializer)
+  inventoryDbInitInfo\setName(self.inventoryName_pInitializer)
+  inventoryDbInitInfo\setUserName(self.inventoryUserName_pInitializer)
+  inventoryDbInitInfo\setPassword(self.inventoryPassword_pInitializer)
+  inventoryDbInitInfo\setSchema(self.inventorySchema_pInitializer)
+  inventoryDbInitInfo\setServer(self.inventoryServer_pInitializer)
+  inventoryDbInitInfo\setPort(self.inventoryPort_pInitializer)
   inventoryDbInitInfo\setHasRead(true)
   inventoryDbInitInfo\write()
   self.logUtil\putF('Created DB connection files', self, 'set()')

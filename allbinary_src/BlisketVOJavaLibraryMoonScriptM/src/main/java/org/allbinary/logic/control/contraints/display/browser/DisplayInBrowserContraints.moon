@@ -17,10 +17,13 @@ package.loaded['org.allbinary.logic.control.contraints.display.browser.DisplayIn
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -31,22 +34,90 @@ java_real = (class_jm) ->
   return class_jm
 Node = java_lazy('org.w3c.dom.Node')
 DisplayInBrowserContraintsInterface = require('org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraintsInterface')
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 DisplayInBrowserContraints.__index = DisplayInBrowserContraints
 DisplayInBrowserContraints.className = 'DisplayInBrowserContraints'
 DisplayInBrowserContraints.javaClassName = 'org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraints'
@@ -54,14 +125,14 @@ DisplayInBrowserContraints.java_implements = ' DisplayInBrowserContraintsInterfa
 DisplayInBrowserContraints.java_interfaces = ->
   return {DisplayInBrowserContraintsInterface}
 DisplayInBrowserContraints._init_fields = =>
-  if self.frameable == nil
-    self.frameable = false
-  if self.mountable == nil
-    self.mountable = false
-  if self.quickFrameable == nil
-    self.quickFrameable = false
-  if self.mountedLink == nil
-    self.mountedLink = nil
+  if self.frameable_pDisplayInBrowserContraints == nil
+    self.frameable_pDisplayInBrowserContraints = false
+  if self.mountable_pDisplayInBrowserContraints == nil
+    self.mountable_pDisplayInBrowserContraints = false
+  if self.quickFrameable_pDisplayInBrowserContraints == nil
+    self.quickFrameable_pDisplayInBrowserContraints = false
+  if self.mountedLink_pDisplayInBrowserContraints == nil
+    self.mountedLink_pDisplayInBrowserContraints = nil
   return
 DisplayInBrowserContraints._jinit = (self, node) ->
   DisplayInBrowserContraints._init_fields(self)
@@ -71,24 +142,24 @@ DisplayInBrowserContraints.new = (...) ->
   DisplayInBrowserContraints._jinit(self, ...)
   return self
 DisplayInBrowserContraints.isMountable = =>
-  return self.mountable
+  return self.mountable_pDisplayInBrowserContraints
 DisplayInBrowserContraints.setMountable = (mountable) =>
-  self.mountable = mountable
+  self.mountable_pDisplayInBrowserContraints = mountable
   return
 DisplayInBrowserContraints.isFrameable = =>
-  return self.frameable
+  return self.frameable_pDisplayInBrowserContraints
 DisplayInBrowserContraints.setFrameable = (frameable) =>
-  self.frameable = frameable
+  self.frameable_pDisplayInBrowserContraints = frameable
   return
 DisplayInBrowserContraints.isQuickFrameable = =>
-  return self.quickFrameable
+  return self.quickFrameable_pDisplayInBrowserContraints
 DisplayInBrowserContraints.setQuickFrameable = (quickFrameable) =>
-  self.quickFrameable = quickFrameable
+  self.quickFrameable_pDisplayInBrowserContraints = quickFrameable
   return
 DisplayInBrowserContraints.getMountedLink = =>
-  return self.mountedLink
+  return self.mountedLink_pDisplayInBrowserContraints
 DisplayInBrowserContraints.setMountedLink = (mountedLink) =>
-  self.mountedLink = mountedLink
+  self.mountedLink_pDisplayInBrowserContraints = mountedLink
   return
 return DisplayInBrowserContraints
 

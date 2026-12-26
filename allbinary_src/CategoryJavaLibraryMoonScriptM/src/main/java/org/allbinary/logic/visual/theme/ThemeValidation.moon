@@ -17,10 +17,13 @@ package.loaded['org.allbinary.logic.visual.theme.ThemeValidation'] = ThemeValida
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -121,22 +124,90 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 ThemeValidation.__index = ThemeValidation
 ThemeValidation.className = 'ThemeValidation'
 ThemeValidation.javaClassName = 'org.allbinary.logic.visual.theme.ThemeValidation'
@@ -146,20 +217,20 @@ ThemeValidation.java_interfaces = ->
 ThemeValidation._init_fields = =>
   self.logUtil = LogUtil.getInstance()
   self.commonStrings = CommonStrings.getInstance()
-  if self.transformInfoInterface == nil
-    self.transformInfoInterface = nil
-  if self.styleValidationInterface == nil
-    self.styleValidationInterface = nil
-  if self.themeName == nil
-    self.themeName = nil
-  if self.themePreviewImageName == nil
-    self.themePreviewImageName = nil
-  if self.webAppAbPath == nil
-    self.webAppAbPath = nil
-  if self.categoryAbPath == nil
-    self.categoryAbPath = nil
-  if self.fileAbPath == nil
-    self.fileAbPath = nil
+  if self.transformInfoInterface_pThemeValidation == nil
+    self.transformInfoInterface_pThemeValidation = nil
+  if self.styleValidationInterface_pThemeValidation == nil
+    self.styleValidationInterface_pThemeValidation = nil
+  if self.themeName_pThemeValidation == nil
+    self.themeName_pThemeValidation = nil
+  if self.themePreviewImageName_pThemeValidation == nil
+    self.themePreviewImageName_pThemeValidation = nil
+  if self.webAppAbPath_pThemeValidation == nil
+    self.webAppAbPath_pThemeValidation = nil
+  if self.categoryAbPath_pThemeValidation == nil
+    self.categoryAbPath_pThemeValidation = nil
+  if self.fileAbPath_pThemeValidation == nil
+    self.fileAbPath_pThemeValidation = nil
   return
 ThemeValidation._jinit = (self, ...) ->
   count = select('#', ...)
@@ -180,44 +251,44 @@ ThemeValidation._new2 = (self, ...) ->
   return ThemeValidation._new2_2(self, ...)
 ThemeValidation._new3 = (self, transformInfoInterface, cssStyleValidation, categoryThemePath) ->
   ThemeValidation._init_fields(self)
-  self.transformInfoInterface = transformInfoInterface
+  self.transformInfoInterface_pThemeValidation = transformInfoInterface
   pathData = AbPathData.getInstance()
   pathUtil = PathUtil.getInstance()
-  self.categoryAbPath = pathUtil\removeNameFromPath(categoryThemePath)
-  self.themeName = pathData\getNameFromPath(categoryThemePath)
-  self.styleValidationInterface = cssStyleValidation
+  self.categoryAbPath_pThemeValidation = pathUtil\removeNameFromPath(categoryThemePath)
+  self.themeName_pThemeValidation = pathData\getNameFromPath(categoryThemePath)
+  self.styleValidationInterface_pThemeValidation = cssStyleValidation
   self\init()
   return self
 ThemeValidation._new2_1 = (self, transformInfoInterface, hashMap) ->
   ThemeValidation._init_fields(self)
-  self.transformInfoInterface = transformInfoInterface
+  self.transformInfoInterface_pThemeValidation = transformInfoInterface
   categoryThemeAbPath = AbPath.new(hashMap\get(ThemeData.getInstance().PATH), StringUtil.getInstance().EMPTY_STRING)
   pathData = AbPathData.getInstance()
   pathUtil = PathUtil.getInstance()
-  self.categoryAbPath = pathUtil\removeNameFromPath(tostring(categoryThemeAbPath))
-  self.themeName = pathData\getNameFromPath(tostring(categoryThemeAbPath))
+  self.categoryAbPath_pThemeValidation = pathUtil\removeNameFromPath(require('allbinary_java').to_string(categoryThemeAbPath))
+  self.themeName_pThemeValidation = pathData\getNameFromPath(require('allbinary_java').to_string(categoryThemeAbPath))
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
     stringBuffer = StringMaker.new()
     stringBuffer\append('CategoryThemePath: ')
-    stringBuffer\append(tostring(categoryThemeAbPath))
+    stringBuffer\append(require('allbinary_java').to_string(categoryThemeAbPath))
     stringBuffer\append(' & CategoryPath: ')
-    stringBuffer\append(tostring(self.categoryAbPath))
+    stringBuffer\append(require('allbinary_java').to_string(self.categoryAbPath_pThemeValidation))
     stringBuffer\append(' & ThemeName: ')
-    stringBuffer\append(self.themeName)
-    self.logUtil\putF('Http Request Constructor', self, tostring(stringBuffer))
+    stringBuffer\append(self.themeName_pThemeValidation)
+    self.logUtil\putF('Http Request Constructor', self, require('allbinary_java').to_string(stringBuffer))
   self\init()
   return self
 ThemeValidation._new2_2 = (self, storeThemeCategoryInterface, node) ->
   ThemeValidation._init_fields(self)
-  self.transformInfoInterface = storeThemeCategoryInterface\getTransformInfoInterface()
-  self.categoryAbPath = storeThemeCategoryInterface\getPath()
+  self.transformInfoInterface_pThemeValidation = storeThemeCategoryInterface\getTransformInfoInterface()
+  self.categoryAbPath_pThemeValidation = storeThemeCategoryInterface\getPath()
   themeNameNode = DomSearchHelper.getNode(ThemeData.getInstance().NAME, node\getChildNodes())
   valueNode = DomSearchHelper.getNode(DomData.VALUE, themeNameNode\getChildNodes())
-  self.themeName = DomNodeHelper.getTextNodeValue(valueNode)
+  self.themeName_pThemeValidation = DomNodeHelper.getTextNodeValue(valueNode)
   previewImageNameNode = DomSearchHelper.getNode(ThemeData.getInstance().PREVIEW_IMAGE_NAME, node\getChildNodes())
   previewImageNameValueNode = DomSearchHelper.getNode(DomData.VALUE, previewImageNameNode\getChildNodes())
-  self.themePreviewImageName = DomNodeHelper.getTextNodeValue(previewImageNameValueNode)
-  self.webAppAbPath = storeThemeCategoryInterface\getWebAppPath()
+  self.themePreviewImageName_pThemeValidation = DomNodeHelper.getTextNodeValue(previewImageNameValueNode)
+  self.webAppAbPath_pThemeValidation = storeThemeCategoryInterface\getWebAppPath()
   self\init(storeThemeCategoryInterface)
   return self
 ThemeValidation.init_j0 = =>
@@ -227,8 +298,8 @@ ThemeValidation.init_j0 = =>
   self\init(rootStoreThemeCategoryInterface)
   return
 ThemeValidation.init_j1 = (storeThemeCategoryInterface) =>
-  self.fileAbPath = AbPath.new(require('allbinary_java').to_string(tostring(storeThemeCategoryInterface\getRootFilePath())) .. require('allbinary_java').to_string(tostring(self.categoryAbPath)), StringUtil.getInstance().EMPTY_STRING)
-  self.webAppAbPath = storeThemeCategoryInterface\getWebAppPath()
+  self.fileAbPath_pThemeValidation = AbPath.new(require('allbinary_java').to_string(require('allbinary_java').to_string(storeThemeCategoryInterface\getRootFilePath())) .. require('allbinary_java').to_string(require('allbinary_java').to_string(self.categoryAbPath_pThemeValidation)), StringUtil.getInstance().EMPTY_STRING)
+  self.webAppAbPath_pThemeValidation = storeThemeCategoryInterface\getWebAppPath()
   return
 ThemeValidation.init = (...) =>
   count = select('#', ...)
@@ -240,46 +311,49 @@ ThemeValidation.init = (...) =>
   return
 ThemeValidation.init__jdispatcher = ThemeValidation.init
 ThemeValidation.getTransformInfoInterface = =>
-  return self.transformInfoInterface
+  return self.transformInfoInterface_pThemeValidation
 ThemeValidation.getName = =>
-  return self.themeName
+  return self.themeName_pThemeValidation
 ThemeValidation.getPreviewImageName = =>
-  return self.themePreviewImageName
+  return self.themePreviewImageName_pThemeValidation
 ThemeValidation.getPreviewImagePath = =>
-  return require('allbinary_java').to_string(tostring(self.webAppAbPath)) .. require('allbinary_java').to_string(tostring(self.categoryAbPath))
+  return require('allbinary_java').to_string(require('allbinary_java').to_string(self.webAppAbPath_pThemeValidation)) .. require('allbinary_java').to_string(require('allbinary_java').to_string(self.categoryAbPath_pThemeValidation))
 ThemeValidation.getPath = =>
-  return tostring(self.categoryAbPath)
+  return require('allbinary_java').to_string(self.categoryAbPath_pThemeValidation)
 ThemeValidation.getCssStyleValidation = =>
-  if rawequal(self.styleValidationInterface, nil)
-    cssStyleFileAbPath = AbPath.new(tostring(self.fileAbPath), require('allbinary_java').to_string(require('allbinary_java').to_string(self.themeName) .. require('allbinary_java').to_string(AbPathData.getInstance().EXTENSION_SEP)) .. require('allbinary_java').to_string(CategoryData.getInstance().UNCRYPTED_EXTENSION))
+  if rawequal(self.styleValidationInterface_pThemeValidation, nil)
+    cssStyleFileAbPath = AbPath.new(require('allbinary_java').to_string(self.fileAbPath_pThemeValidation), require('allbinary_java').to_string(self.themeName_pThemeValidation) .. require('allbinary_java').to_string(AbPathData.getInstance().EXTENSION_SEP) .. require('allbinary_java').to_string(CategoryData.getInstance().UNCRYPTED_EXTENSION))
     cryptFileReader = CryptFileReader.new(CategoryData.getInstance().UNCRYPTED_EXTENSION, CategoryData.getInstance().ENCRYPTED_EXTENSION)
     document = DomDocumentHelper.create(cryptFileReader\get(cssStyleFileAbPath))
-    self.styleValidationInterface = CssStyleValidation.new(document)
-  return self.styleValidationInterface
+    self.styleValidationInterface_pThemeValidation = CssStyleValidation.new(document)
+  return self.styleValidationInterface_pThemeValidation
 ThemeValidation.isValid = =>
   jm_fn_3 = ->
     isValid = true
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
       self.logUtil\putF(self.commonStrings.START, self, self.commonStrings.IS_VALID)
-    if not (StringValidationUtil.getInstance()\isValidRequired(tostring(self.categoryAbPath), AbSqlData.MINSTRING, AbSqlData.MAXSTRING))
+    if not (StringValidationUtil.getInstance()\isValidRequired(require('allbinary_java').to_string(self.categoryAbPath_pThemeValidation), AbSqlData.MINSTRING, AbSqlData.MAXSTRING))
       isValid = false
-    if not (StringValidationUtil.getInstance()\isValidRequired(self.themeName, AbSqlData.MINSTRING, AbSqlData.MAXSTRING))
+    if not (StringValidationUtil.getInstance()\isValidRequired(self.themeName_pThemeValidation, AbSqlData.MINSTRING, AbSqlData.MAXSTRING))
       isValid = false
     if not (self\getCssStyleValidation()\isValid())
       isValid = false
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-      self.logUtil\putF(require('allbinary_java').to_string('End: ') .. require('allbinary_java').to_string(isValid), self, self.commonStrings.IS_VALID)
+      self.logUtil\putF('End: ' .. require('allbinary_java').to_string(isValid), self, self.commonStrings.IS_VALID)
     do
       return '__jreturn', isValid
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
-      self.logUtil\put('Failed to validate form', self, self.commonStrings.IS_VALID, e)
-    return false
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
+        self.logUtil\put('Failed to validate form', self, self.commonStrings.IS_VALID, e)
+      return false
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
@@ -288,16 +362,19 @@ ThemeValidation.validationInfo = =>
     stringBuffer = StringMaker.new()
     stringBuffer\append('Theme Validation Error')
     do
-      return '__jreturn', tostring(stringBuffer)
+      return '__jreturn', require('allbinary_java').to_string(stringBuffer)
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEWERROR)
-      self.logUtil\put('Failed to generate validation error info', self, 'validationInfo()', e)
-    return 'Error Validating Form'
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEWERROR)
+        self.logUtil\put('Failed to generate validation error info', self, 'validationInfo()', e)
+      return 'Error Validating Form'
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return

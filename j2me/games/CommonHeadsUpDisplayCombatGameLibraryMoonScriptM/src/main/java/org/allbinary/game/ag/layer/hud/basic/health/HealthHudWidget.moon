@@ -17,10 +17,13 @@ package.loaded['org.allbinary.game.ag.layer.hud.basic.health.HealthHudWidget'] =
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -43,10 +46,11 @@ TimeDelayHelper = java_lazy('org.allbinary.time.TimeDelayHelper')
 local java_new_array
 java_new_array = (default, size, ...) ->
   array = {n: size}
-  for index = 1, size
-    if select('#', ...) > 0
+  if select('#', ...) > 0
+    for index = 1, size
       array[index] = java_new_array(default, ...)
-    else
+  else
+    for index = 1, size
       array[index] = default
   return array
 local java_typed_array
@@ -111,6 +115,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -122,25 +129,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -151,39 +179,124 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_super_found = setmetatable({}, {__mode: 'k'})
 local java_super
 java_super = (class_jm, name, count) ->
+  byName = java_super_found[class_jm]
+  byCount = byName and byName[name]
+  found = byCount and byCount[count]
+  if found != nil
+    return found
   mangled = name .. '_j' .. count
   current = class_jm
   while type(current) == 'table'
     method = rawget(current, mangled)
+    if method == nil
+      method = rawget(current, name)
+      if method != nil and method == rawget(current, name .. '__jdispatcher')
+        method = nil
     if method != nil
-      return method
-    method = rawget(current, name)
-    if method != nil and method != rawget(current, name .. '__jdispatcher')
-      return method
+      found = method
+      break
     parent = getmetatable(current)
     index = parent and parent.__index
     if index == current
       index = nil
     current = index
-  return class_jm[name]
+  if found == nil
+    return class_jm[name]
+  if byName == nil
+    byName = {}
+    java_super_found[class_jm] = byName
+  if byCount == nil
+    byCount = {}
+    byName[name] = byCount
+  byCount[count] = found
+  return found
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 HealthHudWidget.__index = HealthHudWidget
 HealthHudWidget.className = 'HealthHudWidget'
 HealthHudWidget.javaClassName = 'org.allbinary.game.ag.layer.hud.basic.health.HealthHudWidget'
@@ -192,21 +305,21 @@ HealthHudWidget.java_implements = ' PaintableInterface HealthListenerInterface '
 HealthHudWidget.java_interfaces = ->
   return {PaintableInterface, HealthListenerInterface}
 HealthHudWidget._init_fields = =>
-  if self.healthScale == nil
-    self.healthScale = 0
+  if self.healthScale_pHealthHudWidget == nil
+    self.healthScale_pHealthHudWidget = 0
   if self.animationInterface == nil
     self.animationInterface = nil
   if self.healthInterface == nil
     self.healthInterface = nil
   if self.max == nil
     self.max = 0
-  if self.xArray == nil
-    self.xArray = nil
-  self.gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()
-  self.timeDelayHelper = NoTimeDelayHelper.SINGLETON
-  self.slowBeatTimeDelayHelper = TimeDelayHelper.new(1280)
-  self.mediumBeatTimeDelayHelper = TimeDelayHelper.new(640)
-  self.fastBeatTimeDelayHelper = TimeDelayHelper.new(320)
+  if self.xArray_pHealthHudWidget == nil
+    self.xArray_pHealthHudWidget = nil
+  self.gameTickTimeDelayHelper_pHealthHudWidget = GameTickTimeDelayHelperFactory.getInstance()
+  self.timeDelayHelper_pHealthHudWidget = NoTimeDelayHelper.SINGLETON
+  self.slowBeatTimeDelayHelper_pHealthHudWidget = TimeDelayHelper.new(1280)
+  self.mediumBeatTimeDelayHelper_pHealthHudWidget = TimeDelayHelper.new(640)
+  self.fastBeatTimeDelayHelper_pHealthHudWidget = TimeDelayHelper.new(320)
   return
 HealthHudWidget._jinit = (self, animationInterface, healthInterface, location, direction) ->
   java_super_init(BasicHud, self, location, direction, 2, BasicColorFactory.getInstance().WHITE)
@@ -214,11 +327,11 @@ HealthHudWidget._jinit = (self, animationInterface, healthInterface, location, d
   self.animationInterface = animationInterface
   self.healthInterface = healthInterface
   self.healthInterface\addListener(self)
-  self.healthScale = (self.healthInterface\getMaxHealth() / 6) + 1
+  self.healthScale_pHealthHudWidget = (java_idiv(self.healthInterface\getMaxHealth(), 6)) + 1
   self\onHealthChange()
-  self.updateMaxWidth = healthInterface\getMaxHealth() * 16
+  self.updateMaxWidth = (((healthInterface\getMaxHealth() * 16) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
   self.updateMaxHeight = 16
-  self.xArray = java_typed_array('I', java_new_array(0, 30))
+  self.xArray_pHealthHudWidget = java_typed_array('I', java_new_array(0, 30))
   self\update()
   return self
 HealthHudWidget.new = (...) ->
@@ -226,11 +339,11 @@ HealthHudWidget.new = (...) ->
   HealthHudWidget._jinit(self, ...)
   return self
 HealthHudWidget.update = =>
-  if not rawequal(self.xArray, nil)
-    for index = 0, (self.xArray.n or (#self.xArray)) - 1
-      self.xArray[index + 1] = self\getX() + (index * 16)
+  if not rawequal(self.xArray_pHealthHudWidget, nil)
+    for index = 0, (self.xArray_pHealthHudWidget.n or (#self.xArray_pHealthHudWidget)) - 1
+      self.xArray_pHealthHudWidget[index + 1] = (((self\getX() + (index * 16)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
   return
-java_overload(HealthHudWidget, 'update', 0)
+java_overload(HealthHudWidget, 'update', 0, nil, '')
 HealthHudWidget.setX = (x) =>
   java_super(BasicHud, 'setX', 1)(self, x)
   self\update()
@@ -238,35 +351,35 @@ HealthHudWidget.setX = (x) =>
 do
   jm_fn_3 = (java_a1) ->
     return true and type(java_a1) == 'number'
-  java_overload(HealthHudWidget, 'setX', 1, jm_fn_3)
+  java_overload(HealthHudWidget, 'setX', 1, jm_fn_3, 'INT:')
 HealthHudWidget.onHealthChange = =>
-  self.max = (self.healthInterface\getHealth() / self.healthScale)
-  self.timeDelayHelper = NoTimeDelayHelper.SINGLETON
+  self.max = (java_idiv(self.healthInterface\getHealth(), self.healthScale_pHealthHudWidget))
+  self.timeDelayHelper_pHealthHudWidget = NoTimeDelayHelper.SINGLETON
   if self.max <= 1 and self.healthInterface\isAlive()
     self.max = 1
-    if self.healthScale - self.healthInterface\getHealth() > java_idiv((self.healthScale * 2), 3)
-      self.timeDelayHelper = self.slowBeatTimeDelayHelper
-    elseif self.healthScale - self.healthInterface\getHealth() > java_idiv(self.healthScale, 3)
-      self.timeDelayHelper = self.mediumBeatTimeDelayHelper
+    if (((self.healthScale_pHealthHudWidget - self.healthInterface\getHealth()) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) > java_idiv(((((self.healthScale_pHealthHudWidget * 2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)), 3)
+      self.timeDelayHelper_pHealthHudWidget = self.slowBeatTimeDelayHelper_pHealthHudWidget
+    elseif (((self.healthScale_pHealthHudWidget - self.healthInterface\getHealth()) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) > java_idiv(self.healthScale_pHealthHudWidget, 3)
+      self.timeDelayHelper_pHealthHudWidget = self.mediumBeatTimeDelayHelper_pHealthHudWidget
     else
-      self.timeDelayHelper = self.fastBeatTimeDelayHelper
+      self.timeDelayHelper_pHealthHudWidget = self.fastBeatTimeDelayHelper_pHealthHudWidget
   return
-java_overload(HealthHudWidget, 'onHealthChange', 0)
+java_overload(HealthHudWidget, 'onHealthChange', 0, nil, '')
 HealthHudWidget.paint = (graphics) =>
   self.myFontProcessor\process(graphics)
   for index = 0, self.max - 1
-    if self.timeDelayHelper\isTime(self.gameTickTimeDelayHelper.startTime)
-      self.animationInterface\paintXY(graphics, self.xArray[index + 1], self\getY())
+    if self.timeDelayHelper_pHealthHudWidget\isTime(self.gameTickTimeDelayHelper_pHealthHudWidget.startTime)
+      self.animationInterface\paintXY(graphics, self.xArray_pHealthHudWidget[index + 1], self\getY())
   return
 do
   jm_fn_4 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-  java_overload(HealthHudWidget, 'paint', 1, jm_fn_4)
+  java_overload(HealthHudWidget, 'paint', 1, jm_fn_4, 'ClassOrInterfaceType:Graphics')
 HealthHudWidget.paintThreed = (graphics) =>
   return
 do
   jm_fn_5 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-  java_overload(HealthHudWidget, 'paintThreed', 1, jm_fn_5)
+  java_overload(HealthHudWidget, 'paintThreed', 1, jm_fn_5, 'ClassOrInterfaceType:Graphics')
 return HealthHudWidget
 

@@ -17,10 +17,13 @@ package.loaded['org.allbinary.input.automation.module.generic.configuration.prof
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -104,6 +107,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -115,25 +121,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -144,44 +171,112 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 GenericProfileActionJPanel.__index = GenericProfileActionJPanel
 GenericProfileActionJPanel.className = 'GenericProfileActionJPanel'
 GenericProfileActionJPanel.javaClassName = 'org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionJPanel'
 setmetatable(GenericProfileActionJPanel, {__index: JPanel})
 GenericProfileActionJPanel._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  if self.genericProfileAction == nil
-    self.genericProfileAction = nil
-  if self.genericProfileActionScriptJPanel == nil
-    self.genericProfileActionScriptJPanel = nil
-  if self.blankProfileActionScriptJPanel == nil
-    self.blankProfileActionScriptJPanel = nil
-  if self.genericProfileActionScriptJScrollPane == nil
-    self.genericProfileActionScriptJScrollPane = nil
-  if self.ifJLabel == nil
-    self.ifJLabel = nil
-  if self.newAlwaysJButton == nil
-    self.newAlwaysJButton = nil
-  if self.newColorAtJButton == nil
-    self.newColorAtJButton = nil
-  if self.newTimeIntervalJButton == nil
-    self.newTimeIntervalJButton = nil
+  if self.genericProfileAction_pGenericProfileActionJPanel == nil
+    self.genericProfileAction_pGenericProfileActionJPanel = nil
+  if self.genericProfileActionScriptJPanel_pGenericProfileActionJPanel == nil
+    self.genericProfileActionScriptJPanel_pGenericProfileActionJPanel = nil
+  if self.blankProfileActionScriptJPanel_pGenericProfileActionJPanel == nil
+    self.blankProfileActionScriptJPanel_pGenericProfileActionJPanel = nil
+  if self.genericProfileActionScriptJScrollPane_pGenericProfileActionJPanel == nil
+    self.genericProfileActionScriptJScrollPane_pGenericProfileActionJPanel = nil
+  if self.ifJLabel_pGenericProfileActionJPanel == nil
+    self.ifJLabel_pGenericProfileActionJPanel = nil
+  if self.newAlwaysJButton_pGenericProfileActionJPanel == nil
+    self.newAlwaysJButton_pGenericProfileActionJPanel = nil
+  if self.newColorAtJButton_pGenericProfileActionJPanel == nil
+    self.newColorAtJButton_pGenericProfileActionJPanel = nil
+  if self.newTimeIntervalJButton_pGenericProfileActionJPanel == nil
+    self.newTimeIntervalJButton_pGenericProfileActionJPanel = nil
   return
 GenericProfileActionJPanel._jinit = (self) ->
   java_super_init(JPanel, self)
@@ -193,56 +288,56 @@ GenericProfileActionJPanel.new = (...) ->
   GenericProfileActionJPanel._jinit(self, ...)
   return self
 GenericProfileActionJPanel.updateProfileActionUI = =>
-  self.blankProfileActionScriptJPanel\removeAll()
+  self.blankProfileActionScriptJPanel_pGenericProfileActionJPanel\removeAll()
   genericProfileActionScriptJPanel = GenericProfileActionScriptJPanel.new()
   JTreeInterfaceFactory.getInstance()\set(genericProfileActionScriptJPanel)
   self\setGenericProfileActionScriptJPanel(genericProfileActionScriptJPanel)
   self\getGenericProfileActionScriptJPanel()\setGenericProfileActionScript(self\getGenericProfileAction()\getGenericProfileActionScript())
   self\getGenericProfileActionScriptJPanel()\updateJTree()
-  layout = self.blankProfileActionScriptJPanel\getLayout()
+  layout = self.blankProfileActionScriptJPanel_pGenericProfileActionJPanel\getLayout()
   layout\setHorizontalGroup(layout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGap(0, 395, require('java.lang.Short').MAX_VALUE)\addComponent(self\getGenericProfileActionScriptJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
   layout\setVerticalGroup(layout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGap(0, 256, require('java.lang.Short').MAX_VALUE)\addComponent(self\getGenericProfileActionScriptJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
   self.logUtil\putF('Updated UI', self, 'updateUI')
   return
-java_overload(GenericProfileActionJPanel, 'updateProfileActionUI', 0)
+java_overload(GenericProfileActionJPanel, 'updateProfileActionUI', 0, nil, '')
 GenericProfileActionJPanel.getGenericProfileAction = =>
-  return self.genericProfileAction
-java_overload(GenericProfileActionJPanel, 'getGenericProfileAction', 0)
+  return self.genericProfileAction_pGenericProfileActionJPanel
+java_overload(GenericProfileActionJPanel, 'getGenericProfileAction', 0, nil, '')
 GenericProfileActionJPanel.setGenericProfileAction = (genericProfileAction) =>
-  self.genericProfileAction = genericProfileAction
+  self.genericProfileAction_pGenericProfileActionJPanel = genericProfileAction
   return
 do
   jm_fn_3 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'GenericProfileAction'))
-  java_overload(GenericProfileActionJPanel, 'setGenericProfileAction', 1, jm_fn_3)
+  java_overload(GenericProfileActionJPanel, 'setGenericProfileAction', 1, jm_fn_3, 'ClassOrInterfaceType:GenericProfileAction')
 GenericProfileActionJPanel.getGenericProfileActionScriptJPanel = =>
-  return self.genericProfileActionScriptJPanel
-java_overload(GenericProfileActionJPanel, 'getGenericProfileActionScriptJPanel', 0)
+  return self.genericProfileActionScriptJPanel_pGenericProfileActionJPanel
+java_overload(GenericProfileActionJPanel, 'getGenericProfileActionScriptJPanel', 0, nil, '')
 GenericProfileActionJPanel.setGenericProfileActionScriptJPanel = (genericProfileActionScriptJPanel) =>
-  self.genericProfileActionScriptJPanel = genericProfileActionScriptJPanel
+  self.genericProfileActionScriptJPanel_pGenericProfileActionJPanel = genericProfileActionScriptJPanel
   return
 do
   jm_fn_4 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'GenericProfileActionScriptJPanel'))
-  java_overload(GenericProfileActionJPanel, 'setGenericProfileActionScriptJPanel', 1, jm_fn_4)
+  java_overload(GenericProfileActionJPanel, 'setGenericProfileActionScriptJPanel', 1, jm_fn_4, 'ClassOrInterfaceType:GenericProfileActionScriptJPanel')
 GenericProfileActionJPanel.initComponents = =>
-  self.genericProfileActionScriptJScrollPane = JScrollPane.new()
-  self.blankProfileActionScriptJPanel = JPanel.new()
-  self.ifJLabel = JLabel.new()
-  self.newColorAtJButton = JButton.new()
-  self.newTimeIntervalJButton = JButton.new()
-  self.newAlwaysJButton = JButton.new()
+  self.genericProfileActionScriptJScrollPane_pGenericProfileActionJPanel = JScrollPane.new()
+  self.blankProfileActionScriptJPanel_pGenericProfileActionJPanel = JPanel.new()
+  self.ifJLabel_pGenericProfileActionJPanel = JLabel.new()
+  self.newColorAtJButton_pGenericProfileActionJPanel = JButton.new()
+  self.newTimeIntervalJButton_pGenericProfileActionJPanel = JButton.new()
+  self.newAlwaysJButton_pGenericProfileActionJPanel = JButton.new()
   self\setMinimumSize(Dimension.new(440, 275))
   self\setPreferredSize(Dimension.new(440, 275))
-  self.genericProfileActionScriptJScrollPane\setPreferredSize(Dimension.new(474, 270))
-  self.blankProfileActionScriptJPanel\setMinimumSize(Dimension.new(400, 200))
-  blankProfileActionScriptJPanelLayout = GroupLayout.new(self.blankProfileActionScriptJPanel)
-  self.blankProfileActionScriptJPanel\setLayout(blankProfileActionScriptJPanelLayout)
+  self.genericProfileActionScriptJScrollPane_pGenericProfileActionJPanel\setPreferredSize(Dimension.new(474, 270))
+  self.blankProfileActionScriptJPanel_pGenericProfileActionJPanel\setMinimumSize(Dimension.new(400, 200))
+  blankProfileActionScriptJPanelLayout = GroupLayout.new(self.blankProfileActionScriptJPanel_pGenericProfileActionJPanel)
+  self.blankProfileActionScriptJPanel_pGenericProfileActionJPanel\setLayout(blankProfileActionScriptJPanelLayout)
   blankProfileActionScriptJPanelLayout\setHorizontalGroup(blankProfileActionScriptJPanelLayout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGap(0, 9996, require('java.lang.Short').MAX_VALUE))
   blankProfileActionScriptJPanelLayout\setVerticalGroup(blankProfileActionScriptJPanelLayout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGap(0, 9967, require('java.lang.Short').MAX_VALUE))
-  self.genericProfileActionScriptJScrollPane\setViewportView(self.blankProfileActionScriptJPanel)
-  self.ifJLabel\setText('Conditions:')
-  self.newColorAtJButton\setText('Color Range At')
+  self.genericProfileActionScriptJScrollPane_pGenericProfileActionJPanel\setViewportView(self.blankProfileActionScriptJPanel_pGenericProfileActionJPanel)
+  self.ifJLabel_pGenericProfileActionJPanel\setText('Conditions:')
+  self.newColorAtJButton_pGenericProfileActionJPanel\setText('Color Range At')
   jm_fn_5 = ->
     java_outer_self = self
     o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index: ActionListener})
@@ -251,10 +346,10 @@ GenericProfileActionJPanel.initComponents = =>
       return
     jm_fn_6 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-    java_overload(o, 'actionPerformed', 1, jm_fn_6)
+    java_overload(o, 'actionPerformed', 1, jm_fn_6, 'ClassOrInterfaceType:ActionEvent')
     return o
-  self.newColorAtJButton\addActionListener((jm_fn_5)())
-  self.newTimeIntervalJButton\setText('Time Interval')
+  self.newColorAtJButton_pGenericProfileActionJPanel\addActionListener((jm_fn_5)())
+  self.newTimeIntervalJButton_pGenericProfileActionJPanel\setText('Time Interval')
   jm_fn_7 = ->
     java_outer_self = self
     o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index: ActionListener})
@@ -263,10 +358,10 @@ GenericProfileActionJPanel.initComponents = =>
       return
     jm_fn_8 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-    java_overload(o, 'actionPerformed', 1, jm_fn_8)
+    java_overload(o, 'actionPerformed', 1, jm_fn_8, 'ClassOrInterfaceType:ActionEvent')
     return o
-  self.newTimeIntervalJButton\addActionListener((jm_fn_7)())
-  self.newAlwaysJButton\setText('Always On/Off')
+  self.newTimeIntervalJButton_pGenericProfileActionJPanel\addActionListener((jm_fn_7)())
+  self.newAlwaysJButton_pGenericProfileActionJPanel\setText('Always On/Off')
   jm_fn_9 = ->
     java_outer_self = self
     o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index: ActionListener})
@@ -275,15 +370,15 @@ GenericProfileActionJPanel.initComponents = =>
       return
     jm_fn_10 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-    java_overload(o, 'actionPerformed', 1, jm_fn_10)
+    java_overload(o, 'actionPerformed', 1, jm_fn_10, 'ClassOrInterfaceType:ActionEvent')
     return o
-  self.newAlwaysJButton\addActionListener((jm_fn_9)())
+  self.newAlwaysJButton_pGenericProfileActionJPanel\addActionListener((jm_fn_9)())
   layout = GroupLayout.new(self)
   self\setLayout(layout)
-  layout\setHorizontalGroup(layout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(layout\createSequentialGroup()\addComponent(self.ifJLabel)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addComponent(self.newColorAtJButton)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addComponent(self.newTimeIntervalJButton)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addComponent(self.newAlwaysJButton)\addContainerGap(61, require('java.lang.Short').MAX_VALUE))\addComponent(self.genericProfileActionScriptJScrollPane, GroupLayout.DEFAULT_SIZE, 440, require('java.lang.Short').MAX_VALUE))
-  layout\setVerticalGroup(layout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(layout\createSequentialGroup()\addGroup(layout\createParallelGroup(GroupLayout.Alignment.BASELINE)\addComponent(self.ifJLabel, GroupLayout.PREFERRED_SIZE, 14, GroupLayout.PREFERRED_SIZE)\addComponent(self.newColorAtJButton)\addComponent(self.newTimeIntervalJButton)\addComponent(self.newAlwaysJButton))\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addComponent(self.genericProfileActionScriptJScrollPane, GroupLayout.DEFAULT_SIZE, 246, require('java.lang.Short').MAX_VALUE)))
+  layout\setHorizontalGroup(layout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(layout\createSequentialGroup()\addComponent(self.ifJLabel_pGenericProfileActionJPanel)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addComponent(self.newColorAtJButton_pGenericProfileActionJPanel)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addComponent(self.newTimeIntervalJButton_pGenericProfileActionJPanel)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addComponent(self.newAlwaysJButton_pGenericProfileActionJPanel)\addContainerGap(61, require('java.lang.Short').MAX_VALUE))\addComponent(self.genericProfileActionScriptJScrollPane_pGenericProfileActionJPanel, GroupLayout.DEFAULT_SIZE, 440, require('java.lang.Short').MAX_VALUE))
+  layout\setVerticalGroup(layout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(layout\createSequentialGroup()\addGroup(layout\createParallelGroup(GroupLayout.Alignment.BASELINE)\addComponent(self.ifJLabel_pGenericProfileActionJPanel, GroupLayout.PREFERRED_SIZE, 14, GroupLayout.PREFERRED_SIZE)\addComponent(self.newColorAtJButton_pGenericProfileActionJPanel)\addComponent(self.newTimeIntervalJButton_pGenericProfileActionJPanel)\addComponent(self.newAlwaysJButton_pGenericProfileActionJPanel))\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addComponent(self.genericProfileActionScriptJScrollPane_pGenericProfileActionJPanel, GroupLayout.DEFAULT_SIZE, 246, require('java.lang.Short').MAX_VALUE)))
   return
-java_overload(GenericProfileActionJPanel, 'initComponents', 0)
+java_overload(GenericProfileActionJPanel, 'initComponents', 0, nil, '')
 GenericProfileActionJPanel.newTimeIntervalJButtonActionPerformed = (evt) =>
   self.logUtil\putF('New Time Interval Action Condition', self, 'newTimeIntervalJButtonActionPerformed')
   self\getGenericProfileAction()\getGenericProfileActionScript()\addCondition(TimeIntervalActionScriptCondition.new())
@@ -292,7 +387,7 @@ GenericProfileActionJPanel.newTimeIntervalJButtonActionPerformed = (evt) =>
 do
   jm_fn_11 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-  java_overload(GenericProfileActionJPanel, 'newTimeIntervalJButtonActionPerformed', 1, jm_fn_11)
+  java_overload(GenericProfileActionJPanel, 'newTimeIntervalJButtonActionPerformed', 1, jm_fn_11, 'ClassOrInterfaceType:ActionEvent')
 GenericProfileActionJPanel.newAlwaysJButtonActionPerformed = (evt) =>
   self.logUtil\putF('New EveryTime Action Condition', self, 'newEveryTimeJButtonActionPerformed')
   self\getGenericProfileAction()\getGenericProfileActionScript()\addCondition(AlwaysActionScriptCondition.new())
@@ -301,7 +396,7 @@ GenericProfileActionJPanel.newAlwaysJButtonActionPerformed = (evt) =>
 do
   jm_fn_12 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-  java_overload(GenericProfileActionJPanel, 'newAlwaysJButtonActionPerformed', 1, jm_fn_12)
+  java_overload(GenericProfileActionJPanel, 'newAlwaysJButtonActionPerformed', 1, jm_fn_12, 'ClassOrInterfaceType:ActionEvent')
 GenericProfileActionJPanel.newColorAtJButtonActionPerformed = (evt) =>
   self.logUtil\putF('New Color At Action Condition', self, 'newColorAtJButtonActionPerformed')
   self\getGenericProfileAction()\getGenericProfileActionScript()\addCondition(ColorAtActionScriptCondition.new())
@@ -310,6 +405,6 @@ GenericProfileActionJPanel.newColorAtJButtonActionPerformed = (evt) =>
 do
   jm_fn_13 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-  java_overload(GenericProfileActionJPanel, 'newColorAtJButtonActionPerformed', 1, jm_fn_13)
+  java_overload(GenericProfileActionJPanel, 'newColorAtJButtonActionPerformed', 1, jm_fn_13, 'ClassOrInterfaceType:ActionEvent')
 return GenericProfileActionJPanel
 

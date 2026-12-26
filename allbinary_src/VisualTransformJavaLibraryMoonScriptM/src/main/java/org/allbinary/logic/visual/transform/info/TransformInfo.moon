@@ -17,10 +17,13 @@ package.loaded['org.allbinary.logic.visual.transform.info.TransformInfo'] = Tran
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -121,22 +124,90 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 TransformInfo.__index = TransformInfo
 TransformInfo.className = 'TransformInfo'
 TransformInfo.javaClassName = 'org.allbinary.logic.visual.transform.info.TransformInfo'
@@ -146,27 +217,27 @@ TransformInfo.java_interfaces = ->
 TransformInfo._init_fields = =>
   self.logUtil = LogUtil.getInstance()
   self.commonStrings = CommonStrings.getInstance()
-  self.abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance()
-  self.isChild_f = false
-  if self.name_f == nil
-    self.name_f = nil
-  if self.storeName == nil
-    self.storeName = nil
-  if self.objectFileName == nil
-    self.objectFileName = nil
-  if self.anyType == nil
-    self.anyType = nil
-  if self.objectConfigFileName == nil
-    self.objectConfigFileName = nil
-  if self.objectConfigInterface == nil
-    self.objectConfigInterface = nil
-  if self.template == nil
-    self.template = nil
-  if self.templateFileName == nil
-    self.templateFileName = nil
-  if self.dataFileName == nil
-    self.dataFileName = nil
-  self.data = StringUtil.getInstance().EMPTY_STRING
+  self.abeClientInformation_pTransformInfo = ServiceClientInformationInterfaceFactory.getInstance()
+  self.isChild_f_pTransformInfo = false
+  if self.name_f_pTransformInfo == nil
+    self.name_f_pTransformInfo = nil
+  if self.storeName_pTransformInfo == nil
+    self.storeName_pTransformInfo = nil
+  if self.objectFileName_pTransformInfo == nil
+    self.objectFileName_pTransformInfo = nil
+  if self.anyType_pTransformInfo == nil
+    self.anyType_pTransformInfo = nil
+  if self.objectConfigFileName_pTransformInfo == nil
+    self.objectConfigFileName_pTransformInfo = nil
+  if self.objectConfigInterface_pTransformInfo == nil
+    self.objectConfigInterface_pTransformInfo = nil
+  if self.template_pTransformInfo == nil
+    self.template_pTransformInfo = nil
+  if self.templateFileName_pTransformInfo == nil
+    self.templateFileName_pTransformInfo = nil
+  if self.dataFileName_pTransformInfo == nil
+    self.dataFileName_pTransformInfo = nil
+  self.data_pTransformInfo = StringUtil.getInstance().EMPTY_STRING
   return
 TransformInfo._jinit = (self, ...) ->
   count = select('#', ...)
@@ -202,41 +273,41 @@ TransformInfo.override = (hashMap) =>
   stringValidationUtil = StringValidationUtil.getInstance()
   aName = hashMap\get(transformInfoData.NAME)
   if not (stringValidationUtil\isEmpty(aName))
-    self.name_f = aName
+    self.name_f_pTransformInfo = aName
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
     stringBuffer = StringMaker.new()
     stringBuffer\append('TransformInfo properties overridden for: ')
     stringBuffer\append(self\getName())
     stringBuffer\append('\n properties: ')
-    stringBuffer\append(tostring(hashMap))
-    self.logUtil\putF(tostring(stringBuffer), self, 'override(HashMap hashMap)')
+    stringBuffer\append(require('allbinary_java').to_string(hashMap))
+    self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, 'override(HashMap hashMap)')
   aStoreName = hashMap\get(StoreFrontData.getInstance().NAME)
   if not (stringValidationUtil\isEmpty(aStoreName))
-    self.storeName = aStoreName
+    self.storeName_pTransformInfo = aStoreName
   aObjectFileName = hashMap\get(transformInfoData.OBJECTFILENAME)
   if not (stringValidationUtil\isEmpty(aObjectFileName))
-    self.objectFileName = aObjectFileName
+    self.objectFileName_pTransformInfo = aObjectFileName
   stringBuffer = StringMaker.new()
   stringBuffer\append(URLGLOBALS.getMainPath())
   stringBuffer\append(FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH)
-  stringBuffer\append(self.storeName)
+  stringBuffer\append(self.storeName_pTransformInfo)
   stringBuffer\append(AbPathData.getInstance().SEPARATOR)
-  fileAbPath = AbPath.new(tostring(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
+  fileAbPath = AbPath.new(require('allbinary_java').to_string(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
   aObject = hashMap\get(transformInfoData.OBJECT)
   if not (stringValidationUtil\isEmpty(aObject))
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-      self.logUtil\putF(require('allbinary_java').to_string('TransformInfo override view Object for: ') .. require('allbinary_java').to_string(self\getName()), self, 'override(HashMap hashMap)')
-    fileDataString = CryptFileReader.new(TransformInfoObjectData.getInstance().UNCRYPTED_EXTENSION, TransformInfoObjectData.getInstance().ENCRYPTED_EXTENSION)\get(AbPath.new(tostring(fileAbPath), aObject))
+      self.logUtil\putF('TransformInfo override view Object for: ' .. require('allbinary_java').to_string(self\getName()), self, 'override(HashMap hashMap)')
+    fileDataString = CryptFileReader.new(TransformInfoObjectData.getInstance().UNCRYPTED_EXTENSION, TransformInfoObjectData.getInstance().ENCRYPTED_EXTENSION)\get(AbPath.new(require('allbinary_java').to_string(fileAbPath), aObject))
     if not rawequal(fileDataString, nil)
-      self.anyType = fileDataString
+      self.anyType_pTransformInfo = fileDataString
   if not (stringValidationUtil\isEmpty(hashMap\get(transformInfoData.OBJECTCONFIG)))
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-      self.logUtil\putF(require('allbinary_java').to_string('TransformInfo override ObjectConfig for: ') .. require('allbinary_java').to_string(self\getName()), self, 'override(HashMap hashMap)')
+      self.logUtil\putF('TransformInfo override ObjectConfig for: ' .. require('allbinary_java').to_string(self\getName()), self, 'override(HashMap hashMap)')
     self\setObjectConfig(hashMap\get(transformInfoData.OBJECTCONFIG))
   objectConfigFileName = hashMap\get(transformInfoData.OBJECTCONFIGFILENAME)
   if not (stringValidationUtil\isEmpty(objectConfigFileName))
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-      self.logUtil\putF(require('allbinary_java').to_string('TransformInfo override ObjectConfig File for: ') .. require('allbinary_java').to_string(self\getName()), self, 'override(HashMap hashMap)')
+      self.logUtil\putF('TransformInfo override ObjectConfig File for: ' .. require('allbinary_java').to_string(self\getName()), self, 'override(HashMap hashMap)')
     self\setObjectConfigFile(objectConfigFileName)
   type = hashMap\get(OutputTypeData.getInstance().NAME)
   if not (stringValidationUtil\isEmpty(type))
@@ -245,24 +316,24 @@ TransformInfo.override = (hashMap) =>
     self\getObjectConfigInterface()\setOutputTypeName(type)
   aTemplateFileName = hashMap\get(transformInfoData.TEMPLATEFILENAME)
   if not (stringValidationUtil\isEmpty(aTemplateFileName))
-    self.templateFileName = aTemplateFileName
+    self.templateFileName_pTransformInfo = aTemplateFileName
   aTemplate = hashMap\get(transformInfoData.TEMPLATE)
   if not (stringValidationUtil\isEmpty(aTemplate))
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-      self.logUtil\putF(require('allbinary_java').to_string('TransformInfo override Template for: ') .. require('allbinary_java').to_string(self\getName()), self, 'override(HashMap hashMap)')
-    fileDataString = CryptFileReader.new(TransformInfoTemplateData.getInstance().UNCRYPTED_EXTENSION, TransformInfoTemplateData.getInstance().ENCRYPTED_EXTENSION)\get(AbPath.new(tostring(fileAbPath), aTemplate))
+      self.logUtil\putF('TransformInfo override Template for: ' .. require('allbinary_java').to_string(self\getName()), self, 'override(HashMap hashMap)')
+    fileDataString = CryptFileReader.new(TransformInfoTemplateData.getInstance().UNCRYPTED_EXTENSION, TransformInfoTemplateData.getInstance().ENCRYPTED_EXTENSION)\get(AbPath.new(require('allbinary_java').to_string(fileAbPath), aTemplate))
     if not (stringValidationUtil\isEmpty(fileDataString))
-      self.template = fileDataString
+      self.template_pTransformInfo = fileDataString
   aDataFileName = hashMap\get(transformInfoData.DATAFILENAME)
   if not (stringValidationUtil\isEmpty(aDataFileName))
-    self.dataFileName = aDataFileName
+    self.dataFileName_pTransformInfo = aDataFileName
   aData = hashMap\get(transformInfoData.DATA)
   if not (stringValidationUtil\isEmpty(aData))
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-      self.logUtil\putF(require('allbinary_java').to_string('TransformInfo override Data for: ') .. require('allbinary_java').to_string(self\getName()), self, 'override(HashMap hashMap)')
-    fileDataString = CryptFileReader.new(TransformInfoDataData.getInstance().UNCRYPTED_EXTENSION, TransformInfoDataData.getInstance().ENCRYPTED_EXTENSION)\get(AbPath.new(tostring(fileAbPath), aData))
+      self.logUtil\putF('TransformInfo override Data for: ' .. require('allbinary_java').to_string(self\getName()), self, 'override(HashMap hashMap)')
+    fileDataString = CryptFileReader.new(TransformInfoDataData.getInstance().UNCRYPTED_EXTENSION, TransformInfoDataData.getInstance().ENCRYPTED_EXTENSION)\get(AbPath.new(require('allbinary_java').to_string(fileAbPath), aData))
     if not (stringValidationUtil\isEmpty(fileDataString))
-      self.data = fileDataString
+      self.data_pTransformInfo = fileDataString
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
     stringBuffer = StringMaker.new()
     stringBuffer\append('Name: ')
@@ -270,7 +341,7 @@ TransformInfo.override = (hashMap) =>
     stringBuffer\append('\nTemp Object File: ')
     stringBuffer\append(aObject)
     stringBuffer\append('\nTemp Object Config File: ')
-    stringBuffer\append(tostring(self\getObjectConfigFilePath()))
+    stringBuffer\append(require('allbinary_java').to_string(self\getObjectConfigFilePath()))
     stringBuffer\append('\nTemp Template File: ')
     stringBuffer\append(aTemplate)
     stringBuffer\append('\nTemp Data File: ')
@@ -280,76 +351,76 @@ TransformInfo.override = (hashMap) =>
     stringBuffer\append('\nObjectFile: ')
     stringBuffer\append(self\getObjectFile())
     stringBuffer\append('->TransformInfo')
-    self.logUtil\putF(tostring(stringBuffer), self, 'TransformInfoInterface(HashMap)')
+    self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, 'TransformInfoInterface(HashMap)')
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)
     self.logUtil\putF(self\log(), self, 'override')
   return
 TransformInfo.log = =>
   stringBuffer = StringMaker.new()
   stringBuffer\append('Name: ')
-  stringBuffer\append(self.name_f)
+  stringBuffer\append(self.name_f_pTransformInfo)
   stringBuffer\append('\nObject File: ')
-  stringBuffer\append(self.objectFileName)
+  stringBuffer\append(self.objectFileName_pTransformInfo)
   stringBuffer\append('\nObject Config File Path: ')
   stringBuffer\append(self\getObjectConfigFile())
   stringBuffer\append('\nTemplate File: ')
-  stringBuffer\append(self.templateFileName)
+  stringBuffer\append(self.templateFileName_pTransformInfo)
   stringBuffer\append('\nData File: ')
-  stringBuffer\append(self.dataFileName)
+  stringBuffer\append(self.dataFileName_pTransformInfo)
   stringBuffer\append('\nStore Name: ')
-  stringBuffer\append(self.storeName)
+  stringBuffer\append(self.storeName_pTransformInfo)
   stringBuffer\append(CommonSeps.getInstance().NEW_LINE)
   stringBuffer\append(self\getObjectFile())
   stringBuffer\append('->TransformInfo')
   stringBuffer\append('TransformInfoInterface(HashMap)')
-  return tostring(stringBuffer)
+  return require('allbinary_java').to_string(stringBuffer)
 TransformInfo.setName = (value) =>
-  self.name_f = value
+  self.name_f_pTransformInfo = value
   return
 TransformInfo.setStoreName = (value) =>
-  self.storeName = value
+  self.storeName_pTransformInfo = value
   return
 TransformInfo.getStoreName = =>
-  return self.storeName
+  return self.storeName_pTransformInfo
 TransformInfo.setObject = (anyType) =>
-  self.anyType = anyType
+  self.anyType_pTransformInfo = anyType
   return
 TransformInfo.setObjectFile = (value) =>
-  self.objectFileName = value
+  self.objectFileName_pTransformInfo = value
   return
 TransformInfo.setTemplate = (value) =>
-  self.template = value
+  self.template_pTransformInfo = value
   return
 TransformInfo.setTemplateFile = (value) =>
-  self.templateFileName = value
+  self.templateFileName_pTransformInfo = value
   return
 TransformInfo.setObjectConfigFileName = (value) =>
-  self.objectConfigFileName = value
+  self.objectConfigFileName_pTransformInfo = value
   return
 TransformInfo.setObjectConfigFile = (value) =>
-  self.objectConfigFileName = value
-  self\setObjectConfigInterface(TransformInfoObjectConfigAndManipulatorFactory.getInstance()\getInstance(self.abeClientInformation, self, self\getObjectConfigFilePath()))
+  self.objectConfigFileName_pTransformInfo = value
+  self\setObjectConfigInterface(TransformInfoObjectConfigAndManipulatorFactory.getInstance()\getInstance(self.abeClientInformation_pTransformInfo, self, self\getObjectConfigFilePath()))
   return
 TransformInfo.setObjectConfig = (value) =>
   document = DomDocumentHelper.create(value)
-  self\setObjectConfigInterface(TransformInfoObjectConfigAndManipulatorFactory.getInstance()\getInstance(self.abeClientInformation, self, document))
+  self\setObjectConfigInterface(TransformInfoObjectConfigAndManipulatorFactory.getInstance()\getInstance(self.abeClientInformation_pTransformInfo, self, document))
   return
 TransformInfo.setDataFile = (value) =>
-  self.dataFileName = value
+  self.dataFileName_pTransformInfo = value
   return
 TransformInfo.setData = (value) =>
-  self.data = value
+  self.data_pTransformInfo = value
   return
 TransformInfo.getName = =>
-  return self.name_f
+  return self.name_f_pTransformInfo
 TransformInfo.getObject = =>
-  return self.anyType
+  return self.anyType_pTransformInfo
 TransformInfo.getObjectFile = =>
-  return self.objectFileName
+  return self.objectFileName_pTransformInfo
 TransformInfo.getTemplate = =>
-  return self.template
+  return self.template_pTransformInfo
 TransformInfo.getTemplateFile = =>
-  return self.templateFileName
+  return self.templateFileName_pTransformInfo
 TransformInfo.getTemplateFilePath = =>
   return AbFilePath.new(self\getTemplateFile())
 TransformInfo.getObjectConfigFilePath = =>
@@ -357,49 +428,55 @@ TransformInfo.getObjectConfigFilePath = =>
 TransformInfo.getDataFilePath = =>
   return AbFilePath.new(self\getDataFile())
 TransformInfo.getObjectConfigFile = =>
-  return self.objectConfigFileName
+  return self.objectConfigFileName_pTransformInfo
 TransformInfo.getData = =>
   stringValidationUtil = StringValidationUtil.getInstance()
   dataFileString = self\getDataFile()
   if not (stringValidationUtil\isEmpty(dataFileString))
     jm_fn_3 = ->
       fileData = CryptFileReader.new(TransformInfoDataData.getInstance().UNCRYPTED_EXTENSION, TransformInfoDataData.getInstance().ENCRYPTED_EXTENSION)\get(self\getDataFilePath())
-      if not (stringValidationUtil\isEmpty(self.data))
+      if not (stringValidationUtil\isEmpty(self.data_pTransformInfo))
         if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-          self.logUtil\putF(require('allbinary_java').to_string('Data File overriding existing data: ') .. require('allbinary_java').to_string(self\getDataFilePath()), self, 'getData()')
-      self.data = fileData
+          self.logUtil\putF('Data File overriding existing data: ' .. require('allbinary_java').to_string(self\getDataFilePath()), self, 'getData()')
+      self.data_pTransformInfo = fileData
       return
     try_ok, try_error, try_value = pcall(jm_fn_3)
     if not try_ok
-      e = try_error
-      if type(e) != 'table'
-        e = require('java.lang.RuntimeException').new(tostring(e))
-      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEWERROR)
-        self.logUtil\put(require('allbinary_java').to_string('Could Not Load Data from: ') .. require('allbinary_java').to_string(self\getDataFile()), self, 'getData()', e)
+      try_error = require('allbinary_java').throwable(try_error)
+      if require('allbinary_java').catches(try_error, 'Exception')
+        try_ok = true
+        e = try_error
+        if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEWERROR)
+          self.logUtil\put('Could Not Load Data from: ' .. require('allbinary_java').to_string(self\getDataFile()), self, 'getData()', e)
+    if not try_ok
+      error(try_error, 0)
   jm_fn_4 = ->
-    if not (stringValidationUtil\isEmpty(self.data))
+    if not (stringValidationUtil\isEmpty(self.data_pTransformInfo))
       if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEWERROR)
-        self.logUtil\putF(require('allbinary_java').to_string('Data: ') .. require('allbinary_java').to_string(XmlDocumentHelper.toString(DomDocumentHelper.create(self.data))), self, 'getData()')
+        self.logUtil\putF('Data: ' .. require('allbinary_java').to_string(XmlDocumentHelper.toString(DomDocumentHelper.create(self.data_pTransformInfo))), self, 'getData()')
     else
       if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEWERROR)
         stringBuffer = StringMaker.new()
         stringBuffer\append('Name: ')
-        stringBuffer\append(self.name_f)
+        stringBuffer\append(self.name_f_pTransformInfo)
         stringBuffer\append('\nEmpty Data For: ')
         stringBuffer\append(dataFileString)
         stringBuffer\append('\nPath: ')
         stringBuffer\append(self\getDataFilePath()\toFileSystemString())
         if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEWERROR)
-          self.logUtil\putF(tostring(stringBuffer), self, 'getData()')
+          self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, 'getData()')
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEWERROR)
-      self.logUtil\put(require('allbinary_java').to_string('Could Not Preview Data: ') .. require('allbinary_java').to_string(self.data), self, 'getData()', e)
-  return self.data
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEWERROR)
+        self.logUtil\put('Could Not Preview Data: ' .. require('allbinary_java').to_string(self.data_pTransformInfo), self, 'getData()', e)
+  if not try_ok
+    error(try_error, 0)
+  return self.data_pTransformInfo
 TransformInfo.getDataDocument = =>
   localData = self\getData()
   stringValidationUtil = StringValidationUtil.getInstance()
@@ -412,52 +489,52 @@ TransformInfo.getDataDocument = =>
     return document
   return
 TransformInfo.getDataFile = =>
-  return self.dataFileName
+  return self.dataFileName_pTransformInfo
 TransformInfo.toHashMap = =>
   transformInfoData = TransformInfoData.getInstance()
   hashMap = StdUtil.getInstance()\createHashMap()
-  hashMap\put(transformInfoData.NAME, self.name_f)
-  hashMap\put(StoreFrontData.getInstance().NAME, self.storeName)
-  hashMap\put(transformInfoData.OBJECTFILENAME, self.objectFileName)
-  hashMap\put(transformInfoData.OBJECT, self.anyType)
+  hashMap\put(transformInfoData.NAME, self.name_f_pTransformInfo)
+  hashMap\put(StoreFrontData.getInstance().NAME, self.storeName_pTransformInfo)
+  hashMap\put(transformInfoData.OBJECTFILENAME, self.objectFileName_pTransformInfo)
+  hashMap\put(transformInfoData.OBJECT, self.anyType_pTransformInfo)
   hashMap\put(transformInfoData.OBJECTCONFIGFILENAME, self\getObjectConfigFile())
-  hashMap\put(transformInfoData.OBJECTCONFIG, Encoder.encode({string.byte(tostring(self\getObjectConfigInterface()), 1, -1)}))
-  hashMap\put(transformInfoData.TEMPLATEFILENAME, self.templateFileName)
-  hashMap\put(transformInfoData.TEMPLATE, self.template)
-  hashMap\put(transformInfoData.DATAFILENAME, self.dataFileName)
-  hashMap\put(transformInfoData.DATA, Encoder.encode({string.byte(self.data, 1, -1)}))
+  hashMap\put(transformInfoData.OBJECTCONFIG, Encoder.encode({string.byte(require('allbinary_java').to_string(self\getObjectConfigInterface()), 1, -1)}))
+  hashMap\put(transformInfoData.TEMPLATEFILENAME, self.templateFileName_pTransformInfo)
+  hashMap\put(transformInfoData.TEMPLATE, self.template_pTransformInfo)
+  hashMap\put(transformInfoData.DATAFILENAME, self.dataFileName_pTransformInfo)
+  hashMap\put(transformInfoData.DATA, Encoder.encode({string.byte(self.data_pTransformInfo, 1, -1)}))
   calendar = Calendar.getInstance()
-  time = tostring(tostring(calendar\getTimeInMillis()))
+  time = tostring(require('allbinary_java').to_string(calendar\getTimeInMillis()))
   hashMap\put(EntryData.getInstance().LASTMODIFIED, time)
   return hashMap
 TransformInfo.toVector = =>
   vector = BasicArrayListD.new()
-  vector\add(self.name_f)
-  vector\add(self.storeName)
-  vector\add(self.objectFileName)
-  vector\add(self.anyType)
+  vector\add(self.name_f_pTransformInfo)
+  vector\add(self.storeName_pTransformInfo)
+  vector\add(self.objectFileName_pTransformInfo)
+  vector\add(self.anyType_pTransformInfo)
   vector\add(self\getObjectConfigFile())
-  vector\add(Encoder.encode({string.byte(tostring(self\getObjectConfigInterface()), 1, -1)}))
-  vector\add(self.templateFileName)
-  vector\add(self.template)
-  vector\add(self.dataFileName)
-  vector\add(Encoder.encode({string.byte(self.data, 1, -1)}))
+  vector\add(Encoder.encode({string.byte(require('allbinary_java').to_string(self\getObjectConfigInterface()), 1, -1)}))
+  vector\add(self.templateFileName_pTransformInfo)
+  vector\add(self.template_pTransformInfo)
+  vector\add(self.dataFileName_pTransformInfo)
+  vector\add(Encoder.encode({string.byte(self.data_pTransformInfo, 1, -1)}))
   calendar = Calendar.getInstance()
-  time = tostring(tostring(calendar\getTimeInMillis()))
+  time = tostring(require('allbinary_java').to_string(calendar\getTimeInMillis()))
   vector\add(time)
   vector\add(time)
   return vector
 TransformInfo.getKey = =>
   return self\getName()
 TransformInfo.setChild = =>
-  self.isChild_f = true
+  self.isChild_f_pTransformInfo = true
   return
 TransformInfo.isChild = =>
-  return self.isChild_f
+  return self.isChild_f_pTransformInfo
 TransformInfo.getObjectConfigInterface = =>
-  return self.objectConfigInterface
+  return self.objectConfigInterface_pTransformInfo
 TransformInfo.setObjectConfigInterface = (objectConfigInterface) =>
-  self.objectConfigInterface = objectConfigInterface
+  self.objectConfigInterface_pTransformInfo = objectConfigInterface
   return
 return TransformInfo
 

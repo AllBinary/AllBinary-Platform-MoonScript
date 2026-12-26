@@ -17,10 +17,13 @@ package.loaded['org.allbinary.layer.LayerManagerLogging'] = LayerManagerLogging
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -95,6 +98,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -106,25 +112,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -135,37 +162,105 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 LayerManagerLogging.__index = LayerManagerLogging
 LayerManagerLogging.className = 'LayerManagerLogging'
 LayerManagerLogging.javaClassName = 'org.allbinary.layer.LayerManagerLogging'
 setmetatable(LayerManagerLogging, {__index: LayerManagerLoggingBase})
 LayerManagerLogging._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.stringBuilder = StringMaker.new()
-  self.APPEND = 'append'
-  self.APPEND_ = ' append: '
-  self._AT_ = ' at: '
-  self.ATTEMPT_REMOVE_ = ' Remove Attempt: '
-  self.REMOVE_ = ' Remove: '
-  self.REMOVE = 'remove'
-  self.DID_NOT_REMOVE = ' Did not remove: '
-  self.CLEAR = ' Clear List'
+  self.stringBuilder_pLayerManagerLogging = StringMaker.new()
+  self.APPEND_pLayerManagerLogging = 'append'
+  self.APPEND__pLayerManagerLogging = ' append: '
+  self._AT__pLayerManagerLogging = ' at: '
+  self.ATTEMPT_REMOVE__pLayerManagerLogging = ' Remove Attempt: '
+  self.REMOVE__pLayerManagerLogging = ' Remove: '
+  self.REMOVE_pLayerManagerLogging = 'remove'
+  self.DID_NOT_REMOVE_pLayerManagerLogging = ' Did not remove: '
+  self.CLEAR_pLayerManagerLogging = ' Clear List'
   return
 LayerManagerLogging._jinit = (self) ->
   java_super_init(LayerManagerLoggingBase, self)
@@ -176,71 +271,71 @@ LayerManagerLogging.new = ->
 LayerManagerLogging.getInstance = ->
   return LayerManagerLogging.instance_f
 LayerManagerLogging.append = (layerInterface) =>
-  self.stringBuilder\delete(0, self.stringBuilder\length())
-  self.logUtil\putF(tostring(self.stringBuilder\appendint(java_int(TsUtil.getInstance()\hashCode(self)))\append(self.APPEND_)\append(layerInterface\getName())), self, self.APPEND)
+  self.stringBuilder_pLayerManagerLogging\delete(0, self.stringBuilder_pLayerManagerLogging\length())
+  self.logUtil\putF(require('allbinary_java').to_string(self.stringBuilder_pLayerManagerLogging\appendint(TsUtil.getInstance()\hashCode(self))\append(self.APPEND__pLayerManagerLogging)\append(layerInterface\getName())), self, self.APPEND_pLayerManagerLogging)
   return
 do
   jm_fn_3 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
-  java_overload(LayerManagerLogging, 'append', 1, jm_fn_3)
+  java_overload(LayerManagerLogging, 'append', 1, jm_fn_3, 'ClassOrInterfaceType:AllBinaryLayer')
 LayerManagerLogging.appendAt = (layerInterface, index) =>
-  self.stringBuilder\delete(0, self.stringBuilder\length())
-  self.logUtil\putF(tostring(self.stringBuilder\appendint(java_int(TsUtil.getInstance()\hashCode(self)))\append(self.APPEND_)\append(layerInterface\getName())\append(self._AT_)\appendint(index)), self, self.APPEND)
+  self.stringBuilder_pLayerManagerLogging\delete(0, self.stringBuilder_pLayerManagerLogging\length())
+  self.logUtil\putF(require('allbinary_java').to_string(self.stringBuilder_pLayerManagerLogging\appendint(TsUtil.getInstance()\hashCode(self))\append(self.APPEND__pLayerManagerLogging)\append(layerInterface\getName())\append(self._AT__pLayerManagerLogging)\appendint(index)), self, self.APPEND_pLayerManagerLogging)
   return
 do
   jm_fn_4 = (java_a1, java_a2) ->
     return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer')) and type(java_a2) == 'number'
-  java_overload(LayerManagerLogging, 'appendAt', 2, jm_fn_4)
+  java_overload(LayerManagerLogging, 'appendAt', 2, jm_fn_4, 'ClassOrInterfaceType:AllBinaryLayer,INT:')
 LayerManagerLogging.remove = (layerInterface) =>
   if rawequal(layerInterface, nil)
-    self.stringBuilder\delete(0, self.stringBuilder\length())
-    self.logUtil\putF(tostring(self.stringBuilder\appendint(java_int(TsUtil.getInstance()\hashCode(self)))\append(self.ATTEMPT_REMOVE_)\append(StringUtil.getInstance()\toString(layerInterface))), self, self.REMOVE)
+    self.stringBuilder_pLayerManagerLogging\delete(0, self.stringBuilder_pLayerManagerLogging\length())
+    self.logUtil\putF(require('allbinary_java').to_string(self.stringBuilder_pLayerManagerLogging\appendint(TsUtil.getInstance()\hashCode(self))\append(self.ATTEMPT_REMOVE__pLayerManagerLogging)\append(StringUtil.getInstance()\toString(layerInterface))), self, self.REMOVE_pLayerManagerLogging)
   else
-    self.stringBuilder\delete(0, self.stringBuilder\length())
-    self.logUtil\putF(tostring(self.stringBuilder\appendint(java_int(TsUtil.getInstance()\hashCode(self)))\append(self.ATTEMPT_REMOVE_)\append(layerInterface\getName())), self, self.REMOVE)
+    self.stringBuilder_pLayerManagerLogging\delete(0, self.stringBuilder_pLayerManagerLogging\length())
+    self.logUtil\putF(require('allbinary_java').to_string(self.stringBuilder_pLayerManagerLogging\appendint(TsUtil.getInstance()\hashCode(self))\append(self.ATTEMPT_REMOVE__pLayerManagerLogging)\append(layerInterface\getName())), self, self.REMOVE_pLayerManagerLogging)
   return
 do
   jm_fn_5 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayer'))
-  java_overload(LayerManagerLogging, 'remove', 1, jm_fn_5)
+  java_overload(LayerManagerLogging, 'remove', 1, jm_fn_5, 'ClassOrInterfaceType:AllBinaryLayer')
 LayerManagerLogging.removeResult = (layerManager, layerInterface, result) =>
   if rawequal(layerInterface, nil)
-    self.stringBuilder\delete(0, self.stringBuilder\length())
-    self.logUtil\putF(tostring(self.stringBuilder\appendint(java_int(TsUtil.getInstance()\hashCode(self)))\append(self.REMOVE_)\append(StringUtil.getInstance()\toString(layerInterface))), self, self.REMOVE)
+    self.stringBuilder_pLayerManagerLogging\delete(0, self.stringBuilder_pLayerManagerLogging\length())
+    self.logUtil\putF(require('allbinary_java').to_string(self.stringBuilder_pLayerManagerLogging\appendint(TsUtil.getInstance()\hashCode(self))\append(self.REMOVE__pLayerManagerLogging)\append(StringUtil.getInstance()\toString(layerInterface))), self, self.REMOVE_pLayerManagerLogging)
   elseif result
     if LayerManagerLogging.removeFailed
-      self.stringBuilder\delete(0, self.stringBuilder\length())
-      self.logUtil\putF(tostring(self.stringBuilder\appendint(java_int(TsUtil.getInstance()\hashCode(self)))\append(self.REMOVE_)\append(layerInterface\getName())), self, self.REMOVE)
+      self.stringBuilder_pLayerManagerLogging\delete(0, self.stringBuilder_pLayerManagerLogging\length())
+      self.logUtil\putF(require('allbinary_java').to_string(self.stringBuilder_pLayerManagerLogging\appendint(TsUtil.getInstance()\hashCode(self))\append(self.REMOVE__pLayerManagerLogging)\append(layerInterface\getName())), self, self.REMOVE_pLayerManagerLogging)
   else
-    self.stringBuilder\delete(0, self.stringBuilder\length())
-    self.logUtil\putF(tostring(self.stringBuilder\appendint(java_int(TsUtil.getInstance()\hashCode(self)))\append(self.DID_NOT_REMOVE)\append(layerInterface\getName())), self, self.REMOVE)
+    self.stringBuilder_pLayerManagerLogging\delete(0, self.stringBuilder_pLayerManagerLogging\length())
+    self.logUtil\putF(require('allbinary_java').to_string(self.stringBuilder_pLayerManagerLogging\appendint(TsUtil.getInstance()\hashCode(self))\append(self.DID_NOT_REMOVE_pLayerManagerLogging)\append(layerInterface\getName())), self, self.REMOVE_pLayerManagerLogging)
     LayerManagerLogging.removeFailed = true
   return
 do
   jm_fn_6 = (java_a1, java_a2, java_a3) ->
     return true and (java_a1 == nil or java_is(java_a1, 'LayerManager')) and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayer')) and type(java_a3) == 'boolean'
-  java_overload(LayerManagerLogging, 'removeResult', 3, jm_fn_6)
+  java_overload(LayerManagerLogging, 'removeResult', 3, jm_fn_6, 'ClassOrInterfaceType:LayerManager,ClassOrInterfaceType:AllBinaryLayer,BOOLEAN:')
 LayerManagerLogging.log = (layerManager) =>
-  self.stringBuilder\delete(0, self.stringBuilder\length())
+  self.stringBuilder_pLayerManagerLogging\delete(0, self.stringBuilder_pLayerManagerLogging\length())
   size = layerManager\getSize()
   commonSeps = CommonSeps.getInstance()
-  self.stringBuilder\append(string.format('%x', TsUtil.getInstance()\hashCode(layerManager)))\append(commonSeps.COLON_SEP)
-  self.stringBuilder\appendint(size)\append(commonSeps.COLON_SEP)
+  self.stringBuilder_pLayerManagerLogging\append(string.format('%x', (TsUtil.getInstance()\hashCode(layerManager)) & 0xFFFFFFFF))\append(commonSeps.COLON_SEP)
+  self.stringBuilder_pLayerManagerLogging\appendint(size)\append(commonSeps.COLON_SEP)
   allBinaryLayer = nil
   for index = 0, size - 1
     allBinaryLayer = (layerManager\getLayerAt(index))
-    self.stringBuilder\append(allBinaryLayer\getName())\append(commonSeps.COMMA)
-  self.logUtil\putF(tostring(self.stringBuilder), self, self.REMOVE)
+    self.stringBuilder_pLayerManagerLogging\append(allBinaryLayer\getName())\append(commonSeps.COMMA)
+  self.logUtil\putF(require('allbinary_java').to_string(self.stringBuilder_pLayerManagerLogging), self, self.REMOVE_pLayerManagerLogging)
   return
 do
   jm_fn_7 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'LayerManager'))
-  java_overload(LayerManagerLogging, 'log', 1, jm_fn_7)
+  java_overload(LayerManagerLogging, 'log', 1, jm_fn_7, 'ClassOrInterfaceType:LayerManager')
 LayerManagerLogging.clear = =>
-  self.stringBuilder\delete(0, self.stringBuilder\length())
-  self.logUtil\putF(tostring(self.stringBuilder\appendint(java_int(TsUtil.getInstance()\hashCode(self)))\append(self.CLEAR)), self, self.CLEAR)
+  self.stringBuilder_pLayerManagerLogging\delete(0, self.stringBuilder_pLayerManagerLogging\length())
+  self.logUtil\putF(require('allbinary_java').to_string(self.stringBuilder_pLayerManagerLogging\appendint(TsUtil.getInstance()\hashCode(self))\append(self.CLEAR_pLayerManagerLogging)), self, self.CLEAR_pLayerManagerLogging)
   return
-java_overload(LayerManagerLogging, 'clear', 0)
+java_overload(LayerManagerLogging, 'clear', 0, nil, '')
 LayerManagerLogging.instance_f = LayerManagerLogging.new()
 LayerManagerLogging.removeFailed = false
 return LayerManagerLogging

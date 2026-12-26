@@ -17,10 +17,13 @@ package.loaded['org.allbinary.midlet.ExitRunnable'] = ExitRunnable
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -35,22 +38,90 @@ LogUtil = java_lazy('org.allbinary.logic.communication.log.LogUtil')
 CommonStrings = java_lazy('org.allbinary.string.CommonStrings')
 Runnable = require('java.lang.Runnable')
 AllBinaryMidlet = java_lazy('org.allbinary.midlet.AllBinaryMidlet')
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 ExitRunnable.__index = ExitRunnable
 ExitRunnable.className = 'ExitRunnable'
 ExitRunnable.javaClassName = 'org.allbinary.midlet.ExitRunnable'
@@ -59,19 +130,19 @@ ExitRunnable.java_interfaces = ->
   return {Runnable}
 ExitRunnable._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.commonStrings = CommonStrings.getInstance()
-  if self.midlet == nil
-    self.midlet = nil
-  if self.processor == nil
-    self.processor = nil
-  if self.isProgress == nil
-    self.isProgress = false
+  self.commonStrings_pExitRunnable = CommonStrings.getInstance()
+  if self.midlet_pExitRunnable == nil
+    self.midlet_pExitRunnable = nil
+  if self.processor_pExitRunnable == nil
+    self.processor_pExitRunnable = nil
+  if self.isProgress_pExitRunnable == nil
+    self.isProgress_pExitRunnable = false
   return
 ExitRunnable._jinit = (self, midlet, processor, isProgress) ->
   ExitRunnable._init_fields(self)
-  self.midlet = midlet
-  self.isProgress = isProgress
-  self.processor = processor
+  self.midlet_pExitRunnable = midlet
+  self.isProgress_pExitRunnable = isProgress
+  self.processor_pExitRunnable = processor
   return self
 ExitRunnable.new = (...) ->
   self = setmetatable({}, ExitRunnable)
@@ -79,28 +150,34 @@ ExitRunnable.new = (...) ->
   return self
 ExitRunnable.run = =>
   jm_fn_3 = ->
-    self.logUtil\putF(self.commonStrings.START_RUNNABLE, self, self.commonStrings.RUN)
-    self.midlet\destroyAppInRunnable(false, self.isProgress)
-    self.midlet\setDisplay(NullCanvas.NULL_CANVAS)
-    self.midlet\notifyDestroyed()
-    self.logUtil\putF(self.commonStrings.END_RUNNABLE, self, self.commonStrings.RUN)
-    self.processor\process()
+    self.logUtil\putF(self.commonStrings_pExitRunnable.START_RUNNABLE, self, self.commonStrings_pExitRunnable.RUN)
+    self.midlet_pExitRunnable\destroyAppInRunnable(false, self.isProgress_pExitRunnable)
+    self.midlet_pExitRunnable\setDisplay(NullCanvas.NULL_CANVAS)
+    self.midlet_pExitRunnable\notifyDestroyed()
+    self.logUtil\putF(self.commonStrings_pExitRunnable.END_RUNNABLE, self, self.commonStrings_pExitRunnable.RUN)
+    self.processor_pExitRunnable\process()
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
-    jm_fn_4 = ->
-      self.processor\process()
-      return
-    try_ok_jm5, try_error_jm6, try_value_jm7 = pcall(jm_fn_4)
-    if not try_ok_jm5
-      e2 = try_error_jm6
-      if type(e2) != 'table'
-        e2 = require('java.lang.RuntimeException').new(tostring(e2))
-      self.logUtil\put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings_pExitRunnable.EXCEPTION, self, self.commonStrings_pExitRunnable.RUN, e)
+      jm_fn_4 = ->
+        self.processor_pExitRunnable\process()
+        return
+      try_ok_jm5, try_error_jm6, try_value_jm7 = pcall(jm_fn_4)
+      if not try_ok_jm5
+        try_error_jm6 = require('allbinary_java').throwable(try_error_jm6)
+        if require('allbinary_java').catches(try_error_jm6, 'Exception')
+          try_ok_jm5 = true
+          e2 = try_error_jm6
+          self.logUtil\put(self.commonStrings_pExitRunnable.EXCEPTION, self, self.commonStrings_pExitRunnable.RUN, e)
+      if not try_ok_jm5
+        error(try_error_jm6, 0)
+  if not try_ok
+    error(try_error, 0)
   return
 return ExitRunnable
 

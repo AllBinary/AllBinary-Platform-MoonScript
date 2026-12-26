@@ -17,10 +17,13 @@ package.loaded['org.allbinary.business.installer.InitializerDatabase'] = Initial
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -101,41 +104,109 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 InitializerDatabase.__index = InitializerDatabase
 InitializerDatabase.className = 'InitializerDatabase'
 InitializerDatabase.javaClassName = 'org.allbinary.business.installer.InitializerDatabase'
 InitializerDatabase._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  if self.adminDbUserName == nil
-    self.adminDbUserName = nil
-  if self.adminDbPassword == nil
-    self.adminDbPassword = nil
-  if self.adminJdbcDriver == nil
-    self.adminJdbcDriver = nil
-  if self.adminSchema == nil
-    self.adminSchema = nil
-  if self.adminServer == nil
-    self.adminServer = nil
-  if self.adminPort == nil
-    self.adminPort = nil
-  if self.initDb == nil
-    self.initDb = nil
+  if self.adminDbUserName_pInitializerDatabase == nil
+    self.adminDbUserName_pInitializerDatabase = nil
+  if self.adminDbPassword_pInitializerDatabase == nil
+    self.adminDbPassword_pInitializerDatabase = nil
+  if self.adminJdbcDriver_pInitializerDatabase == nil
+    self.adminJdbcDriver_pInitializerDatabase = nil
+  if self.adminSchema_pInitializerDatabase == nil
+    self.adminSchema_pInitializerDatabase = nil
+  if self.adminServer_pInitializerDatabase == nil
+    self.adminServer_pInitializerDatabase = nil
+  if self.adminPort_pInitializerDatabase == nil
+    self.adminPort_pInitializerDatabase = nil
+  if self.initDb_pInitializerDatabase == nil
+    self.initDb_pInitializerDatabase = nil
   return
 InitializerDatabase._jinit = (self, ...) ->
   count = select('#', ...)
@@ -168,7 +239,7 @@ InitializerDatabase._new2_1 = (self, abeClientInformation, map) ->
     stringBuffer\append(key)
     stringBuffer\append(' Value: ')
     stringBuffer\append(values[1])
-    self.logUtil\putF(tostring(stringBuffer), self, 'getFormData()')
+    self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, 'getFormData()')
   self\getFormData(abeClientInformation, hashMap)
   return self
 InitializerDatabase._new2_2 = (self, abeClientInformation, initHashMap) ->
@@ -193,14 +264,17 @@ InitializerDatabase.getFormData = (abeClientInformation, hashMap) =>
     dbConnectionInfo\setSchema(self\getAdminSchema())
     dbConnectionInfo\setServer(self\getAdminServer())
     dbConnectionInfo\setPort(self\getAdminPort())
-    self.initDb = DynamicInitDb.new(abeClientInformation, dbConnectionInfo)
+    self.initDb_pInitializerDatabase = DynamicInitDb.new(abeClientInformation, dbConnectionInfo)
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put('Unable to get form data', self, 'getFormData()', e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put('Unable to get form data', self, 'getFormData()', e)
+  if not try_ok
+    error(try_error, 0)
   return
 InitializerDatabase.isJdbcDriverValid = (jdbcDriverClassPathString) =>
   jm_fn_4 = ->
@@ -210,24 +284,27 @@ InitializerDatabase.isJdbcDriverValid = (jdbcDriverClassPathString) =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().PRELOADERERROR)
-      commonStrings = CommonStrings.getInstance()
-      self.logUtil\put(commonStrings.EXCEPTION, self, commonStrings.IS_VALID, e)
-    return false
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().PRELOADERERROR)
+        commonStrings = CommonStrings.getInstance()
+        self.logUtil\put(commonStrings.EXCEPTION, self, commonStrings.IS_VALID, e)
+      return false
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
 InitializerDatabase.isValid = =>
   isValid = true
-  if not (self\isJdbcDriverValid(self.adminJdbcDriver))
+  if not (self\isJdbcDriverValid(self.adminJdbcDriver_pInitializerDatabase))
     isValid = false
   stringValidationUtil = StringValidationUtil.getInstance()
-  if not (stringValidationUtil\isValidRequired(self.adminDbUserName, InitializerDatabase.MIN, InitializerDatabase.MAX))
+  if not (stringValidationUtil\isValidRequired(self.adminDbUserName_pInitializerDatabase, InitializerDatabase.MIN, InitializerDatabase.MAX))
     isValid = false
-  if not (stringValidationUtil\isValidNotRequired(self.adminDbPassword, InitializerDatabase.MINPASSWORD, InitializerDatabase.MAX))
+  if not (stringValidationUtil\isValidNotRequired(self.adminDbPassword_pInitializerDatabase, InitializerDatabase.MINPASSWORD, InitializerDatabase.MAX))
     isValid = false
   return isValid
 InitializerDatabase.getJdbcDriverValidationInfo = (jdbcDriver) =>
@@ -235,99 +312,108 @@ InitializerDatabase.getJdbcDriverValidationInfo = (jdbcDriver) =>
   stringBuffer\append('The JDBC driver (')
   stringBuffer\append(jdbcDriver)
   stringBuffer\append(') you have provided is not valid.<br/>')
-  return tostring(stringBuffer)
+  return require('allbinary_java').to_string(stringBuffer)
 InitializerDatabase.getInvalidInfo = =>
   isValid = true
   isJdbcDriversValid = true
   stringBuffer = StringMaker.new()
-  if not (self\isJdbcDriverValid(self.adminJdbcDriver))
+  if not (self\isJdbcDriverValid(self.adminJdbcDriver_pInitializerDatabase))
     isJdbcDriversValid = false
     stringBuffer\append(self\getJdbcDriverValidationInfo(self\getAdminJdbcDriver()))
   stringValidationUtil = StringValidationUtil.getInstance()
-  if not (stringValidationUtil\isValidRequired(self.adminDbUserName, InitializerDatabase.MIN, InitializerDatabase.MAX))
-    stringBuffer\append(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('Admin username should be < ') .. require('allbinary_java').to_string(InitializerDatabase.MAX)) .. require('allbinary_java').to_string(' and > ')) .. require('allbinary_java').to_string(InitializerDatabase.MIN)) .. require('allbinary_java').to_string(' characters in length.<br />'))
-  if not (stringValidationUtil\isValidNotRequired(self.adminDbPassword, InitializerDatabase.MINPASSWORD, InitializerDatabase.MAX))
-    stringBuffer\append(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('Admin password should be < ') .. require('allbinary_java').to_string(InitializerDatabase.MAX)) .. require('allbinary_java').to_string(' and > ')) .. require('allbinary_java').to_string(InitializerDatabase.MINPASSWORD)) .. require('allbinary_java').to_string(' characters in length.<br />'))
+  if not (stringValidationUtil\isValidRequired(self.adminDbUserName_pInitializerDatabase, InitializerDatabase.MIN, InitializerDatabase.MAX))
+    stringBuffer\append('Admin username should be < ' .. require('allbinary_java').to_string(InitializerDatabase.MAX) .. ' and > ' .. require('allbinary_java').to_string(InitializerDatabase.MIN) .. ' characters in length.<br />')
+  if not (stringValidationUtil\isValidNotRequired(self.adminDbPassword_pInitializerDatabase, InitializerDatabase.MINPASSWORD, InitializerDatabase.MAX))
+    stringBuffer\append('Admin password should be < ' .. require('allbinary_java').to_string(InitializerDatabase.MAX) .. ' and > ' .. require('allbinary_java').to_string(InitializerDatabase.MINPASSWORD) .. ' characters in length.<br />')
   if not (isJdbcDriversValid)
     stringBuffer\append(InitializerData.getInstance()\getJdbcDriverSolutionInfo())
-  return tostring(stringBuffer)
+  return require('allbinary_java').to_string(stringBuffer)
 InitializerDatabase.createUsers = =>
   jm_fn_5 = ->
-    self.initDb\addUsers()
+    self.initDb_pInitializerDatabase\addUsers()
     do
       return '__jreturn', true
     return
   try_ok, try_error, try_value = pcall(jm_fn_5)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put('Unable to Create Users', self, 'createUsers()', e)
-    return false
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put('Unable to Create Users', self, 'createUsers()', e)
+      return false
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
 InitializerDatabase.createDatabases = =>
   jm_fn_6 = ->
-    self.initDb\addDatabases()
+    self.initDb_pInitializerDatabase\addDatabases()
     do
       return '__jreturn', true
     return
   try_ok, try_error, try_value = pcall(jm_fn_6)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put('Unable to Create Databases', self, 'createDatabases()', e)
-    return false
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put('Unable to Create Databases', self, 'createDatabases()', e)
+      return false
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
 InitializerDatabase.createTables = =>
   jm_fn_7 = ->
-    self.initDb\addTables()
+    self.initDb_pInitializerDatabase\addTables()
     do
       return '__jreturn', true
     return
   try_ok, try_error, try_value = pcall(jm_fn_7)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put('Unable to Create Tables', self, 'createTables()', e)
-    return false
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put('Unable to Create Tables', self, 'createTables()', e)
+      return false
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
 InitializerDatabase.getAdminDbUserName = =>
-  return self.adminDbUserName
+  return self.adminDbUserName_pInitializerDatabase
 InitializerDatabase.setAdminDbUserName = (adminDbUserName) =>
-  self.adminDbUserName = adminDbUserName
+  self.adminDbUserName_pInitializerDatabase = adminDbUserName
   return
 InitializerDatabase.getAdminDbPassword = =>
-  return self.adminDbPassword
+  return self.adminDbPassword_pInitializerDatabase
 InitializerDatabase.setAdminDbPassword = (adminDbPassword) =>
-  self.adminDbPassword = adminDbPassword
+  self.adminDbPassword_pInitializerDatabase = adminDbPassword
   return
 InitializerDatabase.getAdminJdbcDriver = =>
-  return self.adminJdbcDriver
+  return self.adminJdbcDriver_pInitializerDatabase
 InitializerDatabase.setAdminJdbcDriver = (adminJdbcDriver) =>
-  self.adminJdbcDriver = adminJdbcDriver
+  self.adminJdbcDriver_pInitializerDatabase = adminJdbcDriver
   return
 InitializerDatabase.getAdminSchema = =>
-  return self.adminSchema
+  return self.adminSchema_pInitializerDatabase
 InitializerDatabase.setAdminSchema = (adminSchema) =>
-  self.adminSchema = adminSchema
+  self.adminSchema_pInitializerDatabase = adminSchema
   return
 InitializerDatabase.getAdminServer = =>
-  return self.adminServer
+  return self.adminServer_pInitializerDatabase
 InitializerDatabase.setAdminServer = (adminServer) =>
-  self.adminServer = adminServer
+  self.adminServer_pInitializerDatabase = adminServer
   return
 InitializerDatabase.getAdminPort = =>
-  return self.adminPort
+  return self.adminPort_pInitializerDatabase
 InitializerDatabase.setAdminPort = (adminPort) =>
-  self.adminPort = adminPort
+  self.adminPort_pInitializerDatabase = adminPort
   return
 InitializerDatabase.MAXDB = 30
 InitializerDatabase.MAX = 16

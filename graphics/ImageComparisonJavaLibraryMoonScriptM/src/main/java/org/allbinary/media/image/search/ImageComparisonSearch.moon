@@ -17,10 +17,13 @@ package.loaded['org.allbinary.media.image.search.ImageComparisonSearch'] = Image
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -40,32 +43,101 @@ CommonStrings = java_lazy('org.allbinary.string.CommonStrings')
 local java_new_array
 java_new_array = (default, size, ...) ->
   array = {n: size}
-  for index = 1, size
-    if select('#', ...) > 0
+  if select('#', ...) > 0
+    for index = 1, size
       array[index] = java_new_array(default, ...)
-    else
+  else
+    for index = 1, size
       array[index] = default
   return array
 local java_typed_array
 java_typed_array = (code, array) ->
   array.jt = code
   return array
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 ImageComparisonSearch.__index = ImageComparisonSearch
 ImageComparisonSearch.className = 'ImageComparisonSearch'
 ImageComparisonSearch.javaClassName = 'org.allbinary.media.image.search.ImageComparisonSearch'
@@ -84,20 +156,24 @@ ImageComparisonSearch._init_fields = =>
     self.imageHeight = 0
   if self.imageWidth == nil
     self.imageWidth = 0
-  if self.tolerance == nil
-    self.tolerance = 0
-  if self.nonMatchingPixelVector == nil
-    self.nonMatchingPixelVector = nil
-  if self.bufferedImages == nil
-    self.bufferedImages = nil
-  self.matchingPercent = ((-1) + 0.0)
+  if self.tolerance_pImageComparisonSearch == nil
+    self.tolerance_pImageComparisonSearch = 0
+  if self.nonMatchingPixelVector_pImageComparisonSearch == nil
+    self.nonMatchingPixelVector_pImageComparisonSearch = nil
+  if self.bufferedImages_pImageComparisonSearch == nil
+    self.bufferedImages_pImageComparisonSearch = nil
+  self.matchingPercent_pImageComparisonSearch = ((-(1)) + 0.0)
   return
 ImageComparisonSearch._jinit = (self, bufferedImage, bufferedImage2, tolerance) ->
   ImageComparisonSearch._init_fields(self)
-  self.nonMatchingPixelVector = BasicArrayListD.new()
+  self.nonMatchingPixelVector_pImageComparisonSearch = BasicArrayListD.new()
   self\setBufferedImages(java_new_array(nil, 2))
-  self\getBufferedImages()[1] = bufferedImage
-  self\getBufferedImages()[2] = bufferedImage2
+  do
+    java_a, java_i = self\getBufferedImages(), 0
+    java_a[java_i + 1] = bufferedImage
+  do
+    java_a, java_i = self\getBufferedImages(), 1
+    java_a[java_i + 1] = bufferedImage2
   self.imageHeight = bufferedImage\getHeight()
   self.imageWidth = bufferedImage\getWidth()
   if not rawequal(bufferedImage\getHeight(), bufferedImage2\getHeight())
@@ -115,35 +191,35 @@ ImageComparisonSearch._jinit = (self, bufferedImage, bufferedImage2, tolerance) 
   if (not (self.isSameWidth)) or (not (self.isSameHeight))
     imageUtil = ImageUtil.getInstance()
     self.logUtil\putF('Images were not the same size? Most likely a resolution change.', self, self.commonStrings.CONSTRUCTOR)
-    self.logUtil\putF(require('allbinary_java').to_string('1: ') .. require('allbinary_java').to_string(imageUtil\toString(bufferedImage)), self, self.commonStrings.CONSTRUCTOR)
-    self.logUtil\putF(require('allbinary_java').to_string('2: ') .. require('allbinary_java').to_string(imageUtil\toString(bufferedImage2)), self, self.commonStrings.CONSTRUCTOR)
+    self.logUtil\putF('1: ' .. require('allbinary_java').to_string(imageUtil\toString(bufferedImage)), self, self.commonStrings.CONSTRUCTOR)
+    self.logUtil\putF('2: ' .. require('allbinary_java').to_string(imageUtil\toString(bufferedImage2)), self, self.commonStrings.CONSTRUCTOR)
   return self
 ImageComparisonSearch.new = (...) ->
   self = setmetatable({}, ImageComparisonSearch)
   ImageComparisonSearch._jinit(self, ...)
   return self
 ImageComparisonSearch.getMatchingPercent = =>
-  if rawequal(self.matchingPercent, ((-1) + 0.0))
-    self.matchingPercent = (self.pixelsThatMatch + 0.0) / ((self.imageWidth * self.imageHeight) + 0.0)
-  return self.matchingPercent
+  if rawequal(self.matchingPercent_pImageComparisonSearch, ((-(1)) + 0.0))
+    self.matchingPercent_pImageComparisonSearch = (self.pixelsThatMatch + 0.0) / (((((self.imageWidth * self.imageHeight) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + 0.0)
+  return self.matchingPercent_pImageComparisonSearch
 ImageComparisonSearch.add = (pixel) =>
-  self.nonMatchingPixelVector\add(pixel)
+  self.nonMatchingPixelVector_pImageComparisonSearch\add(pixel)
   return
 ImageComparisonSearch.getNonMatchingPixelVector = =>
-  return self.nonMatchingPixelVector
+  return self.nonMatchingPixelVector_pImageComparisonSearch
 ImageComparisonSearch.toString = =>
-  return require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('ImageComparisonInfo: ') .. require('allbinary_java').to_string(' Number Of Matching Pixels: ')) .. require('allbinary_java').to_string(self.pixelsThatMatch)) .. require('allbinary_java').to_string('\nNumber Of Non-Matching Pixels: ')) .. require('allbinary_java').to_string(self\getNonMatchingPixelVector()\size())) .. require('allbinary_java').to_string('\nNumber Of Pixels Ignored: ')) .. require('allbinary_java').to_string(self.pixelsIgnored)) .. require('allbinary_java').to_string('\nMatching Percentage: ')) .. require('allbinary_java').to_string(self\getMatchingPercent())
+  return 'ImageComparisonInfo: ' .. ' Number Of Matching Pixels: ' .. require('allbinary_java').to_string(self.pixelsThatMatch) .. '\nNumber Of Non-Matching Pixels: ' .. require('allbinary_java').to_string(self\getNonMatchingPixelVector()\size()) .. '\nNumber Of Pixels Ignored: ' .. require('allbinary_java').to_string(self.pixelsIgnored) .. '\nMatching Percentage: ' .. require('allbinary_java').float_to_string(self\getMatchingPercent())
 ImageComparisonSearch.__tostring = (self) ->
   return self\toString()
 ImageComparisonSearch.getBufferedImages = =>
-  return self.bufferedImages
+  return self.bufferedImages_pImageComparisonSearch
 ImageComparisonSearch.setBufferedImages = (bufferedImages) =>
-  self.bufferedImages = bufferedImages
+  self.bufferedImages_pImageComparisonSearch = bufferedImages
   return
 ImageComparisonSearch.getTolerance = =>
-  return self.tolerance
+  return self.tolerance_pImageComparisonSearch
 ImageComparisonSearch.setTolerance = (tolerance) =>
-  self.tolerance = tolerance
+  self.tolerance_pImageComparisonSearch = tolerance
   return
 return ImageComparisonSearch
 

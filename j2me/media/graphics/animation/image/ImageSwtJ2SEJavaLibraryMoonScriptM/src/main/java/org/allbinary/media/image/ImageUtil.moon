@@ -17,10 +17,13 @@ package.loaded['org.allbinary.media.image.ImageUtil'] = ImageUtil
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -48,10 +51,11 @@ Image = java_lazy('org.eclipse.swt.graphics.Image')
 local java_new_array
 java_new_array = (default, size, ...) ->
   array = {n: size}
-  for index = 1, size
-    if select('#', ...) > 0
+  if select('#', ...) > 0
+    for index = 1, size
       array[index] = java_new_array(default, ...)
-    else
+  else
+    for index = 1, size
       array[index] = default
   return array
 local java_typed_array
@@ -115,25 +119,46 @@ java_is = (object, name) ->
   matches[name] = true
   return true
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -144,45 +169,116 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 ImageUtil.__index = ImageUtil
 ImageUtil.className = 'ImageUtil'
 ImageUtil.javaClassName = 'org.allbinary.media.image.ImageUtil'
 ImageUtil._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.commonStrings = CommonStrings.getInstance()
-  self.commonSeps = CommonSeps.getInstance()
-  self.IIOIMAGE_POOL_NAME = 'IIOIMAGE_POOL_NAME'
-  self.CREATE_BUFFERED_IMAGE = 'createBufferedImage'
+  self.commonStrings_pImageUtil = CommonStrings.getInstance()
+  self.commonSeps_pImageUtil = CommonSeps.getInstance()
+  self.IIOIMAGE_POOL_NAME_pImageUtil = 'IIOIMAGE_POOL_NAME'
+  self.CREATE_BUFFERED_IMAGE_pImageUtil = 'createBufferedImage'
   return
 ImageUtil.getInstance = ->
   return ImageUtil.instance_f
 ImageUtil._jinit = (self) ->
   ImageUtil._init_fields(self)
   jm_fn_3 = ->
-    self.logUtil\putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
+    self.logUtil\putF(self.commonStrings_pImageUtil.START, self, self.commonStrings_pImageUtil.CONSTRUCTOR)
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings_pImageUtil.EXCEPTION, self, self.commonStrings_pImageUtil.CONSTRUCTOR, e)
+  if not try_ok
+    error(try_error, 0)
   return self
 ImageUtil.new = (...) ->
   self = setmetatable({}, ImageUtil)
@@ -199,11 +295,12 @@ ImageUtil.createBufferedImage = (bufferedImageArray, percent, scale) =>
   for index = 0, size - 1
     bufferedImage = bufferedImageArray[index + 1]
     imageData = bufferedImage\getImageData()
-    newWidth = java_int((imageData.width * percent / 100))
-    newHeight = java_int((imageData.height * percent / 100))
+    newWidth = (java_idiv((((imageData.width * percent) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), 100))
+    newHeight = (java_idiv((((imageData.height * percent) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), 100))
     scaledBufferedImageArray[index + 1] = self\createBufferedImage5(bufferedImage, newWidth, newHeight, scale)
   return scaledBufferedImageArray
 ImageUtil.createBufferedImage2 = (bufferedImageArray, percent, scale) =>
+  percent = percent + 0.0
   size = (bufferedImageArray.n or (#bufferedImageArray))
   scaledBufferedImageArray = java_new_array(nil, size)
   bufferedImage = nil
@@ -211,8 +308,8 @@ ImageUtil.createBufferedImage2 = (bufferedImageArray, percent, scale) =>
   for index = 0, size - 1
     bufferedImage = bufferedImageArray[index + 1]
     imageData = bufferedImage\getImageData()
-    newWidth = java_int((imageData.width * percent))
-    newHeight = java_int((imageData.height * percent))
+    newWidth = java_int(((imageData.width + 0.0) * percent))
+    newHeight = java_int(((imageData.height + 0.0) * percent))
     scaledBufferedImageArray[index + 1] = self\createBufferedImage5(bufferedImage, newWidth, newHeight, scale)
   return scaledBufferedImageArray
 ImageUtil.createBufferedImage3 = (bufferedImageArray, width, height, scale) =>
@@ -227,8 +324,8 @@ ImageUtil.createBufferedImage5 = (bufferedImage, newWidth, newHeight, scale) =>
   return self\createBufferedImage6(bufferedImage, newWidth, newHeight, scale, false)
 ImageUtil.createBufferedImage6 = (bufferedImage, newWidth, newHeight, scale, allowTranslate) =>
   imageData = bufferedImage\getImageData()
-  width = imageData.width
-  height = imageData.height
+  width = (imageData.width + 0.0)
+  height = (imageData.height + 0.0)
   d_newWidth = (newWidth + 0.0)
   d_newHeight = (newHeight + 0.0)
   widthRatio = d_newWidth / width
@@ -238,13 +335,13 @@ ImageUtil.createBufferedImage6 = (bufferedImage, newWidth, newHeight, scale, all
   if scale
     ratioX = widthRatio
     ratioY = heightRatio
-  self.logUtil\putF(tostring(StringMaker.new()\appendfloat(width)\append(self.commonSeps.FORWARD_SLASH)\appendfloat(height)\append(self.commonSeps.COLON)\appendint(newWidth)\append(self.commonSeps.FORWARD_SLASH)\appendint(newHeight)\append(self.commonSeps.COLON)\appendfloat(widthRatio)\append(self.commonSeps.FORWARD_SLASH)\appendfloat(heightRatio)), self, self.CREATE_BUFFERED_IMAGE)
+  self.logUtil\putF(require('allbinary_java').to_string(StringMaker.new()\appendfloat(width)\append(self.commonSeps_pImageUtil.FORWARD_SLASH)\appendfloat(height)\append(self.commonSeps_pImageUtil.COLON)\appendint(newWidth)\append(self.commonSeps_pImageUtil.FORWARD_SLASH)\appendint(newHeight)\append(self.commonSeps_pImageUtil.COLON)\appendfloat(widthRatio)\append(self.commonSeps_pImageUtil.FORWARD_SLASH)\appendfloat(heightRatio)), self, self.CREATE_BUFFERED_IMAGE_pImageUtil)
   dx = 0.0
   dy = 0.0
   if (not (scale)) and allowTranslate
     dx = ((newWidth + 0.0) - width) / 2.0
     dy = ((newHeight + 0.0) - height) / 2.0
-    self.logUtil\putF(tostring(StringMaker.new()\append('Translate dx: ')\appendfloat(dx)\append(' dy: ')\appendfloat(dy)), self, self.CREATE_BUFFERED_IMAGE)
+    self.logUtil\putF(require('allbinary_java').to_string(StringMaker.new()\append('Translate dx: ')\appendfloat(dx)\append(' dy: ')\appendfloat(dy)), self, self.CREATE_BUFFERED_IMAGE_pImageUtil)
   newBufferedImage = Image.new(BareMain.shell\getDisplay(), newWidth, newHeight)
   gc = GC.new(newBufferedImage)
   affineTransform = Transform.new(gc\getDevice())
@@ -270,7 +367,7 @@ ImageUtil.drawTransformedImage = (image, parent, dx, dy, width, height) =>
       return
     jm_fn_5 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'PaintEvent'))
-    java_overload(o, 'paintControl', 1, jm_fn_5)
+    java_overload(o, 'paintControl', 1, jm_fn_5, 'ClassOrInterfaceType:PaintEvent')
     return o
   imageCanvas\addPaintListener((jm_fn_4)())
   return imageCanvas
@@ -280,12 +377,12 @@ ImageUtil.toString = (bufferedImage) =>
   imageData = bufferedImage\getImageData()
   stringBuffer\append(' org.eclipse.swt.graphics.Image: ')
   stringBuffer\append(commonLabels.WIDTH_LABEL)
-  stringBuffer\appendint(java_int(imageData.width))
+  stringBuffer\appendint(imageData.width)
   stringBuffer\append(commonLabels.HEIGHT_LABEL)
-  stringBuffer\appendint(java_int(imageData.height))
+  stringBuffer\appendint(imageData.height)
   stringBuffer\append(' Type: ')
-  stringBuffer\appendint(java_int(imageData.type))
-  return tostring(stringBuffer)
+  stringBuffer\appendint(imageData.type)
+  return require('allbinary_java').to_string(stringBuffer)
 ImageUtil.instance_f = ImageUtil.new()
 return ImageUtil
 

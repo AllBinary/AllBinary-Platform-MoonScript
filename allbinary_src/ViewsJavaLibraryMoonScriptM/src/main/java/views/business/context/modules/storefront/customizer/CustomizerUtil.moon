@@ -17,10 +17,13 @@ package.loaded['views.business.context.modules.storefront.customizer.CustomizerU
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -62,22 +65,90 @@ java_exception = (className, message, cause) ->
       return tostring(self.message)
     return self.className
   return setmetatable(exception, {__tostring: jm_fn_3})
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 CustomizerUtil.__index = CustomizerUtil
 CustomizerUtil.className = 'CustomizerUtil'
 CustomizerUtil.javaClassName = 'views.business.context.modules.storefront.customizer.CustomizerUtil'
@@ -95,7 +166,7 @@ CustomizerUtil.new = (...) ->
   return self
 CustomizerUtil.getTransformInfoInterfaceToCustomize = (customizerTransformInfoInterface, transformInfoInterface) =>
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-    self.logUtil\putF(require('allbinary_java').to_string('View Name: ') .. require('allbinary_java').to_string(customizerTransformInfoInterface\getName()), self, 'getTransformInfoInterfaceToCustomize()')
+    self.logUtil\putF('View Name: ' .. require('allbinary_java').to_string(customizerTransformInfoInterface\getName()), self, 'getTransformInfoInterfaceToCustomize()')
   transformInfoEntityInterface = TransformInfoEntityBuilder.getInstance()
   viewName = transformInfoInterface\getName()
   httpTransformInfoInterface = customizerTransformInfoInterface
@@ -103,7 +174,7 @@ CustomizerUtil.getTransformInfoInterfaceToCustomize = (customizerTransformInfoIn
   return customizedTransformInfoInterface
 CustomizerUtil.getTransformInfoObjectConfigComponentNodesToCustomize = (customizerTransformInfoInterface, transformInfoInterface) =>
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-    self.logUtil\putF(require('allbinary_java').to_string('View Name: ') .. require('allbinary_java').to_string(customizerTransformInfoInterface\getName()), self, 'getTransformInfoObjectConfigComponentNodesToCustomize()')
+    self.logUtil\putF('View Name: ' .. require('allbinary_java').to_string(customizerTransformInfoInterface\getName()), self, 'getTransformInfoObjectConfigComponentNodesToCustomize()')
   transformInfoEntityInterface = TransformInfoEntityBuilder.getInstance()
   viewName = transformInfoInterface\getName()
   httpTransformInfoInterface = customizerTransformInfoInterface
@@ -111,17 +182,17 @@ CustomizerUtil.getTransformInfoObjectConfigComponentNodesToCustomize = (customiz
   return self\getTransformInfoObjectConfigComponentNodes(customizedTransformInfoInterface)
 CustomizerUtil.getTransformInfoObjectConfigComponentNodes = (transformInfoInterface) =>
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-    self.logUtil\putF(require('allbinary_java').to_string('View Name: ') .. require('allbinary_java').to_string(transformInfoInterface\getName()), self, 'getTransformInfoObjectConfigComponentNodes()')
+    self.logUtil\putF('View Name: ' .. require('allbinary_java').to_string(transformInfoInterface\getName()), self, 'getTransformInfoObjectConfigComponentNodes()')
   transformInfoObjectConfigInterface = transformInfoInterface\getObjectConfigInterface()
   return transformInfoObjectConfigInterface\getTransforms()
 CustomizerUtil.getTransformInfoObjectConfigGroupComponentNodes = (transformInfoInterface) =>
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-    self.logUtil\putF(require('allbinary_java').to_string('View Name: ') .. require('allbinary_java').to_string(transformInfoInterface\getName()), self, 'getTransformInfoObjectConfigComponentNodes()')
+    self.logUtil\putF('View Name: ' .. require('allbinary_java').to_string(transformInfoInterface\getName()), self, 'getTransformInfoObjectConfigComponentNodes()')
   transformInfoObjectConfigInterface = transformInfoInterface\getObjectConfigInterface()
   return transformInfoObjectConfigInterface\getGroupTransforms()
 CustomizerUtil.insert = (transformInfoInterface, domNodeInterface) =>
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-    self.logUtil\putF(require('allbinary_java').to_string('View Name: ') .. require('allbinary_java').to_string(transformInfoInterface\getName()), self, 'insert()')
+    self.logUtil\putF('View Name: ' .. require('allbinary_java').to_string(transformInfoInterface\getName()), self, 'insert()')
   transformInfoEntityInterface = TransformInfoEntityBuilder.getInstance()
   allViewsToBeModified = self\getTransformInfoObjectConfigGroupComponentNodes(transformInfoInterface)
   document = DomDocumentHelper.create()
@@ -133,7 +204,7 @@ CustomizerUtil.insert = (transformInfoInterface, domNodeInterface) =>
     stringBuffer\appendint(allViewsToBeModified\size())
     stringBuffer\append(' New Xml/Data: ')
     stringBuffer\append(documentString)
-    self.logUtil\putF(tostring(stringBuffer), self, 'insert()')
+    self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, 'insert()')
   transformInfoInterface\setData(documentString)
   size = allViewsToBeModified\size()
   for index = 0, size - 1
@@ -144,7 +215,7 @@ CustomizerUtil.insert = (transformInfoInterface, domNodeInterface) =>
       stringBuffer\append(transformInfoInterface\getName())
       stringBuffer\append(' is modifying view: ')
       stringBuffer\append(viewNameOfViewToBeModified)
-      self.logUtil\putF(tostring(stringBuffer), self, 'insert()')
+      self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, 'insert()')
     httpTransformInfoInterface = transformInfoInterface
     specifiedTransformInfoInterface = transformInfoEntityInterface\get(viewNameOfViewToBeModified, httpTransformInfoInterface\getPropertiesHashMap(), httpTransformInfoInterface\getPageContext())
     if rawequal(specifiedTransformInfoInterface, nil)
@@ -154,30 +225,30 @@ CustomizerUtil.insert = (transformInfoInterface, domNodeInterface) =>
         stringBuffer\append(' is unable to add data to view: ')
         stringBuffer\append(viewNameOfViewToBeModified)
         stringBuffer\append(' since it does not exist')
-        self.logUtil\putF(tostring(stringBuffer), self, 'insert()')
+        self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, 'insert()')
     else
       if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-        self.logUtil\putF(require('allbinary_java').to_string(require('allbinary_java').to_string(transformInfoInterface\getName()) .. require('allbinary_java').to_string(' is adding data to view: ')) .. require('allbinary_java').to_string(viewNameOfViewToBeModified), self, 'insert()')
+        self.logUtil\putF(require('allbinary_java').to_string(transformInfoInterface\getName()) .. ' is adding data to view: ' .. require('allbinary_java').to_string(viewNameOfViewToBeModified), self, 'insert()')
       if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
         stringBuffer\delete(0, stringBuffer\length())
         stringBuffer\append(viewNameOfViewToBeModified)
         stringBuffer\append(' is changing data in ')
-        stringBuffer\append(tostring(specifiedTransformInfoInterface\getDataFilePath()))
+        stringBuffer\append(require('allbinary_java').to_string(specifiedTransformInfoInterface\getDataFilePath()))
         stringBuffer\append(' to the following data:\n')
         stringBuffer\append(documentString)
-        self.logUtil\putF(tostring(stringBuffer), self, 'insert()')
+        self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, 'insert()')
       self\write(specifiedTransformInfoInterface, documentString)
   return
 CustomizerUtil.write = (specifiedTransformInfoInterface, documentString) =>
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-    self.logUtil\putF(require('allbinary_java').to_string('View Name: ') .. require('allbinary_java').to_string(specifiedTransformInfoInterface\getName()), self, 'write()')
+    self.logUtil\putF('View Name: ' .. require('allbinary_java').to_string(specifiedTransformInfoInterface\getName()), self, 'write()')
   transformInfoEntityInterface = TransformInfoEntityBuilder.getInstance()
   specifiedTransformInfoInterface\setData(documentString)
   transformInfoEntityInterface\update(specifiedTransformInfoInterface\toHashMap())
   return
 CustomizerUtil.getViewDataForComponentsInObjectConfig = (transformInfoInterface) =>
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-    self.logUtil\putF(require('allbinary_java').to_string('View Name: ') .. require('allbinary_java').to_string(transformInfoInterface\getName()), self, 'getViewDataForComponentsInObjectConfig()')
+    self.logUtil\putF('View Name: ' .. require('allbinary_java').to_string(transformInfoInterface\getName()), self, 'getViewDataForComponentsInObjectConfig()')
   transformInfoObjectConfigInterface = transformInfoInterface\getObjectConfigInterface()
   allViewsToBeModified = transformInfoObjectConfigInterface\getGroupTransforms()
   transformInfoEntityInterface = TransformInfoEntityBuilder.getInstance()

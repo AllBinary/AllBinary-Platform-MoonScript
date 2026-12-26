@@ -5,10 +5,13 @@ package.loaded['org.allbinary.animation.PolygonRasterizer'] = PolygonRasterizer
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -22,32 +25,101 @@ PathParser = java_lazy('org.allbinary.animation.PathParser')
 local java_new_array
 java_new_array = (default, size, ...) ->
   array = {n: size}
-  for index = 1, size
-    if select('#', ...) > 0
+  if select('#', ...) > 0
+    for index = 1, size
       array[index] = java_new_array(default, ...)
-    else
+  else
+    for index = 1, size
       array[index] = default
   return array
 local java_typed_array
 java_typed_array = (code, array) ->
   array.jt = code
   return array
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 PolygonRasterizer.__index = PolygonRasterizer
 PolygonRasterizer.className = 'PolygonRasterizer'
 PolygonRasterizer.javaClassName = 'org.allbinary.animation.PolygonRasterizer'
@@ -81,40 +153,42 @@ PolygonRasterizer.fillPolygon = (polyX, polyY, numPoints, buffer, width, height,
   if minY < 0
     minY = 0
   if maxY >= height
-    maxY = height - 1
+    maxY = (((height - 1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
   scanlineX = java_typed_array('I', java_new_array(0, numPoints))
   for scanY = minY, maxY
     intersectCount = 0
     for i = 0, numPoints - 1
-      next = math.fmod((i + 1), numPoints)
+      next = java_irem((i + 1), numPoints)
       x1 = x[i + 1]
       y1 = y[i + 1]
       x2 = x[next + 1]
       y2 = y[next + 1]
       if (y1 < scanY and y2 >= scanY) or (y2 < scanY and y1 >= scanY)
         if not rawequal(y2, y1)
-          interX = x1 + java_idiv((scanY - y1) * (x2 - x1), (y2 - y1))
-          jm_fn_3 = ->
-            value = intersectCount
-            intersectCount = value + 1
-            return value
-          scanlineX[(jm_fn_3)() + 1] = interX
-    for i = 0, intersectCount - 1 - 1
+          interX = (((x1 + java_idiv(((((scanY - y1) * (x2 - x1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), ((((y2 - y1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+          do
+            jm_fn_3 = ->
+              java_v = intersectCount
+              intersectCount = (((java_v + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+              return java_v
+            java_a, java_i = scanlineX, (jm_fn_3)()
+            java_a[java_i + 1] = interX
+    for i = 0, (((intersectCount - 1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) - 1
       for j = i + 1, intersectCount - 1
         if scanlineX[i + 1] > scanlineX[j + 1]
           temp = scanlineX[i + 1]
           scanlineX[i + 1] = scanlineX[j + 1]
           scanlineX[j + 1] = temp
     for i = 0, intersectCount - 1, 2
-      if i + 1 >= intersectCount
+      if (((i + 1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) >= intersectCount
         break
       startX = scanlineX[i + 1]
       endX = scanlineX[i + 1 + 1]
       if startX < 0
         startX = 0
       if endX >= width
-        endX = width - 1
-      rowOffset = scanY * width
+        endX = (((width - 1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+      rowOffset = (((scanY * width) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
       for pixelX = startX, endX
         buffer[rowOffset + pixelX + 1] = colorRGB
   return

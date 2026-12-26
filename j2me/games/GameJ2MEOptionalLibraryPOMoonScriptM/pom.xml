@@ -63,7 +63,7 @@
         <module>../../../../workmoonscript/j2me/media/graphics/FormJSEJavaLibraryMoonScriptM</module>
         -->
 
-        <!--<module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryMoonScriptM</module>-->
+        <module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryMoonScriptM</module>
 <!--        <module>../../media/sound/NotDeviceSpecificMIDP2JavaLibraryMoonScriptM</module>-->
         <!--<module>../../media/sound/MediaMIDP2ForHTMLJavaLibraryMoonScriptM</module>-->
 

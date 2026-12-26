@@ -9,10 +9,13 @@ package.loaded['org.allbinary.logic.communication.sql.AbDatabaseManagement'] = A
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -86,6 +89,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -97,25 +103,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -126,39 +153,124 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_super_found = setmetatable({}, {__mode: 'k'})
 local java_super
 java_super = (class_jm, name, count) ->
+  byName = java_super_found[class_jm]
+  byCount = byName and byName[name]
+  found = byCount and byCount[count]
+  if found != nil
+    return found
   mangled = name .. '_j' .. count
   current = class_jm
   while type(current) == 'table'
     method = rawget(current, mangled)
+    if method == nil
+      method = rawget(current, name)
+      if method != nil and method == rawget(current, name .. '__jdispatcher')
+        method = nil
     if method != nil
-      return method
-    method = rawget(current, name)
-    if method != nil and method != rawget(current, name .. '__jdispatcher')
-      return method
+      found = method
+      break
     parent = getmetatable(current)
     index = parent and parent.__index
     if index == current
       index = nil
     current = index
-  return class_jm[name]
+  if found == nil
+    return class_jm[name]
+  if byName == nil
+    byName = {}
+    java_super_found[class_jm] = byName
+  if byCount == nil
+    byCount = {}
+    byName[name] = byCount
+  byCount[count] = found
+  return found
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 AbDatabaseManagement.__index = AbDatabaseManagement
 AbDatabaseManagement.className = 'AbDatabaseManagement'
 AbDatabaseManagement.javaClassName = 'org.allbinary.logic.communication.sql.AbDatabaseManagement'
@@ -167,17 +279,17 @@ AbDatabaseManagement._init_fields = =>
   self.logUtil = LogUtil.getInstance()
   self.commonStrings = CommonStrings.getInstance()
   self.sqlCommandLog = StringMaker.new()
-  self.GRANT_ALL = 'GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER ON '
-  self.DOT_STAR = '.*'
-  self.TO = ' TO '
-  self.AT_LOCALHOST = '@localhost'
-  self.IDENTIFIED_BY = ' IDENTIFIED BY \''
-  self.WITH_GRANT_OPTION = '\' WITH GRANT OPTION'
-  self.FAILED = 'Failed'
-  self.GET_HOST_NAME = 'getHostName()'
-  self.METHOD_ADD_USER = 'addUser()'
+  self.GRANT_ALL_pAbDatabaseManagement = 'GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER ON '
+  self.DOT_STAR_pAbDatabaseManagement = '.*'
+  self.TO_pAbDatabaseManagement = ' TO '
+  self.AT_LOCALHOST_pAbDatabaseManagement = '@localhost'
+  self.IDENTIFIED_BY_pAbDatabaseManagement = ' IDENTIFIED BY \''
+  self.WITH_GRANT_OPTION_pAbDatabaseManagement = '\' WITH GRANT OPTION'
+  self.FAILED_pAbDatabaseManagement = 'Failed'
+  self.GET_HOST_NAME_pAbDatabaseManagement = 'getHostName()'
+  self.METHOD_ADD_USER_pAbDatabaseManagement = 'addUser()'
   self.METHOD_ADD_USERS = 'addUsers()'
-  self.METHOD_ADD_DB = 'addDb()'
+  self.METHOD_ADD_DB_pAbDatabaseManagement = 'addDb()'
   self.METHOD_ADD_DATABASES = 'addDatabases()'
   self.METHOD_ADD_TABLES = 'addTables()'
   self.UNABLE_TO_CREATE_USER = 'Unable to Create User: '
@@ -216,34 +328,37 @@ AbDatabaseManagement.getHostName = =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.FAILED, self, self.GET_HOST_NAME, e)
-    return nil
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.FAILED_pAbDatabaseManagement, self, self.GET_HOST_NAME_pAbDatabaseManagement, e)
+      return nil
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-java_overload(AbDatabaseManagement, 'getHostName', 0)
+java_overload(AbDatabaseManagement, 'getHostName', 0, nil, '')
 AbDatabaseManagement.addDbUser_j4 = (hostName, db, userName, password) =>
   stringBuffer = StringMaker.new()
-  stringBuffer\append(self.GRANT_ALL)
+  stringBuffer\append(self.GRANT_ALL_pAbDatabaseManagement)
   stringBuffer\append(db)
-  stringBuffer\append(self.DOT_STAR)
-  stringBuffer\append(self.TO)
+  stringBuffer\append(self.DOT_STAR_pAbDatabaseManagement)
+  stringBuffer\append(self.TO_pAbDatabaseManagement)
   stringBuffer\append(userName)
   stringBuffer\append(hostName)
-  stringBuffer\append(self.IDENTIFIED_BY)
+  stringBuffer\append(self.IDENTIFIED_BY_pAbDatabaseManagement)
   stringBuffer\append(password)
-  stringBuffer\append(self.WITH_GRANT_OPTION)
-  sqlStatement = tostring(stringBuffer)
+  stringBuffer\append(self.WITH_GRANT_OPTION_pAbDatabaseManagement)
+  sqlStatement = require('allbinary_java').to_string(stringBuffer)
   self.sqlCommandLog\append(sqlStatement)
   self.sqlCommandLog\append(self.commonSeps.NEW_LINE)
   java_super(AbSqlBean, 'executeSQLStatement', 1)(self, sqlStatement)
   return true
 AbDatabaseManagement.addDbUser_j3 = (db, userName, password) =>
   jm_fn_4 = ->
-    self\addDbUser(self.AT_LOCALHOST, db, userName, password)
+    self\addDbUser(self.AT_LOCALHOST_pAbDatabaseManagement, db, userName, password)
     hostName = self\getHostName()
     if not rawequal(hostName, nil)
       self\addDbUser(hostName, db, userName, password)
@@ -252,11 +367,14 @@ AbDatabaseManagement.addDbUser_j3 = (db, userName, password) =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(require('allbinary_java').to_string(self.UNABLE_TO_CREATE_USER) .. require('allbinary_java').to_string(userName), self, self.METHOD_ADD_USER, e)
-    return false
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(require('allbinary_java').to_string(self.UNABLE_TO_CREATE_USER) .. require('allbinary_java').to_string(userName), self, self.METHOD_ADD_USER_pAbDatabaseManagement, e)
+      return false
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
@@ -283,17 +401,20 @@ AbDatabaseManagement.addDb = (db) =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_5)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(require('allbinary_java').to_string(self.UNABLE_TO_CREATE_DATABASE) .. require('allbinary_java').to_string(db), self, self.METHOD_ADD_DB, e)
-    return false
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(require('allbinary_java').to_string(self.UNABLE_TO_CREATE_DATABASE) .. require('allbinary_java').to_string(db), self, self.METHOD_ADD_DB_pAbDatabaseManagement, e)
+      return false
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
 do
   jm_fn_6 = (java_a1) ->
     return true and (java_a1 == nil or type(java_a1) == 'string')
-  java_overload(AbDatabaseManagement, 'addDb', 1, jm_fn_6)
+  java_overload(AbDatabaseManagement, 'addDb', 1, jm_fn_6, 'ClassOrInterfaceType:String')
 return AbDatabaseManagement
 

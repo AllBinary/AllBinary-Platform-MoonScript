@@ -17,10 +17,13 @@ package.loaded['org.allbinary.media.image.analysis.ColorRange'] = ColorRange
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -33,22 +36,90 @@ Color = java_lazy('java.awt.Color')
 StringMaker = java_lazy('org.allbinary.logic.string.StringMaker')
 CommonSeps = java_lazy('org.allbinary.string.CommonSeps')
 ColorRangeInterface = require('org.allbinary.media.image.analysis.ColorRangeInterface')
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 ColorRange.__index = ColorRange
 ColorRange.className = 'ColorRange'
 ColorRange.javaClassName = 'org.allbinary.media.image.analysis.ColorRange'
@@ -56,61 +127,61 @@ ColorRange.java_implements = ' ColorRangeInterface '
 ColorRange.java_interfaces = ->
   return {ColorRangeInterface}
 ColorRange._init_fields = =>
-  if self.minRed == nil
-    self.minRed = 0
-  if self.maxRed == nil
-    self.maxRed = 0
-  if self.minGreen == nil
-    self.minGreen = 0
-  if self.maxGreen == nil
-    self.maxGreen = 0
-  if self.minBlue == nil
-    self.minBlue = 0
-  if self.maxBlue == nil
-    self.maxBlue = 0
+  if self.minRed_pColorRange == nil
+    self.minRed_pColorRange = 0
+  if self.maxRed_pColorRange == nil
+    self.maxRed_pColorRange = 0
+  if self.minGreen_pColorRange == nil
+    self.minGreen_pColorRange = 0
+  if self.maxGreen_pColorRange == nil
+    self.maxGreen_pColorRange = 0
+  if self.minBlue_pColorRange == nil
+    self.minBlue_pColorRange = 0
+  if self.maxBlue_pColorRange == nil
+    self.maxBlue_pColorRange = 0
   return
 ColorRange._jinit = (self) ->
   ColorRange._init_fields(self)
-  self.minRed = 0
-  self.maxRed = 0
-  self.minGreen = 0
-  self.maxGreen = 0
-  self.minBlue = 0
-  self.maxBlue = 0
+  self.minRed_pColorRange = 0
+  self.maxRed_pColorRange = 0
+  self.minGreen_pColorRange = 0
+  self.maxGreen_pColorRange = 0
+  self.minBlue_pColorRange = 0
+  self.maxBlue_pColorRange = 0
   return self
 ColorRange.new = (...) ->
   self = setmetatable({}, ColorRange)
   ColorRange._jinit(self, ...)
   return self
 ColorRange.getMinRed = =>
-  return self.minRed
+  return self.minRed_pColorRange
 ColorRange.setMinRed = (minRed) =>
-  self.minRed = minRed
+  self.minRed_pColorRange = minRed
   return
 ColorRange.getMaxRed = =>
-  return self.maxRed
+  return self.maxRed_pColorRange
 ColorRange.setMaxRed = (maxRed) =>
-  self.maxRed = maxRed
+  self.maxRed_pColorRange = maxRed
   return
 ColorRange.getMinGreen = =>
-  return self.minGreen
+  return self.minGreen_pColorRange
 ColorRange.setMinGreen = (minGreen) =>
-  self.minGreen = minGreen
+  self.minGreen_pColorRange = minGreen
   return
 ColorRange.getMaxGreen = =>
-  return self.maxGreen
+  return self.maxGreen_pColorRange
 ColorRange.setMaxGreen = (maxGreen) =>
-  self.maxGreen = maxGreen
+  self.maxGreen_pColorRange = maxGreen
   return
 ColorRange.getMinBlue = =>
-  return self.minBlue
+  return self.minBlue_pColorRange
 ColorRange.setMinBlue = (minBlue) =>
-  self.minBlue = minBlue
+  self.minBlue_pColorRange = minBlue
   return
 ColorRange.getMaxBlue = =>
-  return self.maxBlue
+  return self.maxBlue_pColorRange
 ColorRange.setMaxBlue = (maxBlue) =>
-  self.maxBlue = maxBlue
+  self.maxBlue_pColorRange = maxBlue
   return
 ColorRange.isInRange = (color) =>
   if color\getRed() >= self\getMinRed() and color\getRed() <= self\getMaxRed() and color\getGreen() >= self\getMinGreen() and color\getGreen() <= self\getMaxGreen() and color\getBlue() >= self\getMinBlue() and color\getBlue() <= self\getMaxBlue()
@@ -137,7 +208,7 @@ ColorRange.toString = =>
   stringBuffer\append(CommonSeps.getInstance().NEW_LINE)
   stringBuffer\append('getMaxBlue(): ')
   stringBuffer\appendint(self\getMaxBlue())
-  return tostring(stringBuffer)
+  return require('allbinary_java').to_string(stringBuffer)
 ColorRange.__tostring = (self) ->
   return self\toString()
 return ColorRange

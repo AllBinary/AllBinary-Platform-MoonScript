@@ -17,10 +17,13 @@ package.loaded['org.allbinary.data.tables.user.commerce.inventory.order.OrderIte
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -118,6 +121,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -129,25 +135,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -158,39 +185,124 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_super_found = setmetatable({}, {__mode: 'k'})
 local java_super
 java_super = (class_jm, name, count) ->
+  byName = java_super_found[class_jm]
+  byCount = byName and byName[name]
+  found = byCount and byCount[count]
+  if found != nil
+    return found
   mangled = name .. '_j' .. count
   current = class_jm
   while type(current) == 'table'
     method = rawget(current, mangled)
+    if method == nil
+      method = rawget(current, name)
+      if method != nil and method == rawget(current, name .. '__jdispatcher')
+        method = nil
     if method != nil
-      return method
-    method = rawget(current, name)
-    if method != nil and method != rawget(current, name .. '__jdispatcher')
-      return method
+      found = method
+      break
     parent = getmetatable(current)
     index = parent and parent.__index
     if index == current
       index = nil
     current = index
-  return class_jm[name]
+  if found == nil
+    return class_jm[name]
+  if byName == nil
+    byName = {}
+    java_super_found[class_jm] = byName
+  if byCount == nil
+    byCount = {}
+    byName[name] = byCount
+  byCount[count] = found
+  return found
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 OrderItemsEntity.__index = OrderItemsEntity
 OrderItemsEntity.className = 'OrderItemsEntity'
 OrderItemsEntity.javaClassName = 'org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntity'
@@ -232,7 +344,7 @@ OrderItemsEntity.insert_j2 = (userName, order) =>
       vector\add(userName)
       vector\add(order\getStoreName())
       vector\add(itemInterface\getId())
-      vector\add(tostring(basket\getNumberOf(item)))
+      vector\add(require('allbinary_java').to_string(basket\getNumberOf(item)))
       vector\add(itemInterface\getNewOrUsed())
       vector\add(itemInterface\getSummary())
       vector\add(itemInterface\getDistributor())
@@ -248,7 +360,7 @@ OrderItemsEntity.insert_j2 = (userName, order) =>
       vector\add(itemInterface\getMediumImage())
       vector\add(itemInterface\getLargeImage())
       vector\add(itemInterface\getWeight())
-      vector\add(tostring(itemInterface\getPrice()))
+      vector\add(require('allbinary_java').to_string(itemInterface\getPrice()))
       vector\add(itemInterface\getComment())
       vector\add(itemInterface\getCustoms())
       vector\add(itemInterface\getDownloads())
@@ -271,15 +383,18 @@ OrderItemsEntity.insert_j2 = (userName, order) =>
       vector\add(ZERO_STRING)
       self\insert(vector)
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
-      self.logUtil\putF(require('allbinary_java').to_string('Command Success Added: ') .. require('allbinary_java').to_string(items\size()), self, self.INSERT)
+      self.logUtil\putF('Command Success Added: ' .. require('allbinary_java').to_string(items\size()), self, self.INSERT)
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
-      self.logUtil\put(require('allbinary_java').to_string('Command Failed: ') .. require('allbinary_java').to_string(tostring(vector)), self, self.INSERT, e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
+        self.logUtil\put('Command Failed: ' .. require('allbinary_java').to_string(require('allbinary_java').to_string(vector)), self, self.INSERT, e)
+  if not try_ok
+    error(try_error, 0)
   return
 OrderItemsEntity.setStatus = (orderId, groupId, status) =>
   jm_fn_4 = ->
@@ -292,16 +407,19 @@ OrderItemsEntity.setStatus = (orderId, groupId, status) =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
-      self.logUtil\put(self.commonStrings.FAILURE, self, 'setStatus', e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
+        self.logUtil\put(self.commonStrings.FAILURE, self, 'setStatus', e)
+  if not try_ok
+    error(try_error, 0)
   return
 do
   jm_fn_5 = (java_a1, java_a2, java_a3) ->
     return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string') and (java_a3 == nil or type(java_a3) == 'string')
-  java_overload(OrderItemsEntity, 'setStatus', 3, jm_fn_5)
+  java_overload(OrderItemsEntity, 'setStatus', 3, jm_fn_5, 'ClassOrInterfaceType:String,ClassOrInterfaceType:String,ClassOrInterfaceType:String')
 OrderItemsEntity.isEverythingShipped = (orderId) =>
   jm_fn_6 = ->
     itemStatusVector = java_super(AbSqlBean, 'getColumnWhere', 3)(self, OrderHistoryData.STATUS, OrderData.ID, orderId)
@@ -316,19 +434,22 @@ OrderItemsEntity.isEverythingShipped = (orderId) =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_6)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
-      self.logUtil\put(self.commonStrings.FAILURE, self, 'isEverythingShipped', e)
-    return false
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
+        self.logUtil\put(self.commonStrings.FAILURE, self, 'isEverythingShipped', e)
+      return false
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
 do
   jm_fn_7 = (java_a1) ->
     return true and (java_a1 == nil or type(java_a1) == 'string')
-  java_overload(OrderItemsEntity, 'isEverythingShipped', 1, jm_fn_7)
+  java_overload(OrderItemsEntity, 'isEverythingShipped', 1, jm_fn_7, 'ClassOrInterfaceType:String')
 OrderItemsEntity.getBasketReview = (orderId) =>
   jm_fn_8 = ->
     basketReview = BasketReview.new()
@@ -360,19 +481,22 @@ OrderItemsEntity.getBasketReview = (orderId) =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_8)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
-      self.logUtil\put(self.commonStrings.FAILURE, self, 'getBasketReview', e)
-    return nil
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLLOGGING)
+        self.logUtil\put(self.commonStrings.FAILURE, self, 'getBasketReview', e)
+      return nil
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
 do
   jm_fn_9 = (java_a1) ->
     return true and (java_a1 == nil or type(java_a1) == 'string')
-  java_overload(OrderItemsEntity, 'getBasketReview', 1, jm_fn_9)
+  java_overload(OrderItemsEntity, 'getBasketReview', 1, jm_fn_9, 'ClassOrInterfaceType:String')
 OrderItemsEntity.createTableStatement = =>
   entryData = EntryData.getInstance()
   stringBuffer = StringMaker.new()
@@ -468,14 +592,14 @@ OrderItemsEntity.createTableStatement = =>
   stringBuffer\append('PRIMARY KEY(')
   stringBuffer\append(entryData.ID)
   stringBuffer\append(') )')
-  return tostring(stringBuffer)
-java_overload(OrderItemsEntity, 'createTableStatement', 0)
+  return require('allbinary_java').to_string(stringBuffer)
+java_overload(OrderItemsEntity, 'createTableStatement', 0, nil, '')
 OrderItemsEntity.createTable = =>
   return java_super(AbSqlBean, 'createTable', 1)(self, self\createTableStatement())
-java_overload(OrderItemsEntity, 'createTable', 0)
+java_overload(OrderItemsEntity, 'createTable', 0, nil, '')
 OrderItemsEntity.dropTable = =>
   return java_super(AbSqlBean, 'dropTable', 0)(self)
-java_overload(OrderItemsEntity, 'dropTable', 0)
+java_overload(OrderItemsEntity, 'dropTable', 0, nil, '')
 OrderItemsEntity.insert_j1 = (values) =>
   java_super(AbSqlBean, 'insert', 1)(self, values)
   return

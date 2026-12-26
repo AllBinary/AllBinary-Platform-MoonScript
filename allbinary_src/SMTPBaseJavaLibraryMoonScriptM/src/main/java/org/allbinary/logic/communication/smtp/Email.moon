@@ -17,10 +17,13 @@ package.loaded['org.allbinary.logic.communication.smtp.Email'] = Email
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -76,10 +79,11 @@ java_exception = (className, message, cause) ->
 local java_new_array
 java_new_array = (default, size, ...) ->
   array = {n: size}
-  for index = 1, size
-    if select('#', ...) > 0
+  if select('#', ...) > 0
+    for index = 1, size
       array[index] = java_new_array(default, ...)
-    else
+  else
+    for index = 1, size
       array[index] = default
   return array
 local java_typed_array
@@ -142,22 +146,90 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 Email.__index = Email
 Email.className = 'Email'
 Email.javaClassName = 'org.allbinary.logic.communication.smtp.Email'
@@ -166,15 +238,15 @@ Email.java_interfaces = ->
   return {EmailInterface}
 Email._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.commonStrings = CommonStrings.getInstance()
-  if self.msg == nil
-    self.msg = nil
-  if self.properties == nil
-    self.properties = nil
-  if self.bs == nil
-    self.bs = nil
-  if self.isDebug == nil
-    self.isDebug = false
+  self.commonStrings_pEmail = CommonStrings.getInstance()
+  if self.msg_pEmail == nil
+    self.msg_pEmail = nil
+  if self.properties_pEmail == nil
+    self.properties_pEmail = nil
+  if self.bs_pEmail == nil
+    self.bs_pEmail = nil
+  if self.isDebug_pEmail == nil
+    self.isDebug_pEmail = false
   return
 Email._jinit = (self, ...) ->
   count = select('#', ...)
@@ -190,12 +262,12 @@ Email.new = (...) ->
   return self
 Email._new7 = (self, from_jm, to, subject, server, textBody, htmlAttachment, contentBase) ->
   Email._init_fields(self)
-  self.isDebug = false
+  self.isDebug_pEmail = false
   self\init(from_jm, to, subject, server, textBody, htmlAttachment, contentBase)
   return self
 Email._new8 = (self, from_jm, to, subject, server, textBody, htmlAttachment, contentBase, isDebug) ->
   Email._init_fields(self)
-  self.isDebug = isDebug
+  self.isDebug_pEmail = isDebug
   self\init(from_jm, to, subject, server, textBody, htmlAttachment, contentBase)
   return self
 Email.init_j7 = (from_jm, to, subject, server, textBody, htmlAttachment, contentBase) =>
@@ -220,50 +292,56 @@ Email.init_j7 = (from_jm, to, subject, server, textBody, htmlAttachment, content
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)
-      commonStrings = CommonStrings.getInstance()
-      self.logUtil\put(commonStrings.EXCEPTION, self, 'emailConstructor', e)
-    error(e, 0)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)
+        commonStrings = CommonStrings.getInstance()
+        self.logUtil\put(commonStrings.EXCEPTION, self, 'emailConstructor', e)
+      error(e, 0)
+  if not try_ok
+    error(try_error, 0)
   return
 Email.init_j8 = (server, authenticator, addresses_from, addresses_to, addresses_cc, addresses_bcc, subject, mimeBodyParts) =>
-  self.properties = Properties.new()
-  self.properties\put(Email.SMTP_HOST, server)
+  self.properties_pEmail = Properties.new()
+  self.properties_pEmail\put(Email.SMTP_HOST, server)
   jm_fn_6 = ->
     hostName = StringUtil.getInstance().EMPTY_STRING
     if StringValidationUtil.getInstance()\isEmpty(hostName)
       if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)
         self.logUtil\putF('Unable to get HostName so using fake', self, 'init()')
-      self.properties\put(Email.SMTP_LOCAL_HOST, 'FakeHostName')
+      self.properties_pEmail\put(Email.SMTP_LOCAL_HOST, 'FakeHostName')
     return
   try_ok, try_error, try_value = pcall(jm_fn_6)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)
-      self.logUtil\put('Continuing on Exception: Unable to get HostName', self, 'init()', e)
-    self.properties\put(Email.SMTP_LOCAL_HOST, 'FakeHostName')
-  if self.isDebug
-    self.properties\put(Email.DEBUG, 'true')
-  session = Session.getInstance(self.properties, authenticator)
-  if self.isDebug
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)
+        self.logUtil\put('Continuing on Exception: Unable to get HostName', self, 'init()', e)
+      self.properties_pEmail\put(Email.SMTP_LOCAL_HOST, 'FakeHostName')
+  if not try_ok
+    error(try_error, 0)
+  if self.isDebug_pEmail
+    self.properties_pEmail\put(Email.DEBUG, 'true')
+  session = Session.getInstance(self.properties_pEmail, authenticator)
+  if self.isDebug_pEmail
     session\setDebug(true)
-    self.bs = require('java.io.ByteArrayOutputStream').new()
-    printStream = PrintStream.new(self.bs)
+    self.bs_pEmail = require('java.io.ByteArrayOutputStream').new()
+    printStream = PrintStream.new(self.bs_pEmail)
     session\setDebugOut(printStream)
-  self.msg = MimeMessage.new(session)
-  self.msg\addFrom(addresses_from)
-  self.msg\setRecipients(Message.RecipientType.TO, addresses_to)
-  self.msg\setRecipients(Message.RecipientType.CC, addresses_cc)
-  self.msg\setRecipients(Message.RecipientType.BCC, addresses_bcc)
-  self.msg\setSubject(subject)
+  self.msg_pEmail = MimeMessage.new(session)
+  self.msg_pEmail\addFrom(addresses_from)
+  self.msg_pEmail\setRecipients(Message.RecipientType.TO, addresses_to)
+  self.msg_pEmail\setRecipients(Message.RecipientType.CC, addresses_cc)
+  self.msg_pEmail\setRecipients(Message.RecipientType.BCC, addresses_bcc)
+  self.msg_pEmail\setSubject(subject)
   mimeMultipart = MimeMultipart.new()
   for i = 0, (mimeBodyParts.n or (#mimeBodyParts)) - 1
     mimeMultipart\addBodyPart(mimeBodyParts[i + 1])
-  self.msg\setContent(mimeMultipart)
+  self.msg_pEmail\setContent(mimeMultipart)
   return
 Email.init = (...) =>
   count = select('#', ...)
@@ -275,37 +353,37 @@ Email.init = (...) =>
   return
 Email.init__jdispatcher = Email.init
 Email.getMimeMessage = =>
-  return self.msg
+  return self.msg_pEmail
 Email.getDebugInfo = =>
-  if self.isDebug
-    return require('allbinary_java').to_string('More Logging Before This To Standard Out: ') .. require('allbinary_java').to_string(tostring(tostring(self.bs)))
+  if self.isDebug_pEmail
+    return 'More Logging Before This To Standard Out: ' .. require('allbinary_java').to_string(tostring(require('allbinary_java').to_string(self.bs_pEmail)))
   else
     return 'Debugging Is Off'
   return
 Email.log = =>
-  return require('allbinary_java').to_string('\nHashMap: ') .. require('allbinary_java').to_string(tostring(self\toHashMap()))
+  return '\nHashMap: ' .. require('allbinary_java').to_string(require('allbinary_java').to_string(self\toHashMap()))
 Email.toHashMap = =>
   jm_fn_7 = ->
     hashMap = StdUtil.getInstance()\createHashMap()
-    hashMap\put(EmailData.SERVER, self.properties\get(Email.SMTP_HOST))
-    addresses = self.msg\getFrom()
+    hashMap\put(EmailData.SERVER, self.properties_pEmail\get(Email.SMTP_HOST))
+    addresses = self.msg_pEmail\getFrom()
     if not rawequal(addresses, nil)
       for index = 0, (addresses.n or (#addresses)) - 1
-        hashMap\put(EmailData.FROM, tostring(addresses[index + 1]))
-    addresses = self.msg\getRecipients(Message.RecipientType.TO)
+        hashMap\put(EmailData.FROM, require('allbinary_java').to_string(addresses[index + 1]))
+    addresses = self.msg_pEmail\getRecipients(Message.RecipientType.TO)
     if not rawequal(addresses, nil)
       for index = 0, (addresses.n or (#addresses)) - 1
-        hashMap\put(EmailData.TO, tostring(addresses[index + 1]))
-    addresses = self.msg\getRecipients(Message.RecipientType.CC)
+        hashMap\put(EmailData.TO, require('allbinary_java').to_string(addresses[index + 1]))
+    addresses = self.msg_pEmail\getRecipients(Message.RecipientType.CC)
     if not rawequal(addresses, nil)
       for index = 0, (addresses.n or (#addresses)) - 1
-        hashMap\put(EmailData.CC, tostring(addresses[index + 1]))
-    addresses = self.msg\getRecipients(Message.RecipientType.BCC)
+        hashMap\put(EmailData.CC, require('allbinary_java').to_string(addresses[index + 1]))
+    addresses = self.msg_pEmail\getRecipients(Message.RecipientType.BCC)
     if not rawequal(addresses, nil)
       for index = 0, (addresses.n or (#addresses)) - 1
-        hashMap\put(EmailData.BCC, tostring(addresses[index + 1]))
-    hashMap\put(EmailData.SUBJECT, self.msg\getSubject())
-    mimeMultipart = self.msg\getContent()
+        hashMap\put(EmailData.BCC, require('allbinary_java').to_string(addresses[index + 1]))
+    hashMap\put(EmailData.SUBJECT, self.msg_pEmail\getSubject())
+    mimeMultipart = self.msg_pEmail\getContent()
     if not rawequal(mimeMultipart, nil)
       for index = 0, mimeMultipart\getCount() - 1
         content = mimeMultipart\getBodyPart(index)\getContent()
@@ -315,12 +393,15 @@ Email.toHashMap = =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_7)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)
-      self.logUtil\put(self.commonStrings.EXCEPTION, self, 'toHashMap()', e)
-    error(e, 0)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)
+        self.logUtil\put(self.commonStrings_pEmail.EXCEPTION, self, 'toHashMap()', e)
+      error(e, 0)
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return

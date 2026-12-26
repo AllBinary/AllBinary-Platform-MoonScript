@@ -17,10 +17,13 @@ package.loaded['org.allbinary.game.input.RTSPlayerGameInput'] = RTSPlayerGameInp
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -75,10 +78,11 @@ SelectedRTSLayersPlayerGameInput = java_lazy('org.allbinary.game.input.SelectedR
 local java_new_array
 java_new_array = (default, size, ...) ->
   array = {n: size}
-  for index = 1, size
-    if select('#', ...) > 0
+  if select('#', ...) > 0
+    for index = 1, size
       array[index] = java_new_array(default, ...)
-    else
+  else
+    for index = 1, size
       array[index] = default
   return array
 local java_typed_array
@@ -143,6 +147,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -154,25 +161,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -183,22 +211,90 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 RTSPlayerGameInput.__index = RTSPlayerGameInput
 RTSPlayerGameInput.className = 'RTSPlayerGameInput'
 RTSPlayerGameInput.javaClassName = 'org.allbinary.game.input.RTSPlayerGameInput'
@@ -206,53 +302,53 @@ setmetatable(RTSPlayerGameInput, {__index: PlayerGameInput})
 RTSPlayerGameInput._init_fields = =>
   self.inputProcessorArray = java_new_array(nil, InputFactory.getInstance().MAX)
   self.removeInputProcessorArray = java_new_array(nil, InputFactory.getInstance().MAX)
-  if self.inputList == nil
-    self.inputList = nil
-  self.isSingleKeyProcessing = Features.getInstance()\isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_REPEAT_PRESS) or Features.getInstance()\isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_PRESS)
-  if self.gameCanvas == nil
-    self.gameCanvas = nil
-  self.motionGestureInputList = BasicArrayListD.new()
-  if self.scrollPlayerGameInput == nil
-    self.scrollPlayerGameInput = nil
-  if self.selectedRTSLayerPlayerGameInput == nil
-    self.selectedRTSLayerPlayerGameInput = nil
-  if self.towerInfoPaintable == nil
-    self.towerInfoPaintable = nil
-  if self.rtsPlayerLayerInterface == nil
-    self.rtsPlayerLayerInterface = nil
-  if self.layerPositionFinderInterface == nil
-    self.layerPositionFinderInterface = nil
-  self.selectedRtsFormInput = NullRTSFormInputFactory.getInstance()
+  if self.inputList_pRTSPlayerGameInput == nil
+    self.inputList_pRTSPlayerGameInput = nil
+  self.isSingleKeyProcessing_pRTSPlayerGameInput = Features.getInstance()\isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_REPEAT_PRESS) or Features.getInstance()\isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_PRESS)
+  if self.gameCanvas_pRTSPlayerGameInput == nil
+    self.gameCanvas_pRTSPlayerGameInput = nil
+  self.motionGestureInputList_pRTSPlayerGameInput = BasicArrayListD.new()
+  if self.scrollPlayerGameInput_pRTSPlayerGameInput == nil
+    self.scrollPlayerGameInput_pRTSPlayerGameInput = nil
+  if self.selectedRTSLayerPlayerGameInput_pRTSPlayerGameInput == nil
+    self.selectedRTSLayerPlayerGameInput_pRTSPlayerGameInput = nil
+  if self.towerInfoPaintable_pRTSPlayerGameInput == nil
+    self.towerInfoPaintable_pRTSPlayerGameInput = nil
+  if self.rtsPlayerLayerInterface_pRTSPlayerGameInput == nil
+    self.rtsPlayerLayerInterface_pRTSPlayerGameInput = nil
+  if self.layerPositionFinderInterface_pRTSPlayerGameInput == nil
+    self.layerPositionFinderInterface_pRTSPlayerGameInput = nil
+  self.selectedRtsFormInput_pRTSPlayerGameInput = NullRTSFormInputFactory.getInstance()
   return
 RTSPlayerGameInput._jinit = (self, gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface, layerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface) ->
   java_super_init(PlayerGameInput, self, inputList, BasicArrayListD.new(), playerInputId)
   RTSPlayerGameInput._init_fields(self)
   self\initInputProcessors()
-  self.gameCanvas = gameCanvas
-  self.inputList = inputList
-  self.towerInfoPaintable = towerInfoPaintable
-  self.rtsPlayerLayerInterface = rtsPlayerLayerInterface
-  self.selectedRTSLayerPlayerGameInput = SelectedRTSLayersPlayerGameInput.new(self\getRTSLayerInfoPaintable(), self\getRtsPlayerLayerInterface(), self.inputList, playerInputId, selectRTSLayerVisitorFactoryInterface)
-  if not rawequal(self.rtsPlayerLayerInterface, NullRTSLayer.NULL_RTS_LAYER)
-    self\setSelectedRtsFormInput(self.rtsPlayerLayerInterface\getRTSFormInput())
-  geographicMapCompositeInterface = self.gameCanvas\getLayerManager()
+  self.gameCanvas_pRTSPlayerGameInput = gameCanvas
+  self.inputList_pRTSPlayerGameInput = inputList
+  self.towerInfoPaintable_pRTSPlayerGameInput = towerInfoPaintable
+  self.rtsPlayerLayerInterface_pRTSPlayerGameInput = rtsPlayerLayerInterface
+  self.selectedRTSLayerPlayerGameInput_pRTSPlayerGameInput = SelectedRTSLayersPlayerGameInput.new(self\getRTSLayerInfoPaintable(), self\getRtsPlayerLayerInterface(), self.inputList_pRTSPlayerGameInput, playerInputId, selectRTSLayerVisitorFactoryInterface)
+  if not rawequal(self.rtsPlayerLayerInterface_pRTSPlayerGameInput, NullRTSLayer.NULL_RTS_LAYER)
+    self\setSelectedRtsFormInput(self.rtsPlayerLayerInterface_pRTSPlayerGameInput\getRTSFormInput())
+  geographicMapCompositeInterface = self.gameCanvas_pRTSPlayerGameInput\getLayerManager()
   geographicMapInterface = geographicMapCompositeInterface\getGeographicMapInterface()[1]
-  self.scrollPlayerGameInput = ScrollMapPlayerGameInput.new(geographicMapInterface, self.inputList, playerInputId)
-  self.layerPositionFinderInterface = layerPositionFinderInterface
+  self.scrollPlayerGameInput_pRTSPlayerGameInput = ScrollMapPlayerGameInput.new(geographicMapInterface, self.inputList_pRTSPlayerGameInput, playerInputId)
+  self.layerPositionFinderInterface_pRTSPlayerGameInput = layerPositionFinderInterface
   return self
 RTSPlayerGameInput.new = (...) ->
   self = setmetatable({}, RTSPlayerGameInput)
   RTSPlayerGameInput._jinit(self, ...)
   return self
 RTSPlayerGameInput.setAllBinaryGameLayerManager = (allBinaryGameLayerManager) =>
-  self.selectedRTSLayerPlayerGameInput\setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-  if not rawequal(self.selectedRtsFormInput, NullRTSFormInputFactory.getInstance())
-    self.selectedRtsFormInput\setAllBinaryGameLayerManager(allBinaryGameLayerManager)
+  self.selectedRTSLayerPlayerGameInput_pRTSPlayerGameInput\setAllBinaryGameLayerManager(allBinaryGameLayerManager)
+  if not rawequal(self.selectedRtsFormInput_pRTSPlayerGameInput, NullRTSFormInputFactory.getInstance())
+    self.selectedRtsFormInput_pRTSPlayerGameInput\setAllBinaryGameLayerManager(allBinaryGameLayerManager)
   return
 do
   jm_fn_3 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager'))
-  java_overload(RTSPlayerGameInput, 'setAllBinaryGameLayerManager', 1, jm_fn_3)
+  java_overload(RTSPlayerGameInput, 'setAllBinaryGameLayerManager', 1, jm_fn_3, 'ClassOrInterfaceType:AllBinaryGameLayerManager')
 RTSPlayerGameInput.onDisplayChangeEvent = (displayChangeEvent) =>
   jm_fn_4 = ->
     self.logUtil\putF(self.commonStrings.START, self, 'onDisplayChangeEvent')
@@ -260,23 +356,26 @@ RTSPlayerGameInput.onDisplayChangeEvent = (displayChangeEvent) =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, 'onDisplayChangeEvent', e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings.EXCEPTION, self, 'onDisplayChangeEvent', e)
+  if not try_ok
+    error(try_error, 0)
   return
 do
   jm_fn_5 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'DisplayChangeEvent'))
-  java_overload(RTSPlayerGameInput, 'onDisplayChangeEvent', 1, jm_fn_5)
+  java_overload(RTSPlayerGameInput, 'onDisplayChangeEvent', 1, jm_fn_5, 'ClassOrInterfaceType:DisplayChangeEvent')
 RTSPlayerGameInput.left = =>
-  self.rtsPlayerLayerInterface\getCurrentScrollSelectionForm()\processInputKey(Canvas.LEFT)
+  self.rtsPlayerLayerInterface_pRTSPlayerGameInput\getCurrentScrollSelectionForm()\processInputKey(Canvas.LEFT)
   return
-java_overload(RTSPlayerGameInput, 'left', 0)
+java_overload(RTSPlayerGameInput, 'left', 0, nil, '')
 RTSPlayerGameInput.right = =>
-  self.rtsPlayerLayerInterface\getCurrentScrollSelectionForm()\processInputKey(Canvas.RIGHT)
+  self.rtsPlayerLayerInterface_pRTSPlayerGameInput\getCurrentScrollSelectionForm()\processInputKey(Canvas.RIGHT)
   return
-java_overload(RTSPlayerGameInput, 'right', 0)
+java_overload(RTSPlayerGameInput, 'right', 0, nil, '')
 RTSPlayerGameInput.initInputProcessors = =>
   self.inputProcessorArray[Canvas.LEFT + 1] = RTSPlayerLeftGameInputProcessor.new(self)
   self.inputProcessorArray[Canvas.KEY_NUM0 + 1] = self.inputProcessorArray[Canvas.LEFT + 1]
@@ -292,14 +391,14 @@ RTSPlayerGameInput.initInputProcessors = =>
   GameInputProcessorUtil.init(self.inputProcessorArray)
   GameInputProcessorUtil.init(self.removeInputProcessorArray)
   return
-java_overload(RTSPlayerGameInput, 'initInputProcessors', 0)
+java_overload(RTSPlayerGameInput, 'initInputProcessors', 0, nil, '')
 RTSPlayerGameInput.processInput = (layerManager) =>
   jm_fn_6 = ->
     self\processMotionInput(layerManager)
-    size = self.inputList\size()
+    size = self.inputList_pRTSPlayerGameInput\size()
     key = 0
     for index = 0, size - 1
-      gameKeyEvent = self.inputList\get(index)
+      gameKeyEvent = self.inputList_pRTSPlayerGameInput\get(index)
       key = gameKeyEvent\getKey()
       self\getScrollPlayerGameInput()\processInputKey(key)
       self\getSelectedBuildingPlayerGameInput()\processInputKey(key)
@@ -312,32 +411,35 @@ RTSPlayerGameInput.processInput = (layerManager) =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_6)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.PROCESS_INPUT, e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.PROCESS_INPUT, e)
+  if not try_ok
+    error(try_error, 0)
   return
 do
   jm_fn_7 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-  java_overload(RTSPlayerGameInput, 'processInput', 1, jm_fn_7)
+  java_overload(RTSPlayerGameInput, 'processInput', 1, jm_fn_7, 'ClassOrInterfaceType:AllBinaryLayerManager')
 RTSPlayerGameInput.processMotionInput = (layerManager) =>
   return
 do
   jm_fn_8 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryLayerManager'))
-  java_overload(RTSPlayerGameInput, 'processMotionInput', 1, jm_fn_8)
+  java_overload(RTSPlayerGameInput, 'processMotionInput', 1, jm_fn_8, 'ClassOrInterfaceType:AllBinaryLayerManager')
 RTSPlayerGameInput.select = (motionGestureEvent) =>
   point = motionGestureEvent\getCurrentPoint()
-  geographicMapCompositeInterface = self.gameCanvas\getLayerManager()
+  geographicMapCompositeInterface = self.gameCanvas_pRTSPlayerGameInput\getLayerManager()
   geographicMapInterface = geographicMapCompositeInterface\getGeographicMapInterface()[1]
   allBinaryTiledLayer = geographicMapInterface\getAllBinaryTiledLayer()
-  x = point\getX() + allBinaryTiledLayer\getXP()
-  y = point\getY() + allBinaryTiledLayer\getYP()
+  x = (((point\getX() + allBinaryTiledLayer\getXP()) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+  y = (((point\getY() + allBinaryTiledLayer\getYP()) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
   geographicMapCellPosition = geographicMapInterface\getCellPositionAtXYNoThrow(x, y)
   if not rawequal(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
     SecondaryPlayerQueueFactory.getInstance()\add(SelectSound.getInstance())
-    layer = self.layerPositionFinderInterface\getLayerInterface(geographicMapCellPosition)
+    layer = self.layerPositionFinderInterface_pRTSPlayerGameInput\getLayerInterface(geographicMapCellPosition)
     if rawequal(layer, AllBinaryLayer.NULL_ALLBINARY_LAYER)
       layer = CollidableDestroyableDamageableLayer.getNullInstance()
     else
@@ -346,22 +448,22 @@ RTSPlayerGameInput.select = (motionGestureEvent) =>
     self\setSelectedRTSLayer(foundRTSLayer, geographicMapCellPosition)
   else
     commonLabels = CommonLabels.getInstance()
-    self.logUtil\putF(tostring(StringMaker.new()\append('Off Of Map -')\append(commonLabels.WIDTH_LABEL)\appendint(java_int(allBinaryTiledLayer\getWidth()))\append(commonLabels.HEIGHT_LABEL)\appendint(java_int(allBinaryTiledLayer\getHeight()))), self, 'select')
+    self.logUtil\putF(require('allbinary_java').to_string(StringMaker.new()\append('Off Of Map -')\append(commonLabels.WIDTH_LABEL)\appendint(allBinaryTiledLayer\getWidth())\append(commonLabels.HEIGHT_LABEL)\appendint(allBinaryTiledLayer\getHeight())), self, 'select')
   return
 do
   jm_fn_9 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'MotionGestureEvent'))
-  java_overload(RTSPlayerGameInput, 'select', 1, jm_fn_9)
+  java_overload(RTSPlayerGameInput, 'select', 1, jm_fn_9, 'ClassOrInterfaceType:MotionGestureEvent')
 RTSPlayerGameInput.setSelectedRTSLayer = (rtsLayer, geographicMapCellPosition) =>
   self\getSelectedBuildingPlayerGameInput()\setSelectedRTSLayer(rtsLayer)
   return
 do
   jm_fn_10 = (java_a1, java_a2) ->
     return true and (java_a1 == nil or java_is(java_a1, 'CollidableDestroyableDamageableLayer')) and (java_a2 == nil or java_is(java_a2, 'GeographicMapCellPosition'))
-  java_overload(RTSPlayerGameInput, 'setSelectedRTSLayer', 2, jm_fn_10)
+  java_overload(RTSPlayerGameInput, 'setSelectedRTSLayer', 2, jm_fn_10, 'ClassOrInterfaceType:CollidableDestroyableDamageableLayer,ClassOrInterfaceType:GeographicMapCellPosition')
 RTSPlayerGameInput.paint = (graphics) =>
   geographicMapCellPosition = self\getSelectedRtsFormInput()\getSelectedGeographicCellPosition()
-  geographicMapCompositeInterface = self.gameCanvas\getLayerManager()
+  geographicMapCompositeInterface = self.gameCanvas_pRTSPlayerGameInput\getLayerManager()
   geographicMapInterface = geographicMapCompositeInterface\getGeographicMapInterface()[1]
   allBinaryTiledLayer = geographicMapInterface\getAllBinaryTiledLayer()
   graphics\setColor(require('allbinary_java').number_value(BasicColorFactory.getInstance().GREEN, 'intValue'))
@@ -373,51 +475,51 @@ RTSPlayerGameInput.paint = (graphics) =>
       rtsLayer = list\get(index)
       width = rtsLayer\getWidth()
       height = rtsLayer\getHeight()
-      graphics\drawRect(rtsLayer\getXP() - allBinaryTiledLayer\getXP(), rtsLayer\getYP() - allBinaryTiledLayer\getYP(), width, height)
+      graphics\drawRect((((rtsLayer\getXP() - allBinaryTiledLayer\getXP()) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), (((rtsLayer\getYP() - allBinaryTiledLayer\getYP()) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), width, height)
   elseif not rawequal(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
     point = geographicMapCellPosition\getPoint()
     width = allBinaryTiledLayer\getCellWidth()
     height = allBinaryTiledLayer\getCellHeight()
-    graphics\drawRect(point\getX() - allBinaryTiledLayer\getXP(), point\getY() - allBinaryTiledLayer\getYP(), width, height)
+    graphics\drawRect((((point\getX() - allBinaryTiledLayer\getXP()) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), (((point\getY() - allBinaryTiledLayer\getYP()) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), width, height)
   return
 do
   jm_fn_11 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-  java_overload(RTSPlayerGameInput, 'paint', 1, jm_fn_11)
+  java_overload(RTSPlayerGameInput, 'paint', 1, jm_fn_11, 'ClassOrInterfaceType:Graphics')
 RTSPlayerGameInput.updatePaintable = =>
   return
-java_overload(RTSPlayerGameInput, 'updatePaintable', 0)
+java_overload(RTSPlayerGameInput, 'updatePaintable', 0, nil, '')
 RTSPlayerGameInput.getSelectedBuildingPlayerGameInput = =>
-  return self.selectedRTSLayerPlayerGameInput
-java_overload(RTSPlayerGameInput, 'getSelectedBuildingPlayerGameInput', 0)
+  return self.selectedRTSLayerPlayerGameInput_pRTSPlayerGameInput
+java_overload(RTSPlayerGameInput, 'getSelectedBuildingPlayerGameInput', 0, nil, '')
 RTSPlayerGameInput.getSelectedRtsFormInput = =>
-  return self.selectedRtsFormInput
-java_overload(RTSPlayerGameInput, 'getSelectedRtsFormInput', 0)
+  return self.selectedRtsFormInput_pRTSPlayerGameInput
+java_overload(RTSPlayerGameInput, 'getSelectedRtsFormInput', 0, nil, '')
 RTSPlayerGameInput.setSelectedRtsFormInput = (selectedRtsFormInput) =>
-  self.logUtil\putF(tostring(StringMaker.new()\append('RTSFormInput: ')\append(StringUtil.getInstance()\toString(selectedRtsFormInput))), self, 'setSelectedRtsFormInput')
-  self.selectedRtsFormInput = selectedRtsFormInput
+  self.logUtil\putF(require('allbinary_java').to_string(StringMaker.new()\append('RTSFormInput: ')\append(StringUtil.getInstance()\toString(selectedRtsFormInput))), self, 'setSelectedRtsFormInput')
+  self.selectedRtsFormInput_pRTSPlayerGameInput = selectedRtsFormInput
   return
 do
   jm_fn_12 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'RTSFormInput'))
-  java_overload(RTSPlayerGameInput, 'setSelectedRtsFormInput', 1, jm_fn_12)
+  java_overload(RTSPlayerGameInput, 'setSelectedRtsFormInput', 1, jm_fn_12, 'ClassOrInterfaceType:RTSFormInput')
 RTSPlayerGameInput.getRtsPlayerLayerInterface = =>
-  return self.rtsPlayerLayerInterface
-java_overload(RTSPlayerGameInput, 'getRtsPlayerLayerInterface', 0)
+  return self.rtsPlayerLayerInterface_pRTSPlayerGameInput
+java_overload(RTSPlayerGameInput, 'getRtsPlayerLayerInterface', 0, nil, '')
 RTSPlayerGameInput.getRTSLayerInfoPaintable = =>
-  return self.towerInfoPaintable
-java_overload(RTSPlayerGameInput, 'getRTSLayerInfoPaintable', 0)
+  return self.towerInfoPaintable_pRTSPlayerGameInput
+java_overload(RTSPlayerGameInput, 'getRTSLayerInfoPaintable', 0, nil, '')
 RTSPlayerGameInput.getMotionGestureInputList = =>
-  return self.motionGestureInputList
-java_overload(RTSPlayerGameInput, 'getMotionGestureInputList', 0)
+  return self.motionGestureInputList_pRTSPlayerGameInput
+java_overload(RTSPlayerGameInput, 'getMotionGestureInputList', 0, nil, '')
 RTSPlayerGameInput.getGameCanvas = =>
-  return self.gameCanvas
-java_overload(RTSPlayerGameInput, 'getGameCanvas', 0)
+  return self.gameCanvas_pRTSPlayerGameInput
+java_overload(RTSPlayerGameInput, 'getGameCanvas', 0, nil, '')
 RTSPlayerGameInput.isIsSingleKeyProcessing = =>
-  return self.isSingleKeyProcessing
-java_overload(RTSPlayerGameInput, 'isIsSingleKeyProcessing', 0)
+  return self.isSingleKeyProcessing_pRTSPlayerGameInput
+java_overload(RTSPlayerGameInput, 'isIsSingleKeyProcessing', 0, nil, '')
 RTSPlayerGameInput.getScrollPlayerGameInput = =>
-  return self.scrollPlayerGameInput
-java_overload(RTSPlayerGameInput, 'getScrollPlayerGameInput', 0)
+  return self.scrollPlayerGameInput_pRTSPlayerGameInput
+java_overload(RTSPlayerGameInput, 'getScrollPlayerGameInput', 0, nil, '')
 return RTSPlayerGameInput
 

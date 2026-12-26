@@ -10,10 +10,13 @@ package.loaded['org.allbinary.game.testgamedemo.R'] = R
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -22,22 +25,90 @@ java_real = (class_jm) ->
   if metatable and rawget(metatable, '__jmodule')
     return require(metatable.__jmodule)
   return class_jm
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 R.__index = R
 R.className = 'R'
 R.javaClassName = 'org.allbinary.game.testgamedemo.R'
@@ -61,6 +132,12 @@ drawable.new = ->
   return drawable._jinit(setmetatable({}, drawable))
 drawable.testgamedemo_icon = 0x7f020000
 drawable.testgamedemo_wait_256_by_256 = 0x7f020001
+do
+  jm_fn_3 = ->
+    drawable.testgamedemo_icon = 0x7f020000
+    drawable.testgamedemo_wait_256_by_256 = 0x7f020001
+    return
+  require('allbinary_java').lazy_class_init(drawable, jm_fn_3)
 id = {}
 id.__index = id
 id.className = 'id'
@@ -76,6 +153,16 @@ id.ad_area_right = 0x7f060004
 id.ad_area_top = 0x7f060001
 id.testgamedemo = 0x7f060000
 id.testgamedemo_gl = 0x7f060005
+do
+  jm_fn_4 = ->
+    id.ad_area_bottom = 0x7f060002
+    id.ad_area_left = 0x7f060003
+    id.ad_area_right = 0x7f060004
+    id.ad_area_top = 0x7f060001
+    id.testgamedemo = 0x7f060000
+    id.testgamedemo_gl = 0x7f060005
+    return
+  require('allbinary_java').lazy_class_init(id, jm_fn_4)
 layout = {}
 layout.__index = layout
 layout.className = 'layout'
@@ -88,6 +175,13 @@ layout.new = ->
 layout.testgamedemo_ad_overlay_layout = 0x7f030000
 layout.testgamedemo_gl_layout = 0x7f030001
 layout.testgamedemo_layout = 0x7f030002
+do
+  jm_fn_5 = ->
+    layout.testgamedemo_ad_overlay_layout = 0x7f030000
+    layout.testgamedemo_gl_layout = 0x7f030001
+    layout.testgamedemo_layout = 0x7f030002
+    return
+  require('allbinary_java').lazy_class_init(layout, jm_fn_5)
 raw = {}
 raw.__index = raw
 raw.className = 'raw'
@@ -141,6 +235,54 @@ raw.touch_button_turn_right_arrow_64_by_64 = 0x7f040041
 raw.touch_button_up_arrow_128_by_128 = 0x7f040042
 raw.touch_button_up_arrow_64_by_64 = 0x7f040043
 raw.touch_button_generic_action_arrow_64_by_64 = 0x7f040009
+do
+  jm_fn_6 = ->
+    raw.error = 0x7f040000
+    raw.licenseinitdata = 0x7f040001
+    raw.partner = 0x7f040002
+    raw.select = 0x7f040003
+    raw.test = 0x7f040004
+    raw.testgamedemo_wait_256_by_256 = 0x7f040005
+    raw.ouya_a = 0x7f040012
+    raw.ouya_key = 0x7f040013
+    raw.ouya_o = 0x7f040014
+    raw.ouya_u = 0x7f040015
+    raw.ouya_y = 0x7f040016
+    raw.touch_button_128_by_128 = 0x7f040026
+    raw.touch_button_64_by_64 = 0x7f040027
+    raw.touch_button_create_128_by_128 = 0x7f040028
+    raw.touch_button_create_64_by_64 = 0x7f040029
+    raw.touch_button_down_arrow_128_by_128 = 0x7f04002a
+    raw.touch_button_down_arrow_64_by_64 = 0x7f04002b
+    raw.touch_button_generic_action_128_by_128 = 0x7f04002c
+    raw.touch_button_generic_action_64_by_64 = 0x7f04002d
+    raw.touch_button_join_128_by_128 = 0x7f04002e
+    raw.touch_button_join_64_by_64 = 0x7f04002f
+    raw.touch_button_leave_128_by_128 = 0x7f040030
+    raw.touch_button_leave_64_by_64 = 0x7f040031
+    raw.touch_button_login_128_by_128 = 0x7f040032
+    raw.touch_button_login_64_by_64 = 0x7f040033
+    raw.touch_button_next_128_by_128 = 0x7f040034
+    raw.touch_button_next_64_by_64 = 0x7f040035
+    raw.touch_button_refresh_128_by_128 = 0x7f040036
+    raw.touch_button_refresh_64_by_64 = 0x7f040037
+    raw.touch_button_start_128_by_128 = 0x7f040038
+    raw.touch_button_start_64_by_64 = 0x7f040039
+    raw.touch_button_add_local_player_128_by_128 = 0x7f040038
+    raw.touch_button_add_local_player_64_by_64 = 0x7f040039
+    raw.touch_button_strafe_left_arrow_128_by_128 = 0x7f04003a
+    raw.touch_button_strafe_left_arrow_64_by_64 = 0x7f04003b
+    raw.touch_button_strafe_right_arrow_128_by_128 = 0x7f04003c
+    raw.touch_button_strafe_right_arrow_64_by_64 = 0x7f04003d
+    raw.touch_button_turn_left_arrow_128_by_128 = 0x7f04003e
+    raw.touch_button_turn_left_arrow_64_by_64 = 0x7f04003f
+    raw.touch_button_turn_right_arrow_128_by_128 = 0x7f040040
+    raw.touch_button_turn_right_arrow_64_by_64 = 0x7f040041
+    raw.touch_button_up_arrow_128_by_128 = 0x7f040042
+    raw.touch_button_up_arrow_64_by_64 = 0x7f040043
+    raw.touch_button_generic_action_arrow_64_by_64 = 0x7f040009
+    return
+  require('allbinary_java').lazy_class_init(raw, jm_fn_6)
 string = {}
 string.__index = string
 string.className = 'string'
@@ -152,6 +294,12 @@ string.new = ->
   return string._jinit(setmetatable({}, string))
 string.progressbar_in_title_string = 0x7f050001
 string.testgamedemo_app_name = 0x7f050000
+do
+  jm_fn_7 = ->
+    string.progressbar_in_title_string = 0x7f050001
+    string.testgamedemo_app_name = 0x7f050000
+    return
+  require('allbinary_java').lazy_class_init(string, jm_fn_7)
 R._jinit = (self) ->
   return self
 R.new = ->

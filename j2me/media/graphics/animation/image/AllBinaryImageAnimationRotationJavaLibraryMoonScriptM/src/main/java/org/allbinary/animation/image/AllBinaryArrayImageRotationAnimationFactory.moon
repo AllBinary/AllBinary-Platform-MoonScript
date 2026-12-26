@@ -17,10 +17,13 @@ package.loaded['org.allbinary.animation.image.AllBinaryArrayImageRotationAnimati
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -44,10 +47,11 @@ ImageArrayRotationAnimation = java_lazy('org.allbinary.animation.image.ImageArra
 local java_new_array
 java_new_array = (default, size, ...) ->
   array = {n: size}
-  for index = 1, size
-    if select('#', ...) > 0
+  if select('#', ...) > 0
+    for index = 1, size
       array[index] = java_new_array(default, ...)
-    else
+  else
+    for index = 1, size
       array[index] = default
   return array
 local java_typed_array
@@ -112,6 +116,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -123,25 +130,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -152,33 +180,101 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 AllBinaryArrayImageRotationAnimationFactory.__index = AllBinaryArrayImageRotationAnimationFactory
 AllBinaryArrayImageRotationAnimationFactory.className = 'AllBinaryArrayImageRotationAnimationFactory'
 AllBinaryArrayImageRotationAnimationFactory.javaClassName = 'org.allbinary.animation.image.AllBinaryArrayImageRotationAnimationFactory'
 setmetatable(AllBinaryArrayImageRotationAnimationFactory, {__index: BaseImageAnimationFactory})
 AllBinaryArrayImageRotationAnimationFactory._init_fields = =>
-  self.imageArray = NullImage.NULL_IMAGE_ARRAY
-  if self.angleIncrement == nil
-    self.angleIncrement = 0
+  self.imageArray_pAllBinaryArrayImageRotationAnimationFactory = NullImage.NULL_IMAGE_ARRAY
+  if self.angleIncrement_pAllBinaryArrayImageRotationAnimationFactory == nil
+    self.angleIncrement_pAllBinaryArrayImageRotationAnimationFactory = 0
   return
 AllBinaryArrayImageRotationAnimationFactory.createFactory = (image, dx, dy) ->
-  arrayImageRotationAnimationFactory = AllBinaryArrayImageRotationAnimationFactory.new(image, image\getWidth(), image\getHeight(), AngleFactory.getInstance().TOTAL_ANGLE / GameConfigurationCentral.getInstance()\getGameControlFidelity(), AnimationBehaviorFactory.getInstance())
+  arrayImageRotationAnimationFactory = AllBinaryArrayImageRotationAnimationFactory.new(image, image\getWidth(), image\getHeight(), java_idiv(AngleFactory.getInstance().TOTAL_ANGLE, GameConfigurationCentral.getInstance()\getGameControlFidelity()), AnimationBehaviorFactory.getInstance())
   arrayImageRotationAnimationFactory\initDXY(dx, dy)
   return arrayImageRotationAnimationFactory
 AllBinaryArrayImageRotationAnimationFactory.createFactoryA = (image, dx, dy, angleIncrement) ->
@@ -188,7 +284,7 @@ AllBinaryArrayImageRotationAnimationFactory.createFactoryA = (image, dx, dy, ang
 AllBinaryArrayImageRotationAnimationFactory._jinit = (self, image, width, height, angleIncrement, animationBehaviorFactory) ->
   java_super_init(BaseImageAnimationFactory, self, image, PrimitiveIntUtil.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory)
   AllBinaryArrayImageRotationAnimationFactory._init_fields(self)
-  self.angleIncrement = angleIncrement
+  self.angleIncrement_pAllBinaryArrayImageRotationAnimationFactory = angleIncrement
   self\init()
   return self
 AllBinaryArrayImageRotationAnimationFactory.new = (...) ->
@@ -196,9 +292,9 @@ AllBinaryArrayImageRotationAnimationFactory.new = (...) ->
   AllBinaryArrayImageRotationAnimationFactory._jinit(self, ...)
   return self
 AllBinaryArrayImageRotationAnimationFactory.init = =>
-  self\setImageArray(ImageToRotationImageArrayUtil.getInstance()\generate(self\getImage(), self\getAngleIncrement(), java_int(AngleFactory.getInstance().TOTAL_ANGLE)))
+  self\setImageArray(ImageToRotationImageArrayUtil.getInstance()\generate(self\getImage(), self\getAngleIncrement(), AngleFactory.getInstance().TOTAL_ANGLE))
   return
-java_overload(AllBinaryArrayImageRotationAnimationFactory, 'init', 0)
+java_overload(AllBinaryArrayImageRotationAnimationFactory, 'init', 0, nil, '')
 AllBinaryArrayImageRotationAnimationFactory.initDXY = (dx, dy) =>
   self.animationFactoryInitializationVisitor.dx = dx
   self.animationFactoryInitializationVisitor.dy = dy
@@ -208,32 +304,32 @@ AllBinaryArrayImageRotationAnimationFactory.initDXY = (dx, dy) =>
 do
   jm_fn_3 = (java_a1, java_a2) ->
     return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-  java_overload(AllBinaryArrayImageRotationAnimationFactory, 'initDXY', 2, jm_fn_3)
+  java_overload(AllBinaryArrayImageRotationAnimationFactory, 'initDXY', 2, jm_fn_3, 'INT:,INT:')
 AllBinaryArrayImageRotationAnimationFactory.getInstance = (instanceId) =>
-  scaledImageArray = java_new_array(nil, (self.imageArray.n or (#self.imageArray)))
+  scaledImageArray = java_new_array(nil, (self.imageArray_pAllBinaryArrayImageRotationAnimationFactory.n or (#self.imageArray_pAllBinaryArrayImageRotationAnimationFactory)))
   size = (scaledImageArray.n or (#scaledImageArray))
   image = self\getImage()
   for index = 0, size - 1
     scaledImageArray[index + 1] = self.animationFactoryImageScaleUtil\createImage(image, image\getWidth(), image\getHeight(), self.scaleProperties.scaleWidth, self.scaleProperties.scaleHeight)
   if (not rawequal(self.animationFactoryInitializationVisitor.dx, 0)) or (not rawequal(self.animationFactoryInitializationVisitor.dy, 0))
     self.animationFactoryImageScaleUtil\processAdjust(self)
-    return AdjustedImageArrayRotationAnimation.new(scaledImageArray, AngleInfo.getInstance(self\getAngleIncrement()), java_int(AngleFactory.getInstance().TOTAL_ANGLE), self.animationFactoryInitializationVisitor.dx, self.animationFactoryInitializationVisitor.dy, self.animationBehaviorFactory\getOrCreateInstance())
+    return AdjustedImageArrayRotationAnimation.new(scaledImageArray, AngleInfo.getInstance((((self\getAngleIncrement()) + 0x8000 & 0xFFFF) - 0x8000)), AngleFactory.getInstance().TOTAL_ANGLE, self.animationFactoryInitializationVisitor.dx, self.animationFactoryInitializationVisitor.dy, self.animationBehaviorFactory\getOrCreateInstance())
   else
-    return ImageArrayRotationAnimation.new(scaledImageArray, AngleInfo.getInstance(self\getAngleIncrement()), java_int(AngleFactory.getInstance().TOTAL_ANGLE), self.animationBehaviorFactory\getOrCreateInstance())
+    return ImageArrayRotationAnimation.new(scaledImageArray, AngleInfo.getInstance((((self\getAngleIncrement()) + 0x8000 & 0xFFFF) - 0x8000)), AngleFactory.getInstance().TOTAL_ANGLE, self.animationBehaviorFactory\getOrCreateInstance())
   return
 do
   jm_fn_4 = (java_a1) ->
     return true and type(java_a1) == 'number'
-  java_overload(AllBinaryArrayImageRotationAnimationFactory, 'getInstance', 1, jm_fn_4)
+  java_overload(AllBinaryArrayImageRotationAnimationFactory, 'getInstance', 1, jm_fn_4, 'INT:')
 AllBinaryArrayImageRotationAnimationFactory.setImageArray = (imageArray) =>
-  self.imageArray = imageArray
+  self.imageArray_pAllBinaryArrayImageRotationAnimationFactory = imageArray
   return
 do
   jm_fn_5 = (java_a1) ->
     return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
-  java_overload(AllBinaryArrayImageRotationAnimationFactory, 'setImageArray', 1, jm_fn_5)
+  java_overload(AllBinaryArrayImageRotationAnimationFactory, 'setImageArray', 1, jm_fn_5, 'ArrayType:[ClassOrInterfaceType:Image')
 AllBinaryArrayImageRotationAnimationFactory.getAngleIncrement = =>
-  return self.angleIncrement
-java_overload(AllBinaryArrayImageRotationAnimationFactory, 'getAngleIncrement', 0)
+  return self.angleIncrement_pAllBinaryArrayImageRotationAnimationFactory
+java_overload(AllBinaryArrayImageRotationAnimationFactory, 'getAngleIncrement', 0, nil, '')
 return AllBinaryArrayImageRotationAnimationFactory
 

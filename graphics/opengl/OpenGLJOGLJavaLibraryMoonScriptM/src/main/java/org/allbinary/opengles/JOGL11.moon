@@ -17,10 +17,13 @@ package.loaded['org.allbinary.opengles.JOGL11'] = JOGL11
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -94,6 +97,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -105,25 +111,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -134,22 +161,90 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 JOGL11.__index = JOGL11
 JOGL11.className = 'JOGL11'
 JOGL11.javaClassName = 'org.allbinary.opengles.JOGL11'
@@ -158,8 +253,8 @@ JOGL11.java_implements = ' GL11 '
 JOGL11.java_interfaces = ->
   return {GL11}
 JOGL11._init_fields = =>
-  if self.gl11 == nil
-    self.gl11 = nil
+  if self.gl11_pJOGL11 == nil
+    self.gl11_pJOGL11 = nil
   return
 JOGL11._jinit = (self, ...) ->
   count = select('#', ...)
@@ -179,34 +274,34 @@ JOGL11._new1 = (self, gl) ->
 JOGL11._new2 = (self, gl, gl2) ->
   java_super_init(JOGL10, self, gl, gl2)
   JOGL11._init_fields(self)
-  self.gl11 = self\getJOGLGL()
+  self.gl11_pJOGL11 = self\getJOGLGL()
   return self
 JOGL11.glBindBuffer = (target, buffer) =>
-  self.gl11\glBindBuffer(target, buffer)
+  self.gl11_pJOGL11\glBindBuffer(target, buffer)
   return
 do
   jm_fn_3 = (java_a1, java_a2) ->
     return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-  java_overload(JOGL11, 'glBindBuffer', 2, jm_fn_3)
+  java_overload(JOGL11, 'glBindBuffer', 2, jm_fn_3, 'INT:,INT:')
 JOGL11.glBufferData = (target, size, data, usage) =>
-  self.gl11\glBufferData(target, size, data, usage)
+  self.gl11_pJOGL11\glBufferData(target, size, data, usage)
   return
 do
   jm_fn_4 = (java_a1, java_a2, java_a3, java_a4) ->
     return true and type(java_a1) == 'number' and type(java_a2) == 'number' and (java_a3 == nil or java_is(java_a3, 'Buffer')) and type(java_a4) == 'number'
-  java_overload(JOGL11, 'glBufferData', 4, jm_fn_4)
+  java_overload(JOGL11, 'glBufferData', 4, jm_fn_4, 'INT:,INT:,ClassOrInterfaceType:Buffer,INT:')
 JOGL11.glBufferSubData = (target, offset, size, data) =>
-  self.gl11\glBufferSubData(target, offset, size, data)
+  self.gl11_pJOGL11\glBufferSubData(target, offset, size, data)
   return
 do
   jm_fn_5 = (java_a1, java_a2, java_a3, java_a4) ->
     return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and (java_a4 == nil or java_is(java_a4, 'Buffer'))
-  java_overload(JOGL11, 'glBufferSubData', 4, jm_fn_5)
+  java_overload(JOGL11, 'glBufferSubData', 4, jm_fn_5, 'INT:,INT:,INT:,ClassOrInterfaceType:Buffer')
 JOGL11.glClipPlanef_j3 = (plane, equation, offset) =>
-  self.gl11\glClipPlanef(plane, equation, offset)
+  self.gl11_pJOGL11\glClipPlanef(plane, equation, offset)
   return
 JOGL11.glClipPlanef_j2 = (plane, equation) =>
-  self.gl11\glClipPlanef(plane, equation)
+  self.gl11_pJOGL11\glClipPlanef(plane, equation)
   return
 JOGL11.glClipPlanef = (...) =>
   count = select('#', ...)
@@ -221,24 +316,24 @@ JOGL11.glClipPlanef = (...) =>
   return
 JOGL11.glClipPlanef__jdispatcher = JOGL11.glClipPlanef
 JOGL11.glColor4ub = (red, green, blue, alpha) =>
-  self.gl11\glColor4ub(red, green, blue, alpha)
+  self.gl11_pJOGL11\glColor4ub(red, green, blue, alpha)
   return
 do
   jm_fn_6 = (java_a1, java_a2, java_a3, java_a4) ->
     return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-  java_overload(JOGL11, 'glColor4ub', 4, jm_fn_6)
+  java_overload(JOGL11, 'glColor4ub', 4, jm_fn_6, 'BYTE:,BYTE:,BYTE:,BYTE:')
 JOGL11.glColorPointer = (size, type, stride, offset) =>
-  self.gl11\glColorPointer(size, type, stride, offset)
+  self.gl11_pJOGL11\glColorPointer(size, type, stride, offset)
   return
 do
   jm_fn_7 = (java_a1, java_a2, java_a3, java_a4) ->
     return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-  java_overload(JOGL11, 'glColorPointer', 4, jm_fn_7)
+  java_overload(JOGL11, 'glColorPointer', 4, jm_fn_7, 'INT:,INT:,INT:,INT:')
 JOGL11.glDeleteBuffers_j3 = (n, buffers, offset) =>
-  self.gl11\glDeleteBuffers(n, buffers, offset)
+  self.gl11_pJOGL11\glDeleteBuffers(n, buffers, offset)
   return
 JOGL11.glDeleteBuffers_j2 = (n, buffers) =>
-  self.gl11\glDeleteBuffers(n, buffers)
+  self.gl11_pJOGL11\glDeleteBuffers(n, buffers)
   return
 JOGL11.glDeleteBuffers = (...) =>
   count = select('#', ...)
@@ -253,17 +348,17 @@ JOGL11.glDeleteBuffers = (...) =>
   return
 JOGL11.glDeleteBuffers__jdispatcher = JOGL11.glDeleteBuffers
 JOGL11.glDrawElements = (mode, count, type, offset) =>
-  self.gl11\glDrawElements(mode, count, type, offset)
+  self.gl11_pJOGL11\glDrawElements(mode, count, type, offset)
   return
 do
   jm_fn_8 = (java_a1, java_a2, java_a3, java_a4) ->
     return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-  java_overload(JOGL11, 'glDrawElements', 4, jm_fn_8)
+  java_overload(JOGL11, 'glDrawElements', 4, jm_fn_8, 'INT:,INT:,INT:,INT:')
 JOGL11.glGenBuffers_j3 = (n, buffers, offset) =>
-  self.gl11\glGenBuffers(n, buffers, offset)
+  self.gl11_pJOGL11\glGenBuffers(n, buffers, offset)
   return
 JOGL11.glGenBuffers_j2 = (n, buffers) =>
-  self.gl11\glGenBuffers(n, buffers)
+  self.gl11_pJOGL11\glGenBuffers(n, buffers)
   return
 JOGL11.glGenBuffers = (...) =>
   count = select('#', ...)
@@ -278,10 +373,10 @@ JOGL11.glGenBuffers = (...) =>
   return
 JOGL11.glGenBuffers__jdispatcher = JOGL11.glGenBuffers
 JOGL11.glGetBufferParameteriv_j4 = (target, pname, params, offset) =>
-  self.gl11\glGetBufferParameteriv(target, pname, params, offset)
+  self.gl11_pJOGL11\glGetBufferParameteriv(target, pname, params, offset)
   return
 JOGL11.glGetBufferParameteriv_j3 = (target, pname, params) =>
-  self.gl11\glGetBufferParameteriv(target, pname, params)
+  self.gl11_pJOGL11\glGetBufferParameteriv(target, pname, params)
   return
 JOGL11.glGetBufferParameteriv = (...) =>
   count = select('#', ...)
@@ -296,10 +391,10 @@ JOGL11.glGetBufferParameteriv = (...) =>
   return
 JOGL11.glGetBufferParameteriv__jdispatcher = JOGL11.glGetBufferParameteriv
 JOGL11.glGetClipPlanef_j3 = (pname, eqn, offset) =>
-  self.gl11\glGetClipPlanef(pname, eqn, offset)
+  self.gl11_pJOGL11\glGetClipPlanef(pname, eqn, offset)
   return
 JOGL11.glGetClipPlanef_j2 = (pname, eqn) =>
-  self.gl11\glGetClipPlanef(pname, eqn)
+  self.gl11_pJOGL11\glGetClipPlanef(pname, eqn)
   return
 JOGL11.glGetClipPlanef = (...) =>
   count = select('#', ...)
@@ -314,10 +409,10 @@ JOGL11.glGetClipPlanef = (...) =>
   return
 JOGL11.glGetClipPlanef__jdispatcher = JOGL11.glGetClipPlanef
 JOGL11.glGetFloatv_j3 = (pname, params, offset) =>
-  self.gl11\glGetFloatv(pname, params, offset)
+  self.gl11_pJOGL11\glGetFloatv(pname, params, offset)
   return
 JOGL11.glGetFloatv_j2 = (pname, params) =>
-  self.gl11\glGetFloatv(pname, params)
+  self.gl11_pJOGL11\glGetFloatv(pname, params)
   return
 JOGL11.glGetFloatv = (...) =>
   count = select('#', ...)
@@ -332,10 +427,10 @@ JOGL11.glGetFloatv = (...) =>
   return
 JOGL11.glGetFloatv__jdispatcher = JOGL11.glGetFloatv
 JOGL11.glGetLightfv_j4 = (light, pname, params, offset) =>
-  self.gl11\glGetLightfv(light, pname, params, offset)
+  self.gl11_pJOGL11\glGetLightfv(light, pname, params, offset)
   return
 JOGL11.glGetLightfv_j3 = (light, pname, params) =>
-  self.gl11\glGetLightfv(light, pname, params)
+  self.gl11_pJOGL11\glGetLightfv(light, pname, params)
   return
 JOGL11.glGetLightfv = (...) =>
   count = select('#', ...)
@@ -350,10 +445,10 @@ JOGL11.glGetLightfv = (...) =>
   return
 JOGL11.glGetLightfv__jdispatcher = JOGL11.glGetLightfv
 JOGL11.glGetMaterialfv_j4 = (face, pname, params, offset) =>
-  self.gl11\glGetMaterialfv(face, pname, params, offset)
+  self.gl11_pJOGL11\glGetMaterialfv(face, pname, params, offset)
   return
 JOGL11.glGetMaterialfv_j3 = (face, pname, params) =>
-  self.gl11\glGetMaterialfv(face, pname, params)
+  self.gl11_pJOGL11\glGetMaterialfv(face, pname, params)
   return
 JOGL11.glGetMaterialfv = (...) =>
   count = select('#', ...)
@@ -368,10 +463,10 @@ JOGL11.glGetMaterialfv = (...) =>
   return
 JOGL11.glGetMaterialfv__jdispatcher = JOGL11.glGetMaterialfv
 JOGL11.glGetTexEnviv_j4 = (env, pname, params, offset) =>
-  self.gl11\glGetTexEnviv(env, pname, params, offset)
+  self.gl11_pJOGL11\glGetTexEnviv(env, pname, params, offset)
   return
 JOGL11.glGetTexEnviv_j3 = (env, pname, params) =>
-  self.gl11\glGetTexEnviv(env, pname, params)
+  self.gl11_pJOGL11\glGetTexEnviv(env, pname, params)
   return
 JOGL11.glGetTexEnviv = (...) =>
   count = select('#', ...)
@@ -386,10 +481,10 @@ JOGL11.glGetTexEnviv = (...) =>
   return
 JOGL11.glGetTexEnviv__jdispatcher = JOGL11.glGetTexEnviv
 JOGL11.glGetTexParameterfv_j4 = (target, pname, params, offset) =>
-  self.gl11\glGetTexParameterfv(target, pname, params, offset)
+  self.gl11_pJOGL11\glGetTexParameterfv(target, pname, params, offset)
   return
 JOGL11.glGetTexParameterfv_j3 = (target, pname, params) =>
-  self.gl11\glGetTexParameterfv(target, pname, params)
+  self.gl11_pJOGL11\glGetTexParameterfv(target, pname, params)
   return
 JOGL11.glGetTexParameterfv = (...) =>
   count = select('#', ...)
@@ -404,10 +499,10 @@ JOGL11.glGetTexParameterfv = (...) =>
   return
 JOGL11.glGetTexParameterfv__jdispatcher = JOGL11.glGetTexParameterfv
 JOGL11.glGetTexParameteriv_j4 = (target, pname, params, offset) =>
-  self.gl11\glGetTexParameteriv(target, pname, params, offset)
+  self.gl11_pJOGL11\glGetTexParameteriv(target, pname, params, offset)
   return
 JOGL11.glGetTexParameteriv_j3 = (target, pname, params) =>
-  self.gl11\glGetTexParameteriv(target, pname, params)
+  self.gl11_pJOGL11\glGetTexParameteriv(target, pname, params)
   return
 JOGL11.glGetTexParameteriv = (...) =>
   count = select('#', ...)
@@ -422,42 +517,43 @@ JOGL11.glGetTexParameteriv = (...) =>
   return
 JOGL11.glGetTexParameteriv__jdispatcher = JOGL11.glGetTexParameteriv
 JOGL11.glIsBuffer = (buffer) =>
-  return self.gl11\glIsBuffer(buffer)
+  return self.gl11_pJOGL11\glIsBuffer(buffer)
 do
   jm_fn_9 = (java_a1) ->
     return true and type(java_a1) == 'number'
-  java_overload(JOGL11, 'glIsBuffer', 1, jm_fn_9)
+  java_overload(JOGL11, 'glIsBuffer', 1, jm_fn_9, 'INT:')
 JOGL11.glIsEnabled = (cap) =>
-  return self.gl11\glIsEnabled(cap)
+  return self.gl11_pJOGL11\glIsEnabled(cap)
 do
   jm_fn_10 = (java_a1) ->
     return true and type(java_a1) == 'number'
-  java_overload(JOGL11, 'glIsEnabled', 1, jm_fn_10)
+  java_overload(JOGL11, 'glIsEnabled', 1, jm_fn_10, 'INT:')
 JOGL11.glIsTexture = (texture) =>
-  return self.gl11\glIsTexture(texture)
+  return self.gl11_pJOGL11\glIsTexture(texture)
 do
   jm_fn_11 = (java_a1) ->
     return true and type(java_a1) == 'number'
-  java_overload(JOGL11, 'glIsTexture', 1, jm_fn_11)
+  java_overload(JOGL11, 'glIsTexture', 1, jm_fn_11, 'INT:')
 JOGL11.glNormalPointer = (type, stride, offset) =>
-  self.gl11\glNormalPointer(type, stride, offset)
+  self.gl11_pJOGL11\glNormalPointer(type, stride, offset)
   return
 do
   jm_fn_12 = (java_a1, java_a2, java_a3) ->
     return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
-  java_overload(JOGL11, 'glNormalPointer', 3, jm_fn_12)
+  java_overload(JOGL11, 'glNormalPointer', 3, jm_fn_12, 'INT:,INT:,INT:')
 JOGL11.glPointParameterf = (pname, param) =>
-  self.gl11\glPointParameterf(pname, param)
+  param = param + 0.0
+  self.gl11_pJOGL11\glPointParameterf(pname, param)
   return
 do
   jm_fn_13 = (java_a1, java_a2) ->
     return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-  java_overload(JOGL11, 'glPointParameterf', 2, jm_fn_13)
+  java_overload(JOGL11, 'glPointParameterf', 2, jm_fn_13, 'INT:,FLOAT:')
 JOGL11.glPointParameterfv_j3 = (pname, params, offset) =>
-  self.gl11\glPointParameterfv(pname, params, offset)
+  self.gl11_pJOGL11\glPointParameterfv(pname, params, offset)
   return
 JOGL11.glPointParameterfv_j2 = (pname, params) =>
-  self.gl11\glPointParameterfv(pname, params)
+  self.gl11_pJOGL11\glPointParameterfv(pname, params)
   return
 JOGL11.glPointParameterfv = (...) =>
   count = select('#', ...)
@@ -472,24 +568,24 @@ JOGL11.glPointParameterfv = (...) =>
   return
 JOGL11.glPointParameterfv__jdispatcher = JOGL11.glPointParameterfv
 JOGL11.glTexCoordPointer = (size, type, stride, offset) =>
-  self.gl11\glTexCoordPointer(size, type, stride, offset)
+  self.gl11_pJOGL11\glTexCoordPointer(size, type, stride, offset)
   return
 do
   jm_fn_14 = (java_a1, java_a2, java_a3, java_a4) ->
     return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-  java_overload(JOGL11, 'glTexCoordPointer', 4, jm_fn_14)
+  java_overload(JOGL11, 'glTexCoordPointer', 4, jm_fn_14, 'INT:,INT:,INT:,INT:')
 JOGL11.glTexEnvi = (target, pname, param) =>
-  self.gl11\glTexEnvi(target, pname, param)
+  self.gl11_pJOGL11\glTexEnvi(target, pname, param)
   return
 do
   jm_fn_15 = (java_a1, java_a2, java_a3) ->
     return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
-  java_overload(JOGL11, 'glTexEnvi', 3, jm_fn_15)
+  java_overload(JOGL11, 'glTexEnvi', 3, jm_fn_15, 'INT:,INT:,INT:')
 JOGL11.glTexEnviv_j4 = (target, pname, params, offset) =>
-  self.gl11\glTexEnviv(target, pname, params, offset)
+  self.gl11_pJOGL11\glTexEnviv(target, pname, params, offset)
   return
 JOGL11.glTexEnviv_j3 = (target, pname, params) =>
-  self.gl11\glTexEnviv(target, pname, params)
+  self.gl11_pJOGL11\glTexEnviv(target, pname, params)
   return
 JOGL11.glTexEnviv = (...) =>
   count = select('#', ...)
@@ -504,10 +600,10 @@ JOGL11.glTexEnviv = (...) =>
   return
 JOGL11.glTexEnviv__jdispatcher = JOGL11.glTexEnviv
 JOGL11.glTexParameterfv_j4 = (target, pname, params, offset) =>
-  self.gl11\glTexParameterfv(target, pname, params, offset)
+  self.gl11_pJOGL11\glTexParameterfv(target, pname, params, offset)
   return
 JOGL11.glTexParameterfv_j3 = (target, pname, params) =>
-  self.gl11\glTexParameterfv(target, pname, params)
+  self.gl11_pJOGL11\glTexParameterfv(target, pname, params)
   return
 JOGL11.glTexParameterfv = (...) =>
   count = select('#', ...)
@@ -522,17 +618,17 @@ JOGL11.glTexParameterfv = (...) =>
   return
 JOGL11.glTexParameterfv__jdispatcher = JOGL11.glTexParameterfv
 JOGL11.glTexParameteri = (target, pname, param) =>
-  self.gl11\glTexParameteri(target, pname, param)
+  self.gl11_pJOGL11\glTexParameteri(target, pname, param)
   return
 do
   jm_fn_16 = (java_a1, java_a2, java_a3) ->
     return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number'
-  java_overload(JOGL11, 'glTexParameteri', 3, jm_fn_16)
+  java_overload(JOGL11, 'glTexParameteri', 3, jm_fn_16, 'INT:,INT:,INT:')
 JOGL11.glTexParameteriv_j4 = (target, pname, params, offset) =>
-  self.gl11\glTexParameteriv(target, pname, params, offset)
+  self.gl11_pJOGL11\glTexParameteriv(target, pname, params, offset)
   return
 JOGL11.glTexParameteriv_j3 = (target, pname, params) =>
-  self.gl11\glTexParameteriv(target, pname, params)
+  self.gl11_pJOGL11\glTexParameteriv(target, pname, params)
   return
 JOGL11.glTexParameteriv = (...) =>
   count = select('#', ...)
@@ -547,18 +643,18 @@ JOGL11.glTexParameteriv = (...) =>
   return
 JOGL11.glTexParameteriv__jdispatcher = JOGL11.glTexParameteriv
 JOGL11.glTexParameterxv = (target, pname, params, offset) =>
-  self.gl11\glTexParameteriv(target, pname, params, offset)
+  self.gl11_pJOGL11\glTexParameteriv(target, pname, params, offset)
   return
 do
   jm_fn_17 = (java_a1, java_a2, java_a3, java_a4) ->
     return true and type(java_a1) == 'number' and type(java_a2) == 'number' and (java_a3 == nil or (type(java_a3) == 'table' and getmetatable(java_a3) == nil and (java_a3.jt == nil or java_a3.jt == 'I') and (java_a3[1] == nil or math.type(java_a3[1]) == 'integer'))) and type(java_a4) == 'number'
-  java_overload(JOGL11, 'glTexParameterxv', 4, jm_fn_17)
+  java_overload(JOGL11, 'glTexParameterxv', 4, jm_fn_17, 'INT:,INT:,ArrayType:[INT:,INT:')
 JOGL11.glVertexPointer = (size, type, stride, offset) =>
-  self.gl11\glVertexPointer(size, type, stride, offset)
+  self.gl11_pJOGL11\glVertexPointer(size, type, stride, offset)
   return
 do
   jm_fn_18 = (java_a1, java_a2, java_a3, java_a4) ->
     return true and type(java_a1) == 'number' and type(java_a2) == 'number' and type(java_a3) == 'number' and type(java_a4) == 'number'
-  java_overload(JOGL11, 'glVertexPointer', 4, jm_fn_18)
+  java_overload(JOGL11, 'glVertexPointer', 4, jm_fn_18, 'INT:,INT:,INT:,INT:')
 return JOGL11
 

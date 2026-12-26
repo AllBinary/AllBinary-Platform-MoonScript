@@ -17,10 +17,13 @@ package.loaded['org.allbinary.game.displayable.canvas.CommandFormInputProcessor'
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -111,6 +114,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -122,25 +128,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -151,60 +178,145 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_super_found = setmetatable({}, {__mode: 'k'})
 local java_super
 java_super = (class_jm, name, count) ->
+  byName = java_super_found[class_jm]
+  byCount = byName and byName[name]
+  found = byCount and byCount[count]
+  if found != nil
+    return found
   mangled = name .. '_j' .. count
   current = class_jm
   while type(current) == 'table'
     method = rawget(current, mangled)
+    if method == nil
+      method = rawget(current, name)
+      if method != nil and method == rawget(current, name .. '__jdispatcher')
+        method = nil
     if method != nil
-      return method
-    method = rawget(current, name)
-    if method != nil and method != rawget(current, name .. '__jdispatcher')
-      return method
+      found = method
+      break
     parent = getmetatable(current)
     index = parent and parent.__index
     if index == current
       index = nil
     current = index
-  return class_jm[name]
+  if found == nil
+    return class_jm[name]
+  if byName == nil
+    byName = {}
+    java_super_found[class_jm] = byName
+  if byCount == nil
+    byCount = {}
+    byName[name] = byCount
+  byCount[count] = found
+  return found
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 CommandFormInputProcessor.__index = CommandFormInputProcessor
 CommandFormInputProcessor.className = 'CommandFormInputProcessor'
 CommandFormInputProcessor.javaClassName = 'org.allbinary.game.displayable.canvas.CommandFormInputProcessor'
 setmetatable(CommandFormInputProcessor, {__index: BasicMenuInputProcessor})
 CommandFormInputProcessor._init_fields = =>
-  self.MOTION_GESTURE_SOURCE_ID = GameKeyEventFactory.getInstance().MOTION_GESTURE_SOURCE_ID
-  self.CLICK_DELAY = 150
-  self.clickTimeHelper = TimeDelayHelper.new(self.CLICK_DELAY)
-  self.DOUBLE_CLICK_DELAY = 1200
-  self.doubleClickTimeHelper = TimeDelayHelper.new(self.DOUBLE_CLICK_DELAY)
+  self.MOTION_GESTURE_SOURCE_ID_pCommandFormInputProcessor = GameKeyEventFactory.getInstance().MOTION_GESTURE_SOURCE_ID
+  self.CLICK_DELAY_pCommandFormInputProcessor = 150
+  self.clickTimeHelper_pCommandFormInputProcessor = TimeDelayHelper.new(self.CLICK_DELAY_pCommandFormInputProcessor)
+  self.DOUBLE_CLICK_DELAY_pCommandFormInputProcessor = 1200
+  self.doubleClickTimeHelper_pCommandFormInputProcessor = TimeDelayHelper.new(self.DOUBLE_CLICK_DELAY_pCommandFormInputProcessor)
   self.isSingleKeyProcessing = InputFeatureFactory.getInstance()\isSingleKeyProcessing()
-  if self.form == nil
-    self.form = nil
-  self.hasPressed = false
-  self.PROCESS_COMMAND = 'processCommand'
-  self.NAME_LABEL = ' ScrollSelectionForm: '
+  if self.form_pCommandFormInputProcessor == nil
+    self.form_pCommandFormInputProcessor = nil
+  self.hasPressed_pCommandFormInputProcessor = false
+  self.PROCESS_COMMAND_pCommandFormInputProcessor = 'processCommand'
+  self.NAME_LABEL_pCommandFormInputProcessor = ' ScrollSelectionForm: '
   return
 CommandFormInputProcessor._jinit = (self, gameKeyEventList, playerInputId, gameCanvas, form) ->
   java_super_init(BasicMenuInputProcessor, self, gameKeyEventList, playerInputId, gameCanvas)
   CommandFormInputProcessor._init_fields(self)
-  self.form = form
+  self.form_pCommandFormInputProcessor = form
   return self
 CommandFormInputProcessor.new = (...) ->
   self = setmetatable({}, CommandFormInputProcessor)
@@ -213,7 +325,7 @@ CommandFormInputProcessor.new = (...) ->
 CommandFormInputProcessor.processInput = (key) =>
   if rawequal(key, Canvas.LEFT) or rawequal(key, Canvas.RIGHT) or rawequal(key, Canvas.UP) or rawequal(key, Canvas.DOWN)
     PrimaryPlayerQueueFactory.getInstance()\add(SelectSound.getInstance())
-    self.form\processInputKey(key)
+    self.form_pCommandFormInputProcessor\processInputKey(key)
     return 1
   elseif rawequal(key, Canvas.FIRE)
     PrimaryPlayerQueueFactory.getInstance()\add(SelectSound.getInstance())
@@ -222,11 +334,11 @@ CommandFormInputProcessor.processInput = (key) =>
 do
   jm_fn_3 = (java_a1) ->
     return true and type(java_a1) == 'number'
-  java_overload(CommandFormInputProcessor, 'processInput', 1, jm_fn_3)
+  java_overload(CommandFormInputProcessor, 'processInput', 1, jm_fn_3, 'INT:')
 CommandFormInputProcessor.processCommand = =>
-  commandCurrentSelectionForm = self.form
+  commandCurrentSelectionForm = self.form_pCommandFormInputProcessor
   command = commandCurrentSelectionForm\getSelectedCommand()
-  self.logUtil\putF(tostring(command), self, self.PROCESS_COMMAND)
+  self.logUtil\putF(require('allbinary_java').to_string(command), self, self.PROCESS_COMMAND_pCommandFormInputProcessor)
   features = Features.getInstance()
   openGLFeatureFactory = OpenGLFeatureFactory.getInstance()
   if SWTUtil.isSWT and features\isFeature(openGLFeatureFactory.OPENGL) and (not rawequal(command, GameCommandsFactory.getInstance().EXIT_COMMAND))
@@ -234,11 +346,11 @@ CommandFormInputProcessor.processCommand = =>
   else
     PrimaryThreadPool.getInstance()\runTask(CommandRunnable.new(self, command))
   if rawequal(command, GameCommandsFactory.getInstance().QUIT_COMMAND)
-    return -1
+    return -(1)
   else
     return 1
   return
-java_overload(CommandFormInputProcessor, 'processCommand', 0)
+java_overload(CommandFormInputProcessor, 'processCommand', 0, nil, '')
 CommandFormInputProcessor.processInputList = =>
   jm_fn_4 = ->
     motionInputsIndex = self\processMotionInputs()
@@ -249,7 +361,7 @@ CommandFormInputProcessor.processInputList = =>
     for index = 0, size - 1
       gameKeyEvent = list.objectArray[index + 1]
       key = gameKeyEvent\getKey()
-      if not rawequal(gameKeyEvent\getSourceId(), self.MOTION_GESTURE_SOURCE_ID)
+      if not rawequal(gameKeyEvent\getSourceId(), self.MOTION_GESTURE_SOURCE_ID_pCommandFormInputProcessor)
         if rawequal(self\processInput(key), 1)
           break
     self\clear()
@@ -258,19 +370,22 @@ CommandFormInputProcessor.processInputList = =>
         return '__jreturn', 1
     else
       do
-        return '__jreturn', -1
+        return '__jreturn', -(1)
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.PROCESS_INPUT, e)
-    return -1
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.PROCESS_INPUT, e)
+      return -(1)
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-java_overload(CommandFormInputProcessor, 'processInputList', 0)
+java_overload(CommandFormInputProcessor, 'processInputList', 0, nil, '')
 CommandFormInputProcessor.processMotionInputs = =>
   lastIndex = self.motionGestureEventList\size() - 1
   if lastIndex >= 0
@@ -278,41 +393,41 @@ CommandFormInputProcessor.processMotionInputs = =>
     self\processMotionInput(motionGestureEvent)
   self.motionGestureEventList\clear()
   return lastIndex
-java_overload(CommandFormInputProcessor, 'processMotionInputs', 0)
+java_overload(CommandFormInputProcessor, 'processMotionInputs', 0, nil, '')
 CommandFormInputProcessor.processMotionInput = (motionGestureEvent) =>
   touchMotionGestureFactory = TouchMotionGestureFactory.getInstance()
   motionGestureInput = motionGestureEvent\getMotionGesture()
   if rawequal(motionGestureInput, touchMotionGestureFactory.RELEASED)
     point = motionGestureEvent\getCurrentPoint()
-    if self.form\isInForm(point)
-      index = self.form\getSelectedIndexForPoint(point)
-      if not rawequal(index, -1)
+    if self.form_pCommandFormInputProcessor\isInForm(point)
+      index = self.form_pCommandFormInputProcessor\getSelectedIndexForPoint(point)
+      if not rawequal(index, -(1))
         PrimaryPlayerQueueFactory.getInstance()\add(SelectSound.getInstance())
-        if rawequal(index, self.form\getSelectedIndex())
-          if self.clickTimeHelper\isTimeTNT()
+        if rawequal(index, self.form_pCommandFormInputProcessor\getSelectedIndex())
+          if self.clickTimeHelper_pCommandFormInputProcessor\isTimeTNT()
             self\processCommand()
         else
-          self.form\setSelectedIndex(index)
+          self.form_pCommandFormInputProcessor\setSelectedIndex(index)
       else
         nil
-    if self.hasPressed
-      if not (self.doubleClickTimeHelper\isTimeTNT())
+    if self.hasPressed_pCommandFormInputProcessor
+      if not (self.doubleClickTimeHelper_pCommandFormInputProcessor\isTimeTNT())
         self.logUtil\putF('Double Press', self, self.gameInputStrings.PROCESS_MOTION_INPUT)
         self\processCommand()
-      self.doubleClickTimeHelper.delay = self.DOUBLE_CLICK_DELAY
-      self.doubleClickTimeHelper\setStartTimeTNT()
-    self.hasPressed = false
+      self.doubleClickTimeHelper_pCommandFormInputProcessor.delay = self.DOUBLE_CLICK_DELAY_pCommandFormInputProcessor
+      self.doubleClickTimeHelper_pCommandFormInputProcessor\setStartTimeTNT()
+    self.hasPressed_pCommandFormInputProcessor = false
   elseif rawequal(motionGestureInput, touchMotionGestureFactory.PRESSED)
-    self.doubleClickTimeHelper.delay = 0
-    self.hasPressed = true
+    self.doubleClickTimeHelper_pCommandFormInputProcessor.delay = 0
+    self.hasPressed_pCommandFormInputProcessor = true
   return
 do
   jm_fn_5 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'MotionGestureEvent'))
-  java_overload(CommandFormInputProcessor, 'processMotionInput', 1, jm_fn_5)
+  java_overload(CommandFormInputProcessor, 'processMotionInput', 1, jm_fn_5, 'ClassOrInterfaceType:MotionGestureEvent')
 CommandFormInputProcessor.toString = =>
-  return tostring(StringMaker.new()\append(tostring(BasicMenuInputProcessor))\append(self.NAME_LABEL)\append(tostring(self.form)))
-java_overload(CommandFormInputProcessor, 'toString', 0)
+  return require('allbinary_java').to_string(StringMaker.new()\append(tostring(BasicMenuInputProcessor))\append(self.NAME_LABEL_pCommandFormInputProcessor)\append(require('allbinary_java').to_string(self.form_pCommandFormInputProcessor)))
+java_overload(CommandFormInputProcessor, 'toString', 0, nil, '')
 CommandFormInputProcessor.__tostring = (self) ->
   return self\toString()
 return CommandFormInputProcessor

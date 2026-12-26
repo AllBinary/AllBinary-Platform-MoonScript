@@ -17,10 +17,13 @@ package.loaded['org.allbinary.media.graphics.geography.map.racetrack.BasePathFin
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -59,22 +62,90 @@ java_exception = (className, message, cause) ->
       return tostring(self.message)
     return self.className
   return setmetatable(exception, {__tostring: jm_fn_3})
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 BasePathFindingInfoFactory.__index = BasePathFindingInfoFactory
 BasePathFindingInfoFactory.className = 'BasePathFindingInfoFactory'
 BasePathFindingInfoFactory.javaClassName = 'org.allbinary.media.graphics.geography.map.racetrack.BasePathFindingInfoFactory'
@@ -95,28 +166,28 @@ BasePathFindingInfoFactory.init = (geographicMapInterface, pathFindingInfo, mapA
   RaceTrackGeographicMapCellPositionFactoryInitVisitor.java_interfaces = ->
     return {GeographicMapCellPositionFactoryInitVisitorInterface}
   RaceTrackGeographicMapCellPositionFactoryInitVisitor._init_fields = =>
-    if self.startLineId == nil
-      self.startLineId = 0
-    if self.finishLineId == nil
-      self.finishLineId = 0
-    if self.pathFindingInfoFactory == nil
-      self.pathFindingInfoFactory = nil
-    if self.geographicMapInterface == nil
-      self.geographicMapInterface = nil
-    if self.pathFindingInfo == nil
-      self.pathFindingInfo = nil
-    if self.mapArray == nil
-      self.mapArray = nil
+    if self.startLineId_pRaceTrackGeographicMapCellPositionFactoryInitVisitor == nil
+      self.startLineId_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = 0
+    if self.finishLineId_pRaceTrackGeographicMapCellPositionFactoryInitVisitor == nil
+      self.finishLineId_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = 0
+    if self.pathFindingInfoFactory_pRaceTrackGeographicMapCellPositionFactoryInitVisitor == nil
+      self.pathFindingInfoFactory_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = nil
+    if self.geographicMapInterface_pRaceTrackGeographicMapCellPositionFactoryInitVisitor == nil
+      self.geographicMapInterface_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = nil
+    if self.pathFindingInfo_pRaceTrackGeographicMapCellPositionFactoryInitVisitor == nil
+      self.pathFindingInfo_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = nil
+    if self.mapArray_pRaceTrackGeographicMapCellPositionFactoryInitVisitor == nil
+      self.mapArray_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = nil
     return
   RaceTrackGeographicMapCellPositionFactoryInitVisitor._jinit = (self, pathFindingInfoFactory, geographicMapInterface, pathFindingInfo, mapArray) ->
     RaceTrackGeographicMapCellPositionFactoryInitVisitor._init_fields(self)
-    self.pathFindingInfoFactory = pathFindingInfoFactory
-    self.geographicMapInterface = geographicMapInterface
-    self.pathFindingInfo = pathFindingInfo
-    self.mapArray = mapArray
+    self.pathFindingInfoFactory_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = pathFindingInfoFactory
+    self.geographicMapInterface_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = geographicMapInterface
+    self.pathFindingInfo_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = pathFindingInfo
+    self.mapArray_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = mapArray
     raceTrackGeographicMapCellTypeFactory = geographicMapInterface\getGeographicMapCellTypeFactory()
-    self.startLineId = raceTrackGeographicMapCellTypeFactory\getStartType()
-    self.finishLineId = raceTrackGeographicMapCellTypeFactory\getEndType()
+    self.startLineId_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = raceTrackGeographicMapCellTypeFactory\getStartType()
+    self.finishLineId_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = raceTrackGeographicMapCellTypeFactory\getEndType()
     return self
   RaceTrackGeographicMapCellPositionFactoryInitVisitor.new = (...) ->
     self_jm4 = setmetatable({}, RaceTrackGeographicMapCellPositionFactoryInitVisitor)
@@ -130,16 +201,16 @@ BasePathFindingInfoFactory.init = (geographicMapInterface, pathFindingInfo, mapA
     row = cellPosition\getRow()
     column = cellPosition\getColumn()
     jm_fn_6 = ->
-      cellTypeId = self.mapArray[row + 1][column + 1]
-      geographicCellType = self.geographicMapInterface\getCellTypeFromMapCellTypeInt(cellTypeId)
-      if rawequal(geographicCellType, self.startLineId)
-        self.pathFindingInfoFactory\addStartPathFindingNode(self.pathFindingInfo, cellPosition)
-      if rawequal(geographicCellType, self.finishLineId)
-        if rawequal(geographicCellType, self.startLineId)
-          self.pathFindingInfoFactory\addEndPathFindingNode(self.pathFindingInfo, self.geographicMapInterface\getGeographicMapCellPositionFactoryInterface()\getInstance(self.geographicMapInterface, cellPosition\getColumn(), cellPosition\getRow(), tiledLayer\getColumns(), tiledLayer\getRows(), tiledLayer\getCellWidth(), tiledLayer\getCellHeight()))
+      cellTypeId = self.mapArray_pRaceTrackGeographicMapCellPositionFactoryInitVisitor[row + 1][column + 1]
+      geographicCellType = self.geographicMapInterface_pRaceTrackGeographicMapCellPositionFactoryInitVisitor\getCellTypeFromMapCellTypeInt(cellTypeId)
+      if rawequal(geographicCellType, self.startLineId_pRaceTrackGeographicMapCellPositionFactoryInitVisitor)
+        self.pathFindingInfoFactory_pRaceTrackGeographicMapCellPositionFactoryInitVisitor\addStartPathFindingNode(self.pathFindingInfo_pRaceTrackGeographicMapCellPositionFactoryInitVisitor, cellPosition)
+      if rawequal(geographicCellType, self.finishLineId_pRaceTrackGeographicMapCellPositionFactoryInitVisitor)
+        if rawequal(geographicCellType, self.startLineId_pRaceTrackGeographicMapCellPositionFactoryInitVisitor)
+          self.pathFindingInfoFactory_pRaceTrackGeographicMapCellPositionFactoryInitVisitor\addEndPathFindingNode(self.pathFindingInfo_pRaceTrackGeographicMapCellPositionFactoryInitVisitor, self.geographicMapInterface_pRaceTrackGeographicMapCellPositionFactoryInitVisitor\getGeographicMapCellPositionFactoryInterface()\getInstance(self.geographicMapInterface_pRaceTrackGeographicMapCellPositionFactoryInitVisitor, cellPosition\getColumn(), cellPosition\getRow(), tiledLayer\getColumns(), tiledLayer\getRows(), tiledLayer\getCellWidth(), tiledLayer\getCellHeight()))
         else
-          self.pathFindingInfoFactory\addEndPathFindingNode(self.pathFindingInfo, cellPosition)
-      raceTrackGeographicMapCellTypeFactory = self.geographicMapInterface\getGeographicMapCellTypeFactory()
+          self.pathFindingInfoFactory_pRaceTrackGeographicMapCellPositionFactoryInitVisitor\addEndPathFindingNode(self.pathFindingInfo_pRaceTrackGeographicMapCellPositionFactoryInitVisitor, cellPosition)
+      raceTrackGeographicMapCellTypeFactory = self.geographicMapInterface_pRaceTrackGeographicMapCellPositionFactoryInitVisitor\getGeographicMapCellTypeFactory()
       geographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance()
       if raceTrackGeographicMapCellTypeFactory\isPath(geographicMapCellTypeFactory\get(geographicCellType))
         RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance()\track(cellPosition)
@@ -148,12 +219,15 @@ BasePathFindingInfoFactory.init = (geographicMapInterface, pathFindingInfo, mapA
       return
     try_ok, try_error, try_value = pcall(jm_fn_6)
     if not try_ok
-      e = try_error
-      if type(e) != 'table'
-        e = require('java.lang.RuntimeException').new(tostring(e))
-      commonSeps = CommonSeps.getInstance()
-      self.pathFindingInfoFactory.logUtil\put(tostring(StringMaker.new()\append(commonSeps.BRACKET_OPEN)\appendint(row)\append(commonSeps.BRACKET_CLOSE)\append(commonSeps.BRACKET_OPEN)\appendint(column)\append('] in [')\appendint((self.mapArray.n or (#self.mapArray)))\append(commonSeps.BRACKET_CLOSE)\append(commonSeps.BRACKET_OPEN)\appendint((self.mapArray[1].n or (#self.mapArray[1])))\append(commonSeps.BRACKET_CLOSE)), self, 'visit', e)
-      error(e, 0)
+      try_error = require('allbinary_java').throwable(try_error)
+      if require('allbinary_java').catches(try_error, 'Exception')
+        try_ok = true
+        e = try_error
+        commonSeps = CommonSeps.getInstance()
+        self.pathFindingInfoFactory_pRaceTrackGeographicMapCellPositionFactoryInitVisitor.logUtil\put(require('allbinary_java').to_string(StringMaker.new()\append(commonSeps.BRACKET_OPEN)\appendint(row)\append(commonSeps.BRACKET_CLOSE)\append(commonSeps.BRACKET_OPEN)\appendint(column)\append('] in [')\appendint((self.mapArray_pRaceTrackGeographicMapCellPositionFactoryInitVisitor.n or (#self.mapArray_pRaceTrackGeographicMapCellPositionFactoryInitVisitor)))\append(commonSeps.BRACKET_CLOSE)\append(commonSeps.BRACKET_OPEN)\appendint((self.mapArray_pRaceTrackGeographicMapCellPositionFactoryInitVisitor[1].n or (#self.mapArray_pRaceTrackGeographicMapCellPositionFactoryInitVisitor[1])))\append(commonSeps.BRACKET_CLOSE)), self, 'visit', e)
+        error(e, 0)
+    if not try_ok
+      error(try_error, 0)
     return
   geographicMapInterface\getGeographicMapCellPositionFactory()\visit(RaceTrackGeographicMapCellPositionFactoryInitVisitor.newEnclosed(self, self, geographicMapInterface, pathFindingInfo, mapArray))
   return

@@ -17,10 +17,13 @@ package.loaded['org.allbinary.input.automation.module.configuration.InputAutomat
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -122,34 +125,102 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 InputAutomationModuleConfiguration.__index = InputAutomationModuleConfiguration
 InputAutomationModuleConfiguration.className = 'InputAutomationModuleConfiguration'
 InputAutomationModuleConfiguration.javaClassName = 'org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration'
 InputAutomationModuleConfiguration._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.commonStrings = CommonStrings.getInstance()
-  if self.className == nil
-    self.className = nil
-  if self.name_f == nil
-    self.name_f = nil
-  if self.inputAutomationModuleInterface == nil
-    self.inputAutomationModuleInterface = nil
+  self.commonStrings_pInputAutomationModuleConfiguration = CommonStrings.getInstance()
+  if self.className_pInputAutomationModuleConfiguration == nil
+    self.className_pInputAutomationModuleConfiguration = nil
+  if self.name_f_pInputAutomationModuleConfiguration == nil
+    self.name_f_pInputAutomationModuleConfiguration = nil
+  if self.inputAutomationModuleInterface_pInputAutomationModuleConfiguration == nil
+    self.inputAutomationModuleInterface_pInputAutomationModuleConfiguration = nil
   return
 InputAutomationModuleConfiguration._jinit = (self, ...) ->
   count = select('#', ...)
@@ -183,7 +254,7 @@ InputAutomationModuleConfiguration._new3 = (self, abeClientInformation, name, cl
 InputAutomationModuleConfiguration._new1 = (self, inputAutomationModuleInterface) ->
   InputAutomationModuleConfiguration._init_fields(self)
   self\setInputAutomationModuleInterface(inputAutomationModuleInterface)
-  self\setClassName((getmetatable(self.inputAutomationModuleInterface).javaClassName or getmetatable(self.inputAutomationModuleInterface).className))
+  self\setClassName((require('allbinary_java').get_class(self.inputAutomationModuleInterface_pInputAutomationModuleConfiguration).javaClassName or require('allbinary_java').get_class(self.inputAutomationModuleInterface_pInputAutomationModuleConfiguration).className))
   return self
 InputAutomationModuleConfiguration.init_j2 = (abeClientInformation, node) =>
   nodeList = node\getChildNodes()
@@ -193,23 +264,26 @@ InputAutomationModuleConfiguration.init_j2 = (abeClientInformation, node) =>
       self\setClassName(DomNodeHelper.getTextNodeValue(classNameNode))
       self\init(abeClientInformation)
     else
-      self.logUtil\putF('Class Node Null', self, self.commonStrings.INIT)
+      self.logUtil\putF('Class Node Null', self, self.commonStrings_pInputAutomationModuleConfiguration.INIT)
   else
-    self.logUtil\putF(require('allbinary_java').to_string(InputAutomationData.NAME) .. require('allbinary_java').to_string(' Node Has No Children'), self, 'Contructor')
+    self.logUtil\putF(require('allbinary_java').to_string(InputAutomationData.NAME) .. ' Node Has No Children', self, 'Contructor')
   return
 InputAutomationModuleConfiguration.init_j1 = (abeClientInformation) =>
   jm_fn_4 = ->
-    self.logUtil\putF(require('allbinary_java').to_string('Name: ') .. require('allbinary_java').to_string(self\getName()), self, self.commonStrings.INIT)
-    self.logUtil\putF(require('allbinary_java').to_string('ClassName: ') .. require('allbinary_java').to_string(self.className), self, self.commonStrings.INIT)
+    self.logUtil\putF('Name: ' .. require('allbinary_java').to_string(self\getName()), self, self.commonStrings_pInputAutomationModuleConfiguration.INIT)
+    self.logUtil\putF('ClassName: ' .. require('allbinary_java').to_string(self.className_pInputAutomationModuleConfiguration), self, self.commonStrings_pInputAutomationModuleConfiguration.INIT)
     self\setInputAutomationModuleInterface(AbeFactory.getInstance()\getInstance()\getInstance(abeClientInformation, self\getClassName()))
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, self.commonStrings.INIT, e)
-    error(require('java.lang.RuntimeException').new(), 0)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings_pInputAutomationModuleConfiguration.EXCEPTION, self, self.commonStrings_pInputAutomationModuleConfiguration.INIT, e)
+      error(require('java.lang.RuntimeException').new(), 0)
+  if not try_ok
+    error(try_error, 0)
   return
 InputAutomationModuleConfiguration.init = (...) =>
   count = select('#', ...)
@@ -226,23 +300,23 @@ InputAutomationModuleConfiguration.toDomNode = (document) =>
   node\appendChild(classNameNode)
   return node
 InputAutomationModuleConfiguration.getName = =>
-  return self.name_f
+  return self.name_f_pInputAutomationModuleConfiguration
 InputAutomationModuleConfiguration.setName = (name) =>
-  self.logUtil\putF(require('allbinary_java').to_string('Name: ') .. require('allbinary_java').to_string(name), self, 'setName')
-  self.name_f = name
+  self.logUtil\putF('Name: ' .. require('allbinary_java').to_string(name), self, 'setName')
+  self.name_f_pInputAutomationModuleConfiguration = name
   return
 InputAutomationModuleConfiguration.getClassName = =>
-  return self.className
+  return self.className_pInputAutomationModuleConfiguration
 InputAutomationModuleConfiguration.setClassName = (className) =>
-  self.logUtil\putF(require('allbinary_java').to_string('ClassName : ') .. require('allbinary_java').to_string(className), self, 'setClassName')
-  self.className = className
+  self.logUtil\putF('ClassName : ' .. require('allbinary_java').to_string(className), self, 'setClassName')
+  self.className_pInputAutomationModuleConfiguration = className
   return
 InputAutomationModuleConfiguration.getInputAutomationModuleInterface = =>
-  return self.inputAutomationModuleInterface
+  return self.inputAutomationModuleInterface_pInputAutomationModuleConfiguration
 InputAutomationModuleConfiguration.setInputAutomationModuleInterface = (inputAutomationModuleInterface) =>
-  self.logUtil\putF(require('allbinary_java').to_string('InputAutomationModuleFactoryInterface : ') .. require('allbinary_java').to_string(inputAutomationModuleInterface), self, 'setInputAutomationModuleInterface')
-  self.inputAutomationModuleInterface = inputAutomationModuleInterface
-  self\setName(self.inputAutomationModuleInterface\getName())
+  self.logUtil\putF('InputAutomationModuleFactoryInterface : ' .. require('allbinary_java').to_string(inputAutomationModuleInterface), self, 'setInputAutomationModuleInterface')
+  self.inputAutomationModuleInterface_pInputAutomationModuleConfiguration = inputAutomationModuleInterface
+  self\setName(self.inputAutomationModuleInterface_pInputAutomationModuleConfiguration\getName())
   return
 return InputAutomationModuleConfiguration
 

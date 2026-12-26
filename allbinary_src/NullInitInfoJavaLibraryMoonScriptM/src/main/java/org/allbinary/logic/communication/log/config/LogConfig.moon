@@ -17,10 +17,13 @@ package.loaded['org.allbinary.logic.communication.log.config.LogConfig'] = LogCo
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -93,36 +96,104 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 LogConfig.__index = LogConfig
 LogConfig.className = 'LogConfig'
 LogConfig.javaClassName = 'org.allbinary.logic.communication.log.config.LogConfig'
 LogConfig._init_fields = =>
-  if self.isEnabled_f == nil
-    self.isEnabled_f = false
-  if self.name_f == nil
-    self.name_f = nil
-  if self.description == nil
-    self.description = nil
-  if self.path == nil
-    self.path = nil
-  if self.fileName == nil
-    self.fileName = nil
+  if self.isEnabled_f_pLogConfig == nil
+    self.isEnabled_f_pLogConfig = false
+  if self.name_f_pLogConfig == nil
+    self.name_f_pLogConfig = nil
+  if self.description_pLogConfig == nil
+    self.description_pLogConfig = nil
+  if self.path_pLogConfig == nil
+    self.path_pLogConfig = nil
+  if self.fileName_pLogConfig == nil
+    self.fileName_pLogConfig = nil
   return
 LogConfig._jinit = (self, ...) ->
   count = select('#', ...)
@@ -138,50 +209,50 @@ LogConfig.new = (...) ->
   return self
 LogConfig._new4 = (self, aName, aDescription, aPath, aFileName) ->
   LogConfig._init_fields(self)
-  self.isEnabled_f = false
-  self.name_f = aName
-  self.description = aDescription
-  self.path = aPath
-  self.fileName = aFileName
+  self.isEnabled_f_pLogConfig = false
+  self.name_f_pLogConfig = aName
+  self.description_pLogConfig = aDescription
+  self.path_pLogConfig = aPath
+  self.fileName_pLogConfig = aFileName
   return self
 LogConfig._new1 = (self, node) ->
   LogConfig._init_fields(self)
   enabledValueNode = DomSearchHelper.getNode(EntryData.getInstance().ENABLE, node\getChildNodes())
   isEnabledString = DomNodeHelper.getTextNodeValue(enabledValueNode)
-  self.isEnabled_f = BooleanUtil.getInstance()\getFromString(isEnabledString)
+  self.isEnabled_f_pLogConfig = BooleanUtil.getInstance()\getFromString(isEnabledString)
   logConfigData = LogConfigData.getInstance()
   nameValueNode = DomSearchHelper.getNode(logConfigData.NAME, node\getChildNodes())
-  self.name_f = DomNodeHelper.getTextNodeValue(nameValueNode)
+  self.name_f_pLogConfig = DomNodeHelper.getTextNodeValue(nameValueNode)
   descriptionValueNode = DomSearchHelper.getNode(logConfigData.DESCRIPTION, node\getChildNodes())
-  self.description = DomNodeHelper.getTextNodeValue(descriptionValueNode)
+  self.description_pLogConfig = DomNodeHelper.getTextNodeValue(descriptionValueNode)
   fileValueNode = DomSearchHelper.getNode(logConfigData.FILE, node\getChildNodes())
-  self.fileName = DomNodeHelper.getTextNodeValue(fileValueNode)
+  self.fileName_pLogConfig = DomNodeHelper.getTextNodeValue(fileValueNode)
   return self
 LogConfig.getName = =>
-  return self.name_f
+  return self.name_f_pLogConfig
 LogConfig.isEnabled = =>
-  return self.isEnabled_f
+  return self.isEnabled_f_pLogConfig
 LogConfig.enable = =>
-  self.isEnabled_f = true
+  self.isEnabled_f_pLogConfig = true
   return
 LogConfig.disable = =>
-  self.isEnabled_f = false
+  self.isEnabled_f_pLogConfig = false
   return
 LogConfig.getDescription = =>
-  return self.description
+  return self.description_pLogConfig
 LogConfig.getFileName = =>
-  return self.fileName
+  return self.fileName_pLogConfig
 LogConfig.setName = (value) =>
-  self.name_f = value
+  self.name_f_pLogConfig = value
   return
 LogConfig.setDescription = (value) =>
-  self.description = value
+  self.description_pLogConfig = value
   return
 LogConfig.setPath = (value) =>
-  self.path = value
+  self.path_pLogConfig = value
   return
 LogConfig.setFileName = (value) =>
-  self.fileName = value
+  self.fileName_pLogConfig = value
   return
 LogConfig.getTypeVector = =>
   logKeyVector = BasicArrayListD.new()

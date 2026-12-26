@@ -17,10 +17,13 @@ package.loaded['org.allbinary.game.ag.life.Life'] = Life
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -48,22 +51,90 @@ java_exception = (className, message, cause) ->
       return tostring(self.message)
     return self.className
   return setmetatable(exception, {__tostring: jm_fn_3})
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 Life.__index = Life
 Life.className = 'Life'
 Life.javaClassName = 'org.allbinary.game.ag.life.Life'
@@ -71,79 +142,82 @@ Life.java_implements = ' LifeInterface '
 Life.java_interfaces = ->
   return {LifeInterface}
 Life._init_fields = =>
-  if self.lives == nil
-    self.lives = 0
-  if self.startLives == nil
-    self.startLives = 0
-  if self.maxlives == nil
-    self.maxlives = 0
+  if self.lives_pLife == nil
+    self.lives_pLife = 0
+  if self.startLives_pLife == nil
+    self.startLives_pLife = 0
+  if self.maxlives_pLife == nil
+    self.maxlives_pLife = 0
   return
 Life.createLife = ->
   jm_fn_4 = ->
     do
-      return '__jreturn', Life.new(0, 0)
+      return '__jreturn', Life.new((((0) + 0x8000 & 0xFFFF) - 0x8000), (((0) + 0x8000 & 0xFFFF) - 0x8000))
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    error(require('java.lang.RuntimeException').new(), 0)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      error(require('java.lang.RuntimeException').new(), 0)
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
 Life._jinit = (self, lives, maxlives) ->
   Life._init_fields(self)
-  self.maxlives = maxlives
-  if lives > self.maxlives
+  self.maxlives_pLife = maxlives
+  if lives > self.maxlives_pLife
     error(require('java.lang.Exception').new('To Many Lives'), 0)
-  self.lives = lives
-  self.startLives = lives
+  self.lives_pLife = lives
+  self.startLives_pLife = lives
   return self
 Life.new = (...) ->
   self = setmetatable({}, Life)
   Life._jinit(self, ...)
   return self
 Life.get = =>
-  return self.lives
+  return self.lives_pLife
 Life.set = (lives) =>
-  self.lives = lives
+  self.lives_pLife = lives
   return
 Life.reset = =>
-  self.lives = self.startLives
+  self.lives_pLife = self.startLives_pLife
   return
 Life.add = (lives) =>
   if not (self\reachedLimit())
-    if self.lives + lives <= self\getMaxlives()
-      self.lives = (self.lives + lives)
+    if self.lives_pLife + lives <= self\getMaxlives()
+      self.lives_pLife = ((((self.lives_pLife + lives)) + 0x8000 & 0xFFFF) - 0x8000)
     else
-      self.lives = self\getMaxlives()
+      self.lives_pLife = self\getMaxlives()
   return
 Life.isAlive = =>
-  if self.lives <= 0
+  if self.lives_pLife <= 0
     return false
   else
     return true
   return
 Life.getMaxlives = =>
-  return self.maxlives
+  return self.maxlives_pLife
 Life.reachedLimit = =>
-  if self.lives > self.maxlives or self.lives < 0
+  if self.lives_pLife > self.maxlives_pLife or self.lives_pLife < 0
     return true
   else
     return false
   return
 Life.deaths = (lives) =>
   if not (self\reachedLimit())
-    if self.lives - lives >= 0
-      self.lives = (self.lives - lives)
+    if self.lives_pLife - lives >= 0
+      self.lives_pLife = ((((self.lives_pLife - lives)) + 0x8000 & 0xFFFF) - 0x8000)
     else
-      self.lives = 0
+      self.lives_pLife = 0
   return
 Life.getStartLives = =>
-  return self.startLives
+  return self.startLives_pLife
 Life.setStartLives = (startLives) =>
-  self.startLives = startLives
+  self.startLives_pLife = startLives
   return
 Life.NO_LIFE = Life.createLife()
 return Life

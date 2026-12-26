@@ -17,10 +17,13 @@ package.loaded['org.allbinary.logic.control.workflow.request.BasicWorkFlow'] = B
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -108,34 +111,102 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 BasicWorkFlow.__index = BasicWorkFlow
 BasicWorkFlow.className = 'BasicWorkFlow'
 BasicWorkFlow.javaClassName = 'org.allbinary.logic.control.workflow.request.BasicWorkFlow'
 BasicWorkFlow._init_fields = =>
   self.logUtil = LogUtil.getInstance()
   self.commonStrings = CommonStrings.getInstance()
-  if self.workFlowDoc == nil
-    self.workFlowDoc = nil
-  if self.workFlowName == nil
-    self.workFlowName = nil
-  if self.storeName == nil
-    self.storeName = nil
+  if self.workFlowDoc_pBasicWorkFlow == nil
+    self.workFlowDoc_pBasicWorkFlow = nil
+  if self.workFlowName_pBasicWorkFlow == nil
+    self.workFlowName_pBasicWorkFlow = nil
+  if self.storeName_pBasicWorkFlow == nil
+    self.storeName_pBasicWorkFlow = nil
   return
 BasicWorkFlow._jinit = (self, ...) ->
   count = select('#', ...)
@@ -153,48 +224,48 @@ BasicWorkFlow.new = (...) ->
   return self
 BasicWorkFlow._new0 = (self) ->
   BasicWorkFlow._init_fields(self)
-  self.workFlowName = StringUtil.getInstance().EMPTY_STRING
-  self.workFlowDoc = DomDocumentHelper.create()
-  workFlowNode = self.workFlowDoc\createElement(WorkFlowData.getInstance().WORKFLOW)
-  self.workFlowDoc\appendChild(workFlowNode)
+  self.workFlowName_pBasicWorkFlow = StringUtil.getInstance().EMPTY_STRING
+  self.workFlowDoc_pBasicWorkFlow = DomDocumentHelper.create()
+  workFlowNode = self.workFlowDoc_pBasicWorkFlow\createElement(WorkFlowData.getInstance().WORKFLOW)
+  self.workFlowDoc_pBasicWorkFlow\appendChild(workFlowNode)
   return self
 BasicWorkFlow._new2 = (self, hashMap, pageContext) ->
   BasicWorkFlow._init_fields(self)
   weblisketSession = WeblisketSession.new(hashMap, pageContext)
-  self.storeName = weblisketSession\getStoreName()
+  self.storeName_pBasicWorkFlow = weblisketSession\getStoreName()
   requestHashMap = RequestParams.new(pageContext)\toHashMap()
-  self.workFlowName = requestHashMap\get(WorkFlowData.getInstance().NAME)
-  self.workFlowDoc = DomDocumentHelper.create(requestHashMap\get(WorkFlowData.getInstance().DATA))
+  self.workFlowName_pBasicWorkFlow = requestHashMap\get(WorkFlowData.getInstance().NAME)
+  self.workFlowDoc_pBasicWorkFlow = DomDocumentHelper.create(requestHashMap\get(WorkFlowData.getInstance().DATA))
   return self
 BasicWorkFlow._new1 = (self, hashMap) ->
   BasicWorkFlow._init_fields(self)
-  self.workFlowName = hashMap\get(WorkFlowData.getInstance().NAME)
-  self.storeName = hashMap\get(StoreFrontData.getInstance().NAME)
-  self.workFlowDoc = DomDocumentHelper.create(hashMap\get(WorkFlowData.getInstance().DATA))
+  self.workFlowName_pBasicWorkFlow = hashMap\get(WorkFlowData.getInstance().NAME)
+  self.storeName_pBasicWorkFlow = hashMap\get(StoreFrontData.getInstance().NAME)
+  self.workFlowDoc_pBasicWorkFlow = DomDocumentHelper.create(hashMap\get(WorkFlowData.getInstance().DATA))
   return self
 BasicWorkFlow.getName = =>
-  return self.workFlowName
+  return self.workFlowName_pBasicWorkFlow
 BasicWorkFlow.getStoreName = =>
-  return self.storeName
+  return self.storeName_pBasicWorkFlow
 BasicWorkFlow.getKey = =>
   return self\getName()
 BasicWorkFlow.toVector = =>
   values = BasicArrayListD.new()
-  values\add(self.workFlowName)
-  values\add(self.storeName)
-  values\add(XmlDocumentHelper.toString(self.workFlowDoc))
+  values\add(self.workFlowName_pBasicWorkFlow)
+  values\add(self.storeName_pBasicWorkFlow)
+  values\add(XmlDocumentHelper.toString(self.workFlowDoc_pBasicWorkFlow))
   calendar = Calendar.getInstance()
-  time = tostring(tostring(calendar\getTimeInMillis()))
+  time = tostring(require('allbinary_java').to_string(calendar\getTimeInMillis()))
   values\add(time)
   values\add(time)
   return values
 BasicWorkFlow.toHashMap = =>
   hashMap = StdUtil.getInstance()\createHashMap()
-  hashMap\put(WorkFlowData.getInstance().NAME, self.workFlowName)
-  hashMap\put(StoreFrontData.getInstance().NAME, self.storeName)
-  hashMap\put(WorkFlowData.getInstance().DATA, XmlDocumentHelper.toString(self.workFlowDoc))
+  hashMap\put(WorkFlowData.getInstance().NAME, self.workFlowName_pBasicWorkFlow)
+  hashMap\put(StoreFrontData.getInstance().NAME, self.storeName_pBasicWorkFlow)
+  hashMap\put(WorkFlowData.getInstance().DATA, XmlDocumentHelper.toString(self.workFlowDoc_pBasicWorkFlow))
   calendar = Calendar.getInstance()
-  time = tostring(tostring(calendar\getTimeInMillis()))
+  time = tostring(require('allbinary_java').to_string(calendar\getTimeInMillis()))
   hashMap\put(EntryData.getInstance().LASTMODIFIED, time)
   return hashMap
 BasicWorkFlow.toXmlNode = (document) =>
@@ -213,66 +284,78 @@ BasicWorkFlow.toXmlNode = (document) =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
-      self.logUtil\put(self.commonStrings.EXCEPTION, self, 'toXmlNode()', e)
-    return nil
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
+        self.logUtil\put(self.commonStrings.EXCEPTION, self, 'toXmlNode()', e)
+      return nil
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
 BasicWorkFlow.toXmlDoc = =>
   jm_fn_4 = ->
     do
-      return '__jreturn', self.workFlowDoc
+      return '__jreturn', self.workFlowDoc_pBasicWorkFlow
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
-      self.logUtil\put(self.commonStrings.EXCEPTION, self, 'toXmlDoc()', e)
-    return nil
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
+        self.logUtil\put(self.commonStrings.EXCEPTION, self, 'toXmlDoc()', e)
+      return nil
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
 BasicWorkFlow.isValid = =>
   jm_fn_5 = ->
     returnBoolean = true
-    if rawequal(self.workFlowName, nil)
+    if rawequal(self.workFlowName_pBasicWorkFlow, nil)
       returnBoolean = false
     do
       return '__jreturn', returnBoolean
     return
   try_ok, try_error, try_value = pcall(jm_fn_5)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
-      self.logUtil\put('Failed to validate', self, self.commonStrings.IS_VALID, e)
-    return false
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
+        self.logUtil\put('Failed to validate', self, self.commonStrings.IS_VALID, e)
+      return false
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
 BasicWorkFlow.validationInfo = =>
   jm_fn_6 = ->
     stringBuffer = StringMaker.new()
-    if rawequal(self.workFlowName, nil)
+    if rawequal(self.workFlowName_pBasicWorkFlow, nil)
       stringBuffer\append('No WorkFlow name specified.')
     do
-      return '__jreturn', tostring(stringBuffer)
+      return '__jreturn', require('allbinary_java').to_string(stringBuffer)
     return
   try_ok, try_error, try_value = pcall(jm_fn_6)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEWERROR)
-      self.logUtil\put('Failed to generate validation error info', self, 'validationInfo()', e)
-    return 'Error Getting Validation Info'
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEWERROR)
+        self.logUtil\put('Failed to generate validation error info', self, 'validationInfo()', e)
+      return 'Error Getting Validation Info'
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return

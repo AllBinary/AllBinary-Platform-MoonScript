@@ -17,10 +17,13 @@ package.loaded['org.allbinary.business.user.commerce.money.payment.gateway.trans
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -96,22 +99,90 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 TransactionResult.__index = TransactionResult
 TransactionResult.className = 'TransactionResult'
 TransactionResult.javaClassName = 'org.allbinary.business.user.commerce.money.payment.gateway.transaction.TransactionResult'
@@ -121,10 +192,10 @@ TransactionResult.java_interfaces = ->
 TransactionResult._init_fields = =>
   self.logUtil = LogUtil.getInstance()
   self.commonStrings = CommonStrings.getInstance()
-  if self.keyValuePairs == nil
-    self.keyValuePairs = nil
-  if self.result == nil
-    self.result = nil
+  if self.keyValuePairs_pTransactionResult == nil
+    self.keyValuePairs_pTransactionResult = nil
+  if self.result_pTransactionResult == nil
+    self.result_pTransactionResult = nil
   return
 TransactionResult._jinit = (self, ...) ->
   count = select('#', ...)
@@ -144,57 +215,60 @@ TransactionResult._new1 = (self, ...) ->
 TransactionResult._new1_1 = (self, result) ->
   TransactionResult._init_fields(self)
   jm_fn_3 = ->
-    self.result = result
+    self.result_pTransactionResult = result
     tokenizer = Tokenizer.new(CommonSeps.getInstance().AMPERSAND)
     tokens = tokenizer\getTokensFromString(result, BasicArrayListD.new())
     tokenizer2 = Tokenizer.new(CommonSeps.getInstance().EQUALS)
     hashtable = tokenizer2\getTokens(tokens)
-    self.keyValuePairs\putAll(hashtable)
+    self.keyValuePairs_pTransactionResult\putAll(hashtable)
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    exceptionMessage = 'TransactionResult Constructor Failed'
-    self.logUtil\putF(exceptionMessage, self, self.commonStrings.CONSTRUCTOR)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      exceptionMessage = 'TransactionResult Constructor Failed'
+      self.logUtil\putF(exceptionMessage, self, self.commonStrings.CONSTRUCTOR)
+  if not try_ok
+    error(try_error, 0)
   return self
 TransactionResult._new1_2 = (self, keyValuePairs) ->
   TransactionResult._init_fields(self)
   keyValuePairs = keyValuePairs
-  self.result = 'Needs to have the hashmap converted to string for other constructor'
+  self.result_pTransactionResult = 'Needs to have the hashmap converted to string for other constructor'
   return self
 TransactionResult.toString = =>
-  return self.result
+  return self.result_pTransactionResult
 TransactionResult.__tostring = (self) ->
   return self\toString()
 TransactionResult.toHashMap = =>
-  return self.keyValuePairs
+  return self.keyValuePairs_pTransactionResult
 TransactionResult.getAllPossibleKeys = =>
   paymentTransactionKeysFactory = PaymentTransactionKeysFactory.getInstance()
   verisignResponseKeys = BasicArrayListD.new()
-  verisignResponseKeys\add(tostring(paymentTransactionKeysFactory.RESULT))
-  verisignResponseKeys\add(tostring(paymentTransactionKeysFactory.PNREF))
-  verisignResponseKeys\add(tostring(paymentTransactionKeysFactory.RESPMSG))
-  verisignResponseKeys\add(tostring(paymentTransactionKeysFactory.AUTHCODE))
-  verisignResponseKeys\add(tostring(paymentTransactionKeysFactory.AVSADDR))
-  verisignResponseKeys\add(tostring(paymentTransactionKeysFactory.AVSZIP))
-  verisignResponseKeys\add(tostring(paymentTransactionKeysFactory.ORIGRESULT))
-  verisignResponseKeys\add(tostring(paymentTransactionKeysFactory.STATUS))
-  verisignResponseKeys\add(tostring(paymentTransactionKeysFactory.FRAUDCODE))
-  verisignResponseKeys\add(tostring(paymentTransactionKeysFactory.FRAUDMSG))
-  verisignResponseKeys\add(tostring(paymentTransactionKeysFactory.ERRCODE))
-  verisignResponseKeys\add(tostring(paymentTransactionKeysFactory.SCORE))
-  verisignResponseKeys\add(tostring(paymentTransactionKeysFactory.REASON1))
-  verisignResponseKeys\add(tostring(paymentTransactionKeysFactory.REASON2))
-  verisignResponseKeys\add(tostring(paymentTransactionKeysFactory.REASON3))
-  verisignResponseKeys\add(tostring(paymentTransactionKeysFactory.EXCEPTION1))
-  verisignResponseKeys\add(tostring(paymentTransactionKeysFactory.EXCEPTION2))
-  verisignResponseKeys\add(tostring(paymentTransactionKeysFactory.EXCEPTION3))
-  verisignResponseKeys\add(tostring(paymentTransactionKeysFactory.EXCEPTION4))
-  verisignResponseKeys\add(tostring(paymentTransactionKeysFactory.EXCEPTION5))
-  verisignResponseKeys\add(tostring(paymentTransactionKeysFactory.EXCEPTION6))
-  verisignResponseKeys\add(tostring(paymentTransactionKeysFactory.EXCEPTION7))
+  verisignResponseKeys\add(require('allbinary_java').to_string(paymentTransactionKeysFactory.RESULT))
+  verisignResponseKeys\add(require('allbinary_java').to_string(paymentTransactionKeysFactory.PNREF))
+  verisignResponseKeys\add(require('allbinary_java').to_string(paymentTransactionKeysFactory.RESPMSG))
+  verisignResponseKeys\add(require('allbinary_java').to_string(paymentTransactionKeysFactory.AUTHCODE))
+  verisignResponseKeys\add(require('allbinary_java').to_string(paymentTransactionKeysFactory.AVSADDR))
+  verisignResponseKeys\add(require('allbinary_java').to_string(paymentTransactionKeysFactory.AVSZIP))
+  verisignResponseKeys\add(require('allbinary_java').to_string(paymentTransactionKeysFactory.ORIGRESULT))
+  verisignResponseKeys\add(require('allbinary_java').to_string(paymentTransactionKeysFactory.STATUS))
+  verisignResponseKeys\add(require('allbinary_java').to_string(paymentTransactionKeysFactory.FRAUDCODE))
+  verisignResponseKeys\add(require('allbinary_java').to_string(paymentTransactionKeysFactory.FRAUDMSG))
+  verisignResponseKeys\add(require('allbinary_java').to_string(paymentTransactionKeysFactory.ERRCODE))
+  verisignResponseKeys\add(require('allbinary_java').to_string(paymentTransactionKeysFactory.SCORE))
+  verisignResponseKeys\add(require('allbinary_java').to_string(paymentTransactionKeysFactory.REASON1))
+  verisignResponseKeys\add(require('allbinary_java').to_string(paymentTransactionKeysFactory.REASON2))
+  verisignResponseKeys\add(require('allbinary_java').to_string(paymentTransactionKeysFactory.REASON3))
+  verisignResponseKeys\add(require('allbinary_java').to_string(paymentTransactionKeysFactory.EXCEPTION1))
+  verisignResponseKeys\add(require('allbinary_java').to_string(paymentTransactionKeysFactory.EXCEPTION2))
+  verisignResponseKeys\add(require('allbinary_java').to_string(paymentTransactionKeysFactory.EXCEPTION3))
+  verisignResponseKeys\add(require('allbinary_java').to_string(paymentTransactionKeysFactory.EXCEPTION4))
+  verisignResponseKeys\add(require('allbinary_java').to_string(paymentTransactionKeysFactory.EXCEPTION5))
+  verisignResponseKeys\add(require('allbinary_java').to_string(paymentTransactionKeysFactory.EXCEPTION6))
+  verisignResponseKeys\add(require('allbinary_java').to_string(paymentTransactionKeysFactory.EXCEPTION7))
   return verisignResponseKeys
 TransactionResult.getValues = =>
   keyVector = self\getAllPossibleKeys()
@@ -202,53 +276,53 @@ TransactionResult.getValues = =>
   size = keyVector\size()
   for i = 0, size - 1
     key = keyVector\get(i)
-    if self.keyValuePairs\containsKey(key)
-      valueVector\add(self.keyValuePairs\get(key))
+    if self.keyValuePairs_pTransactionResult\containsKey(key)
+      valueVector\add(self.keyValuePairs_pTransactionResult\get(key))
     else
       stringUtil = StringUtil.getInstance()
       valueVector\add(stringUtil.EMPTY_STRING)
   return valueVector
 TransactionResult.getPnRef = =>
-  return self.keyValuePairs\get(tostring(PaymentTransactionKeysFactory.getInstance().PNREF))
+  return self.keyValuePairs_pTransactionResult\get(require('allbinary_java').to_string(PaymentTransactionKeysFactory.getInstance().PNREF))
 TransactionResult.getRespMsg = =>
-  return self.keyValuePairs\get(tostring(PaymentTransactionKeysFactory.getInstance().RESPMSG))
+  return self.keyValuePairs_pTransactionResult\get(require('allbinary_java').to_string(PaymentTransactionKeysFactory.getInstance().RESPMSG))
 TransactionResult.getResult = =>
-  return self.keyValuePairs\get(tostring(PaymentTransactionKeysFactory.getInstance().RESULT))
+  return self.keyValuePairs_pTransactionResult\get(require('allbinary_java').to_string(PaymentTransactionKeysFactory.getInstance().RESULT))
 TransactionResult.getScore = =>
-  return self.keyValuePairs\get(tostring(PaymentTransactionKeysFactory.getInstance().SCORE))
+  return self.keyValuePairs_pTransactionResult\get(require('allbinary_java').to_string(PaymentTransactionKeysFactory.getInstance().SCORE))
 TransactionResult.getStatus = =>
-  return self.keyValuePairs\get(tostring(PaymentTransactionKeysFactory.getInstance().STATUS))
+  return self.keyValuePairs_pTransactionResult\get(require('allbinary_java').to_string(PaymentTransactionKeysFactory.getInstance().STATUS))
 TransactionResult.getFraudCode = =>
-  return self.keyValuePairs\get(tostring(PaymentTransactionKeysFactory.getInstance().FRAUDCODE))
+  return self.keyValuePairs_pTransactionResult\get(require('allbinary_java').to_string(PaymentTransactionKeysFactory.getInstance().FRAUDCODE))
 TransactionResult.getFraudMsg = =>
-  return self.keyValuePairs\get(tostring(PaymentTransactionKeysFactory.getInstance().FRAUDMSG))
+  return self.keyValuePairs_pTransactionResult\get(require('allbinary_java').to_string(PaymentTransactionKeysFactory.getInstance().FRAUDMSG))
 TransactionResult.getOrigResult = =>
-  return self.keyValuePairs\get(tostring(PaymentTransactionKeysFactory.getInstance().ORIGRESULT))
+  return self.keyValuePairs_pTransactionResult\get(require('allbinary_java').to_string(PaymentTransactionKeysFactory.getInstance().ORIGRESULT))
 TransactionResult.getAvsAddr = =>
-  return self.keyValuePairs\get(tostring(PaymentTransactionKeysFactory.getInstance().AVSADDR))
+  return self.keyValuePairs_pTransactionResult\get(require('allbinary_java').to_string(PaymentTransactionKeysFactory.getInstance().AVSADDR))
 TransactionResult.getAvsZip = =>
-  return self.keyValuePairs\get(tostring(PaymentTransactionKeysFactory.getInstance().AVSZIP))
+  return self.keyValuePairs_pTransactionResult\get(require('allbinary_java').to_string(PaymentTransactionKeysFactory.getInstance().AVSZIP))
 TransactionResult.getErrCode = =>
-  return self.keyValuePairs\get(tostring(PaymentTransactionKeysFactory.getInstance().ERRCODE))
+  return self.keyValuePairs_pTransactionResult\get(require('allbinary_java').to_string(PaymentTransactionKeysFactory.getInstance().ERRCODE))
 TransactionResult.getException1 = =>
-  return self.keyValuePairs\get(tostring(PaymentTransactionKeysFactory.getInstance().EXCEPTION1))
+  return self.keyValuePairs_pTransactionResult\get(require('allbinary_java').to_string(PaymentTransactionKeysFactory.getInstance().EXCEPTION1))
 TransactionResult.getException2 = =>
-  return self.keyValuePairs\get(tostring(PaymentTransactionKeysFactory.getInstance().EXCEPTION2))
+  return self.keyValuePairs_pTransactionResult\get(require('allbinary_java').to_string(PaymentTransactionKeysFactory.getInstance().EXCEPTION2))
 TransactionResult.getException3 = =>
-  return self.keyValuePairs\get(tostring(PaymentTransactionKeysFactory.getInstance().EXCEPTION3))
+  return self.keyValuePairs_pTransactionResult\get(require('allbinary_java').to_string(PaymentTransactionKeysFactory.getInstance().EXCEPTION3))
 TransactionResult.getException4 = =>
-  return self.keyValuePairs\get(tostring(PaymentTransactionKeysFactory.getInstance().EXCEPTION4))
+  return self.keyValuePairs_pTransactionResult\get(require('allbinary_java').to_string(PaymentTransactionKeysFactory.getInstance().EXCEPTION4))
 TransactionResult.getException5 = =>
-  return self.keyValuePairs\get(tostring(PaymentTransactionKeysFactory.getInstance().EXCEPTION5))
+  return self.keyValuePairs_pTransactionResult\get(require('allbinary_java').to_string(PaymentTransactionKeysFactory.getInstance().EXCEPTION5))
 TransactionResult.getException6 = =>
-  return self.keyValuePairs\get(tostring(PaymentTransactionKeysFactory.getInstance().EXCEPTION6))
+  return self.keyValuePairs_pTransactionResult\get(require('allbinary_java').to_string(PaymentTransactionKeysFactory.getInstance().EXCEPTION6))
 TransactionResult.getException7 = =>
-  return self.keyValuePairs\get(tostring(PaymentTransactionKeysFactory.getInstance().EXCEPTION7))
+  return self.keyValuePairs_pTransactionResult\get(require('allbinary_java').to_string(PaymentTransactionKeysFactory.getInstance().EXCEPTION7))
 TransactionResult.getReason1 = =>
-  return self.keyValuePairs\get(tostring(PaymentTransactionKeysFactory.getInstance().REASON1))
+  return self.keyValuePairs_pTransactionResult\get(require('allbinary_java').to_string(PaymentTransactionKeysFactory.getInstance().REASON1))
 TransactionResult.getReason2 = =>
-  return self.keyValuePairs\get(tostring(PaymentTransactionKeysFactory.getInstance().REASON2))
+  return self.keyValuePairs_pTransactionResult\get(require('allbinary_java').to_string(PaymentTransactionKeysFactory.getInstance().REASON2))
 TransactionResult.getReason3 = =>
-  return self.keyValuePairs\get(tostring(PaymentTransactionKeysFactory.getInstance().REASON3))
+  return self.keyValuePairs_pTransactionResult\get(require('allbinary_java').to_string(PaymentTransactionKeysFactory.getInstance().REASON3))
 return TransactionResult
 

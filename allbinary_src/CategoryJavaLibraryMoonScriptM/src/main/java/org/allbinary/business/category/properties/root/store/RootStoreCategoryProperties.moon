@@ -17,10 +17,13 @@ package.loaded['org.allbinary.business.category.properties.root.store.RootStoreC
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -110,22 +113,90 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 RootStoreCategoryProperties.__index = RootStoreCategoryProperties
 RootStoreCategoryProperties.className = 'RootStoreCategoryProperties'
 RootStoreCategoryProperties.javaClassName = 'org.allbinary.business.category.properties.root.store.RootStoreCategoryProperties'
@@ -134,15 +205,15 @@ RootStoreCategoryProperties.java_interfaces = ->
   return {RootCategoryPropertiesInterface, CategoryPropertiesInterface}
 RootStoreCategoryProperties._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.pathData = AbPathData.getInstance()
-  if self.fileAbPath == nil
-    self.fileAbPath = nil
-  if self.abPath == nil
-    self.abPath = nil
-  if self.category == nil
-    self.category = nil
-  if self.isRealRoot_f == nil
-    self.isRealRoot_f = false
+  self.pathData_pRootStoreCategoryProperties = AbPathData.getInstance()
+  if self.fileAbPath_pRootStoreCategoryProperties == nil
+    self.fileAbPath_pRootStoreCategoryProperties = nil
+  if self.abPath_pRootStoreCategoryProperties == nil
+    self.abPath_pRootStoreCategoryProperties = nil
+  if self.category_pRootStoreCategoryProperties == nil
+    self.category_pRootStoreCategoryProperties = nil
+  if self.isRealRoot_f_pRootStoreCategoryProperties == nil
+    self.isRealRoot_f_pRootStoreCategoryProperties = false
   if self.webAppAbPath == nil
     self.webAppAbPath = nil
   if self.transformInfoInterface == nil
@@ -170,20 +241,20 @@ RootStoreCategoryProperties._new2 = (self, ...) ->
 RootStoreCategoryProperties._new1 = (self, transformInfoInterface) ->
   RootStoreCategoryProperties._init_fields(self)
   self.transformInfoInterface = transformInfoInterface
-  self.abPath = AbPath.createAbPath()
-  self.category = CategoryData.getInstance().ROOTCATEGORY
-  self.isRealRoot_f = true
+  self.abPath_pRootStoreCategoryProperties = AbPath.createAbPath()
+  self.category_pRootStoreCategoryProperties = CategoryData.getInstance().ROOTCATEGORY
+  self.isRealRoot_f_pRootStoreCategoryProperties = true
   self\initPath()
   self\log()
   return self
 RootStoreCategoryProperties._new2_1 = (self, transformInfoInterface, categoryAbPath) ->
   RootStoreCategoryProperties._init_fields(self)
   self.transformInfoInterface = transformInfoInterface
-  self.abPath = categoryAbPath
-  self.category = self.pathData\getNameFromPath(tostring(categoryAbPath))
-  if StringValidationUtil.getInstance()\isEmpty(self.category)
-    self.isRealRoot_f = true
-    self.category = CategoryData.getInstance().ROOTCATEGORY
+  self.abPath_pRootStoreCategoryProperties = categoryAbPath
+  self.category_pRootStoreCategoryProperties = self.pathData_pRootStoreCategoryProperties\getNameFromPath(require('allbinary_java').to_string(categoryAbPath))
+  if StringValidationUtil.getInstance()\isEmpty(self.category_pRootStoreCategoryProperties)
+    self.isRealRoot_f_pRootStoreCategoryProperties = true
+    self.category_pRootStoreCategoryProperties = CategoryData.getInstance().ROOTCATEGORY
   self\initPath()
   self\log()
   return self
@@ -191,11 +262,11 @@ RootStoreCategoryProperties._new2_2 = (self, transformInfoInterface, node) ->
   RootStoreCategoryProperties._init_fields(self)
   self.transformInfoInterface = transformInfoInterface
   categoryPath = CategoryUtil.getNameFromNode(node)
-  self.abPath = AbPath.new(categoryPath, StringUtil.getInstance().EMPTY_STRING)
-  self.category = self.pathData\getNameFromPath(categoryPath)
-  if StringValidationUtil.getInstance()\isEmpty(self.category)
-    self.isRealRoot_f = true
-    self.category = CategoryData.getInstance().ROOTCATEGORY
+  self.abPath_pRootStoreCategoryProperties = AbPath.new(categoryPath, StringUtil.getInstance().EMPTY_STRING)
+  self.category_pRootStoreCategoryProperties = self.pathData_pRootStoreCategoryProperties\getNameFromPath(categoryPath)
+  if StringValidationUtil.getInstance()\isEmpty(self.category_pRootStoreCategoryProperties)
+    self.isRealRoot_f_pRootStoreCategoryProperties = true
+    self.category_pRootStoreCategoryProperties = CategoryData.getInstance().ROOTCATEGORY
   self\initPath()
   self\log()
   return self
@@ -203,11 +274,11 @@ RootStoreCategoryProperties._new2_3 = (self, transformInfoInterface, categoryPro
   RootStoreCategoryProperties._init_fields(self)
   self.transformInfoInterface = transformInfoInterface
   categoryPath = tostring(categoryPropertiesHashMap\get(CategoryData.getInstance().NAME))
-  self.abPath = AbPath.new(categoryPath, StringUtil.getInstance().EMPTY_STRING)
-  self.category = self.pathData\getNameFromPath(categoryPath)
-  if StringValidationUtil.getInstance()\isEmpty(self.category)
-    self.isRealRoot_f = true
-    self.category = CategoryData.getInstance().ROOTCATEGORY
+  self.abPath_pRootStoreCategoryProperties = AbPath.new(categoryPath, StringUtil.getInstance().EMPTY_STRING)
+  self.category_pRootStoreCategoryProperties = self.pathData_pRootStoreCategoryProperties\getNameFromPath(categoryPath)
+  if StringValidationUtil.getInstance()\isEmpty(self.category_pRootStoreCategoryProperties)
+    self.isRealRoot_f_pRootStoreCategoryProperties = true
+    self.category_pRootStoreCategoryProperties = CategoryData.getInstance().ROOTCATEGORY
   self\initPath()
   self\log()
   return self
@@ -220,29 +291,29 @@ RootStoreCategoryProperties.initPath = =>
   self\setRootFilePath(AbPath.new(require('allbinary_java').to_string(URLGLOBALS.getMainPath()) .. require('allbinary_java').to_string(postPath), StringUtil.getInstance().EMPTY_STRING))
   return
 RootStoreCategoryProperties.isRealRoot = =>
-  return self.isRealRoot_f
+  return self.isRealRoot_f_pRootStoreCategoryProperties
 RootStoreCategoryProperties.isRoot = =>
   return true
 RootStoreCategoryProperties.getKey = =>
   return self\getValue()
 RootStoreCategoryProperties.setPath = (path) =>
-  self.abPath = path
+  self.abPath_pRootStoreCategoryProperties = path
   return
 RootStoreCategoryProperties.setRootFilePath = (value) =>
-  self.fileAbPath = value
+  self.fileAbPath_pRootStoreCategoryProperties = value
   return
 RootStoreCategoryProperties.getRootFilePath = =>
-  return self.fileAbPath
+  return self.fileAbPath_pRootStoreCategoryProperties
 RootStoreCategoryProperties.getValue = =>
-  return self.category
+  return self.category_pRootStoreCategoryProperties
 RootStoreCategoryProperties.getWebAppPath = =>
   return self.webAppAbPath
 RootStoreCategoryProperties.getPath = (categoryHierarchyInterface) =>
-  return self.abPath
+  return self.abPath_pRootStoreCategoryProperties
 RootStoreCategoryProperties.getFileName = =>
   return self\getValue() + AbPathData.getInstance().EXTENSION_SEP + CategoryData.getInstance().UNCRYPTED_EXTENSION
 RootStoreCategoryProperties.setValue = (value) =>
-  self.category = value
+  self.category_pRootStoreCategoryProperties = value
   return
 RootStoreCategoryProperties.isValid = =>
   return true
@@ -262,7 +333,7 @@ RootStoreCategoryProperties.validationInfo = =>
   return nil
 RootStoreCategoryProperties.log = =>
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().CATEGORY)
-    self.logUtil\putF(tostring(StringMaker.new()\append('filePath = ')\append(tostring(self.fileAbPath))\append('\npath = ')\append(tostring(self.abPath))\append('\ncategory = ')\append(self.category)), self, 'log()')
+    self.logUtil\putF(require('allbinary_java').to_string(StringMaker.new()\append('filePath = ')\append(require('allbinary_java').to_string(self.fileAbPath_pRootStoreCategoryProperties))\append('\npath = ')\append(require('allbinary_java').to_string(self.abPath_pRootStoreCategoryProperties))\append('\ncategory = ')\append(self.category_pRootStoreCategoryProperties)), self, 'log()')
   return
 return RootStoreCategoryProperties
 

@@ -17,10 +17,13 @@ package.loaded['org.allbinary.thread.ThreadPool'] = ThreadPool
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -58,22 +61,90 @@ java_exception = (className, message, cause) ->
       return tostring(self.message)
     return self.className
   return setmetatable(exception, {__tostring: jm_fn_3})
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 ThreadPool.__index = ThreadPool
 ThreadPool.className = 'ThreadPool'
 ThreadPool.javaClassName = 'org.allbinary.thread.ThreadPool'
@@ -83,37 +154,37 @@ ThreadPool._init_fields = =>
   self.NULL_RUNNABLE = NullRunnable.getInstance()
   self.threadPoolStrings = ThreadPoolStrings.getInstance()
   self.threadObjectUtil = ThreadObjectUtil.getInstance()
-  if self.poolName == nil
-    self.poolName = nil
-  if self.priority == nil
-    self.priority = 0
-  self.isAlive = false
-  self.taskQueue = BasicArrayListUtil.getInstance()\getImmutableInstance()
-  if self.threadID == nil
-    self.threadID = 0
-  if self.numThreads == nil
-    self.numThreads = 0
+  if self.poolName_pThreadPool == nil
+    self.poolName_pThreadPool = nil
+  if self.priority_pThreadPool == nil
+    self.priority_pThreadPool = 0
+  self.isAlive_pThreadPool = false
+  self.taskQueue_pThreadPool = BasicArrayListUtil.getInstance()\getImmutableInstance()
+  if self.threadID_pThreadPool == nil
+    self.threadID_pThreadPool = 0
+  if self.numThreads_pThreadPool == nil
+    self.numThreads_pThreadPool = 0
   if self.runningTask == nil
     self.runningTask = false
   return
 ThreadPool._jinit = (self, poolName, numThreads, priority) ->
   ThreadPool._init_fields(self)
-  self.poolName = poolName
-  self.priority = priority
-  self.numThreads = numThreads
+  self.poolName_pThreadPool = poolName
+  self.priority_pThreadPool = priority
+  self.numThreads_pThreadPool = numThreads
   return self
 ThreadPool.new = (...) ->
   self = setmetatable({}, ThreadPool)
   ThreadPool._jinit(self, ...)
   return self
 ThreadPool.init = =>
-  if not (self.isAlive)
-    self.isAlive = true
-    self.taskQueue = BasicArrayListD.new()
+  if not (self.isAlive_pThreadPool)
+    self.isAlive_pThreadPool = true
+    self.taskQueue_pThreadPool = BasicArrayListD.new()
     pooledThread = nil
-    for i = 0, self.numThreads - 1
+    for i = 0, self.numThreads_pThreadPool - 1
       pooledThread = PooledThread.new(self)
-      pooledThread\setPriority(self.priority)
+      pooledThread\setPriority(self.priority_pThreadPool)
       pooledThread\start()
   return
 ThreadPool.runAPriorityTask = =>
@@ -121,62 +192,62 @@ ThreadPool.runAPriorityTask = =>
   return
 ThreadPool.runTaskWithPriority = (task) =>
   do
-    if not (self.isAlive)
+    if not (self.isAlive_pThreadPool)
       self\init()
     if not rawequal(task, nil)
-      size = self.taskQueue\size()
+      size = self.taskQueue_pThreadPool\size()
       runnable = nil
       lowerPriorityRunnable = self.threadObjectUtil.NULL_PRIORITY_RUNNABLE
       for index = 0, size - 1
-        runnable = self.taskQueue\get(index)
+        runnable = self.taskQueue_pThreadPool\get(index)
         if runnable\getPriority() > task\getPriority()
           lowerPriorityRunnable = runnable
           break
       if rawequal(lowerPriorityRunnable, self.threadObjectUtil.NULL_PRIORITY_RUNNABLE)
-        self.taskQueue\add(task)
+        self.taskQueue_pThreadPool\add(task)
       else
-        index = self.taskQueue\indexOf(lowerPriorityRunnable)
-        self.taskQueue\addAt(index, task)
+        index = self.taskQueue_pThreadPool\indexOf(lowerPriorityRunnable)
+        self.taskQueue_pThreadPool\addAt(index, task)
       require('java.lang.Thread').signal(self)
   return
 ThreadPool.runTask = (task) =>
   do
-    if not (self.isAlive)
+    if not (self.isAlive_pThreadPool)
       self\init()
     if not rawequal(task, nil)
-      self.taskQueue\add(task)
+      self.taskQueue_pThreadPool\add(task)
       require('java.lang.Thread').signal(self)
   return
 ThreadPool.getTask = =>
   do
-    while rawequal(self.taskQueue\size(), 0)
-      if not (self.isAlive)
+    while rawequal(self.taskQueue_pThreadPool\size(), 0)
+      if not (self.isAlive_pThreadPool)
         return self.NULL_RUNNABLE
       require('java.lang.Thread').waitOn(self)
-    runnable = self.taskQueue\removeAt(0)
+    runnable = self.taskQueue_pThreadPool\removeAt(0)
     return runnable
   return
 ThreadPool.clear = =>
   do
-    if self.isAlive
-      self.taskQueue\clear()
+    if self.isAlive_pThreadPool
+      self.taskQueue_pThreadPool\clear()
   return
 ThreadPool.close = =>
   do
-    if self.isAlive
-      self.isAlive = false
-      self.taskQueue\clear()
+    if self.isAlive_pThreadPool
+      self.isAlive_pThreadPool = false
+      self.taskQueue_pThreadPool\clear()
   return
 ThreadPool.join = =>
   do
-    self.isAlive = false
-    self.taskQueue\clear()
+    self.isAlive_pThreadPool = false
+    self.taskQueue_pThreadPool\clear()
     require('java.lang.Thread').signal(self, true)
   return
 ThreadPool.isBusy = =>
-  if not (self.isAlive)
+  if not (self.isAlive_pThreadPool)
     return false
-  if self.taskQueue\size() > 0
+  if self.taskQueue_pThreadPool\size() > 0
     return true
   if self.runningTask
     return true
@@ -184,9 +255,9 @@ ThreadPool.isBusy = =>
 ThreadPool.threadStarted = =>
   return
 ThreadPool.threadStopped = =>
-  if rawequal(self.numThreads, 1)
-    self.isAlive = false
-    self.taskQueue\clear()
+  if rawequal(self.numThreads_pThreadPool, 1)
+    self.isAlive_pThreadPool = false
+    self.taskQueue_pThreadPool\clear()
   return
 ThreadPool.startTask = (task) =>
   return
@@ -194,10 +265,10 @@ ThreadPool.completedTask = (task) =>
   return
 ThreadPool.createName = =>
   jm_fn_4 = ->
-    value = self.threadID
-    self.threadID = value + 1
-    return value
-  return tostring(StringMaker.new()\append(self.poolName)\append(ThreadPool.ROOT_NAME)\appendint((jm_fn_4)()))
+    java_v = self.threadID_pThreadPool
+    self.threadID_pThreadPool = (((java_v + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+    return java_v
+  return require('allbinary_java').to_string(StringMaker.new()\append(self.poolName_pThreadPool)\append(ThreadPool.ROOT_NAME)\appendint((jm_fn_4)()))
 ThreadPool.ROOT_NAME = '-PooledThread-'
 ThreadPool.NORMAL_PRIORITY = require('java.lang.Thread').NORM_PRIORITY
 return ThreadPool

@@ -17,10 +17,13 @@ package.loaded['org.allbinary.data.tree.dom.document.XmlDocumentHelper'] = XmlDo
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -102,32 +105,100 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 XmlDocumentHelper.__index = XmlDocumentHelper
 XmlDocumentHelper.className = 'XmlDocumentHelper'
 XmlDocumentHelper.javaClassName = 'org.allbinary.data.tree.dom.document.XmlDocumentHelper'
 XmlDocumentHelper._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.INDENT_NUMBER = 'indent-number'
-  if self.indent == nil
-    self.indent = 0
-  if self.ignoreDeclaration == nil
-    self.ignoreDeclaration = false
+  self.INDENT_NUMBER_pXmlDocumentHelper = 'indent-number'
+  if self.indent_pXmlDocumentHelper == nil
+    self.indent_pXmlDocumentHelper = 0
+  if self.ignoreDeclaration_pXmlDocumentHelper == nil
+    self.ignoreDeclaration_pXmlDocumentHelper = false
   return
 XmlDocumentHelper.getInstance = ->
   return XmlDocumentHelper.instance_f
@@ -140,20 +211,23 @@ XmlDocumentHelper.new = (...) ->
   XmlDocumentHelper._jinit(self, ...)
   return self
 XmlDocumentHelper.init = (indent, ignoreDeclaration) =>
-  self.indent = indent
-  self.ignoreDeclaration = ignoreDeclaration
+  self.indent_pXmlDocumentHelper = indent
+  self.ignoreDeclaration_pXmlDocumentHelper = ignoreDeclaration
   return
 XmlDocumentHelper.createTransformer_j2 = (indent, ignoreDeclaration) =>
   booleanFactory = BooleanFactory.getInstance()
   transformerFactory = XslHelper.getInstance()\newTransformerFactory()
   jm_fn_3 = ->
-    transformerFactory\setAttribute(self.INDENT_NUMBER, indent)
+    transformerFactory\setAttribute(self.INDENT_NUMBER_pXmlDocumentHelper, indent)
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'IllegalArgumentException')
+      try_ok = true
+      e = try_error
+  if not try_ok
+    error(try_error, 0)
   transformer = transformerFactory\newTransformer()
   transformer\setOutputProperty(OutputKeys.ENCODING, CharacterSetData.getInstance().UTF_8)
   jm_fn_4 = ->
@@ -169,8 +243,8 @@ XmlDocumentHelper.createTransformer_j0 = =>
   currentIndent = 0
   currentIgnoreDeclaration = false
   do
-    currentIndent = self.indent
-    currentIgnoreDeclaration = self.ignoreDeclaration
+    currentIndent = self.indent_pXmlDocumentHelper
+    currentIgnoreDeclaration = self.ignoreDeclaration_pXmlDocumentHelper
   return self\createTransformer(currentIndent, currentIgnoreDeclaration)
 XmlDocumentHelper.createTransformer = (...) =>
   count = select('#', ...)
@@ -188,7 +262,7 @@ XmlDocumentHelper.formatWithTransformer = (xmlString, transformer) =>
   document = DocumentBuilderFactory.newInstance()\newDocumentBuilder()\parse(src)
   out = StringWriter.new()
   transformer\transform(DOMSource.new(document), StreamResult.new(out))
-  return tostring(out)
+  return require('allbinary_java').to_string(out)
 XmlDocumentHelper.toString = (document) ->
   jm_fn_5 = ->
     domSource = DOMSource.new(document)
@@ -198,14 +272,17 @@ XmlDocumentHelper.toString = (document) ->
     copyTransformer = copyTransformerFactory\newTransformer()
     copyTransformer\transform(domSource, streamResult)
     do
-      return '__jreturn', tostring(byteArrayOutputStream)
+      return '__jreturn', require('allbinary_java').to_string(byteArrayOutputStream)
     return
   try_ok, try_error, try_value = pcall(jm_fn_5)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    error(e, 0)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      error(e, 0)
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return

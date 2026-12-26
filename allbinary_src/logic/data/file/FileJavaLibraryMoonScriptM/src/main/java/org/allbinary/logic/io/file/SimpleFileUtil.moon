@@ -17,10 +17,13 @@ package.loaded['org.allbinary.logic.io.file.SimpleFileUtil'] = SimpleFileUtil
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -44,22 +47,90 @@ StringMaker = java_lazy('org.allbinary.logic.string.StringMaker')
 CommonStrings = java_lazy('org.allbinary.string.CommonStrings')
 BasicArrayList = java_lazy('org.allbinary.util.BasicArrayList')
 BasicArrayListD = java_lazy('org.allbinary.util.BasicArrayListD')
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 SimpleFileUtil.__index = SimpleFileUtil
 SimpleFileUtil.className = 'SimpleFileUtil'
 SimpleFileUtil.javaClassName = 'org.allbinary.logic.io.file.SimpleFileUtil'
@@ -67,9 +138,9 @@ SimpleFileUtil._init_fields = =>
   self.logUtil = LogUtil.getInstance()
   self.NULL_WRITER = SimpleFileUtil.nullWriter()
   self.NULL_READER = SimpleFileUtil.nullReader()
-  self.commonStrings = CommonStrings.getInstance()
-  self.nullUtil = NullUtil.getInstance()
-  self.streamUtil = StreamUtil.getInstance()
+  self.commonStrings_pSimpleFileUtil = CommonStrings.getInstance()
+  self.nullUtil_pSimpleFileUtil = NullUtil.getInstance()
+  self.streamUtil_pSimpleFileUtil = StreamUtil.getInstance()
   return
 SimpleFileUtil._jinit = (self) ->
   SimpleFileUtil._init_fields(self)
@@ -90,19 +161,22 @@ SimpleFileUtil.loadFileAsListReturnLine = (inputStream, max, byteArray1, include
   stringList = BasicArrayListD.new()
   if rawequal(inputStream, nil)
     return stringList
-  byteArray = self.nullUtil.NULL_BYTE_ARRAY
+  byteArray = self.nullUtil_pSimpleFileUtil.NULL_BYTE_ARRAY
   jm_fn_3 = ->
     outputStream2 = require('java.io.ByteArrayOutputStream').new(max)
-    byteArray = self.streamUtil\getByteArray(inputStream, outputStream2, byteArray1)
-    self.streamUtil\close(inputStream)
+    byteArray = self.streamUtil_pSimpleFileUtil\getByteArray(inputStream, outputStream2, byteArray1)
+    self.streamUtil_pSimpleFileUtil\close(inputStream)
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.streamUtil\close(inputStream)
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, self.commonStrings.ADD, e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.streamUtil_pSimpleFileUtil\close(inputStream)
+      self.logUtil\put(self.commonStrings_pSimpleFileUtil.EXCEPTION, self, self.commonStrings_pSimpleFileUtil.ADD, e)
+  if not try_ok
+    error(try_error, 0)
   if rawequal(byteArray, nil)
     return stringList
   size = (byteArray.n or (#byteArray))
@@ -111,10 +185,10 @@ SimpleFileUtil.loadFileAsListReturnLine = (inputStream, max, byteArray1, include
   returnLine = 0
   while index < size
     startIndex = index
-    while index < size - 1 and (not rawequal(byteArray[index + 1], require('allbinary_java').char_code('\n')))
-      index = index + 1
+    while index < size - 1 and (not rawequal(byteArray[index + 1], ((require('allbinary_java').char_code('\n') + 0x80 & 0xFF) - 0x80)))
+      index = (((index + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
     if rawequal(includeReturnLine, 0)
-      if index > 0 and rawequal(byteArray[index - 1 + 1], require('allbinary_java').char_code('\r'))
+      if index > 0 and rawequal(byteArray[index - 1 + 1], ((require('allbinary_java').char_code('\r') + 0x80 & 0xFF) - 0x80))
         returnLine = 1
       else
         returnLine = 0
@@ -123,16 +197,16 @@ SimpleFileUtil.loadFileAsListReturnLine = (inputStream, max, byteArray1, include
       for index = 1, value.n or (#value)
         parts[index] = string.char(value[index] & 0xFF)
       return table.concat(parts)
-    s = (jm_fn_4)(byteArray, startIndex, (index + includeReturnLine - returnLine - startIndex))
+    s = (jm_fn_4)(byteArray, startIndex, ((((index + includeReturnLine - returnLine - startIndex) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))
     stringList\add(s)
-    index = index + 1
+    index = (((index + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
   return stringList
 SimpleFileUtil.createStringFromArrayOfStrings = (stringArray) =>
   stringMaker = StringMaker.new()
   size = (stringArray.n or (#stringArray))
   for index = 0, size - 1
     stringMaker\append(stringArray[index + 1])
-  return tostring(stringMaker)
+  return require('allbinary_java').to_string(stringMaker)
 SimpleFileUtil.instance_f = SimpleFileUtil.new()
 return SimpleFileUtil
 

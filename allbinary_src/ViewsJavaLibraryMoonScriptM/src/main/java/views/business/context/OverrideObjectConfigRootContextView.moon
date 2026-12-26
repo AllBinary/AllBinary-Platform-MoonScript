@@ -17,10 +17,13 @@ package.loaded['views.business.context.OverrideObjectConfigRootContextView'] = O
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -122,6 +125,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -133,25 +139,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -162,22 +189,90 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 OverrideObjectConfigRootContextView.__index = OverrideObjectConfigRootContextView
 OverrideObjectConfigRootContextView.className = 'OverrideObjectConfigRootContextView'
 OverrideObjectConfigRootContextView.javaClassName = 'views.business.context.OverrideObjectConfigRootContextView'
@@ -189,7 +284,7 @@ OverrideObjectConfigRootContextView._jinit = (self, transformInfoInterface) ->
   java_super_init(HttpStoreComponentView, self, transformInfoInterface)
   OverrideObjectConfigRootContextView._init_fields(self)
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-    self.logUtil\putF(require('allbinary_java').to_string('View Name: ') .. require('allbinary_java').to_string(transformInfoInterface\getName()), self, 'OverrideObjectRootContextView()')
+    self.logUtil\putF('View Name: ' .. require('allbinary_java').to_string(transformInfoInterface\getName()), self, 'OverrideObjectRootContextView()')
   return self
 OverrideObjectConfigRootContextView.new = (...) ->
   self = setmetatable({}, OverrideObjectConfigRootContextView)
@@ -198,21 +293,21 @@ OverrideObjectConfigRootContextView.new = (...) ->
 OverrideObjectConfigRootContextView.view = =>
   jm_fn_4 = ->
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-      self.logUtil\putF(require('allbinary_java').to_string('View Name: ') .. require('allbinary_java').to_string(self\getTransformInfoInterface()\getName()), self, 'view()')
+      self.logUtil\putF('View Name: ' .. require('allbinary_java').to_string(self\getTransformInfoInterface()\getName()), self, 'view()')
     rootTransformInfoInterface = TransformInfoHttp.new(self\getTransformInfoInterface())
     stringBuffer = StringMaker.new()
     stringBuffer\append(self\getTransformInfoInterface()\getStoreName())
     stringBuffer\append(CommonSeps.getInstance().SPACE)
-    nameStart = tostring(stringBuffer)
-    if self\getTransformInfoInterface()\getName()\indexOf(GeneratorTransformInfoData.NAME) > 0
+    nameStart = require('allbinary_java').to_string(stringBuffer)
+    if ((string.find(self\getTransformInfoInterface()\getName(), GeneratorTransformInfoData.NAME, 1, true) or 0) - 1) > 0
       rootTransformInfoInterface\setName(require('allbinary_java').to_string(nameStart) .. require('allbinary_java').to_string(GeneratorTransformInfoData.NAME))
-    elseif self\getTransformInfoInterface()\getName()\indexOf(RootTransformInfoData.NAME) > 0
+    elseif ((string.find(self\getTransformInfoInterface()\getName(), RootTransformInfoData.NAME, 1, true) or 0) - 1) > 0
       rootTransformInfoInterface\setName(require('allbinary_java').to_string(nameStart) .. require('allbinary_java').to_string(RootTransformInfoData.NAME))
     else
       error(require('java.lang.Exception').new('Override Currently Not Supported'), 0)
     overrideObjectConfigDocument = self\getTransformInfoInterface()\getObjectConfigInterface()\toXmlDoc()
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-      self.logUtil\putF(require('allbinary_java').to_string('Retrieved OverrideObjectConfig: ') .. require('allbinary_java').to_string(XmlDocumentHelper.toString(overrideObjectConfigDocument)), self, 'view()')
+      self.logUtil\putF('Retrieved OverrideObjectConfig: ' .. require('allbinary_java').to_string(XmlDocumentHelper.toString(overrideObjectConfigDocument)), self, 'view()')
     transformFactory = TransformFactory.getInstance()
     rootComponentInterface = transformFactory\getInstance(self.abeClientInformation, rootTransformInfoInterface\getName(), rootTransformInfoInterface)
     transformTemplateInterface = rootComponentInterface
@@ -220,21 +315,24 @@ OverrideObjectConfigRootContextView.view = =>
     transformInfoObjectConfigInterface = TransformInfoObjectConfigAndManipulatorFactory.getInstance()\getInstance(self.abeClientInformation, componentInterface\getTransformInfoInterface(), overrideObjectConfigDocument)
     componentInterface\getTransformInfoInterface()\setObjectConfigInterface(transformInfoObjectConfigInterface)
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-      self.logUtil\putF(require('allbinary_java').to_string('Set OverrideObjectConfig: ') .. require('allbinary_java').to_string(tostring(componentInterface\getTransformInfoInterface()\getObjectConfigInterface())), self, 'view()')
+      self.logUtil\putF('Set OverrideObjectConfig: ' .. require('allbinary_java').to_string(require('allbinary_java').to_string(componentInterface\getTransformInfoInterface()\getObjectConfigInterface())), self, 'view()')
     do
       return '__jreturn', componentInterface\view()
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)
-      self.logUtil\put(self.commonStrings.EXCEPTION, self, 'view()', e)
-    error(e, 0)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)
+        self.logUtil\put(self.commonStrings.EXCEPTION, self, 'view()', e)
+      error(e, 0)
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-java_overload(OverrideObjectConfigRootContextView, 'view', 0)
+java_overload(OverrideObjectConfigRootContextView, 'view', 0, nil, '')
 return OverrideObjectConfigRootContextView
 

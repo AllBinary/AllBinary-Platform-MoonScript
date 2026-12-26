@@ -17,10 +17,13 @@ package.loaded['org.allbinary.animation.image.ImageArrayAnimation'] = ImageArray
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -95,6 +98,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -106,25 +112,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -135,32 +162,100 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 ImageArrayAnimation.__index = ImageArrayAnimation
 ImageArrayAnimation.className = 'ImageArrayAnimation'
 ImageArrayAnimation.javaClassName = 'org.allbinary.animation.image.ImageArrayAnimation'
 setmetatable(ImageArrayAnimation, {__index: IndexedAnimation})
 ImageArrayAnimation._init_fields = =>
-  self.imageArray = NullImage.NULL_IMAGE_ARRAY
-  if self.totalFrames == nil
-    self.totalFrames = 0
+  self.imageArray_pImageArrayAnimation = NullImage.NULL_IMAGE_ARRAY
+  if self.totalFrames_pImageArrayAnimation == nil
+    self.totalFrames_pImageArrayAnimation = 0
   self.circularIndexUtil = CircularIndexUtil.NULL_CIRCULAR_INDEX_UTIL
-  self.anchor = Anchor.TOP_LEFT
+  self.anchor_pImageArrayAnimation = Anchor.TOP_LEFT
   return
 ImageArrayAnimation._jinit = (self, imageArray, animationBehavior) ->
   java_super_init(IndexedAnimation, self, animationBehavior)
@@ -173,61 +268,61 @@ ImageArrayAnimation.new = (...) ->
   return self
 ImageArrayAnimation.getAnimationSize = =>
   return self\getSize()
-java_overload(ImageArrayAnimation, 'getAnimationSize', 0)
+java_overload(ImageArrayAnimation, 'getAnimationSize', 0, nil, '')
 ImageArrayAnimation.nextFrame = =>
   self.circularIndexUtil\next()
   return
-java_overload(ImageArrayAnimation, 'nextFrame', 0)
+java_overload(ImageArrayAnimation, 'nextFrame', 0, nil, '')
 ImageArrayAnimation.previousFrame = =>
   self.circularIndexUtil\previous()
   return
-java_overload(ImageArrayAnimation, 'previousFrame', 0)
+java_overload(ImageArrayAnimation, 'previousFrame', 0, nil, '')
 ImageArrayAnimation.setFrame = (index) =>
   self.circularIndexUtil\setIndex(index)
   return
 do
   jm_fn_3 = (java_a1) ->
     return true and type(java_a1) == 'number'
-  java_overload(ImageArrayAnimation, 'setFrame', 1, jm_fn_3)
+  java_overload(ImageArrayAnimation, 'setFrame', 1, jm_fn_3, 'INT:')
 ImageArrayAnimation.getFrame = =>
   return self.circularIndexUtil\getIndex()
-java_overload(ImageArrayAnimation, 'getFrame', 0)
+java_overload(ImageArrayAnimation, 'getFrame', 0, nil, '')
 ImageArrayAnimation.getSize = =>
-  return self.totalFrames
-java_overload(ImageArrayAnimation, 'getSize', 0)
+  return self.totalFrames_pImageArrayAnimation
+java_overload(ImageArrayAnimation, 'getSize', 0, nil, '')
 ImageArrayAnimation.setSequence = (sequence) =>
   return
 do
   jm_fn_4 = (java_a1) ->
     return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and (java_a1.jt == nil or java_a1.jt == 'I') and (java_a1[1] == nil or math.type(java_a1[1]) == 'integer')))
-  java_overload(ImageArrayAnimation, 'setSequence', 1, jm_fn_4)
+  java_overload(ImageArrayAnimation, 'setSequence', 1, jm_fn_4, 'ArrayType:[INT:')
 ImageArrayAnimation.getSequence = =>
   return PrimitiveIntUtil.getArrayInstance()
-java_overload(ImageArrayAnimation, 'getSequence', 0)
+java_overload(ImageArrayAnimation, 'getSequence', 0, nil, '')
 ImageArrayAnimation.getImage = (index) =>
-  return self.imageArray[index + 1]
+  return self.imageArray_pImageArrayAnimation[index + 1]
 do
   jm_fn_5 = (java_a1) ->
     return true and type(java_a1) == 'number'
-  java_overload(ImageArrayAnimation, 'getImage', 1, jm_fn_5)
+  java_overload(ImageArrayAnimation, 'getImage', 1, jm_fn_5, 'INT:')
 ImageArrayAnimation.getImageArray = =>
-  return self.imageArray
-java_overload(ImageArrayAnimation, 'getImageArray', 0)
+  return self.imageArray_pImageArrayAnimation
+java_overload(ImageArrayAnimation, 'getImageArray', 0, nil, '')
 ImageArrayAnimation.setImageArray = (imageArray) =>
-  self.imageArray = imageArray
-  self.totalFrames = (imageArray.n or (#imageArray))
-  self.circularIndexUtil = CircularIndexUtil.createInstance(self.totalFrames)
+  self.imageArray_pImageArrayAnimation = imageArray
+  self.totalFrames_pImageArrayAnimation = (imageArray.n or (#imageArray))
+  self.circularIndexUtil = CircularIndexUtil.createInstance(self.totalFrames_pImageArrayAnimation)
   return
 do
   jm_fn_6 = (java_a1) ->
     return true and (java_a1 == nil or (type(java_a1) == 'table' and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == 'table')))
-  java_overload(ImageArrayAnimation, 'setImageArray', 1, jm_fn_6)
+  java_overload(ImageArrayAnimation, 'setImageArray', 1, jm_fn_6, 'ArrayType:[ClassOrInterfaceType:Image')
 ImageArrayAnimation.paintXY = (graphics, x, y) =>
-  graphics\drawImage(self.imageArray[self.circularIndexUtil\getIndex() + 1], x, y, self.anchor)
+  graphics\drawImage(self.imageArray_pImageArrayAnimation[self.circularIndexUtil\getIndex() + 1], x, y, self.anchor_pImageArrayAnimation)
   return
 do
   jm_fn_7 = (java_a1, java_a2, java_a3) ->
     return true and (java_a1 == nil or java_is(java_a1, 'Graphics')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-  java_overload(ImageArrayAnimation, 'paintXY', 3, jm_fn_7)
+  java_overload(ImageArrayAnimation, 'paintXY', 3, jm_fn_7, 'ClassOrInterfaceType:Graphics,INT:,INT:')
 return ImageArrayAnimation
 

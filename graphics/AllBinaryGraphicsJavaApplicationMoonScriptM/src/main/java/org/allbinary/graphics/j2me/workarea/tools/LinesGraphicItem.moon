@@ -17,10 +17,13 @@ package.loaded['org.allbinary.graphics.j2me.workarea.tools.LinesGraphicItem'] = 
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -133,22 +136,90 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 LinesGraphicItem.__index = LinesGraphicItem
 LinesGraphicItem.className = 'LinesGraphicItem'
 LinesGraphicItem.javaClassName = 'org.allbinary.graphics.j2me.workarea.tools.LinesGraphicItem'
@@ -157,21 +228,21 @@ LinesGraphicItem.java_interfaces = ->
   return {GraphicItemInterface}
 LinesGraphicItem._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.commonStrings = CommonStrings.getInstance()
-  self.gameInputStrings = GameInputStrings.getInstance()
-  if self.treeNode == nil
-    self.treeNode = nil
-  if self.pointTreeNodeVector == nil
-    self.pointTreeNodeVector = nil
-  if self.currentMousePoint == nil
-    self.currentMousePoint = nil
-  if self.fulcrumPoint == nil
-    self.fulcrumPoint = nil
-  self.active = false
-  self.theta = 0.0
-  self.color = Color.new(require('allbinary_java').number_value(BasicColorFactory.getInstance().WHITE, 'intValue'))
-  if self.points == nil
-    self.points = nil
+  self.commonStrings_pLinesGraphicItem = CommonStrings.getInstance()
+  self.gameInputStrings_pLinesGraphicItem = GameInputStrings.getInstance()
+  if self.treeNode_pLinesGraphicItem == nil
+    self.treeNode_pLinesGraphicItem = nil
+  if self.pointTreeNodeVector_pLinesGraphicItem == nil
+    self.pointTreeNodeVector_pLinesGraphicItem = nil
+  if self.currentMousePoint_pLinesGraphicItem == nil
+    self.currentMousePoint_pLinesGraphicItem = nil
+  if self.fulcrumPoint_pLinesGraphicItem == nil
+    self.fulcrumPoint_pLinesGraphicItem = nil
+  self.active_pLinesGraphicItem = false
+  self.theta_pLinesGraphicItem = 0.0
+  self.color_pLinesGraphicItem = Color.new(require('allbinary_java').number_value(BasicColorFactory.getInstance().WHITE, 'intValue'))
+  if self.points_pLinesGraphicItem == nil
+    self.points_pLinesGraphicItem = nil
   return
 LinesGraphicItem._jinit = (self, ...) ->
   count = select('#', ...)
@@ -187,23 +258,26 @@ LinesGraphicItem.new = (...) ->
   return self
 LinesGraphicItem._new0 = (self) ->
   LinesGraphicItem._init_fields(self)
-  self.points = Points.new()
+  self.points_pLinesGraphicItem = Points.new()
   jm_fn_5 = ->
     self\init()
-    self.active = true
+    self.active_pLinesGraphicItem = true
     return
   try_ok, try_error, try_value = pcall(jm_fn_5)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings_pLinesGraphicItem.EXCEPTION, self, self.commonStrings_pLinesGraphicItem.CONSTRUCTOR, e)
+  if not try_ok
+    error(try_error, 0)
   return self
 LinesGraphicItem._new1 = (self, linesNode) ->
   LinesGraphicItem._init_fields(self)
-  self.points = Points.new()
+  self.points_pLinesGraphicItem = Points.new()
   self\init()
-  self.active = false
+  self.active_pLinesGraphicItem = false
   lineNodes = DomHelper.getInstance()\getWithoutTextNodes(linesNode\getChildNodes())
   numberOfLines = lineNodes\size()
   for index = 0, numberOfLines - 1
@@ -218,37 +292,41 @@ LinesGraphicItem._new1 = (self, linesNode) ->
     error(require('java.lang.Exception').new('Lines node does not contain a line'), 0)
   return self
 LinesGraphicItem.init = =>
-  self.treeNode = DefaultMutableTreeNode.new(PointsDomUtil.getInstance().LINES + LinesGraphicItem.item)
-  LinesGraphicItem.item = LinesGraphicItem.item + 1
-  self.points\init()
-  self.pointTreeNodeVector = BasicArrayListD.new()
-  self.fulcrumPoint = PointFactory.getInstance()\createXY(0, 0)
+  self.treeNode_pLinesGraphicItem = DefaultMutableTreeNode.new(PointsDomUtil.getInstance().LINES + LinesGraphicItem.item)
+  LinesGraphicItem.item = (((LinesGraphicItem.item + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+  self.points_pLinesGraphicItem\init()
+  self.pointTreeNodeVector_pLinesGraphicItem = BasicArrayListD.new()
+  self.fulcrumPoint_pLinesGraphicItem = PointFactory.getInstance()\createXY(0, 0)
   return
 LinesGraphicItem.translate = (x, y) =>
-  StatusFactory.getInstance()\setStatus(require('allbinary_java').to_string('Translating: ') .. require('allbinary_java').to_string(self.points\getPoints()))
-  basicGraphicsPipeline = BasicGraphicsPipeline.new(self.points\getPoints())
+  StatusFactory.getInstance()\setStatus('Translating: ' .. require('allbinary_java').to_string(self.points_pLinesGraphicItem\getPoints()))
+  basicGraphicsPipeline = BasicGraphicsPipeline.new(self.points_pLinesGraphicItem\getPoints())
   basicGraphicsPipeline\translate(x, y)
-  self.points = Points.new()
-  self.points\addPoints(basicGraphicsPipeline\getMatrix())
+  self.points_pLinesGraphicItem = Points.new()
+  self.points_pLinesGraphicItem\addPoints(basicGraphicsPipeline\getMatrix())
   return
 LinesGraphicItem.setRotate = (theta) =>
+  theta = theta + 0.0
   while theta > 2 * require('java.lang.Math').PI
     theta = theta - (2 * require('java.lang.Math').PI)
   while theta < 0.0
     theta = theta + (2 * require('java.lang.Math').PI)
-  self.theta = theta
+  self.theta_pLinesGraphicItem = theta
   return
 LinesGraphicItem.addRotate = (theta) =>
-  self\setRotate(self.theta + theta)
+  theta = theta + 0.0
+  self\setRotate(self.theta_pLinesGraphicItem + theta)
   return
 LinesGraphicItem.setAngle = (angle) =>
+  angle = angle + 0.0
   self\setRotate(math.rad(angle))
   return
 LinesGraphicItem.addAngle = (angle) =>
-  self\setRotate(self.theta + math.rad(angle))
+  angle = angle + 0.0
+  self\setRotate(self.theta_pLinesGraphicItem + math.rad(angle))
   return
 LinesGraphicItem.getTreeNode = =>
-  return self.treeNode
+  return self.treeNode_pLinesGraphicItem
 LinesGraphicItem.getName = =>
   return LinesGraphicItem.NAME
 LinesGraphicItem.getStaticName = ->
@@ -265,10 +343,10 @@ LinesGraphicItem.addPoint_j1_1 = (pointNodes) =>
   self\addPoint(point)
   return
 LinesGraphicItem.addPoint_j1_2 = (point) =>
-  self.points\getPoints()\add(point)
-  self.logUtil\putF(tostring(point), self, 'addPoint')
-  self.pointTreeNodeVector\add(DefaultMutableTreeNode.new(tostring(point)))
-  self.treeNode\add(self.pointTreeNodeVector\get(self.pointTreeNodeVector\size() - 1))
+  self.points_pLinesGraphicItem\getPoints()\add(point)
+  self.logUtil\putF(require('allbinary_java').to_string(point), self, 'addPoint')
+  self.pointTreeNodeVector_pLinesGraphicItem\add(DefaultMutableTreeNode.new(require('allbinary_java').to_string(point)))
+  self.treeNode_pLinesGraphicItem\add(self.pointTreeNodeVector_pLinesGraphicItem\get(self.pointTreeNodeVector_pLinesGraphicItem\size() - 1))
   return
 LinesGraphicItem.addPoint = (...) =>
   count = select('#', ...)
@@ -284,99 +362,105 @@ LinesGraphicItem.addPoint_j1 = (...) =>
   return LinesGraphicItem.addPoint_j1_2(self, ...)
 LinesGraphicItem.removePoint = =>
   point = nil
-  if self.points\getSize() > 0
-    lastPoint = self.points\getSize() - 1
-    point = self.points\getPoints()\removeAt(lastPoint)
-    index = self.pointTreeNodeVector\size() - 1
+  if self.points_pLinesGraphicItem\getSize() > 0
+    lastPoint = (((self.points_pLinesGraphicItem\getSize() - 1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+    point = self.points_pLinesGraphicItem\getPoints()\removeAt(lastPoint)
+    index = self.pointTreeNodeVector_pLinesGraphicItem\size() - 1
     if index > 0
-      self.treeNode\remove(self.pointTreeNodeVector\get(index))
-      self.pointTreeNodeVector\remove(index)
+      self.treeNode_pLinesGraphicItem\remove(self.pointTreeNodeVector_pLinesGraphicItem\get(index))
+      self.pointTreeNodeVector_pLinesGraphicItem\remove(index)
   return point
 LinesGraphicItem.isActive = =>
-  return self.active
+  return self.active_pLinesGraphicItem
 LinesGraphicItem.deactivate = =>
-  self.active = false
+  self.active_pLinesGraphicItem = false
   return
 LinesGraphicItem.activate = =>
-  self.active = true
+  self.active_pLinesGraphicItem = true
   return
 LinesGraphicItem.duplicatePoints = (list) =>
   size = list\size()
   for index = 0, size - 1
     point = list\get(index)
     if not rawequal(point, nil)
-      self.points\getPoints()\add(PointFactory.getInstance()\createXY(point\getX(), point\getY()))
-      self.pointTreeNodeVector\add(DefaultMutableTreeNode.new(tostring(point)))
-      self.treeNode\add(self.pointTreeNodeVector\get(self.pointTreeNodeVector\size() - 1))
+      self.points_pLinesGraphicItem\getPoints()\add(PointFactory.getInstance()\createXY(point\getX(), point\getY()))
+      self.pointTreeNodeVector_pLinesGraphicItem\add(DefaultMutableTreeNode.new(require('allbinary_java').to_string(point)))
+      self.treeNode_pLinesGraphicItem\add(self.pointTreeNodeVector_pLinesGraphicItem\get(self.pointTreeNodeVector_pLinesGraphicItem\size() - 1))
   return
 LinesGraphicItem.duplicate = =>
   linesGraphicItem = LinesGraphicItem.new()
-  linesGraphicItem\duplicatePoints(self.points\getPoints())
+  linesGraphicItem\duplicatePoints(self.points_pLinesGraphicItem\getPoints())
   linesGraphicItem\deactivate()
   return linesGraphicItem
 LinesGraphicItem.getAngle = =>
-  return math.deg(self.theta)
+  return math.deg(self.theta_pLinesGraphicItem)
 LinesGraphicItem.setFulcrumPoint = (point) =>
-  self.fulcrumPoint = point
+  self.fulcrumPoint_pLinesGraphicItem = point
   return
 LinesGraphicItem.paint = (g, canvasAngle, dimension, x, y) =>
   jm_fn_6 = ->
     graphics = g
     graphics\setColor(self\getColor())
     graphics\setStroke(BasicStroke.new(x))
-    if self\isActive() and (not rawequal(self.currentMousePoint, nil))
-      self.points\getPoints()\add(self.currentMousePoint)
-    tempPointVector = PointsUtil.getInstance()\doTransforms(self.points\getPoints(), canvasAngle, PointFactory.getInstance()\createXY(dimension\getWidth(), dimension\getHeight()))
-    if self\isActive() and (not rawequal(self.currentMousePoint, nil))
-      self.currentMousePoint = self.points\getPoints()\removeAt(self.points\getSize() - 1)
+    if self\isActive() and (not rawequal(self.currentMousePoint_pLinesGraphicItem, nil))
+      self.points_pLinesGraphicItem\getPoints()\add(self.currentMousePoint_pLinesGraphicItem)
+    tempPointVector = PointsUtil.getInstance()\doTransforms(self.points_pLinesGraphicItem\getPoints(), canvasAngle, PointFactory.getInstance()\createXY(dimension\getWidth(), dimension\getHeight()))
+    if self\isActive() and (not rawequal(self.currentMousePoint_pLinesGraphicItem, nil))
+      self.currentMousePoint_pLinesGraphicItem = self.points_pLinesGraphicItem\getPoints()\removeAt((((self.points_pLinesGraphicItem\getSize() - 1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
     size = tempPointVector\size()
     firstPoint = nil
     if size > 0
       firstPoint = tempPointVector\get(0)
     for index = 1, size - 1
       secondPoint = tempPointVector\get(index)
-      graphics\drawLine((firstPoint\getX() * x) - (java_idiv(x, 4)), (firstPoint\getY() * y) - (java_idiv(y, 4)), (secondPoint\getX() * x) - (java_idiv(x, 4)), (secondPoint\getY() * y) - (java_idiv(y, 4)))
+      graphics\drawLine(((((firstPoint\getX() * x) - (java_idiv(x, 4))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), ((((firstPoint\getY() * y) - (java_idiv(y, 4))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), ((((secondPoint\getX() * x) - (java_idiv(x, 4))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), ((((secondPoint\getY() * y) - (java_idiv(y, 4))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
       firstPoint = secondPoint
     return
   try_ok, try_error, try_value = pcall(jm_fn_6)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, 'mouseMoved', e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings_pLinesGraphicItem.EXCEPTION, self, 'mouseMoved', e)
+  if not try_ok
+    error(try_error, 0)
   return
 LinesGraphicItem.toDom = (canvasDom) =>
-  return PointsDomUtil.getInstance()\toDom(canvasDom, self.points\getPoints())
+  return PointsDomUtil.getInstance()\toDom(canvasDom, self.points_pLinesGraphicItem\getPoints())
 LinesGraphicItem.isValid = =>
-  return self.points\isValid()
+  return self.points_pLinesGraphicItem\isValid()
 LinesGraphicItem.getPointsInterface = =>
-  return self.points
+  return self.points_pLinesGraphicItem
 LinesGraphicItem.setPointsInterface = (points) =>
-  self.points = points
+  self.points_pLinesGraphicItem = points
   return
 LinesGraphicItem.getColor = =>
-  return self.color
+  return self.color_pLinesGraphicItem
 LinesGraphicItem.setColor = (color) =>
-  self.color = color
+  self.color_pLinesGraphicItem = color
   return
 LinesGraphicItem.mouseClicked = (mouseEvent, x, y) =>
   jm_fn_7 = ->
     mousePoint = PointFactory.getInstance()\createXY(mouseEvent\getPoint().x, mouseEvent\getPoint().y)
     if rawequal((mouseEvent\getModifiers() & mouseEvent.BUTTON1_MASK), mouseEvent.BUTTON1_MASK)
-      point = PointFactory.getInstance()\createXY(mousePoint\getX() / x, mousePoint\getY() / y)
-      StatusFactory.getInstance()\setStatus(require('allbinary_java').to_string('Line Point Added: ') .. require('allbinary_java').to_string(tostring(point)))
+      point = PointFactory.getInstance()\createXY(java_idiv(mousePoint\getX(), x), java_idiv(mousePoint\getY(), y))
+      StatusFactory.getInstance()\setStatus('Line Point Added: ' .. require('allbinary_java').to_string(require('allbinary_java').to_string(point)))
       self\addPoint(point)
     elseif rawequal((mouseEvent\getModifiers() & mouseEvent.BUTTON3_MASK), mouseEvent.BUTTON3_MASK)
       StatusFactory.getInstance()\setStatus('Line Point Removed')
       self\removePoint()
-    self.currentMousePoint = mousePoint
+    self.currentMousePoint_pLinesGraphicItem = mousePoint
     return
   try_ok, try_error, try_value = pcall(jm_fn_7)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, 'mouseMoved', e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings_pLinesGraphicItem.EXCEPTION, self, 'mouseMoved', e)
+  if not try_ok
+    error(try_error, 0)
   return
 LinesGraphicItem.mouseEntered = (mouseEvent) =>
   return
@@ -391,15 +475,18 @@ LinesGraphicItem.mouseDragged = (mouseEvent, xPixelsPerCell, yPixelsPerCell) =>
 LinesGraphicItem.mouseMoved = (mouseEvent, x, y) =>
   jm_fn_8 = ->
     mousePoint = PointFactory.getInstance()\createXY(mouseEvent\getPoint().x, mouseEvent\getPoint().y)
-    point = PointFactory.getInstance()\createXY(mousePoint\getX() / x, mousePoint\getY() / y)
-    self.currentMousePoint = point
+    point = PointFactory.getInstance()\createXY(java_idiv(mousePoint\getX(), x), java_idiv(mousePoint\getY(), y))
+    self.currentMousePoint_pLinesGraphicItem = point
     return
   try_ok, try_error, try_value = pcall(jm_fn_8)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, 'mouseMoved', e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings_pLinesGraphicItem.EXCEPTION, self, 'mouseMoved', e)
+  if not try_ok
+    error(try_error, 0)
   return
 LinesGraphicItem.keyPressed = (keyEvent) =>
   jm_fn_9 = ->
@@ -408,20 +495,23 @@ LinesGraphicItem.keyPressed = (keyEvent) =>
       StatusFactory.getInstance()\setStatus('Deactivated')
       self\deactivate()
     elseif rawequal(keyCode, keyEvent.VK_UP)
-      self\translate(0, -1)
+      self\translate(0, -(1))
     elseif rawequal(keyCode, keyEvent.VK_DOWN)
       self\translate(0, 1)
     elseif rawequal(keyCode, keyEvent.VK_LEFT)
-      self\translate(-1, 0)
+      self\translate(-(1), 0)
     elseif rawequal(keyCode, keyEvent.VK_RIGHT)
       self\translate(1, 0)
     return
   try_ok, try_error, try_value = pcall(jm_fn_9)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.KEY_PRESSED, e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings_pLinesGraphicItem.EXCEPTION, self, self.gameInputStrings_pLinesGraphicItem.KEY_PRESSED, e)
+  if not try_ok
+    error(try_error, 0)
   return
 LinesGraphicItem.keyReleased = (keyEvent) =>
   return

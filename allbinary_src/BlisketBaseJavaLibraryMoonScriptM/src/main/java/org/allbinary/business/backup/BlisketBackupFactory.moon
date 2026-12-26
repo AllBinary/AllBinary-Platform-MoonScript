@@ -17,10 +17,13 @@ package.loaded['org.allbinary.business.backup.BlisketBackupFactory'] = BlisketBa
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -101,30 +104,98 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 BlisketBackupFactory.__index = BlisketBackupFactory
 BlisketBackupFactory.className = 'BlisketBackupFactory'
 BlisketBackupFactory.javaClassName = 'org.allbinary.business.backup.BlisketBackupFactory'
 BlisketBackupFactory._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.stringUtil = StringUtil.getInstance()
-  self.commonStrings = CommonStrings.getInstance()
-  self.directory = Directory.getInstance()
+  self.stringUtil_pBlisketBackupFactory = StringUtil.getInstance()
+  self.commonStrings_pBlisketBackupFactory = CommonStrings.getInstance()
+  self.directory_pBlisketBackupFactory = Directory.getInstance()
   return
 BlisketBackupFactory._jinit = (self) ->
   BlisketBackupFactory._init_fields(self)
@@ -134,35 +205,38 @@ BlisketBackupFactory.new = ->
 BlisketBackupFactory.getInstance = ->
   return BlisketBackupFactory.instance_f
 BlisketBackupFactory.getFileBasicArrayList = (pathString) =>
-  path = AbPath.new(pathString, self.stringUtil.EMPTY_STRING)
+  path = AbPath.new(pathString, self.stringUtil_pBlisketBackupFactory.EMPTY_STRING)
   file = AbFile.createAbFileFromAbPath(path)
-  return self.directory\search(file, true)
+  return self.directory_pBlisketBackupFactory\search(file, true)
 BlisketBackupFactory.backup_j0 = =>
   jm_fn_3 = ->
-    self.logUtil\putF(self.commonStrings.START, self, 'backup()')
+    self.logUtil\putF(self.commonStrings_pBlisketBackupFactory.START, self, 'backup()')
     stringBuffer = StringMaker.new()
     stringBuffer\append(URLGLOBALS.getWebappPath())
     stringBuffer\append(PATH_GLOBALS.getInstance().BACKUP_PATH)
-    backupPath = tostring(stringBuffer)
-    path = AbPath.new(backupPath, self.stringUtil.EMPTY_STRING)
+    backupPath = require('allbinary_java').to_string(stringBuffer)
+    path = AbPath.new(backupPath, self.stringUtil_pBlisketBackupFactory.EMPTY_STRING)
     fileBasicArrayList = self\getFileBasicArrayList(backupPath)
-    self\backup(fileBasicArrayList, require('allbinary_java').to_string(path\toFileSystemString()) .. require('allbinary_java').to_string('backup.zip'))
+    self\backup(fileBasicArrayList, require('allbinary_java').to_string(path\toFileSystemString()) .. 'backup.zip')
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, 'backup()', e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings_pBlisketBackupFactory.EXCEPTION, self, 'backup()', e)
+  if not try_ok
+    error(try_error, 0)
   return
 BlisketBackupFactory.backupViews = =>
   jm_fn_4 = ->
-    self.logUtil\putF(self.commonStrings.START, self, 'backupViews()')
+    self.logUtil\putF(self.commonStrings_pBlisketBackupFactory.START, self, 'backupViews()')
     stringBuffer = StringMaker.new()
     stringBuffer\append(URLGLOBALS.getWebappPath())
     stringBuffer\append(PATH_GLOBALS.getInstance().BACKUP_PATH)
-    backupPath = tostring(stringBuffer)
-    path = AbPath.new(backupPath, self.stringUtil.EMPTY_STRING)
+    backupPath = require('allbinary_java').to_string(stringBuffer)
+    path = AbPath.new(backupPath, self.stringUtil_pBlisketBackupFactory.EMPTY_STRING)
     fileBasicArrayList = BasicArrayListD.new()
     storeFrontsEntity = StoreFrontsEntityFactory.getInstance()\getStoreFrontsEntityInstance()
     storeFrontNamesBasicArrayList = storeFrontsEntity\getStoreFrontNames()
@@ -175,31 +249,34 @@ BlisketBackupFactory.backupViews = =>
       stringBuffer\append(URLGLOBALS.getWebappPath())
       stringBuffer\append(PATH_GLOBALS.getInstance().VIEWS_PATH)
       stringBuffer\append(nextStore)
-      viewsPath = tostring(stringBuffer)
+      viewsPath = require('allbinary_java').to_string(stringBuffer)
       stringBuffer\delete(0, stringBuffer\length())
       stringBuffer\append('Backup Store Views: ')
       stringBuffer\append(nextStore)
       stringBuffer\append(' from: ')
       stringBuffer\append(viewsPath)
-      PreLogUtil.put(tostring(stringBuffer), self, 'backupViews()')
+      PreLogUtil.put(require('allbinary_java').to_string(stringBuffer), self, 'backupViews()')
       fileBasicArrayList\addAllList(self\getFileBasicArrayList(viewsPath))
-    self\backup(fileBasicArrayList, require('allbinary_java').to_string(path\toFileSystemString()) .. require('allbinary_java').to_string('backupViews.zip'))
+    self\backup(fileBasicArrayList, require('allbinary_java').to_string(path\toFileSystemString()) .. 'backupViews.zip')
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, 'backupViews()', e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings_pBlisketBackupFactory.EXCEPTION, self, 'backupViews()', e)
+  if not try_ok
+    error(try_error, 0)
   return
 BlisketBackupFactory.backupResources = =>
   jm_fn_5 = ->
-    self.logUtil\putF(self.commonStrings.START, self, 'backupResources()')
+    self.logUtil\putF(self.commonStrings_pBlisketBackupFactory.START, self, 'backupResources()')
     stringBuffer = StringMaker.new()
     stringBuffer\append(URLGLOBALS.getWebappPath())
     stringBuffer\append(PATH_GLOBALS.getInstance().BACKUP_PATH)
-    backupPath = tostring(stringBuffer)
-    path = AbPath.new(backupPath, self.stringUtil.EMPTY_STRING)
+    backupPath = require('allbinary_java').to_string(stringBuffer)
+    path = AbPath.new(backupPath, self.stringUtil_pBlisketBackupFactory.EMPTY_STRING)
     fileBasicArrayList = BasicArrayListD.new()
     storeFrontsEntity = StoreFrontsEntityFactory.getInstance()\getStoreFrontsEntityInstance()
     storeFrontNamesBasicArrayList = storeFrontsEntity\getStoreFrontNames()
@@ -214,31 +291,34 @@ BlisketBackupFactory.backupResources = =>
       stringBuffer\append(URLGLOBALS.getWebappPath())
       stringBuffer\append(storeFrontInterface\getCurrentHostNamePath())
       stringBuffer\append(storeFrontInterface\getCategoryPath())
-      resourcesPath = tostring(stringBuffer)
+      resourcesPath = require('allbinary_java').to_string(stringBuffer)
       stringBuffer\delete(0, stringBuffer\length())
       stringBuffer\append('Backup Store Resrouces: ')
       stringBuffer\append(nextStore)
       stringBuffer\append(' from: ')
       stringBuffer\append(resourcesPath)
-      PreLogUtil.put(tostring(stringBuffer), self, 'backupResources()')
+      PreLogUtil.put(require('allbinary_java').to_string(stringBuffer), self, 'backupResources()')
       fileBasicArrayList\addAllList(self\getFileBasicArrayList(resourcesPath))
-    self\backup(fileBasicArrayList, require('allbinary_java').to_string(path\toFileSystemString()) .. require('allbinary_java').to_string('backupResources.zip'))
+    self\backup(fileBasicArrayList, require('allbinary_java').to_string(path\toFileSystemString()) .. 'backupResources.zip')
     return
   try_ok, try_error, try_value = pcall(jm_fn_5)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, 'backupResources()', e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings_pBlisketBackupFactory.EXCEPTION, self, 'backupResources()', e)
+  if not try_ok
+    error(try_error, 0)
   return
 BlisketBackupFactory.backupJsps = =>
   jm_fn_6 = ->
-    self.logUtil\putF(self.commonStrings.START, self, 'backupJsps()')
+    self.logUtil\putF(self.commonStrings_pBlisketBackupFactory.START, self, 'backupJsps()')
     stringBuffer = StringMaker.new()
     stringBuffer\append(URLGLOBALS.getWebappPath())
     stringBuffer\append(PATH_GLOBALS.getInstance().BACKUP_PATH)
-    backupPath = tostring(stringBuffer)
-    path = AbPath.new(backupPath, self.stringUtil.EMPTY_STRING)
+    backupPath = require('allbinary_java').to_string(stringBuffer)
+    path = AbPath.new(backupPath, self.stringUtil_pBlisketBackupFactory.EMPTY_STRING)
     fileBasicArrayList = BasicArrayListD.new()
     storeFrontsEntity = StoreFrontsEntityFactory.getInstance()\getStoreFrontsEntityInstance()
     storeFrontNamesBasicArrayList = storeFrontsEntity\getStoreFrontNames()
@@ -246,19 +326,22 @@ BlisketBackupFactory.backupJsps = =>
     nextStore = nil
     for index = 0, size - 1
       nextStore = storeFrontNamesBasicArrayList\get(index)
-      PreLogUtil.put(require('allbinary_java').to_string('Backup Store Jsps: ') .. require('allbinary_java').to_string(nextStore), self, 'backupJsps()')
+      PreLogUtil.put('Backup Store Jsps: ' .. require('allbinary_java').to_string(nextStore), self, 'backupJsps()')
       stringBuffer\delete(0, stringBuffer\length())
       stringBuffer\append(URLGLOBALS.getWebappPath())
       stringBuffer\append(nextStore)
-      fileBasicArrayList\addAllList(self\getFileBasicArrayList(tostring(stringBuffer)))
-    self\backup(fileBasicArrayList, require('allbinary_java').to_string(path\toFileSystemString()) .. require('allbinary_java').to_string('backupJsps.zip'))
+      fileBasicArrayList\addAllList(self\getFileBasicArrayList(require('allbinary_java').to_string(stringBuffer)))
+    self\backup(fileBasicArrayList, require('allbinary_java').to_string(path\toFileSystemString()) .. 'backupJsps.zip')
     return
   try_ok, try_error, try_value = pcall(jm_fn_6)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, 'backupJsps()', e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings_pBlisketBackupFactory.EXCEPTION, self, 'backupJsps()', e)
+  if not try_ok
+    error(try_error, 0)
   return
 BlisketBackupFactory.backup_j2 = (fileBasicArrayList, zipFile) =>
   jm_fn_7 = ->
@@ -268,16 +351,19 @@ BlisketBackupFactory.backup_j2 = (fileBasicArrayList, zipFile) =>
     stringBuffer\append(zipFile)
     stringBuffer\append(' BasicArrayList: ')
     stringBuffer\appendint(fileBasicArrayList\size())
-    PreLogUtil.put(require('allbinary_java').to_string('Creating Backup Zip File: ') .. require('allbinary_java').to_string(tostring(stringBuffer)), self, 'backup()')
+    PreLogUtil.put('Creating Backup Zip File: ' .. require('allbinary_java').to_string(require('allbinary_java').to_string(stringBuffer)), self, 'backup()')
     ZipFileUtil.getInstance()\create(zipFile, fileBasicArrayList)
     self.logUtil\putF('Created Backup Zip File', self, 'backup()')
     return
   try_ok, try_error, try_value = pcall(jm_fn_7)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, 'backup()', e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings_pBlisketBackupFactory.EXCEPTION, self, 'backup()', e)
+  if not try_ok
+    error(try_error, 0)
   return
 BlisketBackupFactory.backup = (...) =>
   count = select('#', ...)

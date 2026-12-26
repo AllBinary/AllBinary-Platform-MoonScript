@@ -17,10 +17,13 @@ package.loaded['org.allbinary.logic.communication.http.request.NameSpaceRequestP
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -71,6 +74,19 @@ java_exception = (className, message, cause) ->
       return tostring(self.message)
     return self.className
   return setmetatable(exception, {__tostring: jm_fn_3})
+local java_instanceof_interface
+java_instanceof_interface = (interface, wanted, depth) ->
+  interface = java_real(interface)
+  if interface == wanted
+    return true
+  if type(interface) != 'table' or depth > 32
+    return false
+  interfaces = rawget(interface, 'java_interfaces')
+  if interfaces != nil
+    for _, each in pairs(interfaces())
+      if java_instanceof_interface(each, wanted, depth + 1)
+        return true
+  return false
 local java_instanceof
 java_instanceof = (object, class_jm) ->
   class_jm = java_real(class_jm)
@@ -78,8 +94,13 @@ java_instanceof = (object, class_jm) ->
   while metatable
     if metatable == class_jm
       return true
+    interfaces = rawget(metatable, 'java_interfaces')
+    if interfaces != nil
+      for _, each in pairs(interfaces())
+        if java_instanceof_interface(each, class_jm, 0)
+          return true
     parent = getmetatable(metatable)
-    metatable = parent and parent.__index
+    metatable = parent and java_real(parent.__index)
   return false
 local java_is_interface
 java_is_interface = (interface, name, depth) ->
@@ -139,6 +160,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -150,25 +174,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -179,22 +224,90 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 NameSpaceRequestParams.__index = NameSpaceRequestParams
 NameSpaceRequestParams.className = 'NameSpaceRequestParams'
 NameSpaceRequestParams.javaClassName = 'org.allbinary.logic.communication.http.request.NameSpaceRequestParams'
@@ -251,17 +364,17 @@ NameSpaceRequestParams.createPackageNode = (document, packageName, packageProper
 do
   jm_fn_4 = (java_a1, java_a2, java_a3) ->
     return true and (java_a1 == nil or java_is(java_a1, 'Document')) and (java_a2 == nil or type(java_a2) == 'string') and (java_a3 == nil or java_is(java_a3, 'HashMap'))
-  java_overload(NameSpaceRequestParams, 'createPackageNode', 3, jm_fn_4)
+  java_overload(NameSpaceRequestParams, 'createPackageNode', 3, jm_fn_4, 'ClassOrInterfaceType:Document,ClassOrInterfaceType:String,ClassOrInterfaceType:HashMap')
 NameSpaceRequestParams.createPackageMultiNode = (document, nameSpaceRequestParam, packageName, packagePropertiesHashMap) =>
   beginIndex = ((string.find(packageName, '[', 1, true) or 0) - 1)
-  indexValue = string.sub(packageName, (beginIndex + 1) + 1, (#packageName) - 1)
+  indexValue = string.sub(packageName, ((((beginIndex + 1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + 1, (#packageName) - 1)
   multiElementPackage = string.sub(packageName, (0) + 1, beginIndex)
   selectedValue = nameSpaceRequestParam\getValue()
   propertyValue = packagePropertiesHashMap\get(DomData.VALUE)
   if not rawequal(((propertyValue < NameSpaceRequestParamData.VALUE and (-1)) or (propertyValue > NameSpaceRequestParamData.VALUE and 1) or 0), 0)
     selectedValue = propertyValue
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
-    self.logUtil\putF(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('\nAppending Multinode Element: ') .. require('allbinary_java').to_string(multiElementPackage)) .. require('allbinary_java').to_string('[')) .. require('allbinary_java').to_string(indexValue)) .. require('allbinary_java').to_string('] ')) .. require('allbinary_java').to_string(selectedValue), self, 'createPackageMultiNode')
+    self.logUtil\putF('\nAppending Multinode Element: ' .. require('allbinary_java').to_string(multiElementPackage) .. '[' .. require('allbinary_java').to_string(indexValue) .. '] ' .. require('allbinary_java').to_string(selectedValue), self, 'createPackageMultiNode')
   nextNode = ModDomHelper.createNameValueNodes(document, multiElementPackage, selectedValue)
   indexNode = ModDomHelper.createTextNode(document, DomData.INDEX, indexValue)
   nextNode\appendChild(indexNode)
@@ -269,16 +382,16 @@ NameSpaceRequestParams.createPackageMultiNode = (document, nameSpaceRequestParam
 do
   jm_fn_5 = (java_a1, java_a2, java_a3, java_a4) ->
     return true and (java_a1 == nil or java_is(java_a1, 'Document')) and (java_a2 == nil or java_is(java_a2, 'NameSpaceRequestParam')) and (java_a3 == nil or type(java_a3) == 'string') and (java_a4 == nil or java_is(java_a4, 'HashMap'))
-  java_overload(NameSpaceRequestParams, 'createPackageMultiNode', 4, jm_fn_5)
+  java_overload(NameSpaceRequestParams, 'createPackageMultiNode', 4, jm_fn_5, 'ClassOrInterfaceType:Document,ClassOrInterfaceType:NameSpaceRequestParam,ClassOrInterfaceType:String,ClassOrInterfaceType:HashMap')
 NameSpaceRequestParams.getRootNode = (rootElementPackage, packagePropertiesHashMap, document) =>
   rootNode = DomSearchHelper.getNodeNoThrow(rootElementPackage, document\getChildNodes())
   if rawequal(rootNode, nil)
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
-      self.logUtil\putF(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('\nAppending Document Root: ') .. require('allbinary_java').to_string('\nElementName: ')) .. require('allbinary_java').to_string(rootElementPackage)) .. require('allbinary_java').to_string('\nProperties: ')) .. require('allbinary_java').to_string(tostring(packagePropertiesHashMap)), self, 'getRootNode')
+      self.logUtil\putF('\nAppending Document Root: ' .. '\nElementName: ' .. require('allbinary_java').to_string(rootElementPackage) .. '\nProperties: ' .. require('allbinary_java').to_string(require('allbinary_java').to_string(packagePropertiesHashMap)), self, 'getRootNode')
     node = self\createPackageNode(document, rootElementPackage, packagePropertiesHashMap)
     document\appendChild(node)
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
-      self.logUtil\putF(require('allbinary_java').to_string('\nAppended Document Created: ') .. require('allbinary_java').to_string(XmlDocumentHelper.toString(document)), self, 'getRootNode')
+      self.logUtil\putF('\nAppended Document Created: ' .. require('allbinary_java').to_string(XmlDocumentHelper.toString(document)), self, 'getRootNode')
     return node
   else
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
@@ -288,10 +401,10 @@ NameSpaceRequestParams.getRootNode = (rootElementPackage, packagePropertiesHashM
 do
   jm_fn_6 = (java_a1, java_a2, java_a3) ->
     return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or java_is(java_a2, 'HashMap')) and (java_a3 == nil or java_is(java_a3, 'Document'))
-  java_overload(NameSpaceRequestParams, 'getRootNode', 3, jm_fn_6)
+  java_overload(NameSpaceRequestParams, 'getRootNode', 3, jm_fn_6, 'ClassOrInterfaceType:String,ClassOrInterfaceType:HashMap,ClassOrInterfaceType:Document')
 NameSpaceRequestParams.addNewProperties = (document, node, nextPackagePropertiesHashMap) =>
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
-    self.logUtil\putF(tostring(StringMaker.new()\append('\nAdding Any New Properties: ')\append(tostring(nextPackagePropertiesHashMap))\append('\nto node: ')\append(node\getNodeName())), self, 'addNewProperties')
+    self.logUtil\putF(require('allbinary_java').to_string(StringMaker.new()\append('\nAdding Any New Properties: ')\append(require('allbinary_java').to_string(nextPackagePropertiesHashMap))\append('\nto node: ')\append(node\getNodeName())), self, 'addNewProperties')
   propertyNameSet = nextPackagePropertiesHashMap\keySet()
   propertyNameSetArray = propertyNameSet\toArray()
   size = (propertyNameSetArray.n or (#propertyNameSetArray))
@@ -302,24 +415,24 @@ NameSpaceRequestParams.addNewProperties = (document, node, nextPackageProperties
     if not rawequal(valueNode, nil)
       existingElementNodeTextNodeValue = DomNodeHelper.getTextNodeValue(valueNode)
       if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
-        self.logUtil\putF(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('\nIf property: \"') .. require('allbinary_java').to_string(nextPropertyName)) .. require('allbinary_java').to_string(' is the same as:\n')) .. require('allbinary_java').to_string('Node: ')) .. require('allbinary_java').to_string(node\getNodeName())) .. require('allbinary_java').to_string(' then: ')) .. require('allbinary_java').to_string(propertyValue)) .. require('allbinary_java').to_string('==')) .. require('allbinary_java').to_string(existingElementNodeTextNodeValue), self, 'addNewProperties')
+        self.logUtil\putF('\nIf property: \"' .. require('allbinary_java').to_string(nextPropertyName) .. ' is the same as:\n' .. 'Node: ' .. require('allbinary_java').to_string(node\getNodeName()) .. ' then: ' .. require('allbinary_java').to_string(propertyValue) .. '==' .. require('allbinary_java').to_string(existingElementNodeTextNodeValue), self, 'addNewProperties')
       if not rawequal(((propertyValue < existingElementNodeTextNodeValue and (-1)) or (propertyValue > existingElementNodeTextNodeValue and 1) or 0), 0)
         if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
           self.logUtil\putF('At least one Property from NameSpaceRequest Package was different from Node', self, 'addNewProperties')
         error(require('java.lang.Exception').new('Property Modifications Should Not Occur'), 0)
     else
       if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
-        self.logUtil\putF(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('Adding a new Property: ') .. require('allbinary_java').to_string(nextPropertyName)) .. require('allbinary_java').to_string('=')) .. require('allbinary_java').to_string(propertyValue), self, 'addNewProperties')
+        self.logUtil\putF('Adding a new Property: ' .. require('allbinary_java').to_string(nextPropertyName) .. '=' .. require('allbinary_java').to_string(propertyValue), self, 'addNewProperties')
       newPropertyNode = ModDomHelper.createTextNode(document, nextPropertyName, propertyValue)
       node\appendChild(newPropertyNode)
   return node
 do
   jm_fn_7 = (java_a1, java_a2, java_a3) ->
     return true and (java_a1 == nil or java_is(java_a1, 'Document')) and (java_a2 == nil or java_is(java_a2, 'Node')) and (java_a3 == nil or java_is(java_a3, 'HashMap'))
-  java_overload(NameSpaceRequestParams, 'addNewProperties', 3, jm_fn_7)
+  java_overload(NameSpaceRequestParams, 'addNewProperties', 3, jm_fn_7, 'ClassOrInterfaceType:Document,ClassOrInterfaceType:Node,ClassOrInterfaceType:HashMap')
 NameSpaceRequestParams.isElementValueTextNodeEqual = (nextPackagePropertiesHashMap, node) =>
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
-    self.logUtil\putF(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('\nComparing the value property in: ') .. require('allbinary_java').to_string(tostring(nextPackagePropertiesHashMap))) .. require('allbinary_java').to_string('\nto node child leaves of node: ')) .. require('allbinary_java').to_string(node\getNodeName()), self, 'isElementValueTextNodeEqual')
+    self.logUtil\putF('\nComparing the value property in: ' .. require('allbinary_java').to_string(require('allbinary_java').to_string(nextPackagePropertiesHashMap)) .. '\nto node child leaves of node: ' .. require('allbinary_java').to_string(node\getNodeName()), self, 'isElementValueTextNodeEqual')
   propertyValue = nextPackagePropertiesHashMap\get(DomData.VALUE)
   valueNode = DomSearchHelper.getNodeNoThrow(DomData.VALUE, node\getChildNodes())
   if not rawequal(valueNode, nil)
@@ -334,20 +447,20 @@ NameSpaceRequestParams.isElementValueTextNodeEqual = (nextPackagePropertiesHashM
 do
   jm_fn_8 = (java_a1, java_a2) ->
     return true and (java_a1 == nil or java_is(java_a1, 'HashMap')) and (java_a2 == nil or java_is(java_a2, 'Node'))
-  java_overload(NameSpaceRequestParams, 'isElementValueTextNodeEqual', 2, jm_fn_8)
+  java_overload(NameSpaceRequestParams, 'isElementValueTextNodeEqual', 2, jm_fn_8, 'ClassOrInterfaceType:HashMap,ClassOrInterfaceType:Node')
 NameSpaceRequestParams.isElementValueTextNodeUnique = (nextPackagePropertiesHashMap, elementNodeVector) =>
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
-    self.logUtil\putF(require('allbinary_java').to_string(require('allbinary_java').to_string('\nComparing Properties of: ') .. require('allbinary_java').to_string(elementNodeVector\size())) .. require('allbinary_java').to_string(' Nodes'), self, 'isElementValueTextNodeUnique')
+    self.logUtil\putF('\nComparing Properties of: ' .. require('allbinary_java').to_string(elementNodeVector\size()) .. ' Nodes', self, 'isElementValueTextNodeUnique')
   size = elementNodeVector\size()
   for index = 0, size - 1
     existingElementNode = elementNodeVector\get(index)
     if self\isElementValueTextNodeEqual(nextPackagePropertiesHashMap, existingElementNode)
       return index
-  return -1
+  return -(1)
 do
   jm_fn_9 = (java_a1, java_a2) ->
     return true and (java_a1 == nil or java_is(java_a1, 'HashMap')) and (java_a2 == nil or java_is(java_a2, 'BasicArrayList'))
-  java_overload(NameSpaceRequestParams, 'isElementValueTextNodeUnique', 2, jm_fn_9)
+  java_overload(NameSpaceRequestParams, 'isElementValueTextNodeUnique', 2, jm_fn_9, 'ClassOrInterfaceType:HashMap,ClassOrInterfaceType:BasicArrayList')
 NameSpaceRequestParams.addChildren = (document, rootNode, nameSpaceRequestParam) =>
   node = rootNode
   packageVector = nameSpaceRequestParam\getPackages()
@@ -355,19 +468,19 @@ NameSpaceRequestParams.addChildren = (document, rootNode, nameSpaceRequestParam)
   for index = 1, size - 1
     nextPackageName = packageVector\get(index)
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
-      self.logUtil\putF(tostring(StringMaker.new()\append('\nTrying to Add Child to Node: ')\append(node\getNodeName())\append('\nwith new PackageName: ')\append(nextPackageName)), self, 'addChildren')
+      self.logUtil\putF(require('allbinary_java').to_string(StringMaker.new()\append('\nTrying to Add Child to Node: ')\append(node\getNodeName())\append('\nwith new PackageName: ')\append(nextPackageName)), self, 'addChildren')
     nextPackagePropertiesHashMap = nameSpaceRequestParam\getPackageProperties(index)
     elementNodeVector = DomSearchHelper.getAllNodesNoThrow(nextPackageName, node\getChildNodes())
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
-      self.logUtil\putF(require('allbinary_java').to_string(require('allbinary_java').to_string('\nDocument Contains ') .. require('allbinary_java').to_string(elementNodeVector\size())) .. require('allbinary_java').to_string(' Node(s) With Same Name'), self, 'addChildren')
+      self.logUtil\putF('\nDocument Contains ' .. require('allbinary_java').to_string(elementNodeVector\size()) .. ' Node(s) With Same Name', self, 'addChildren')
     isElementValueTextNodeUniqueIndex = self\isElementValueTextNodeUnique(nextPackagePropertiesHashMap, elementNodeVector)
-    if (rawequal(elementNodeVector\size(), 0) or rawequal(isElementValueTextNodeUniqueIndex, -1)) and (not ((CommonSeps.getInstance().BRACKET_CLOSE == '' or string.sub(nextPackageName, -#CommonSeps.getInstance().BRACKET_CLOSE) == CommonSeps.getInstance().BRACKET_CLOSE)))
+    if (rawequal(elementNodeVector\size(), 0) or rawequal(isElementValueTextNodeUniqueIndex, -(1))) and (not ((CommonSeps.getInstance().BRACKET_CLOSE == '' or string.sub(nextPackageName, -#CommonSeps.getInstance().BRACKET_CLOSE) == CommonSeps.getInstance().BRACKET_CLOSE)))
       nextNode = self\createPackageNode(document, nextPackageName, nextPackagePropertiesHashMap)
       node\appendChild(nextNode)
       node = nextNode
       if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
-        self.logUtil\putF(require('allbinary_java').to_string('\nAppended Package: ') .. require('allbinary_java').to_string(node\getNodeName()), self, 'addChildren')
-        self.logUtil\putF(require('allbinary_java').to_string('\nAppended Document Created: ') .. require('allbinary_java').to_string(XmlDocumentHelper.toString(document)), self, 'addChildren')
+        self.logUtil\putF('\nAppended Package: ' .. require('allbinary_java').to_string(node\getNodeName()), self, 'addChildren')
+        self.logUtil\putF('\nAppended Document Created: ' .. require('allbinary_java').to_string(XmlDocumentHelper.toString(document)), self, 'addChildren')
     elseif (CommonSeps.getInstance().BRACKET_CLOSE == '' or string.sub(nextPackageName, -#CommonSeps.getInstance().BRACKET_CLOSE) == CommonSeps.getInstance().BRACKET_CLOSE)
       if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
         self.logUtil\putF('Package is MultiNode: just append', self, 'addChildren')
@@ -375,7 +488,7 @@ NameSpaceRequestParams.addChildren = (document, rootNode, nameSpaceRequestParam)
       node\appendChild(nextNode)
       node = nextNode
       if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
-        self.logUtil\putF(require('allbinary_java').to_string('\nAppended Multinode Element: ') .. require('allbinary_java').to_string(XmlDocumentHelper.toString(document)), self, 'addChildren')
+        self.logUtil\putF('\nAppended Multinode Element: ' .. require('allbinary_java').to_string(XmlDocumentHelper.toString(document)), self, 'addChildren')
     else
       if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
         self.logUtil\putF('Value Node already exists: Now compare (properties to leaf nodes)', self, 'addChildren')
@@ -387,10 +500,10 @@ NameSpaceRequestParams.addChildren = (document, rootNode, nameSpaceRequestParam)
 do
   jm_fn_10 = (java_a1, java_a2, java_a3) ->
     return true and (java_a1 == nil or java_is(java_a1, 'Document')) and (java_a2 == nil or java_is(java_a2, 'Node')) and (java_a3 == nil or java_is(java_a3, 'NameSpaceRequestParam'))
-  java_overload(NameSpaceRequestParams, 'addChildren', 3, jm_fn_10)
+  java_overload(NameSpaceRequestParams, 'addChildren', 3, jm_fn_10, 'ClassOrInterfaceType:Document,ClassOrInterfaceType:Node,ClassOrInterfaceType:NameSpaceRequestParam')
 NameSpaceRequestParams.addNameSpace = (key, value, document) =>
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
-    self.logUtil\putF(tostring(StringMaker.new()\append('NameSpace key: ')\append(key)\append(' Value: ')\append(value)), self, 'addNameSpace')
+    self.logUtil\putF(require('allbinary_java').to_string(StringMaker.new()\append('NameSpace key: ')\append(key)\append(' Value: ')\append(value)), self, 'addNameSpace')
   nameSpaceRequestParam = NameSpaceRequestParam.new(key, value)
   packageVector = nameSpaceRequestParam\getPackages()
   size = packageVector\size()
@@ -404,7 +517,7 @@ NameSpaceRequestParams.addNameSpace = (key, value, document) =>
 do
   jm_fn_11 = (java_a1, java_a2, java_a3) ->
     return true and (java_a1 == nil or type(java_a1) == 'string') and (java_a2 == nil or type(java_a2) == 'string') and (java_a3 == nil or java_is(java_a3, 'Document'))
-  java_overload(NameSpaceRequestParams, 'addNameSpace', 3, jm_fn_11)
+  java_overload(NameSpaceRequestParams, 'addNameSpace', 3, jm_fn_11, 'ClassOrInterfaceType:String,ClassOrInterfaceType:String,ClassOrInterfaceType:Document')
 NameSpaceRequestParams.toHashMap = =>
   document = DomDocumentHelper.create()
   hashMap = StdUtil.getInstance()\createHashMap()
@@ -412,18 +525,18 @@ NameSpaceRequestParams.toHashMap = =>
   keyArray = keys\toArray()
   keySize = (keyArray.n or (#keyArray))
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
-    self.logUtil\putF(require('allbinary_java').to_string('NameSpace Request Size: ') .. require('allbinary_java').to_string(keys\size()), self, 'toHashMap')
+    self.logUtil\putF('NameSpace Request Size: ' .. require('allbinary_java').to_string(keys\size()), self, 'toHashMap')
   for i = 0, keySize - 1
     key = keyArray[i + 1]
     anyType = self\getMap()\get(key)
-    className = (getmetatable(anyType).javaClassName or getmetatable(anyType).className)
+    className = (require('allbinary_java').get_class(anyType).javaClassName or require('allbinary_java').get_class(anyType).className)
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
-      self.logUtil\putF(require('allbinary_java').to_string('Request Param Class: ') .. require('allbinary_java').to_string(className), self, 'toHashMap')
-    if java_instanceof(self\getMap()\get(key), String)
+      self.logUtil\putF('Request Param Class: ' .. require('allbinary_java').to_string(className), self, 'toHashMap')
+    if (type(self\getMap()\get(key)) == 'string')
       value = self\getMap()\get(key)
       if ((string.find(key, NameSpaceRequestParamData.NAME, 1, true) or 0) - 1) < 0
         if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
-          self.logUtil\putF(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('Not NameSpace key: ') .. require('allbinary_java').to_string(key)) .. require('allbinary_java').to_string(' Value: ')) .. require('allbinary_java').to_string(value), self, 'toHashMap()')
+          self.logUtil\putF('Not NameSpace key: ' .. require('allbinary_java').to_string(key) .. ' Value: ' .. require('allbinary_java').to_string(value), self, 'toHashMap()')
         hashMap\put(tostring(key), tostring(value))
       else
         document = self\addNameSpace(tostring(key), tostring(value), document)
@@ -431,14 +544,14 @@ NameSpaceRequestParams.toHashMap = =>
       values = self\getMap()\get(key)
       if ((string.find(key, NameSpaceRequestParamData.NAME, 1, true) or 0) - 1) < 0
         if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
-          self.logUtil\putF(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('Not NameSpace key: ') .. require('allbinary_java').to_string(key)) .. require('allbinary_java').to_string(' Value: ')) .. require('allbinary_java').to_string(values[1]), self, 'toHashMap()')
+          self.logUtil\putF('Not NameSpace key: ' .. require('allbinary_java').to_string(key) .. ' Value: ' .. require('allbinary_java').to_string(values[1]), self, 'toHashMap()')
         hashMap\put(tostring(key), tostring(values[1]))
       else
         document = self\addNameSpace(tostring(key), tostring(values[1]), document)
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
-    self.logUtil\putF(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('NameSpaceRequestParams: ') .. require('allbinary_java').to_string(tostring(self\getMap()))) .. require('allbinary_java').to_string('\ntoHashMap(): ')) .. require('allbinary_java').to_string(tostring(hashMap))) .. require('allbinary_java').to_string('\nDocument Created: ')) .. require('allbinary_java').to_string(XmlDocumentHelper.toString(document)), self, 'toHashMap()')
+    self.logUtil\putF('NameSpaceRequestParams: ' .. require('allbinary_java').to_string(require('allbinary_java').to_string(self\getMap())) .. '\ntoHashMap(): ' .. require('allbinary_java').to_string(require('allbinary_java').to_string(hashMap)) .. '\nDocument Created: ' .. require('allbinary_java').to_string(XmlDocumentHelper.toString(document)), self, 'toHashMap()')
   hashMap\put(NameSpaceRequestParamData.DOCUMENT, document)
   return hashMap
-java_overload(NameSpaceRequestParams, 'toHashMap', 0)
+java_overload(NameSpaceRequestParams, 'toHashMap', 0, nil, '')
 return NameSpaceRequestParams
 

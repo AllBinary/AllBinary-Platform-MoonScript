@@ -17,10 +17,13 @@ package.loaded['org.allbinary.logic.visual.dhtml.style.css.property.CssProperty'
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -99,22 +102,90 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 CssProperty.__index = CssProperty
 CssProperty.className = 'CssProperty'
 CssProperty.javaClassName = 'org.allbinary.logic.visual.dhtml.style.css.property.CssProperty'
@@ -123,10 +194,10 @@ CssProperty.java_interfaces = ->
   return {DomNodeInterface}
 CssProperty._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  if self.propertyName == nil
-    self.propertyName = nil
-  if self.cssPropertyValues == nil
-    self.cssPropertyValues = nil
+  if self.propertyName_pCssProperty == nil
+    self.propertyName_pCssProperty = nil
+  if self.cssPropertyValues_pCssProperty == nil
+    self.cssPropertyValues_pCssProperty = nil
   return
 CssProperty._jinit = (self, ...) ->
   count = select('#', ...)
@@ -145,30 +216,30 @@ CssProperty._new1 = (self, ...) ->
   return CssProperty._new1_2(self, ...)
 CssProperty._new1_1 = (self, name) ->
   CssProperty._init_fields(self)
-  self.propertyName = name
-  self.cssPropertyValues = CssPropertyValues.new()
+  self.propertyName_pCssProperty = name
+  self.cssPropertyValues_pCssProperty = CssPropertyValues.new()
   return self
 CssProperty._new1_2 = (self, node) ->
   CssProperty._init_fields(self)
   propertyNode = DomSearchHelper.getNode(DomData.VALUE, node\getChildNodes())
-  self.propertyName = DomNodeHelper.getTextNodeValue(propertyNode)
+  self.propertyName_pCssProperty = DomNodeHelper.getTextNodeValue(propertyNode)
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().STYLE)
-    self.logUtil\putF(require('allbinary_java').to_string('Name: ') .. require('allbinary_java').to_string(self\getName()), self, 'CssProperty()')
+    self.logUtil\putF('Name: ' .. require('allbinary_java').to_string(self\getName()), self, 'CssProperty()')
   propertyValuesNode = DomSearchHelper.getNode(CssPropertyData.getInstance().VALUES, node\getChildNodes())
-  self.cssPropertyValues = CssPropertyValues.new(propertyValuesNode)
+  self.cssPropertyValues_pCssProperty = CssPropertyValues.new(propertyValuesNode)
   return self
 CssProperty.getName = =>
-  return self.propertyName
+  return self.propertyName_pCssProperty
 CssProperty.toHashMap = =>
   hashMap = StdUtil.getInstance()\createHashMap()
-  hashMap\put(CssPropertyData.getInstance().NAME, self.propertyName)
+  hashMap\put(CssPropertyData.getInstance().NAME, self.propertyName_pCssProperty)
   return hashMap
 CssProperty.toXmlNode = (document) =>
   hashMap = self\toHashMap()
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-    self.logUtil\putF(require('allbinary_java').to_string('CssView HashMap: ') .. require('allbinary_java').to_string(tostring(hashMap)), self, 'toXmlNode()')
-  node = ModDomHelper.createNameValueNodes(document, CssPropertyData.getInstance().NAME, self.propertyName)
-  node\appendChild(self.cssPropertyValues\toXmlNode(document))
+    self.logUtil\putF('CssView HashMap: ' .. require('allbinary_java').to_string(require('allbinary_java').to_string(hashMap)), self, 'toXmlNode()')
+  node = ModDomHelper.createNameValueNodes(document, CssPropertyData.getInstance().NAME, self.propertyName_pCssProperty)
+  node\appendChild(self.cssPropertyValues_pCssProperty\toXmlNode(document))
   return node
 return CssProperty
 

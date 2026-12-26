@@ -17,10 +17,13 @@ package.loaded['org.allbinary.logic.visual.transform.AbTransformer'] = AbTransfo
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -60,22 +63,90 @@ java_exception = (className, message, cause) ->
       return tostring(self.message)
     return self.className
   return setmetatable(exception, {__tostring: jm_fn_3})
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 AbTransformer.__index = AbTransformer
 AbTransformer.className = 'AbTransformer'
 AbTransformer.javaClassName = 'org.allbinary.logic.visual.transform.AbTransformer'
@@ -85,56 +156,59 @@ AbTransformer.java_interfaces = ->
 AbTransformer._init_fields = =>
   self.logUtil = LogUtil.getInstance()
   self.commonStrings = CommonStrings.getInstance()
-  if self.transformInfoInterface == nil
-    self.transformInfoInterface = nil
-  if self.inputStream == nil
-    self.inputStream = nil
-  if self.uriResolver == nil
-    self.uriResolver = nil
+  if self.transformInfoInterface_pAbTransformer == nil
+    self.transformInfoInterface_pAbTransformer = nil
+  if self.inputStream_pAbTransformer == nil
+    self.inputStream_pAbTransformer = nil
+  if self.uriResolver_pAbTransformer == nil
+    self.uriResolver_pAbTransformer = nil
   return
 AbTransformer._jinit = (self, transformInfoInterface) ->
   AbTransformer._init_fields(self)
-  self.transformInfoInterface = transformInfoInterface
+  self.transformInfoInterface_pAbTransformer = transformInfoInterface
   return self
 AbTransformer.new = (...) ->
   self = setmetatable({}, AbTransformer)
   AbTransformer._jinit(self, ...)
   return self
 AbTransformer.getTransformInfoInterface = =>
-  return self.transformInfoInterface
+  return self.transformInfoInterface_pAbTransformer
 AbTransformer.setInputStream = (inputStream) =>
-  self.inputStream = inputStream
+  self.inputStream_pAbTransformer = inputStream
   return
 AbTransformer.setURIResolver = (uriResolver) =>
-  self.uriResolver = uriResolver
+  self.uriResolver_pAbTransformer = uriResolver
   return
 AbTransformer.getInputStream = =>
-  return self.inputStream
+  return self.inputStream_pAbTransformer
 AbTransformer.getURIResolver = =>
-  return self.uriResolver
+  return self.uriResolver_pAbTransformer
 AbTransformer.getStreamSource = =>
   return StreamSource.new(self\getInputStream())
 AbTransformer.translate = (xmlDocumentStr) =>
   jm_fn_4 = ->
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().XMLLOGGING)
-      self.logUtil\putF(require('allbinary_java').to_string('xml: \n') .. require('allbinary_java').to_string(xmlDocumentStr), self, 'translate(String xmlDocumentStr)')
+      self.logUtil\putF('xml: \n' .. require('allbinary_java').to_string(xmlDocumentStr), self, 'translate(String xmlDocumentStr)')
     if rawequal(self\getURIResolver(), nil)
       error(require('java.lang.Exception').new('No URIResolver'), 0)
     result = XslHelper.getInstance()\translate(self\getURIResolver(), StreamSource.new(self\getInputStream()), StreamSource.new(StringBufferInputStream.new(xmlDocumentStr)))
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().XSLLOGGING)
-      self.logUtil\putF(require('allbinary_java').to_string('translated xml: ') .. require('allbinary_java').to_string(result), self, 'translate(String xmlDocumentStr)')
+      self.logUtil\putF('translated xml: ' .. require('allbinary_java').to_string(result), self, 'translate(String xmlDocumentStr)')
     transformInfoObjectConfigGeneratorInterface = TransformInfoObjectConfigGeneratorFactory.getInstance()\getInstance(self\getTransformInfoInterface())
     do
       return '__jreturn', transformInfoObjectConfigGeneratorInterface\process(result)
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEWERROR)
-      self.logUtil\put(self.transformInfoInterface\log(), self, 'translate(document)', e)
-    error(e, 0)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEWERROR)
+        self.logUtil\put(self.transformInfoInterface_pAbTransformer\log(), self, 'translate(document)', e)
+      error(e, 0)
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return

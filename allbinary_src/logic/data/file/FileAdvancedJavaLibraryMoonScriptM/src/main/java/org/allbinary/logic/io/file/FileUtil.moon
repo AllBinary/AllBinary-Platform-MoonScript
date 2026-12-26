@@ -17,10 +17,13 @@ package.loaded['org.allbinary.logic.io.file.FileUtil'] = FileUtil
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -77,10 +80,11 @@ java_exception = (className, message, cause) ->
 local java_new_array
 java_new_array = (default, size, ...) ->
   array = {n: size}
-  for index = 1, size
-    if select('#', ...) > 0
+  if select('#', ...) > 0
+    for index = 1, size
       array[index] = java_new_array(default, ...)
-    else
+  else
+    for index = 1, size
       array[index] = default
   return array
 local java_typed_array
@@ -143,34 +147,102 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 FileUtil.__index = FileUtil
 FileUtil.className = 'FileUtil'
 FileUtil.javaClassName = 'org.allbinary.logic.io.file.FileUtil'
 FileUtil._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.directory = Directory.getInstance()
-  self.logConfigTypeFactory = LogConfigTypeFactory.getInstance()
-  self.commonStrings = CommonStrings.getInstance()
-  self.streamUtil = StreamUtil.getInstance()
-  self.WRITE_LABEL = 'Write file: '
-  self.DATA_LABEL = ' data: '
-  self.WRITE_METHOD = 'write'
+  self.directory_pFileUtil = Directory.getInstance()
+  self.logConfigTypeFactory_pFileUtil = LogConfigTypeFactory.getInstance()
+  self.commonStrings_pFileUtil = CommonStrings.getInstance()
+  self.streamUtil_pFileUtil = StreamUtil.getInstance()
+  self.WRITE_LABEL_pFileUtil = 'Write file: '
+  self.DATA_LABEL_pFileUtil = ' data: '
+  self.WRITE_METHOD_pFileUtil = 'write'
   return
 FileUtil.getInstance = ->
   return FileUtil.instance_f
@@ -220,13 +292,13 @@ FileUtil.copy_j2_1 = (dataInputStream, dataOutputStream) =>
     error(try_error, 0)
   return
 FileUtil.fixPath = (file, path, realPath, cloud) =>
-  beginIndex = file\getPath()\indexOf(cloud) + (#cloud)
-  endIndex = file\getPath()\indexOf(file\getName())
-  fixedPathString = require('allbinary_java').to_string(realPath\toFileSystemString()) .. require('allbinary_java').to_string(file\getPath()\substring(beginIndex, endIndex))
+  beginIndex = (((((string.find(file\getPath(), cloud, 1, true) or 0) - 1) + (#cloud)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+  endIndex = ((string.find(file\getPath(), file\getName(), 1, true) or 0) - 1)
+  fixedPathString = require('allbinary_java').to_string(realPath\toFileSystemString()) .. require('allbinary_java').to_string(string.sub(file\getPath(), (beginIndex) + 1, endIndex))
   fixedPath = AbPath.new(fixedPathString, StringUtil.getInstance().EMPTY_STRING)
-  self.directory\create(fixedPath)
+  self.directory_pFileUtil\create(fixedPath)
   string_ = fixedPath\toFileSystemString()
-  if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory.FILE)
+  if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory_pFileUtil.FILE)
     self.logUtil\putF(string_, self, 'fixPath')
   outPath = AbPath.new(string_, file\getName())
   return outPath
@@ -241,30 +313,33 @@ FileUtil.copyToCloud_j6 = (file, path, realPath, cloud, overwriteNewer, overwrit
       do
         return '__jreturn'
     else
-      if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory.FILE)
+      if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory_pFileUtil.FILE)
         stringBuffer = StringMaker.new()
         stringBuffer\append('Out File: ')
         stringBuffer\append(outFile\getPath())
         stringBuffer\append(' In File: ')
         stringBuffer\append(file\getPath())
         stringBuffer\append(' to cloud.')
-        self.logUtil\putF(tostring(stringBuffer), FileUtil.getInstance(), 'copyToCloud')
+        self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), FileUtil.getInstance(), 'copyToCloud')
     dataOutputStream = DataOutputStreamFactory.getInstance()\getInstanceForAbFile(outFile)
     fileInputStream = AbFileLocalInputStream.new(file)
     self\copy(fileInputStream, dataOutputStream)
     return
   try_ok, try_error, try_value = pcall(jm_fn_7)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory.FILEERROR)
-      stringBuffer = StringMaker.new()
-      stringBuffer\append('Error Copying File File: ')
-      stringBuffer\append(tostring(file))
-      stringBuffer\append(' to cloud.')
-      self.logUtil\put(tostring(stringBuffer), FileUtil.getInstance(), 'copyToCloud', e)
-    error(e, 0)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory_pFileUtil.FILEERROR)
+        stringBuffer = StringMaker.new()
+        stringBuffer\append('Error Copying File File: ')
+        stringBuffer\append(require('allbinary_java').to_string(file))
+        stringBuffer\append(' to cloud.')
+        self.logUtil\put(require('allbinary_java').to_string(stringBuffer), FileUtil.getInstance(), 'copyToCloud', e)
+      error(e, 0)
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
@@ -278,30 +353,33 @@ FileUtil.copyToCloud_j4_2 = (file, outFile, overwriteNewer, overwriteAll) =>
       do
         return '__jreturn'
     else
-      if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory.FILE)
+      if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory_pFileUtil.FILE)
         stringBuffer\delete(0, stringBuffer\length())
         stringBuffer\append('Out File: ')
         stringBuffer\append(outFile\getPath())
         stringBuffer\append(' In File: ')
         stringBuffer\append(file\getPath())
         stringBuffer\append(' to cloud.')
-        self.logUtil\putF(tostring(stringBuffer), FileUtil.getInstance(), 'copyToCloud')
+        self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), FileUtil.getInstance(), 'copyToCloud')
     dataOutputStream = DataOutputStreamFactory.getInstance()\getInstanceForAbFile(outFile)
     fileInputStream = AbFileLocalInputStream.new(file)
     self\copy(fileInputStream, dataOutputStream)
     return
   try_ok, try_error, try_value = pcall(jm_fn_8)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory.FILEERROR)
-      stringBuffer = StringMaker.new()
-      stringBuffer\append('Error Copying File File: ')
-      stringBuffer\append(tostring(file))
-      stringBuffer\append(' to cloud.')
-      self.logUtil\put(tostring(stringBuffer), FileUtil.getInstance(), 'copyToCloud', e)
-    error(e, 0)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory_pFileUtil.FILEERROR)
+        stringBuffer = StringMaker.new()
+        stringBuffer\append('Error Copying File File: ')
+        stringBuffer\append(require('allbinary_java').to_string(file))
+        stringBuffer\append(' to cloud.')
+        self.logUtil\put(require('allbinary_java').to_string(stringBuffer), FileUtil.getInstance(), 'copyToCloud', e)
+      error(e, 0)
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
@@ -325,26 +403,26 @@ FileUtil.copyPrepare = (fromFile, toFile, overwriteNewer, overwriteAll) =>
   if toFile\exists()
     stringBuffer = StringMaker.new()
     if overwriteAll
-      if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory.FILE)
+      if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory_pFileUtil.FILE)
         stringBuffer\delete(0, stringBuffer\length())
         stringBuffer\append('Overwriting File: ')
         stringBuffer\append(toFile\getPath())
-        self.logUtil\putF(tostring(stringBuffer), FileUtil.getInstance(), 'copyFile')
+        self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), FileUtil.getInstance(), 'copyFile')
       toFile\delete()
       toFile\createNewFile()
     elseif toFile\lastModified() < fromFile\lastModified() and overwriteNewer
-      if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory.FILE)
+      if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory_pFileUtil.FILE)
         stringBuffer\delete(0, stringBuffer\length())
         stringBuffer\append('Newer by: ')
-        stringBuffer\appendlong(java_int(fromFile\lastModified() - toFile\lastModified()))
+        stringBuffer\appendlong(fromFile\lastModified() - toFile\lastModified())
         stringBuffer\append('ms ')
         stringBuffer\append('Copying File: ')
         stringBuffer\append(toFile\getPath())
-        self.logUtil\putF(tostring(stringBuffer), FileUtil.getInstance(), 'copyFile')
+        self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), FileUtil.getInstance(), 'copyFile')
       toFile\delete()
       toFile\createNewFile()
     else
-      if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory.FILE)
+      if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory_pFileUtil.FILE)
         stringBuffer\delete(0, stringBuffer\length())
         stringBuffer\append('File Already Exists')
         if overwriteNewer
@@ -353,7 +431,7 @@ FileUtil.copyPrepare = (fromFile, toFile, overwriteNewer, overwriteAll) =>
           stringBuffer\append(' And Not A In Overwrite Mode')
         stringBuffer\append(CommonLabels.getInstance().COLON_SEP)
         stringBuffer\append(toFile\getPath())
-        self.logUtil\putF(tostring(stringBuffer), FileUtil.getInstance(), 'copyFile')
+        self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), FileUtil.getInstance(), 'copyFile')
       return false
   else
     toFile\createNewFile()
@@ -363,7 +441,7 @@ FileUtil.copyFile_j2 = (fromFile, toFile) =>
   return
 FileUtil.copyFile_j4 = (fromFile, toFile, overwriteNewer, overwriteAll) =>
   jm_fn_9 = ->
-    if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory.FILE)
+    if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory_pFileUtil.FILE)
       stringBuffer = StringMaker.new()
       stringBuffer\append('Copying ')
       stringBuffer\appendlong(fromFile\length())
@@ -371,7 +449,7 @@ FileUtil.copyFile_j4 = (fromFile, toFile, overwriteNewer, overwriteAll) =>
       stringBuffer\append(fromFile\getPath())
       stringBuffer\append(' to: ')
       stringBuffer\append(toFile\getPath())
-      self.logUtil\putF(tostring(stringBuffer), FileUtil.getInstance(), 'copyFile')
+      self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), FileUtil.getInstance(), 'copyFile')
     if not (self\copyPrepare(fromFile, toFile, overwriteNewer, overwriteAll))
       do
         return '__jreturn'
@@ -381,17 +459,20 @@ FileUtil.copyFile_j4 = (fromFile, toFile, overwriteNewer, overwriteAll) =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_9)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory.FILEERROR)
-      stringBuffer = StringMaker.new()
-      stringBuffer\append('Error Copying File fromFile: ')
-      stringBuffer\append(tostring(fromFile))
-      stringBuffer\append(' to: ')
-      stringBuffer\append(tostring(toFile))
-      self.logUtil\put(tostring(stringBuffer), FileUtil.getInstance(), 'copyFile', e)
-    error(e, 0)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory_pFileUtil.FILEERROR)
+        stringBuffer = StringMaker.new()
+        stringBuffer\append('Error Copying File fromFile: ')
+        stringBuffer\append(require('allbinary_java').to_string(fromFile))
+        stringBuffer\append(' to: ')
+        stringBuffer\append(require('allbinary_java').to_string(toFile))
+        self.logUtil\put(require('allbinary_java').to_string(stringBuffer), FileUtil.getInstance(), 'copyFile', e)
+      error(e, 0)
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
@@ -417,25 +498,25 @@ FileUtil.getNewDirectory = (fromFile) ->
 FileUtil.copyDirectoryPortion = (fromDirectoryAbPath, toDirectoryAbPath, overwriteNewer, overwriteAll, current, total) =>
   file = AbFile.createAbFileFromAbPath(fromDirectoryAbPath)
   if not (file\isDirectory())
-    error(require('java.lang.Exception').new(require('allbinary_java').to_string('Not a directory: ') .. require('allbinary_java').to_string(file\getPath())), 0)
-  fileList = self.directory\search(file, true)
+    error(require('java.lang.Exception').new('Not a directory: ' .. require('allbinary_java').to_string(file\getPath())), 0)
+  fileList = self.directory_pFileUtil\search(file, true)
   size = fileList\size()
   stringBuffer = StringMaker.new()
   stringBuffer\append('Searched: ')
   stringBuffer\append(file\getPath())
   stringBuffer\append(' Total: ')
   stringBuffer\appendint(size)
-  portion = java_idiv(size, total) + 1
-  start = portion * current
-  end_ = start + portion
+  portion = (((java_idiv(size, total) + 1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+  start = (((portion * current) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+  end_ = (((start + portion) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
   if end_ > size
     end_ = size
   stringBuffer\append(' Section: ')
   stringBuffer\appendint(start)
   stringBuffer\append(' - ')
   stringBuffer\appendint(end_)
-  if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory.FILE)
-    self.logUtil\putF(tostring(stringBuffer), FileUtil.getInstance(), 'copySomeFilesToDirectory()')
+  if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory_pFileUtil.FILE)
+    self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), FileUtil.getInstance(), 'copySomeFilesToDirectory()')
   nextFile = nil
   for index = start, end_ - 1
     nextFile = fileList\get(index)
@@ -443,29 +524,29 @@ FileUtil.copyDirectoryPortion = (fromDirectoryAbPath, toDirectoryAbPath, overwri
       nil
     else
       path = AbPath.new(nextFile\getPath(), StringUtil.getInstance().EMPTY_STRING)\getPath()
-      beginIndex = fromDirectoryAbPath\getPath()\length()
+      beginIndex = #fromDirectoryAbPath\getPath()
       if path\indexOf(URLGLOBALS.getWebappPath()) < 0
-        beginIndex = beginIndex - (AbPath.new(URLGLOBALS.getWebappPath(), StringUtil.getInstance().EMPTY_STRING)\getPath()\length())
+        beginIndex = (((beginIndex - (#AbPath.new(URLGLOBALS.getWebappPath(), StringUtil.getInstance().EMPTY_STRING)\getPath())) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
       newPath = require('allbinary_java').to_string(toDirectoryAbPath\toFileSystemString()) .. require('allbinary_java').to_string(path\substring(beginIndex))
       toFile = AbFile.createAbFileFromAbPath(AbPath.new(newPath, StringUtil.getInstance().EMPTY_STRING))
       self\copyFile(nextFile, toFile, overwriteNewer, overwriteAll)
   return
 FileUtil.copyDirectory = (fromFile, to) =>
   jm_fn_10 = ->
-    if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory.FILE)
+    if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory_pFileUtil.FILE)
       stringBuffer = StringMaker.new()
       stringBuffer\append('Copying Directory from: ')
       stringBuffer\append(fromFile\getPath())
       stringBuffer\append(' to: ')
       stringBuffer\append(to\getPath())
-      self.logUtil\putF(tostring(stringBuffer), FileUtil.getInstance(), 'copyDirectory')
+      self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), FileUtil.getInstance(), 'copyDirectory')
     newDirectory = FileUtil.getNewDirectory(fromFile)
     newDirectoryAbPath = AbPath.new(require('allbinary_java').to_string(to\getPath() + AbPathData.getInstance().SEPARATOR) .. require('allbinary_java').to_string(newDirectory), StringUtil.getInstance().EMPTY_STRING)
-    if not (self.directory\create(newDirectoryAbPath))
-      error(require('java.lang.Exception').new(require('allbinary_java').to_string('Failed to create directory: ') .. require('allbinary_java').to_string(newDirectoryAbPath)), 0)
+    if not (self.directory_pFileUtil\create(newDirectoryAbPath))
+      error(require('java.lang.Exception').new('Failed to create directory: ' .. require('allbinary_java').to_string(newDirectoryAbPath)), 0)
     fileArray = FileWrapperUtil.wrapFiles(fromFile\listFiles())
     size = (fileArray.n or (#fileArray))
-    if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory.FILE)
+    if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory_pFileUtil.FILE)
       stringBuffer = StringMaker.new()
       stringBuffer\append('Copying ')
       stringBuffer\appendint(size)
@@ -473,12 +554,12 @@ FileUtil.copyDirectory = (fromFile, to) =>
       stringBuffer\append(fromFile\getPath())
       stringBuffer\append(' to: ')
       stringBuffer\append(to\getPath())
-      self.logUtil\putF(tostring(stringBuffer), FileUtil.getInstance(), 'copyDirectory')
+      self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), FileUtil.getInstance(), 'copyDirectory')
     file = nil
     for index = 0, size - 1
       file = fileArray[index + 1]
       if file\isFile()
-        self\copyFile(file, AbFile.createAbFilePathAndName(tostring(newDirectoryAbPath), file\getName()))
+        self\copyFile(file, AbFile.createAbFilePathAndName(require('allbinary_java').to_string(newDirectoryAbPath), file\getName()))
       elseif file\isDirectory()
         self\copyDirectory(file, AbFile.createAbFileFromAbPath(newDirectoryAbPath))
       else
@@ -486,28 +567,31 @@ FileUtil.copyDirectory = (fromFile, to) =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_10)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory.FILEERROR)
-      stringBuffer = StringMaker.new()
-      stringBuffer\append('Error Copying Directory fromFile: ')
-      stringBuffer\append(tostring(fromFile))
-      stringBuffer\append(' to: ')
-      stringBuffer\append(tostring(to))
-      self.logUtil\put(tostring(stringBuffer), FileUtil.getInstance(), 'copyDirectory', e)
-    error(e, 0)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory_pFileUtil.FILEERROR)
+        stringBuffer = StringMaker.new()
+        stringBuffer\append('Error Copying Directory fromFile: ')
+        stringBuffer\append(require('allbinary_java').to_string(fromFile))
+        stringBuffer\append(' to: ')
+        stringBuffer\append(require('allbinary_java').to_string(to))
+        self.logUtil\put(require('allbinary_java').to_string(stringBuffer), FileUtil.getInstance(), 'copyDirectory', e)
+      error(e, 0)
+  if not try_ok
+    error(try_error, 0)
   return
 FileUtil.copy_j2_2 = (fromAbPath, to) =>
   COPY = 'copy'
   jm_fn_11 = ->
-    if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory.FILE)
+    if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory_pFileUtil.FILE)
       stringBuffer = StringMaker.new()
       stringBuffer\append('Copying AbPaths from: ')
-      stringBuffer\append(tostring(fromAbPath))
+      stringBuffer\append(require('allbinary_java').to_string(fromAbPath))
       stringBuffer\append(' to: ')
-      stringBuffer\append(tostring(to))
-      self.logUtil\putF(tostring(stringBuffer), FileUtil.getInstance(), COPY)
+      stringBuffer\append(require('allbinary_java').to_string(to))
+      self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), FileUtil.getInstance(), COPY)
     if rawequal(fromAbPath, nil)
       error(require('java.lang.Exception').new('Cannot Copy From A Null Location'), 0)
     if rawequal(to, nil)
@@ -518,7 +602,7 @@ FileUtil.copy_j2_2 = (fromAbPath, to) =>
       if toLocationFile\isDirectory()
         file = AbFile.createAbFileWithChild(toLocationFile, fromLocationFile\getName())
         self\copyFile(fromLocationFile, file)
-        if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory.FILE)
+        if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory_pFileUtil.FILE)
           stringBuffer = StringMaker.new()
           stringBuffer\append('Copied file=')
           stringBuffer\append(fromLocationFile\getName())
@@ -526,20 +610,22 @@ FileUtil.copy_j2_2 = (fromAbPath, to) =>
           stringBuffer\append(fromLocationFile\getPath())
           stringBuffer\append(' to: ')
           stringBuffer\append(toLocationFile\getPath())
-          self.logUtil\putF(tostring(stringBuffer), FileUtil.getInstance(), COPY)
+          self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), FileUtil.getInstance(), COPY)
       else
         self\copyFile(fromLocationFile, toLocationFile)
-        if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory.FILE)
+        if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory_pFileUtil.FILE)
           stringBuffer = StringMaker.new()
           stringBuffer\append('Copied file with new name ')
           stringBuffer\append(' from: ')
           stringBuffer\append(fromLocationFile\getPath())
           stringBuffer\append(' to: ')
           stringBuffer\append(toLocationFile\getPath())
-          self.logUtil\putF(tostring(stringBuffer), FileUtil.getInstance(), COPY)
+          self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), FileUtil.getInstance(), COPY)
     elseif fromLocationFile\isDirectory() and toLocationFile\isDirectory()
-      if rawequal(fromAbPath\toFileSystemString()\charAt(fromAbPath\toFileSystemString()\length() - 1), File.separatorChar)
-        if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory.FILE)
+      jm_fn_12 = (java_s, java_c) ->
+        return string.sub(java_s, java_c + 1, java_c + 1)
+      if rawequal((jm_fn_12)(fromAbPath\toFileSystemString(), (#fromAbPath\toFileSystemString()) - 1), File.separatorChar)
+        if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory_pFileUtil.FILE)
           self.logUtil\putF('Copying subdirectories', FileUtil.getInstance(), COPY)
         fileArray = FileWrapperUtil.wrapFiles(fromLocationFile\listFiles())
         for index = 0, (fileArray.n or (#fileArray)) - 1
@@ -551,30 +637,33 @@ FileUtil.copy_j2_2 = (fromAbPath, to) =>
             self\copyDirectory(file, toLocationFile)
           else
             error(require('java.lang.Exception').new('File Copy Error'), 0)
-        if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory.FILE)
+        if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory_pFileUtil.FILE)
           self.logUtil\putF('Copied subdirectories', FileUtil.getInstance(), COPY)
       else
-        if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory.FILE)
+        if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory_pFileUtil.FILE)
           self.logUtil\putF('Copyinhg directory', FileUtil.getInstance(), COPY)
         self\copyDirectory(fromLocationFile, toLocationFile)
-        if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory.FILE)
+        if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory_pFileUtil.FILE)
           self.logUtil\putF('Copied directory', FileUtil.getInstance(), COPY)
     do
       return '__jreturn', true
     return
   try_ok, try_error, try_value = pcall(jm_fn_11)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory.FILEERROR)
-      stringBuffer = StringMaker.new()
-      stringBuffer\append('Error Copying fromAbPath: ')
-      stringBuffer\append(tostring(fromAbPath))
-      stringBuffer\append(' to: ')
-      stringBuffer\append(tostring(to))
-      self.logUtil\put(tostring(stringBuffer), FileUtil.getInstance(), COPY, e)
-    error(e, 0)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(self.logConfigTypeFactory_pFileUtil.FILEERROR)
+        stringBuffer = StringMaker.new()
+        stringBuffer\append('Error Copying fromAbPath: ')
+        stringBuffer\append(require('allbinary_java').to_string(fromAbPath))
+        stringBuffer\append(' to: ')
+        stringBuffer\append(require('allbinary_java').to_string(to))
+        self.logUtil\put(require('allbinary_java').to_string(stringBuffer), FileUtil.getInstance(), COPY, e)
+      error(e, 0)
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
@@ -595,20 +684,20 @@ FileUtil.shouldSkip = (file, skipFiles) =>
   skipFile = nil
   for index = 0, size - 1
     skipFile = skipFiles[index + 1]
-    if rawequal(file\getPath()\compareTo(skipFile), 0)
+    if rawequal(((file\getPath() < skipFile and (-1)) or (file\getPath() > skipFile and 1) or 0), 0)
       return true
   return false
 FileUtil.write_j2_3 = (filePath, string_) =>
   dataOutputStream = nil
-  jm_fn_12 = ->
-    PreLogUtil.put(tostring(StringMaker.new()\append(self.WRITE_LABEL)\append(filePath)\append(self.DATA_LABEL)\append(string_)), self, self.WRITE_METHOD)
+  jm_fn_13 = ->
+    PreLogUtil.put(require('allbinary_java').to_string(StringMaker.new()\append(self.WRITE_LABEL_pFileUtil)\append(filePath)\append(self.DATA_LABEL_pFileUtil)\append(string_)), self, self.WRITE_METHOD_pFileUtil)
     fileInputStreamFactory = FileStreamFactory.getInstance()
     fileOutputStream = fileInputStreamFactory\getFileOutputStreamInstance(StringUtil.getInstance().EMPTY_STRING, filePath)
     dataOutputStream = AbDataOutputStream.new(fileOutputStream)
     dataOutputStream\write({string.byte(string_, 1, -1)}, 0, #string_)
     dataOutputStream\flush()
     return
-  try_ok, try_error, try_value = pcall(jm_fn_12)
+  try_ok, try_error, try_value = pcall(jm_fn_13)
   do
     StreamUtil.getInstance()\close(dataOutputStream)
   if not try_ok

@@ -17,10 +17,13 @@ package.loaded['org.allbinary.business.context.modules.storefronts.BasicStoreFro
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -95,22 +98,90 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 BasicStoreFront.__index = BasicStoreFront
 BasicStoreFront.className = 'BasicStoreFront'
 BasicStoreFront.javaClassName = 'org.allbinary.business.context.modules.storefronts.BasicStoreFront'
@@ -118,62 +189,62 @@ BasicStoreFront.java_implements = ' BasicStoreFrontInterface '
 BasicStoreFront.java_interfaces = ->
   return {BasicStoreFrontInterface}
 BasicStoreFront._init_fields = =>
-  if self.name_f == nil
-    self.name_f = nil
-  if self.userName == nil
-    self.userName = nil
-  if self.basketName == nil
-    self.basketName = nil
-  if self.homeHostName == nil
-    self.homeHostName = nil
-  if self.homeHostNamePath == nil
-    self.homeHostNamePath = nil
-  if self.hostName == nil
-    self.hostName = nil
-  if self.hostNamePath == nil
-    self.hostNamePath = nil
-  if self.testHomeHostName == nil
-    self.testHomeHostName = nil
-  if self.testHomeHostNamePath == nil
-    self.testHomeHostNamePath = nil
-  if self.testHostName == nil
-    self.testHostName = nil
-  if self.testHostNamePath == nil
-    self.testHostNamePath = nil
-  if self.imagePath == nil
-    self.imagePath = nil
-  if self.staticPath == nil
-    self.staticPath = nil
-  if self.categoryPath == nil
-    self.categoryPath = nil
-  if self.inventoryControl == nil
-    self.inventoryControl = nil
-  if self.subStores == nil
-    self.subStores = nil
-  if self.tagLocation == nil
-    self.tagLocation = nil
-  if self.packageLocation == nil
-    self.packageLocation = nil
-  if self.ftp == nil
-    self.ftp = nil
-  if self.ftpPath == nil
-    self.ftpPath = nil
-  if self.ftpUserName == nil
-    self.ftpUserName = nil
-  if self.ftpPassword == nil
-    self.ftpPassword = nil
-  if self.testFtp == nil
-    self.testFtp = nil
-  if self.testFtpPath == nil
-    self.testFtpPath = nil
-  if self.testFtpUserName == nil
-    self.testFtpUserName = nil
-  if self.testFtpPassword == nil
-    self.testFtpPassword = nil
-  if self.timeCreated == nil
-    self.timeCreated = nil
-  if self.lastModified == nil
-    self.lastModified = nil
+  if self.name_f_pBasicStoreFront == nil
+    self.name_f_pBasicStoreFront = nil
+  if self.userName_pBasicStoreFront == nil
+    self.userName_pBasicStoreFront = nil
+  if self.basketName_pBasicStoreFront == nil
+    self.basketName_pBasicStoreFront = nil
+  if self.homeHostName_pBasicStoreFront == nil
+    self.homeHostName_pBasicStoreFront = nil
+  if self.homeHostNamePath_pBasicStoreFront == nil
+    self.homeHostNamePath_pBasicStoreFront = nil
+  if self.hostName_pBasicStoreFront == nil
+    self.hostName_pBasicStoreFront = nil
+  if self.hostNamePath_pBasicStoreFront == nil
+    self.hostNamePath_pBasicStoreFront = nil
+  if self.testHomeHostName_pBasicStoreFront == nil
+    self.testHomeHostName_pBasicStoreFront = nil
+  if self.testHomeHostNamePath_pBasicStoreFront == nil
+    self.testHomeHostNamePath_pBasicStoreFront = nil
+  if self.testHostName_pBasicStoreFront == nil
+    self.testHostName_pBasicStoreFront = nil
+  if self.testHostNamePath_pBasicStoreFront == nil
+    self.testHostNamePath_pBasicStoreFront = nil
+  if self.imagePath_pBasicStoreFront == nil
+    self.imagePath_pBasicStoreFront = nil
+  if self.staticPath_pBasicStoreFront == nil
+    self.staticPath_pBasicStoreFront = nil
+  if self.categoryPath_pBasicStoreFront == nil
+    self.categoryPath_pBasicStoreFront = nil
+  if self.inventoryControl_pBasicStoreFront == nil
+    self.inventoryControl_pBasicStoreFront = nil
+  if self.subStores_pBasicStoreFront == nil
+    self.subStores_pBasicStoreFront = nil
+  if self.tagLocation_pBasicStoreFront == nil
+    self.tagLocation_pBasicStoreFront = nil
+  if self.packageLocation_pBasicStoreFront == nil
+    self.packageLocation_pBasicStoreFront = nil
+  if self.ftp_pBasicStoreFront == nil
+    self.ftp_pBasicStoreFront = nil
+  if self.ftpPath_pBasicStoreFront == nil
+    self.ftpPath_pBasicStoreFront = nil
+  if self.ftpUserName_pBasicStoreFront == nil
+    self.ftpUserName_pBasicStoreFront = nil
+  if self.ftpPassword_pBasicStoreFront == nil
+    self.ftpPassword_pBasicStoreFront = nil
+  if self.testFtp_pBasicStoreFront == nil
+    self.testFtp_pBasicStoreFront = nil
+  if self.testFtpPath_pBasicStoreFront == nil
+    self.testFtpPath_pBasicStoreFront = nil
+  if self.testFtpUserName_pBasicStoreFront == nil
+    self.testFtpUserName_pBasicStoreFront = nil
+  if self.testFtpPassword_pBasicStoreFront == nil
+    self.testFtpPassword_pBasicStoreFront = nil
+  if self.timeCreated_pBasicStoreFront == nil
+    self.timeCreated_pBasicStoreFront = nil
+  if self.lastModified_pBasicStoreFront == nil
+    self.lastModified_pBasicStoreFront = nil
   return
 BasicStoreFront._jinit = (self, ...) ->
   count = select('#', ...)
@@ -193,34 +264,34 @@ BasicStoreFront._new0 = (self) ->
 BasicStoreFront._new1 = (self, storeHashMap) ->
   BasicStoreFront._init_fields(self)
   storeFrontData = StoreFrontData.getInstance()
-  self.name_f = storeHashMap\get(storeFrontData.NAME)
-  self.userName = storeHashMap\get(UserData.USERNAME)
-  self.basketName = storeHashMap\get(storeFrontData.NAME)
-  self.homeHostName = storeHashMap\get(storeFrontData.HOMEHOSTNAME)
-  self.homeHostNamePath = storeHashMap\get(storeFrontData.HOMEHOSTNAMEPATH)
-  self.hostName = storeHashMap\get(storeFrontData.HOSTNAME)
-  self.hostNamePath = storeHashMap\get(storeFrontData.HOSTNAMEPATH)
-  self.testHomeHostName = storeHashMap\get(storeFrontData.TESTHOMEHOSTNAME)
-  self.testHomeHostNamePath = storeHashMap\get(storeFrontData.TESTHOMEHOSTNAMEPATH)
-  self.testHostName = storeHashMap\get(storeFrontData.TESTHOSTNAME)
-  self.testHostNamePath = storeHashMap\get(storeFrontData.TESTHOSTNAMEPATH)
-  self.imagePath = storeHashMap\get(storeFrontData.IMAGEPATH)
-  self.staticPath = storeHashMap\get(storeFrontData.STATICPATH)
-  self.categoryPath = storeHashMap\get(storeFrontData.CATEGORYPATH)
-  self.inventoryControl = storeHashMap\get(storeFrontData.INVENTORYCONTROL)
-  self.subStores = storeHashMap\get(storeFrontData.SUBSTORES)
-  self.tagLocation = storeHashMap\get(storeFrontData.TAGLOCATION)
-  self.packageLocation = storeHashMap\get(storeFrontData.PACKAGELOCATION)
-  self.ftp = storeHashMap\get(storeFrontData.FTP)
-  self.ftpPath = storeHashMap\get(storeFrontData.FTPPATH)
-  self.ftpUserName = storeHashMap\get(storeFrontData.FTPUSERNAME)
-  self.ftpPassword = storeHashMap\get(storeFrontData.FTPPASSWORD)
-  self.testFtp = storeHashMap\get(storeFrontData.TESTFTP)
-  self.testFtpPath = storeHashMap\get(storeFrontData.TESTFTPPATH)
-  self.testFtpUserName = storeHashMap\get(storeFrontData.TESTFTPUSERNAME)
-  self.testFtpPassword = storeHashMap\get(storeFrontData.TESTFTPPASSWORD)
-  self.timeCreated = storeHashMap\get(EntryData.getInstance().TIMECREATED)
-  self.lastModified = storeHashMap\get(EntryData.getInstance().LASTMODIFIED)
+  self.name_f_pBasicStoreFront = storeHashMap\get(storeFrontData.NAME)
+  self.userName_pBasicStoreFront = storeHashMap\get(UserData.USERNAME)
+  self.basketName_pBasicStoreFront = storeHashMap\get(storeFrontData.NAME)
+  self.homeHostName_pBasicStoreFront = storeHashMap\get(storeFrontData.HOMEHOSTNAME)
+  self.homeHostNamePath_pBasicStoreFront = storeHashMap\get(storeFrontData.HOMEHOSTNAMEPATH)
+  self.hostName_pBasicStoreFront = storeHashMap\get(storeFrontData.HOSTNAME)
+  self.hostNamePath_pBasicStoreFront = storeHashMap\get(storeFrontData.HOSTNAMEPATH)
+  self.testHomeHostName_pBasicStoreFront = storeHashMap\get(storeFrontData.TESTHOMEHOSTNAME)
+  self.testHomeHostNamePath_pBasicStoreFront = storeHashMap\get(storeFrontData.TESTHOMEHOSTNAMEPATH)
+  self.testHostName_pBasicStoreFront = storeHashMap\get(storeFrontData.TESTHOSTNAME)
+  self.testHostNamePath_pBasicStoreFront = storeHashMap\get(storeFrontData.TESTHOSTNAMEPATH)
+  self.imagePath_pBasicStoreFront = storeHashMap\get(storeFrontData.IMAGEPATH)
+  self.staticPath_pBasicStoreFront = storeHashMap\get(storeFrontData.STATICPATH)
+  self.categoryPath_pBasicStoreFront = storeHashMap\get(storeFrontData.CATEGORYPATH)
+  self.inventoryControl_pBasicStoreFront = storeHashMap\get(storeFrontData.INVENTORYCONTROL)
+  self.subStores_pBasicStoreFront = storeHashMap\get(storeFrontData.SUBSTORES)
+  self.tagLocation_pBasicStoreFront = storeHashMap\get(storeFrontData.TAGLOCATION)
+  self.packageLocation_pBasicStoreFront = storeHashMap\get(storeFrontData.PACKAGELOCATION)
+  self.ftp_pBasicStoreFront = storeHashMap\get(storeFrontData.FTP)
+  self.ftpPath_pBasicStoreFront = storeHashMap\get(storeFrontData.FTPPATH)
+  self.ftpUserName_pBasicStoreFront = storeHashMap\get(storeFrontData.FTPUSERNAME)
+  self.ftpPassword_pBasicStoreFront = storeHashMap\get(storeFrontData.FTPPASSWORD)
+  self.testFtp_pBasicStoreFront = storeHashMap\get(storeFrontData.TESTFTP)
+  self.testFtpPath_pBasicStoreFront = storeHashMap\get(storeFrontData.TESTFTPPATH)
+  self.testFtpUserName_pBasicStoreFront = storeHashMap\get(storeFrontData.TESTFTPUSERNAME)
+  self.testFtpPassword_pBasicStoreFront = storeHashMap\get(storeFrontData.TESTFTPPASSWORD)
+  self.timeCreated_pBasicStoreFront = storeHashMap\get(EntryData.getInstance().TIMECREATED)
+  self.lastModified_pBasicStoreFront = storeHashMap\get(EntryData.getInstance().LASTMODIFIED)
   return self
 BasicStoreFront.getTestHtmlPath = =>
   return URLGLOBALS.getTestHtmlPath() + self\getCurrentHostNamePath()
@@ -253,72 +324,75 @@ BasicStoreFront.getCurrentHomeHostNamePath = =>
     location = self\getHomeHostNamePath()
   return location
 BasicStoreFront.getName = =>
-  return self.name_f
+  return self.name_f_pBasicStoreFront
 BasicStoreFront.getUserName = =>
-  return self.userName
+  return self.userName_pBasicStoreFront
 BasicStoreFront.getBasketName = =>
-  return self.basketName
+  return self.basketName_pBasicStoreFront
 BasicStoreFront.getHomeHostName = =>
-  return self.homeHostName
+  return self.homeHostName_pBasicStoreFront
 BasicStoreFront.getHomeHostNamePath = =>
-  return self.homeHostNamePath
+  return self.homeHostNamePath_pBasicStoreFront
 BasicStoreFront.getHostName = =>
-  return self.hostName
+  return self.hostName_pBasicStoreFront
 BasicStoreFront.getHostNamePath = =>
-  return self.hostNamePath
+  return self.hostNamePath_pBasicStoreFront
 BasicStoreFront.getTestHomeHostName = =>
-  return self.testHomeHostName
+  return self.testHomeHostName_pBasicStoreFront
 BasicStoreFront.getTestHomeHostNamePath = =>
-  return self.testHomeHostNamePath
+  return self.testHomeHostNamePath_pBasicStoreFront
 BasicStoreFront.getTestHostName = =>
-  return self.testHostName
+  return self.testHostName_pBasicStoreFront
 BasicStoreFront.getTestHostNamePath = =>
-  return self.testHostNamePath
+  return self.testHostNamePath_pBasicStoreFront
 BasicStoreFront.getStaticPath = =>
-  return self.staticPath
+  return self.staticPath_pBasicStoreFront
 BasicStoreFront.getCategoryPath = =>
-  return self.categoryPath
+  return self.categoryPath_pBasicStoreFront
 BasicStoreFront.getInventoryControl = =>
-  return self.inventoryControl
+  return self.inventoryControl_pBasicStoreFront
 BasicStoreFront.getSubStores = =>
   jm_fn_3 = ->
     tokenizer = Tokenizer.new(CommonSeps.getInstance().SEMICOLON)
-    subStoreVector = tokenizer\getTokensFromString(self.subStores, BasicArrayListD.new())
+    subStoreVector = tokenizer\getTokensFromString(self.subStores_pBasicStoreFront, BasicArrayListD.new())
     do
       return '__jreturn', subStoreVector
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    error(e, 0)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      error(e, 0)
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
 BasicStoreFront.getTagLocation = =>
-  return self.tagLocation
+  return self.tagLocation_pBasicStoreFront
 BasicStoreFront.getPackageLocation = =>
-  return self.packageLocation
+  return self.packageLocation_pBasicStoreFront
 BasicStoreFront.getFtp = =>
-  return self.ftp
+  return self.ftp_pBasicStoreFront
 BasicStoreFront.getFtpUserName = =>
-  return self.ftpUserName
+  return self.ftpUserName_pBasicStoreFront
 BasicStoreFront.getFtpPassword = =>
-  return self.ftpPassword
+  return self.ftpPassword_pBasicStoreFront
 BasicStoreFront.getTestFtp = =>
-  return self.testFtp
+  return self.testFtp_pBasicStoreFront
 BasicStoreFront.getTestFtpUserName = =>
-  return self.testFtpUserName
+  return self.testFtpUserName_pBasicStoreFront
 BasicStoreFront.getTestFtpPassword = =>
-  return self.testFtpPassword
+  return self.testFtpPassword_pBasicStoreFront
 BasicStoreFront.getFtpPath = =>
-  return self.ftpPath
+  return self.ftpPath_pBasicStoreFront
 BasicStoreFront.getTestFtpPath = =>
-  return self.testFtpPath
+  return self.testFtpPath_pBasicStoreFront
 BasicStoreFront.getTimeCreated = =>
-  return self.timeCreated
+  return self.timeCreated_pBasicStoreFront
 BasicStoreFront.getLastModified = =>
-  return self.lastModified
+  return self.lastModified_pBasicStoreFront
 return BasicStoreFront
 

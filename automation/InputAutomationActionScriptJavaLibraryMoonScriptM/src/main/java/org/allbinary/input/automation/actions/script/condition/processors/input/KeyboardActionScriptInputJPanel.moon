@@ -17,10 +17,13 @@ package.loaded['org.allbinary.input.automation.actions.script.condition.processo
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -115,6 +118,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -126,25 +132,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -155,22 +182,90 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 KeyboardActionScriptInputJPanel.__index = KeyboardActionScriptInputJPanel
 KeyboardActionScriptInputJPanel.className = 'KeyboardActionScriptInputJPanel'
 KeyboardActionScriptInputJPanel.javaClassName = 'org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardActionScriptInputJPanel'
@@ -178,77 +273,77 @@ setmetatable(KeyboardActionScriptInputJPanel, {__index: JPanel})
 KeyboardActionScriptInputJPanel._init_fields = =>
   self.logUtil = LogUtil.getInstance()
   self.commonStrings = CommonStrings.getInstance()
-  if self.keyActionScriptInputInterface == nil
-    self.keyActionScriptInputInterface = nil
-  if self.addKeyJLabel == nil
-    self.addKeyJLabel = nil
-  if self.delayBetweenJLabel == nil
-    self.delayBetweenJLabel = nil
-  if self.delayJTextField == nil
-    self.delayJTextField = nil
-  if self.holdTimeJLabel == nil
-    self.holdTimeJLabel = nil
-  if self.inputAutomationTypeJComboBox == nil
-    self.inputAutomationTypeJComboBox = nil
-  if self.inputTypeJLabel == nil
-    self.inputTypeJLabel = nil
-  if self.jLabel1 == nil
-    self.jLabel1 = nil
-  if self.jPanel1 == nil
-    self.jPanel1 = nil
-  if self.keyActionJButton == nil
-    self.keyActionJButton = nil
-  if self.keyActionJDialog == nil
-    self.keyActionJDialog = nil
-  if self.keyIntegerJComboBox == nil
-    self.keyIntegerJComboBox = nil
-  if self.keyNameJComboBox == nil
-    self.keyNameJComboBox = nil
-  if self.normalJRadioButton == nil
-    self.normalJRadioButton = nil
-  if self.okJButton == nil
-    self.okJButton = nil
-  if self.pressJRadioButton == nil
-    self.pressJRadioButton = nil
-  if self.releaseJRadioButton == nil
-    self.releaseJRadioButton = nil
-  if self.sequenceJRadioButton == nil
-    self.sequenceJRadioButton = nil
-  if self.simultaneousJRadioButton == nil
-    self.simultaneousJRadioButton = nil
-  if self.testJLabel == nil
-    self.testJLabel = nil
-  if self.textJTextField == nil
-    self.textJTextField = nil
-  if self.timeJTextField == nil
-    self.timeJTextField = nil
-  if self.titleJLabel == nil
-    self.titleJLabel = nil
+  if self.keyActionScriptInputInterface_pKeyboardActionScriptInputJPanel == nil
+    self.keyActionScriptInputInterface_pKeyboardActionScriptInputJPanel = nil
+  if self.addKeyJLabel_pKeyboardActionScriptInputJPanel == nil
+    self.addKeyJLabel_pKeyboardActionScriptInputJPanel = nil
+  if self.delayBetweenJLabel_pKeyboardActionScriptInputJPanel == nil
+    self.delayBetweenJLabel_pKeyboardActionScriptInputJPanel = nil
+  if self.delayJTextField_pKeyboardActionScriptInputJPanel == nil
+    self.delayJTextField_pKeyboardActionScriptInputJPanel = nil
+  if self.holdTimeJLabel_pKeyboardActionScriptInputJPanel == nil
+    self.holdTimeJLabel_pKeyboardActionScriptInputJPanel = nil
+  if self.inputAutomationTypeJComboBox_pKeyboardActionScriptInputJPanel == nil
+    self.inputAutomationTypeJComboBox_pKeyboardActionScriptInputJPanel = nil
+  if self.inputTypeJLabel_pKeyboardActionScriptInputJPanel == nil
+    self.inputTypeJLabel_pKeyboardActionScriptInputJPanel = nil
+  if self.jLabel1_pKeyboardActionScriptInputJPanel == nil
+    self.jLabel1_pKeyboardActionScriptInputJPanel = nil
+  if self.jPanel1_pKeyboardActionScriptInputJPanel == nil
+    self.jPanel1_pKeyboardActionScriptInputJPanel = nil
+  if self.keyActionJButton_pKeyboardActionScriptInputJPanel == nil
+    self.keyActionJButton_pKeyboardActionScriptInputJPanel = nil
+  if self.keyActionJDialog_pKeyboardActionScriptInputJPanel == nil
+    self.keyActionJDialog_pKeyboardActionScriptInputJPanel = nil
+  if self.keyIntegerJComboBox_pKeyboardActionScriptInputJPanel == nil
+    self.keyIntegerJComboBox_pKeyboardActionScriptInputJPanel = nil
+  if self.keyNameJComboBox_pKeyboardActionScriptInputJPanel == nil
+    self.keyNameJComboBox_pKeyboardActionScriptInputJPanel = nil
+  if self.normalJRadioButton_pKeyboardActionScriptInputJPanel == nil
+    self.normalJRadioButton_pKeyboardActionScriptInputJPanel = nil
+  if self.okJButton_pKeyboardActionScriptInputJPanel == nil
+    self.okJButton_pKeyboardActionScriptInputJPanel = nil
+  if self.pressJRadioButton_pKeyboardActionScriptInputJPanel == nil
+    self.pressJRadioButton_pKeyboardActionScriptInputJPanel = nil
+  if self.releaseJRadioButton_pKeyboardActionScriptInputJPanel == nil
+    self.releaseJRadioButton_pKeyboardActionScriptInputJPanel = nil
+  if self.sequenceJRadioButton_pKeyboardActionScriptInputJPanel == nil
+    self.sequenceJRadioButton_pKeyboardActionScriptInputJPanel = nil
+  if self.simultaneousJRadioButton_pKeyboardActionScriptInputJPanel == nil
+    self.simultaneousJRadioButton_pKeyboardActionScriptInputJPanel = nil
+  if self.testJLabel_pKeyboardActionScriptInputJPanel == nil
+    self.testJLabel_pKeyboardActionScriptInputJPanel = nil
+  if self.textJTextField_pKeyboardActionScriptInputJPanel == nil
+    self.textJTextField_pKeyboardActionScriptInputJPanel = nil
+  if self.timeJTextField_pKeyboardActionScriptInputJPanel == nil
+    self.timeJTextField_pKeyboardActionScriptInputJPanel = nil
+  if self.titleJLabel_pKeyboardActionScriptInputJPanel == nil
+    self.titleJLabel_pKeyboardActionScriptInputJPanel = nil
   return
 KeyboardActionScriptInputJPanel._jinit = (self, keyActionScriptInputInterface) ->
   java_super_init(JPanel, self)
   KeyboardActionScriptInputJPanel._init_fields(self)
   self.logUtil\putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
   self\initComponents()
-  self.keyActionScriptInputInterface = keyActionScriptInputInterface
+  self.keyActionScriptInputInterface_pKeyboardActionScriptInputJPanel = keyActionScriptInputInterface
   defaultComboBoxModel = DefaultComboBoxModel.new()
   defaultComboBoxModel\addElement(TempInputRobotNames.DX_NAME)
   defaultComboBoxModel\addElement(InputRobot.NAME)
-  self.inputAutomationTypeJComboBox\setModel(defaultComboBoxModel)
-  self.keyNameJComboBox\setModel(KeyNameDefaultComboBoxModelFactory.getInstance())
-  self.keyIntegerJComboBox\setModel(KeyCharDefaultComboBoxModelFactory.getInstance())
-  if self.keyActionScriptInputInterface\isNormal()
-    self.normalJRadioButton\setSelected(true)
-    self.pressJRadioButton\setSelected(false)
-    self.releaseJRadioButton\setSelected(false)
-  elseif self.keyActionScriptInputInterface\isPress()
-    self.normalJRadioButton\setSelected(false)
-    self.pressJRadioButton\setSelected(true)
-    self.releaseJRadioButton\setSelected(false)
-  elseif self.keyActionScriptInputInterface\isRelease()
-    self.normalJRadioButton\setSelected(false)
-    self.pressJRadioButton\setSelected(false)
-    self.releaseJRadioButton\setSelected(true)
+  self.inputAutomationTypeJComboBox_pKeyboardActionScriptInputJPanel\setModel(defaultComboBoxModel)
+  self.keyNameJComboBox_pKeyboardActionScriptInputJPanel\setModel(KeyNameDefaultComboBoxModelFactory.getInstance())
+  self.keyIntegerJComboBox_pKeyboardActionScriptInputJPanel\setModel(KeyCharDefaultComboBoxModelFactory.getInstance())
+  if self.keyActionScriptInputInterface_pKeyboardActionScriptInputJPanel\isNormal()
+    self.normalJRadioButton_pKeyboardActionScriptInputJPanel\setSelected(true)
+    self.pressJRadioButton_pKeyboardActionScriptInputJPanel\setSelected(false)
+    self.releaseJRadioButton_pKeyboardActionScriptInputJPanel\setSelected(false)
+  elseif self.keyActionScriptInputInterface_pKeyboardActionScriptInputJPanel\isPress()
+    self.normalJRadioButton_pKeyboardActionScriptInputJPanel\setSelected(false)
+    self.pressJRadioButton_pKeyboardActionScriptInputJPanel\setSelected(true)
+    self.releaseJRadioButton_pKeyboardActionScriptInputJPanel\setSelected(false)
+  elseif self.keyActionScriptInputInterface_pKeyboardActionScriptInputJPanel\isRelease()
+    self.normalJRadioButton_pKeyboardActionScriptInputJPanel\setSelected(false)
+    self.pressJRadioButton_pKeyboardActionScriptInputJPanel\setSelected(false)
+    self.releaseJRadioButton_pKeyboardActionScriptInputJPanel\setSelected(true)
   self\set()
   return self
 KeyboardActionScriptInputJPanel.new = (...) ->
@@ -256,77 +351,77 @@ KeyboardActionScriptInputJPanel.new = (...) ->
   KeyboardActionScriptInputJPanel._jinit(self, ...)
   return self
 KeyboardActionScriptInputJPanel.set = =>
-  inputTypeComboBoxModel = self.inputAutomationTypeJComboBox\getModel()
-  inputTypeComboBoxModel\setSelectedItem(self.keyActionScriptInputInterface\getInputRobotInterface()\getName())
-  self.textJTextField\setText(self.keyActionScriptInputInterface\getText())
-  self.delayJTextField\setText(tostring(self.keyActionScriptInputInterface\getDelayBetweenKeys()))
-  self.timeJTextField\setText(tostring(self.keyActionScriptInputInterface\getTime()))
-  self.keyActionScriptInputInterface\log()
+  inputTypeComboBoxModel = self.inputAutomationTypeJComboBox_pKeyboardActionScriptInputJPanel\getModel()
+  inputTypeComboBoxModel\setSelectedItem(self.keyActionScriptInputInterface_pKeyboardActionScriptInputJPanel\getInputRobotInterface()\getName())
+  self.textJTextField_pKeyboardActionScriptInputJPanel\setText(self.keyActionScriptInputInterface_pKeyboardActionScriptInputJPanel\getText())
+  self.delayJTextField_pKeyboardActionScriptInputJPanel\setText(require('java.lang.Integer').toString(self.keyActionScriptInputInterface_pKeyboardActionScriptInputJPanel\getDelayBetweenKeys()))
+  self.timeJTextField_pKeyboardActionScriptInputJPanel\setText(require('java.lang.Integer').toString(self.keyActionScriptInputInterface_pKeyboardActionScriptInputJPanel\getTime()))
+  self.keyActionScriptInputInterface_pKeyboardActionScriptInputJPanel\log()
   return
-java_overload(KeyboardActionScriptInputJPanel, 'set', 0)
+java_overload(KeyboardActionScriptInputJPanel, 'set', 0, nil, '')
 KeyboardActionScriptInputJPanel.updateInputType = =>
-  comboBoxModel = self.inputAutomationTypeJComboBox\getModel()
+  comboBoxModel = self.inputAutomationTypeJComboBox_pKeyboardActionScriptInputJPanel\getModel()
   selectedItem = comboBoxModel\getSelectedItem()
   if not (StringValidationUtil.getInstance()\isEmpty(selectedItem))
-    self.keyActionScriptInputInterface\setInputRobotInterface(InputRobotFactory.getInstance()\get(selectedItem))
+    self.keyActionScriptInputInterface_pKeyboardActionScriptInputJPanel\setInputRobotInterface(InputRobotFactory.getInstance()\get(selectedItem))
   return
-java_overload(KeyboardActionScriptInputJPanel, 'updateInputType', 0)
+java_overload(KeyboardActionScriptInputJPanel, 'updateInputType', 0, nil, '')
 KeyboardActionScriptInputJPanel.getSelectedKey = =>
-  comboBoxModel = self.keyNameJComboBox\getModel()
+  comboBoxModel = self.keyNameJComboBox_pKeyboardActionScriptInputJPanel\getModel()
   selectedItem = comboBoxModel\getSelectedItem()
   if not (StringValidationUtil.getInstance()\isEmpty(selectedItem))
     return KeySingletonFactory.getHashtable()\get(selectedItem)
   return nil
-java_overload(KeyboardActionScriptInputJPanel, 'getSelectedKey', 0)
+java_overload(KeyboardActionScriptInputJPanel, 'getSelectedKey', 0, nil, '')
 KeyboardActionScriptInputJPanel.updateKeys = =>
-  text = self.textJTextField\getText()
-  self.keyActionScriptInputInterface\setText(text)
+  text = self.textJTextField_pKeyboardActionScriptInputJPanel\getText()
+  self.keyActionScriptInputInterface_pKeyboardActionScriptInputJPanel\setText(text)
   return
-java_overload(KeyboardActionScriptInputJPanel, 'updateKeys', 0)
+java_overload(KeyboardActionScriptInputJPanel, 'updateKeys', 0, nil, '')
 KeyboardActionScriptInputJPanel.update = =>
   self\updateInputType()
   self\updateKeys()
-  self.keyActionScriptInputInterface\setTime(require('allbinary_java').number_value(tostring(self.timeJTextField\getText()), 'intValue'))
-  self.keyActionScriptInputInterface\log()
+  self.keyActionScriptInputInterface_pKeyboardActionScriptInputJPanel\setTime(require('allbinary_java').number_value(require('java.lang.Integer').valueOf(self.timeJTextField_pKeyboardActionScriptInputJPanel\getText()), 'intValue'))
+  self.keyActionScriptInputInterface_pKeyboardActionScriptInputJPanel\log()
   return
-java_overload(KeyboardActionScriptInputJPanel, 'update', 0)
+java_overload(KeyboardActionScriptInputJPanel, 'update', 0, nil, '')
 KeyboardActionScriptInputJPanel.getKeyActionJDialog = =>
-  return self.keyActionJDialog
-java_overload(KeyboardActionScriptInputJPanel, 'getKeyActionJDialog', 0)
+  return self.keyActionJDialog_pKeyboardActionScriptInputJPanel
+java_overload(KeyboardActionScriptInputJPanel, 'getKeyActionJDialog', 0, nil, '')
 KeyboardActionScriptInputJPanel.setKeyActionJDialog = (keyActionJDialog) =>
-  self.keyActionJDialog = keyActionJDialog
+  self.keyActionJDialog_pKeyboardActionScriptInputJPanel = keyActionJDialog
   return
 do
   jm_fn_3 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'JDialog'))
-  java_overload(KeyboardActionScriptInputJPanel, 'setKeyActionJDialog', 1, jm_fn_3)
+  java_overload(KeyboardActionScriptInputJPanel, 'setKeyActionJDialog', 1, jm_fn_3, 'ClassOrInterfaceType:JDialog')
 KeyboardActionScriptInputJPanel.initComponents = =>
-  self.keyActionJDialog = JDialog.new()
-  self.titleJLabel = JLabel.new()
-  self.addKeyJLabel = JLabel.new()
-  self.keyNameJComboBox = JComboBox.new()
-  self.timeJTextField = JTextField.new()
-  self.holdTimeJLabel = JLabel.new()
-  self.inputAutomationTypeJComboBox = JComboBox.new()
-  self.inputTypeJLabel = JLabel.new()
-  self.delayJTextField = JTextField.new()
-  self.delayBetweenJLabel = JLabel.new()
-  self.testJLabel = JLabel.new()
-  self.textJTextField = JTextField.new()
-  self.pressJRadioButton = JRadioButton.new()
-  self.releaseJRadioButton = JRadioButton.new()
-  self.normalJRadioButton = JRadioButton.new()
-  self.simultaneousJRadioButton = JRadioButton.new()
-  self.sequenceJRadioButton = JRadioButton.new()
-  self.jPanel1 = JPanel.new()
-  self.okJButton = JButton.new()
-  self.keyIntegerJComboBox = JComboBox.new()
-  self.keyActionJButton = JButton.new()
-  self.jLabel1 = JLabel.new()
-  self.keyActionJDialog\setMinimumSize(Dimension.new(255, 280))
-  self.titleJLabel\setHorizontalAlignment(SwingConstants.CENTER)
-  self.titleJLabel\setText('Keyboard Input Options')
-  self.addKeyJLabel\setText('Add Key:')
+  self.keyActionJDialog_pKeyboardActionScriptInputJPanel = JDialog.new()
+  self.titleJLabel_pKeyboardActionScriptInputJPanel = JLabel.new()
+  self.addKeyJLabel_pKeyboardActionScriptInputJPanel = JLabel.new()
+  self.keyNameJComboBox_pKeyboardActionScriptInputJPanel = JComboBox.new()
+  self.timeJTextField_pKeyboardActionScriptInputJPanel = JTextField.new()
+  self.holdTimeJLabel_pKeyboardActionScriptInputJPanel = JLabel.new()
+  self.inputAutomationTypeJComboBox_pKeyboardActionScriptInputJPanel = JComboBox.new()
+  self.inputTypeJLabel_pKeyboardActionScriptInputJPanel = JLabel.new()
+  self.delayJTextField_pKeyboardActionScriptInputJPanel = JTextField.new()
+  self.delayBetweenJLabel_pKeyboardActionScriptInputJPanel = JLabel.new()
+  self.testJLabel_pKeyboardActionScriptInputJPanel = JLabel.new()
+  self.textJTextField_pKeyboardActionScriptInputJPanel = JTextField.new()
+  self.pressJRadioButton_pKeyboardActionScriptInputJPanel = JRadioButton.new()
+  self.releaseJRadioButton_pKeyboardActionScriptInputJPanel = JRadioButton.new()
+  self.normalJRadioButton_pKeyboardActionScriptInputJPanel = JRadioButton.new()
+  self.simultaneousJRadioButton_pKeyboardActionScriptInputJPanel = JRadioButton.new()
+  self.sequenceJRadioButton_pKeyboardActionScriptInputJPanel = JRadioButton.new()
+  self.jPanel1_pKeyboardActionScriptInputJPanel = JPanel.new()
+  self.okJButton_pKeyboardActionScriptInputJPanel = JButton.new()
+  self.keyIntegerJComboBox_pKeyboardActionScriptInputJPanel = JComboBox.new()
+  self.keyActionJButton_pKeyboardActionScriptInputJPanel = JButton.new()
+  self.jLabel1_pKeyboardActionScriptInputJPanel = JLabel.new()
+  self.keyActionJDialog_pKeyboardActionScriptInputJPanel\setMinimumSize(Dimension.new(255, 280))
+  self.titleJLabel_pKeyboardActionScriptInputJPanel\setHorizontalAlignment(SwingConstants.CENTER)
+  self.titleJLabel_pKeyboardActionScriptInputJPanel\setText('Keyboard Input Options')
+  self.addKeyJLabel_pKeyboardActionScriptInputJPanel\setText('Add Key:')
   jm_fn_4 = ->
     java_outer_self = self
     o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index: ActionListener})
@@ -335,19 +430,19 @@ KeyboardActionScriptInputJPanel.initComponents = =>
       return
     jm_fn_5 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-    java_overload(o, 'actionPerformed', 1, jm_fn_5)
+    java_overload(o, 'actionPerformed', 1, jm_fn_5, 'ClassOrInterfaceType:ActionEvent')
     return o
-  self.keyNameJComboBox\addActionListener((jm_fn_4)())
-  self.timeJTextField\setText(CommonPhoneStrings.getInstance().ZERO)
-  self.holdTimeJLabel\setText('Hold Time (ms):')
-  self.inputTypeJLabel\setText('Input Type:')
-  self.delayJTextField\setText(CommonPhoneStrings.getInstance().ZERO)
-  self.delayBetweenJLabel\setText('Delay Between Keys (ms):')
-  self.testJLabel\setText('Text:')
-  self.textJTextField\setText(CommonPhoneStrings.getInstance().ZERO)
-  self.pressJRadioButton\setText('Press')
-  self.pressJRadioButton\setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
-  self.pressJRadioButton\setMargin(Insets.new(0, 0, 0, 0))
+  self.keyNameJComboBox_pKeyboardActionScriptInputJPanel\addActionListener((jm_fn_4)())
+  self.timeJTextField_pKeyboardActionScriptInputJPanel\setText(CommonPhoneStrings.getInstance().ZERO)
+  self.holdTimeJLabel_pKeyboardActionScriptInputJPanel\setText('Hold Time (ms):')
+  self.inputTypeJLabel_pKeyboardActionScriptInputJPanel\setText('Input Type:')
+  self.delayJTextField_pKeyboardActionScriptInputJPanel\setText(CommonPhoneStrings.getInstance().ZERO)
+  self.delayBetweenJLabel_pKeyboardActionScriptInputJPanel\setText('Delay Between Keys (ms):')
+  self.testJLabel_pKeyboardActionScriptInputJPanel\setText('Text:')
+  self.textJTextField_pKeyboardActionScriptInputJPanel\setText(CommonPhoneStrings.getInstance().ZERO)
+  self.pressJRadioButton_pKeyboardActionScriptInputJPanel\setText('Press')
+  self.pressJRadioButton_pKeyboardActionScriptInputJPanel\setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
+  self.pressJRadioButton_pKeyboardActionScriptInputJPanel\setMargin(Insets.new(0, 0, 0, 0))
   jm_fn_6 = ->
     java_outer_self = self
     o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index: ActionListener})
@@ -356,12 +451,12 @@ KeyboardActionScriptInputJPanel.initComponents = =>
       return
     jm_fn_7 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-    java_overload(o, 'actionPerformed', 1, jm_fn_7)
+    java_overload(o, 'actionPerformed', 1, jm_fn_7, 'ClassOrInterfaceType:ActionEvent')
     return o
-  self.pressJRadioButton\addActionListener((jm_fn_6)())
-  self.releaseJRadioButton\setText('Release')
-  self.releaseJRadioButton\setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
-  self.releaseJRadioButton\setMargin(Insets.new(0, 0, 0, 0))
+  self.pressJRadioButton_pKeyboardActionScriptInputJPanel\addActionListener((jm_fn_6)())
+  self.releaseJRadioButton_pKeyboardActionScriptInputJPanel\setText('Release')
+  self.releaseJRadioButton_pKeyboardActionScriptInputJPanel\setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
+  self.releaseJRadioButton_pKeyboardActionScriptInputJPanel\setMargin(Insets.new(0, 0, 0, 0))
   jm_fn_8 = ->
     java_outer_self = self
     o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index: ActionListener})
@@ -370,13 +465,13 @@ KeyboardActionScriptInputJPanel.initComponents = =>
       return
     jm_fn_9 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-    java_overload(o, 'actionPerformed', 1, jm_fn_9)
+    java_overload(o, 'actionPerformed', 1, jm_fn_9, 'ClassOrInterfaceType:ActionEvent')
     return o
-  self.releaseJRadioButton\addActionListener((jm_fn_8)())
-  self.normalJRadioButton\setSelected(true)
-  self.normalJRadioButton\setText('Normal')
-  self.normalJRadioButton\setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
-  self.normalJRadioButton\setMargin(Insets.new(0, 0, 0, 0))
+  self.releaseJRadioButton_pKeyboardActionScriptInputJPanel\addActionListener((jm_fn_8)())
+  self.normalJRadioButton_pKeyboardActionScriptInputJPanel\setSelected(true)
+  self.normalJRadioButton_pKeyboardActionScriptInputJPanel\setText('Normal')
+  self.normalJRadioButton_pKeyboardActionScriptInputJPanel\setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
+  self.normalJRadioButton_pKeyboardActionScriptInputJPanel\setMargin(Insets.new(0, 0, 0, 0))
   jm_fn_10 = ->
     java_outer_self = self
     o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index: ActionListener})
@@ -385,13 +480,13 @@ KeyboardActionScriptInputJPanel.initComponents = =>
       return
     jm_fn_11 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-    java_overload(o, 'actionPerformed', 1, jm_fn_11)
+    java_overload(o, 'actionPerformed', 1, jm_fn_11, 'ClassOrInterfaceType:ActionEvent')
     return o
-  self.normalJRadioButton\addActionListener((jm_fn_10)())
-  self.simultaneousJRadioButton\setSelected(true)
-  self.simultaneousJRadioButton\setText('Simultaneous')
-  self.simultaneousJRadioButton\setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
-  self.simultaneousJRadioButton\setMargin(Insets.new(0, 0, 0, 0))
+  self.normalJRadioButton_pKeyboardActionScriptInputJPanel\addActionListener((jm_fn_10)())
+  self.simultaneousJRadioButton_pKeyboardActionScriptInputJPanel\setSelected(true)
+  self.simultaneousJRadioButton_pKeyboardActionScriptInputJPanel\setText('Simultaneous')
+  self.simultaneousJRadioButton_pKeyboardActionScriptInputJPanel\setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
+  self.simultaneousJRadioButton_pKeyboardActionScriptInputJPanel\setMargin(Insets.new(0, 0, 0, 0))
   jm_fn_12 = ->
     java_outer_self = self
     o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index: ActionListener})
@@ -400,12 +495,12 @@ KeyboardActionScriptInputJPanel.initComponents = =>
       return
     jm_fn_13 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-    java_overload(o, 'actionPerformed', 1, jm_fn_13)
+    java_overload(o, 'actionPerformed', 1, jm_fn_13, 'ClassOrInterfaceType:ActionEvent')
     return o
-  self.simultaneousJRadioButton\addActionListener((jm_fn_12)())
-  self.sequenceJRadioButton\setText('Sequence')
-  self.sequenceJRadioButton\setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
-  self.sequenceJRadioButton\setMargin(Insets.new(0, 0, 0, 0))
+  self.simultaneousJRadioButton_pKeyboardActionScriptInputJPanel\addActionListener((jm_fn_12)())
+  self.sequenceJRadioButton_pKeyboardActionScriptInputJPanel\setText('Sequence')
+  self.sequenceJRadioButton_pKeyboardActionScriptInputJPanel\setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
+  self.sequenceJRadioButton_pKeyboardActionScriptInputJPanel\setMargin(Insets.new(0, 0, 0, 0))
   jm_fn_14 = ->
     java_outer_self = self
     o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index: ActionListener})
@@ -414,11 +509,11 @@ KeyboardActionScriptInputJPanel.initComponents = =>
       return
     jm_fn_15 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-    java_overload(o, 'actionPerformed', 1, jm_fn_15)
+    java_overload(o, 'actionPerformed', 1, jm_fn_15, 'ClassOrInterfaceType:ActionEvent')
     return o
-  self.sequenceJRadioButton\addActionListener((jm_fn_14)())
-  self.okJButton\setText('OK')
-  self.okJButton\setHorizontalTextPosition(SwingConstants.CENTER)
+  self.sequenceJRadioButton_pKeyboardActionScriptInputJPanel\addActionListener((jm_fn_14)())
+  self.okJButton_pKeyboardActionScriptInputJPanel\setText('OK')
+  self.okJButton_pKeyboardActionScriptInputJPanel\setHorizontalTextPosition(SwingConstants.CENTER)
   jm_fn_16 = ->
     java_outer_self = self
     o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index: ActionListener})
@@ -427,10 +522,10 @@ KeyboardActionScriptInputJPanel.initComponents = =>
       return
     jm_fn_17 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-    java_overload(o, 'actionPerformed', 1, jm_fn_17)
+    java_overload(o, 'actionPerformed', 1, jm_fn_17, 'ClassOrInterfaceType:ActionEvent')
     return o
-  self.okJButton\addActionListener((jm_fn_16)())
-  self.jPanel1\add(self.okJButton)
+  self.okJButton_pKeyboardActionScriptInputJPanel\addActionListener((jm_fn_16)())
+  self.jPanel1_pKeyboardActionScriptInputJPanel\add(self.okJButton_pKeyboardActionScriptInputJPanel)
   jm_fn_18 = ->
     java_outer_self = self
     o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index: ActionListener})
@@ -439,15 +534,15 @@ KeyboardActionScriptInputJPanel.initComponents = =>
       return
     jm_fn_19 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-    java_overload(o, 'actionPerformed', 1, jm_fn_19)
+    java_overload(o, 'actionPerformed', 1, jm_fn_19, 'ClassOrInterfaceType:ActionEvent')
     return o
-  self.keyIntegerJComboBox\addActionListener((jm_fn_18)())
-  keyActionJDialogLayout = GroupLayout.new(self.keyActionJDialog\getContentPane())
-  self.keyActionJDialog\getContentPane()\setLayout(keyActionJDialogLayout)
-  keyActionJDialogLayout\setHorizontalGroup(keyActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(keyActionJDialogLayout\createSequentialGroup()\addContainerGap()\addGroup(keyActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(keyActionJDialogLayout\createSequentialGroup()\addGroup(keyActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.LEADING, false)\addComponent(self.addKeyJLabel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, require('java.lang.Short').MAX_VALUE)\addComponent(self.inputTypeJLabel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, require('java.lang.Short').MAX_VALUE))\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addGroup(keyActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.TRAILING)\addComponent(self.inputAutomationTypeJComboBox, 0, 148, require('java.lang.Short').MAX_VALUE)\addComponent(self.textJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 148, require('java.lang.Short').MAX_VALUE)\addGroup(keyActionJDialogLayout\createSequentialGroup()\addComponent(self.keyNameJComboBox, 0, 101, require('java.lang.Short').MAX_VALUE)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addComponent(self.keyIntegerJComboBox, GroupLayout.PREFERRED_SIZE, 41, GroupLayout.PREFERRED_SIZE))))\addComponent(self.testJLabel, GroupLayout.PREFERRED_SIZE, 60, GroupLayout.PREFERRED_SIZE)\addGroup(keyActionJDialogLayout\createSequentialGroup()\addComponent(self.normalJRadioButton)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addComponent(self.pressJRadioButton)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addComponent(self.releaseJRadioButton)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 48, GroupLayout.PREFERRED_SIZE))\addGroup(GroupLayout.Alignment.TRAILING, keyActionJDialogLayout\createSequentialGroup()\addComponent(self.holdTimeJLabel)\addGap(22, 22, 22)\addComponent(self.timeJTextField, GroupLayout.DEFAULT_SIZE, 113, require('java.lang.Short').MAX_VALUE))\addGroup(keyActionJDialogLayout\createSequentialGroup()\addComponent(self.delayBetweenJLabel)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 15, require('java.lang.Short').MAX_VALUE)\addComponent(self.delayJTextField, GroupLayout.PREFERRED_SIZE, 68, GroupLayout.PREFERRED_SIZE))\addGroup(keyActionJDialogLayout\createSequentialGroup()\addComponent(self.simultaneousJRadioButton)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addComponent(self.sequenceJRadioButton)))\addContainerGap())\addComponent(self.titleJLabel, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 229, require('java.lang.Short').MAX_VALUE)\addComponent(self.jPanel1, GroupLayout.DEFAULT_SIZE, 229, require('java.lang.Short').MAX_VALUE))
-  keyActionJDialogLayout\setVerticalGroup(keyActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(keyActionJDialogLayout\createSequentialGroup()\addComponent(self.titleJLabel)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addGroup(keyActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.BASELINE)\addComponent(self.inputTypeJLabel)\addComponent(self.inputAutomationTypeJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addGroup(keyActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.BASELINE)\addComponent(self.addKeyJLabel)\addComponent(self.keyIntegerJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)\addComponent(self.keyNameJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addGroup(keyActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.BASELINE)\addComponent(self.testJLabel)\addComponent(self.textJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addGroup(keyActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.BASELINE)\addComponent(self.pressJRadioButton)\addComponent(self.normalJRadioButton)\addComponent(self.releaseJRadioButton))\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addGroup(keyActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.BASELINE)\addComponent(self.holdTimeJLabel)\addComponent(self.timeJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addGroup(keyActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.BASELINE)\addComponent(self.delayBetweenJLabel)\addComponent(self.delayJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addGroup(keyActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.BASELINE)\addComponent(self.simultaneousJRadioButton)\addComponent(self.sequenceJRadioButton))\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addComponent(self.jPanel1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)\addContainerGap()))
+  self.keyIntegerJComboBox_pKeyboardActionScriptInputJPanel\addActionListener((jm_fn_18)())
+  keyActionJDialogLayout = GroupLayout.new(self.keyActionJDialog_pKeyboardActionScriptInputJPanel\getContentPane())
+  self.keyActionJDialog_pKeyboardActionScriptInputJPanel\getContentPane()\setLayout(keyActionJDialogLayout)
+  keyActionJDialogLayout\setHorizontalGroup(keyActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(keyActionJDialogLayout\createSequentialGroup()\addContainerGap()\addGroup(keyActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(keyActionJDialogLayout\createSequentialGroup()\addGroup(keyActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.LEADING, false)\addComponent(self.addKeyJLabel_pKeyboardActionScriptInputJPanel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, require('java.lang.Short').MAX_VALUE)\addComponent(self.inputTypeJLabel_pKeyboardActionScriptInputJPanel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, require('java.lang.Short').MAX_VALUE))\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addGroup(keyActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.TRAILING)\addComponent(self.inputAutomationTypeJComboBox_pKeyboardActionScriptInputJPanel, 0, 148, require('java.lang.Short').MAX_VALUE)\addComponent(self.textJTextField_pKeyboardActionScriptInputJPanel, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 148, require('java.lang.Short').MAX_VALUE)\addGroup(keyActionJDialogLayout\createSequentialGroup()\addComponent(self.keyNameJComboBox_pKeyboardActionScriptInputJPanel, 0, 101, require('java.lang.Short').MAX_VALUE)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addComponent(self.keyIntegerJComboBox_pKeyboardActionScriptInputJPanel, GroupLayout.PREFERRED_SIZE, 41, GroupLayout.PREFERRED_SIZE))))\addComponent(self.testJLabel_pKeyboardActionScriptInputJPanel, GroupLayout.PREFERRED_SIZE, 60, GroupLayout.PREFERRED_SIZE)\addGroup(keyActionJDialogLayout\createSequentialGroup()\addComponent(self.normalJRadioButton_pKeyboardActionScriptInputJPanel)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addComponent(self.pressJRadioButton_pKeyboardActionScriptInputJPanel)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addComponent(self.releaseJRadioButton_pKeyboardActionScriptInputJPanel)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 48, GroupLayout.PREFERRED_SIZE))\addGroup(GroupLayout.Alignment.TRAILING, keyActionJDialogLayout\createSequentialGroup()\addComponent(self.holdTimeJLabel_pKeyboardActionScriptInputJPanel)\addGap(22, 22, 22)\addComponent(self.timeJTextField_pKeyboardActionScriptInputJPanel, GroupLayout.DEFAULT_SIZE, 113, require('java.lang.Short').MAX_VALUE))\addGroup(keyActionJDialogLayout\createSequentialGroup()\addComponent(self.delayBetweenJLabel_pKeyboardActionScriptInputJPanel)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 15, require('java.lang.Short').MAX_VALUE)\addComponent(self.delayJTextField_pKeyboardActionScriptInputJPanel, GroupLayout.PREFERRED_SIZE, 68, GroupLayout.PREFERRED_SIZE))\addGroup(keyActionJDialogLayout\createSequentialGroup()\addComponent(self.simultaneousJRadioButton_pKeyboardActionScriptInputJPanel)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addComponent(self.sequenceJRadioButton_pKeyboardActionScriptInputJPanel)))\addContainerGap())\addComponent(self.titleJLabel_pKeyboardActionScriptInputJPanel, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 229, require('java.lang.Short').MAX_VALUE)\addComponent(self.jPanel1_pKeyboardActionScriptInputJPanel, GroupLayout.DEFAULT_SIZE, 229, require('java.lang.Short').MAX_VALUE))
+  keyActionJDialogLayout\setVerticalGroup(keyActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(keyActionJDialogLayout\createSequentialGroup()\addComponent(self.titleJLabel_pKeyboardActionScriptInputJPanel)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addGroup(keyActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.BASELINE)\addComponent(self.inputTypeJLabel_pKeyboardActionScriptInputJPanel)\addComponent(self.inputAutomationTypeJComboBox_pKeyboardActionScriptInputJPanel, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addGroup(keyActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.BASELINE)\addComponent(self.addKeyJLabel_pKeyboardActionScriptInputJPanel)\addComponent(self.keyIntegerJComboBox_pKeyboardActionScriptInputJPanel, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)\addComponent(self.keyNameJComboBox_pKeyboardActionScriptInputJPanel, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addGroup(keyActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.BASELINE)\addComponent(self.testJLabel_pKeyboardActionScriptInputJPanel)\addComponent(self.textJTextField_pKeyboardActionScriptInputJPanel, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addGroup(keyActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.BASELINE)\addComponent(self.pressJRadioButton_pKeyboardActionScriptInputJPanel)\addComponent(self.normalJRadioButton_pKeyboardActionScriptInputJPanel)\addComponent(self.releaseJRadioButton_pKeyboardActionScriptInputJPanel))\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addGroup(keyActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.BASELINE)\addComponent(self.holdTimeJLabel_pKeyboardActionScriptInputJPanel)\addComponent(self.timeJTextField_pKeyboardActionScriptInputJPanel, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addGroup(keyActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.BASELINE)\addComponent(self.delayBetweenJLabel_pKeyboardActionScriptInputJPanel)\addComponent(self.delayJTextField_pKeyboardActionScriptInputJPanel, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addGroup(keyActionJDialogLayout\createParallelGroup(GroupLayout.Alignment.BASELINE)\addComponent(self.simultaneousJRadioButton_pKeyboardActionScriptInputJPanel)\addComponent(self.sequenceJRadioButton_pKeyboardActionScriptInputJPanel))\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)\addComponent(self.jPanel1_pKeyboardActionScriptInputJPanel, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)\addContainerGap()))
   self\setMinimumSize(Dimension.new(100, 0))
-  self.keyActionJButton\setText('Edit')
+  self.keyActionJButton_pKeyboardActionScriptInputJPanel\setText('Edit')
   jm_fn_20 = ->
     java_outer_self = self
     o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index: ActionListener})
@@ -456,60 +551,60 @@ KeyboardActionScriptInputJPanel.initComponents = =>
       return
     jm_fn_21 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-    java_overload(o, 'actionPerformed', 1, jm_fn_21)
+    java_overload(o, 'actionPerformed', 1, jm_fn_21, 'ClassOrInterfaceType:ActionEvent')
     return o
-  self.keyActionJButton\addActionListener((jm_fn_20)())
-  self.jLabel1\setText('Key:')
+  self.keyActionJButton_pKeyboardActionScriptInputJPanel\addActionListener((jm_fn_20)())
+  self.jLabel1_pKeyboardActionScriptInputJPanel\setText('Key:')
   layout = GroupLayout.new(self)
   self\setLayout(layout)
-  layout\setHorizontalGroup(layout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(layout\createSequentialGroup()\addComponent(self.jLabel1)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 49, require('java.lang.Short').MAX_VALUE)\addComponent(self.keyActionJButton)))
-  layout\setVerticalGroup(layout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(layout\createParallelGroup(GroupLayout.Alignment.BASELINE)\addComponent(self.jLabel1)\addComponent(self.keyActionJButton)))
+  layout\setHorizontalGroup(layout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(layout\createSequentialGroup()\addComponent(self.jLabel1_pKeyboardActionScriptInputJPanel)\addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 49, require('java.lang.Short').MAX_VALUE)\addComponent(self.keyActionJButton_pKeyboardActionScriptInputJPanel)))
+  layout\setVerticalGroup(layout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(layout\createParallelGroup(GroupLayout.Alignment.BASELINE)\addComponent(self.jLabel1_pKeyboardActionScriptInputJPanel)\addComponent(self.keyActionJButton_pKeyboardActionScriptInputJPanel)))
   return
-java_overload(KeyboardActionScriptInputJPanel, 'initComponents', 0)
+java_overload(KeyboardActionScriptInputJPanel, 'initComponents', 0, nil, '')
 KeyboardActionScriptInputJPanel.prependText = (integer) =>
   if not rawequal(integer, nil)
-    newKey = require('allbinary_java').to_string(require('allbinary_java').to_string('&#') .. require('allbinary_java').to_string(tostring(integer))) .. require('allbinary_java').to_string(';')
-    self.textJTextField\setText(require('allbinary_java').to_string(newKey) .. require('allbinary_java').to_string(self.textJTextField\getText()))
+    newKey = '&#' .. require('allbinary_java').to_string(require('allbinary_java').to_string(integer)) .. ';'
+    self.textJTextField_pKeyboardActionScriptInputJPanel\setText(require('allbinary_java').to_string(newKey) .. require('allbinary_java').to_string(self.textJTextField_pKeyboardActionScriptInputJPanel\getText()))
   return
 do
   jm_fn_22 = (java_a1) ->
     return true and (java_a1 == nil or math.type(java_a1) == 'integer')
-  java_overload(KeyboardActionScriptInputJPanel, 'prependText', 1, jm_fn_22)
+  java_overload(KeyboardActionScriptInputJPanel, 'prependText', 1, jm_fn_22, 'ClassOrInterfaceType:Integer')
 KeyboardActionScriptInputJPanel.keyIntegerJComboBoxActionPerformed = (evt) =>
-  self.keyIntegerJComboBox\getSelectedIndex()
-  self.keyNameJComboBox\setSelectedIndex(self.keyIntegerJComboBox\getSelectedIndex())
+  self.keyIntegerJComboBox_pKeyboardActionScriptInputJPanel\getSelectedIndex()
+  self.keyNameJComboBox_pKeyboardActionScriptInputJPanel\setSelectedIndex(self.keyIntegerJComboBox_pKeyboardActionScriptInputJPanel\getSelectedIndex())
   return
 do
   jm_fn_23 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-  java_overload(KeyboardActionScriptInputJPanel, 'keyIntegerJComboBoxActionPerformed', 1, jm_fn_23)
+  java_overload(KeyboardActionScriptInputJPanel, 'keyIntegerJComboBoxActionPerformed', 1, jm_fn_23, 'ClassOrInterfaceType:ActionEvent')
 KeyboardActionScriptInputJPanel.sequenceJRadioButtonActionPerformed = (evt) =>
-  if self.sequenceJRadioButton\isSelected()
-    self.delayJTextField\setText(CommonPhoneStrings.getInstance().ONE)
-    self.simultaneousJRadioButton\setSelected(false)
+  if self.sequenceJRadioButton_pKeyboardActionScriptInputJPanel\isSelected()
+    self.delayJTextField_pKeyboardActionScriptInputJPanel\setText(CommonPhoneStrings.getInstance().ONE)
+    self.simultaneousJRadioButton_pKeyboardActionScriptInputJPanel\setSelected(false)
   return
 do
   jm_fn_24 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-  java_overload(KeyboardActionScriptInputJPanel, 'sequenceJRadioButtonActionPerformed', 1, jm_fn_24)
+  java_overload(KeyboardActionScriptInputJPanel, 'sequenceJRadioButtonActionPerformed', 1, jm_fn_24, 'ClassOrInterfaceType:ActionEvent')
 KeyboardActionScriptInputJPanel.simultaneousJRadioButtonActionPerformed = (evt) =>
-  if self.simultaneousJRadioButton\isSelected()
-    self.delayJTextField\setText(CommonPhoneStrings.getInstance().ZERO)
-    self.sequenceJRadioButton\setSelected(false)
+  if self.simultaneousJRadioButton_pKeyboardActionScriptInputJPanel\isSelected()
+    self.delayJTextField_pKeyboardActionScriptInputJPanel\setText(CommonPhoneStrings.getInstance().ZERO)
+    self.sequenceJRadioButton_pKeyboardActionScriptInputJPanel\setSelected(false)
   return
 do
   jm_fn_25 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-  java_overload(KeyboardActionScriptInputJPanel, 'simultaneousJRadioButtonActionPerformed', 1, jm_fn_25)
+  java_overload(KeyboardActionScriptInputJPanel, 'simultaneousJRadioButtonActionPerformed', 1, jm_fn_25, 'ClassOrInterfaceType:ActionEvent')
 KeyboardActionScriptInputJPanel.keyNameJComboBoxActionPerformed = (evt) =>
   integer = self\getSelectedKey()
   self\prependText(integer)
-  self.keyIntegerJComboBox\setSelectedIndex(self.keyNameJComboBox\getSelectedIndex())
+  self.keyIntegerJComboBox_pKeyboardActionScriptInputJPanel\setSelectedIndex(self.keyNameJComboBox_pKeyboardActionScriptInputJPanel\getSelectedIndex())
   return
 do
   jm_fn_26 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-  java_overload(KeyboardActionScriptInputJPanel, 'keyNameJComboBoxActionPerformed', 1, jm_fn_26)
+  java_overload(KeyboardActionScriptInputJPanel, 'keyNameJComboBoxActionPerformed', 1, jm_fn_26, 'ClassOrInterfaceType:ActionEvent')
 KeyboardActionScriptInputJPanel.okJButtonActionPerformed = (evt) =>
   jm_fn_27 = ->
     self\update()
@@ -517,53 +612,56 @@ KeyboardActionScriptInputJPanel.okJButtonActionPerformed = (evt) =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_27)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, 'okButtonActionPerformed', e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings.EXCEPTION, self, 'okButtonActionPerformed', e)
+  if not try_ok
+    error(try_error, 0)
   return
 do
   jm_fn_28 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-  java_overload(KeyboardActionScriptInputJPanel, 'okJButtonActionPerformed', 1, jm_fn_28)
+  java_overload(KeyboardActionScriptInputJPanel, 'okJButtonActionPerformed', 1, jm_fn_28, 'ClassOrInterfaceType:ActionEvent')
 KeyboardActionScriptInputJPanel.keyActionJButtonActionPerformed = (evt) =>
   self\getKeyActionJDialog()\setVisible(true)
   return
 do
   jm_fn_29 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-  java_overload(KeyboardActionScriptInputJPanel, 'keyActionJButtonActionPerformed', 1, jm_fn_29)
+  java_overload(KeyboardActionScriptInputJPanel, 'keyActionJButtonActionPerformed', 1, jm_fn_29, 'ClassOrInterfaceType:ActionEvent')
 KeyboardActionScriptInputJPanel.normalJRadioButtonActionPerformed = (evt) =>
-  if self.normalJRadioButton\isSelected()
-    self.keyActionScriptInputInterface\setNormal()
-    self.pressJRadioButton\setSelected(false)
-    self.releaseJRadioButton\setSelected(false)
+  if self.normalJRadioButton_pKeyboardActionScriptInputJPanel\isSelected()
+    self.keyActionScriptInputInterface_pKeyboardActionScriptInputJPanel\setNormal()
+    self.pressJRadioButton_pKeyboardActionScriptInputJPanel\setSelected(false)
+    self.releaseJRadioButton_pKeyboardActionScriptInputJPanel\setSelected(false)
   return
 do
   jm_fn_30 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-  java_overload(KeyboardActionScriptInputJPanel, 'normalJRadioButtonActionPerformed', 1, jm_fn_30)
+  java_overload(KeyboardActionScriptInputJPanel, 'normalJRadioButtonActionPerformed', 1, jm_fn_30, 'ClassOrInterfaceType:ActionEvent')
 KeyboardActionScriptInputJPanel.releaseJRadioButtonActionPerformed = (evt) =>
-  if self.releaseJRadioButton\isSelected()
-    self.keyActionScriptInputInterface\setRelease(true)
-    self.keyActionScriptInputInterface\setPress(false)
-    self.pressJRadioButton\setSelected(false)
-    self.normalJRadioButton\setSelected(false)
+  if self.releaseJRadioButton_pKeyboardActionScriptInputJPanel\isSelected()
+    self.keyActionScriptInputInterface_pKeyboardActionScriptInputJPanel\setRelease(true)
+    self.keyActionScriptInputInterface_pKeyboardActionScriptInputJPanel\setPress(false)
+    self.pressJRadioButton_pKeyboardActionScriptInputJPanel\setSelected(false)
+    self.normalJRadioButton_pKeyboardActionScriptInputJPanel\setSelected(false)
   return
 do
   jm_fn_31 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-  java_overload(KeyboardActionScriptInputJPanel, 'releaseJRadioButtonActionPerformed', 1, jm_fn_31)
+  java_overload(KeyboardActionScriptInputJPanel, 'releaseJRadioButtonActionPerformed', 1, jm_fn_31, 'ClassOrInterfaceType:ActionEvent')
 KeyboardActionScriptInputJPanel.pressJRadioButtonActionPerformed = (evt) =>
-  if self.pressJRadioButton\isSelected()
-    self.keyActionScriptInputInterface\setPress(true)
-    self.keyActionScriptInputInterface\setRelease(false)
-    self.releaseJRadioButton\setSelected(false)
-    self.normalJRadioButton\setSelected(false)
+  if self.pressJRadioButton_pKeyboardActionScriptInputJPanel\isSelected()
+    self.keyActionScriptInputInterface_pKeyboardActionScriptInputJPanel\setPress(true)
+    self.keyActionScriptInputInterface_pKeyboardActionScriptInputJPanel\setRelease(false)
+    self.releaseJRadioButton_pKeyboardActionScriptInputJPanel\setSelected(false)
+    self.normalJRadioButton_pKeyboardActionScriptInputJPanel\setSelected(false)
   return
 do
   jm_fn_32 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-  java_overload(KeyboardActionScriptInputJPanel, 'pressJRadioButtonActionPerformed', 1, jm_fn_32)
+  java_overload(KeyboardActionScriptInputJPanel, 'pressJRadioButtonActionPerformed', 1, jm_fn_32, 'ClassOrInterfaceType:ActionEvent')
 return KeyboardActionScriptInputJPanel
 

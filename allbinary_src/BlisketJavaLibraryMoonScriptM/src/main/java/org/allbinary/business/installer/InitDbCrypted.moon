@@ -17,10 +17,13 @@ package.loaded['org.allbinary.business.installer.InitDbCrypted'] = InitDbCrypted
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -117,6 +120,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -128,25 +134,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -157,39 +184,107 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 InitDbCrypted.__index = InitDbCrypted
 InitDbCrypted.className = 'InitDbCrypted'
 InitDbCrypted.javaClassName = 'org.allbinary.business.installer.InitDbCrypted'
 setmetatable(InitDbCrypted, {__index: AbDatabaseManagement})
 InitDbCrypted._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  if self.userDbInitInfo == nil
-    self.userDbInitInfo = nil
-  if self.inventoryDbInitInfo == nil
-    self.inventoryDbInitInfo = nil
-  if self.historyDbInitInfo == nil
-    self.historyDbInitInfo = nil
-  if self.staticpagesDbInitInfo == nil
-    self.staticpagesDbInitInfo = nil
-  if self.logDbInitInfo == nil
-    self.logDbInitInfo = nil
-  self.SQL_FILE = 'initWeblisket.sql'
+  if self.userDbInitInfo_pInitDbCrypted == nil
+    self.userDbInitInfo_pInitDbCrypted = nil
+  if self.inventoryDbInitInfo_pInitDbCrypted == nil
+    self.inventoryDbInitInfo_pInitDbCrypted = nil
+  if self.historyDbInitInfo_pInitDbCrypted == nil
+    self.historyDbInitInfo_pInitDbCrypted = nil
+  if self.staticpagesDbInitInfo_pInitDbCrypted == nil
+    self.staticpagesDbInitInfo_pInitDbCrypted = nil
+  if self.logDbInitInfo_pInitDbCrypted == nil
+    self.logDbInitInfo_pInitDbCrypted = nil
+  self.SQL_FILE_pInitDbCrypted = 'initWeblisket.sql'
   return
 InitDbCrypted._jinit = (self, databaseConnectionInfoInterface) ->
   java_super_init(AbDatabaseManagement, self, databaseConnectionInfoInterface)
@@ -202,42 +297,42 @@ InitDbCrypted.new = (...) ->
 InitDbCrypted.addUsers = =>
   jm_fn_3 = ->
     self.logUtil\putF(self.commonStrings.START, self, self.METHOD_ADD_USERS)
-    self.userDbInitInfo = UserDbInitInfo.new()
-    self.inventoryDbInitInfo = InventoryDbInitInfo.new()
-    self.historyDbInitInfo = HistoryDbInitInfo.new()
-    self.staticpagesDbInitInfo = StaticPagesDbInitInfo.new()
-    self.logDbInitInfo = LogDbInitInfo.new()
-    CUSTOMERDB = self.userDbInitInfo\getName()
-    CUSTOMERDBUSER = self.userDbInitInfo\getUserName()
-    CUSTOMERDBPASSWORD = self.userDbInitInfo\getPassword()
+    self.userDbInitInfo_pInitDbCrypted = UserDbInitInfo.new()
+    self.inventoryDbInitInfo_pInitDbCrypted = InventoryDbInitInfo.new()
+    self.historyDbInitInfo_pInitDbCrypted = HistoryDbInitInfo.new()
+    self.staticpagesDbInitInfo_pInitDbCrypted = StaticPagesDbInitInfo.new()
+    self.logDbInitInfo_pInitDbCrypted = LogDbInitInfo.new()
+    CUSTOMERDB = self.userDbInitInfo_pInitDbCrypted\getName()
+    CUSTOMERDBUSER = self.userDbInitInfo_pInitDbCrypted\getUserName()
+    CUSTOMERDBPASSWORD = self.userDbInitInfo_pInitDbCrypted\getPassword()
     if not (self\addDbUser(CUSTOMERDB, CUSTOMERDBUSER, CUSTOMERDBPASSWORD))
       self.logUtil\putF(require('allbinary_java').to_string(self.UNABLE_TO_CREATE_USER) .. require('allbinary_java').to_string(CUSTOMERDBUSER), self, self.METHOD_ADD_USERS)
       do
         return '__jreturn', false
-    INVENTORYDB = self.inventoryDbInitInfo\getName()
-    INVENTORYDBUSER = self.inventoryDbInitInfo\getUserName()
-    INVENTORYDBPASSWORD = self.inventoryDbInitInfo\getPassword()
+    INVENTORYDB = self.inventoryDbInitInfo_pInitDbCrypted\getName()
+    INVENTORYDBUSER = self.inventoryDbInitInfo_pInitDbCrypted\getUserName()
+    INVENTORYDBPASSWORD = self.inventoryDbInitInfo_pInitDbCrypted\getPassword()
     if not (self\addDbUser(INVENTORYDB, INVENTORYDBUSER, INVENTORYDBPASSWORD))
       self.logUtil\putF(require('allbinary_java').to_string(self.UNABLE_TO_CREATE_USER) .. require('allbinary_java').to_string(INVENTORYDBUSER), self, self.METHOD_ADD_USERS)
       do
         return '__jreturn', false
-    HISTORYDB = self.historyDbInitInfo\getName()
-    HISTORYDBUSER = self.historyDbInitInfo\getUserName()
-    HISTORYDBPASSWORD = self.historyDbInitInfo\getPassword()
+    HISTORYDB = self.historyDbInitInfo_pInitDbCrypted\getName()
+    HISTORYDBUSER = self.historyDbInitInfo_pInitDbCrypted\getUserName()
+    HISTORYDBPASSWORD = self.historyDbInitInfo_pInitDbCrypted\getPassword()
     if not (self\addDbUser(HISTORYDB, HISTORYDBUSER, HISTORYDBPASSWORD))
       self.logUtil\putF(require('allbinary_java').to_string(self.UNABLE_TO_CREATE_USER) .. require('allbinary_java').to_string(HISTORYDBUSER), self, self.METHOD_ADD_USERS)
       do
         return '__jreturn', false
-    STATICPAGESDB = self.staticpagesDbInitInfo\getName()
-    STATICPAGESDBUSER = self.staticpagesDbInitInfo\getUserName()
-    STATICPAGESDBPASSWORD = self.staticpagesDbInitInfo\getPassword()
+    STATICPAGESDB = self.staticpagesDbInitInfo_pInitDbCrypted\getName()
+    STATICPAGESDBUSER = self.staticpagesDbInitInfo_pInitDbCrypted\getUserName()
+    STATICPAGESDBPASSWORD = self.staticpagesDbInitInfo_pInitDbCrypted\getPassword()
     if not (self\addDbUser(STATICPAGESDB, STATICPAGESDBUSER, STATICPAGESDBPASSWORD))
       self.logUtil\putF(require('allbinary_java').to_string(self.UNABLE_TO_CREATE_USER) .. require('allbinary_java').to_string(STATICPAGESDBUSER), self, self.METHOD_ADD_USERS)
       do
         return '__jreturn', false
-    LOGDB = self.logDbInitInfo\getName()
-    LOGDBUSER = self.logDbInitInfo\getUserName()
-    LOGDBPASSWORD = self.logDbInitInfo\getPassword()
+    LOGDB = self.logDbInitInfo_pInitDbCrypted\getName()
+    LOGDBUSER = self.logDbInitInfo_pInitDbCrypted\getUserName()
+    LOGDBPASSWORD = self.logDbInitInfo_pInitDbCrypted\getPassword()
     if not (self\addDbUser(LOGDB, LOGDBUSER, LOGDBPASSWORD))
       self.logUtil\putF(require('allbinary_java').to_string(self.UNABLE_TO_CREATE_USER) .. require('allbinary_java').to_string(LOGDBUSER), self, self.METHOD_ADD_USERS)
       do
@@ -248,66 +343,72 @@ InitDbCrypted.addUsers = =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, self.METHOD_ADD_USERS, e)
-    return true
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings.EXCEPTION, self, self.METHOD_ADD_USERS, e)
+      return true
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-java_overload(InitDbCrypted, 'addUsers', 0)
+java_overload(InitDbCrypted, 'addUsers', 0, nil, '')
 InitDbCrypted.addDatabases = =>
   jm_fn_4 = ->
     self.logUtil\putF(self.commonStrings.START, self, self.METHOD_ADD_DATABASES)
-    self.userDbInitInfo = UserDbInitInfo.new()
-    self.inventoryDbInitInfo = InventoryDbInitInfo.new()
-    self.historyDbInitInfo = HistoryDbInitInfo.new()
-    self.staticpagesDbInitInfo = StaticPagesDbInitInfo.new()
-    self.logDbInitInfo = LogDbInitInfo.new()
-    CUSTOMERDB = self.userDbInitInfo\getName()
+    self.userDbInitInfo_pInitDbCrypted = UserDbInitInfo.new()
+    self.inventoryDbInitInfo_pInitDbCrypted = InventoryDbInitInfo.new()
+    self.historyDbInitInfo_pInitDbCrypted = HistoryDbInitInfo.new()
+    self.staticpagesDbInitInfo_pInitDbCrypted = StaticPagesDbInitInfo.new()
+    self.logDbInitInfo_pInitDbCrypted = LogDbInitInfo.new()
+    CUSTOMERDB = self.userDbInitInfo_pInitDbCrypted\getName()
     if not (self\addDb(CUSTOMERDB))
       self.logUtil\putF(require('allbinary_java').to_string(self.UNABLE_TO_CREATE_DATABASE) .. require('allbinary_java').to_string(CUSTOMERDB), self, self.METHOD_ADD_DATABASES)
       do
         return '__jreturn', false
-    INVENTORYDB = self.inventoryDbInitInfo\getName()
+    INVENTORYDB = self.inventoryDbInitInfo_pInitDbCrypted\getName()
     if not (self\addDb(INVENTORYDB))
       self.logUtil\putF(require('allbinary_java').to_string(self.UNABLE_TO_CREATE_DATABASE) .. require('allbinary_java').to_string(INVENTORYDB), self, self.METHOD_ADD_DATABASES)
       do
         return '__jreturn', false
-    HISTORYDB = self.historyDbInitInfo\getName()
+    HISTORYDB = self.historyDbInitInfo_pInitDbCrypted\getName()
     if not (self\addDb(HISTORYDB))
       self.logUtil\putF(require('allbinary_java').to_string(self.UNABLE_TO_CREATE_DATABASE) .. require('allbinary_java').to_string(HISTORYDB), self, self.METHOD_ADD_DATABASES)
       do
         return '__jreturn', false
-    STATICPAGESDB = self.staticpagesDbInitInfo\getName()
+    STATICPAGESDB = self.staticpagesDbInitInfo_pInitDbCrypted\getName()
     if not (self\addDb(STATICPAGESDB))
       self.logUtil\putF(require('allbinary_java').to_string(self.UNABLE_TO_CREATE_DATABASE) .. require('allbinary_java').to_string(STATICPAGESDB), self, self.METHOD_ADD_DATABASES)
       do
         return '__jreturn', false
-    LOGDB = self.logDbInitInfo\getName()
+    LOGDB = self.logDbInitInfo_pInitDbCrypted\getName()
     if not (self\addDb(LOGDB))
       self.logUtil\putF(require('allbinary_java').to_string(self.UNABLE_TO_CREATE_DATABASE) .. require('allbinary_java').to_string(LOGDB), self, self.METHOD_ADD_DATABASES)
       do
         return '__jreturn', false
-    file = FileFactory.getInstance()\getInstance(self.SQL_FILE)
+    file = FileFactory.getInstance()\getInstance(self.SQL_FILE_pInitDbCrypted)
     file\createNewFile()
     idOutData = DataOutputStreamFactory.getInstance()\getInstanceForAbFile(file)
-    idOutData\writeBytes(tostring(self.sqlCommandLog))
+    idOutData\writeBytes(require('allbinary_java').to_string(self.sqlCommandLog))
     do
       return '__jreturn', true
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, self.METHOD_ADD_DATABASES, e)
-    return true
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings.EXCEPTION, self, self.METHOD_ADD_DATABASES, e)
+      return true
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-java_overload(InitDbCrypted, 'addDatabases', 0)
+java_overload(InitDbCrypted, 'addDatabases', 0, nil, '')
 InitDbCrypted.addTables = =>
   jm_fn_5 = ->
     stringBuffer = StringMaker.new()
@@ -328,20 +429,23 @@ InitDbCrypted.addTables = =>
     stringBuffer\append(LogTableEntityFactory.getInstance()\getLogTableEntityInstance()\createTable())
     stringBuffer\append(StaticPagesEntityFactory.getInstance()\getStaticPagesEntityInstance()\createTable())
     stringBuffer\append(TransformInfoEntityBuilder.getInstance()\createTable())
-    self.logUtil\putF(require('allbinary_java').to_string(self.ADD_TABLES_RESULTS_LABEL) .. require('allbinary_java').to_string(tostring(stringBuffer)), self, self.METHOD_ADD_TABLES)
+    self.logUtil\putF(require('allbinary_java').to_string(self.ADD_TABLES_RESULTS_LABEL) .. require('allbinary_java').to_string(require('allbinary_java').to_string(stringBuffer)), self, self.METHOD_ADD_TABLES)
     do
       return '__jreturn', true
     return
   try_ok, try_error, try_value = pcall(jm_fn_5)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, self.METHOD_ADD_TABLES, e)
-    return false
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings.EXCEPTION, self, self.METHOD_ADD_TABLES, e)
+      return false
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-java_overload(InitDbCrypted, 'addTables', 0)
+java_overload(InitDbCrypted, 'addTables', 0, nil, '')
 return InitDbCrypted
 

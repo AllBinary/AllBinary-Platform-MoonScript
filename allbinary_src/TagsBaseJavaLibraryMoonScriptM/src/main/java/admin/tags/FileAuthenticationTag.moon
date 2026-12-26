@@ -17,10 +17,13 @@ package.loaded['admin.tags.FileAuthenticationTag'] = FileAuthenticationTag
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -109,6 +112,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -120,25 +126,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -149,22 +176,90 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 FileAuthenticationTag.__index = FileAuthenticationTag
 FileAuthenticationTag.className = 'FileAuthenticationTag'
 FileAuthenticationTag.javaClassName = 'admin.tags.FileAuthenticationTag'
@@ -210,35 +305,35 @@ FileAuthenticationTag.setCommand = (command) =>
 do
   jm_fn_3 = (java_a1) ->
     return true and (java_a1 == nil or type(java_a1) == 'string')
-  java_overload(FileAuthenticationTag, 'setCommand', 1, jm_fn_3)
+  java_overload(FileAuthenticationTag, 'setCommand', 1, jm_fn_3, 'ClassOrInterfaceType:String')
 FileAuthenticationTag.setUserName = (userName) =>
   self.userName = userName
   return
 do
   jm_fn_4 = (java_a1) ->
     return true and (java_a1 == nil or type(java_a1) == 'string')
-  java_overload(FileAuthenticationTag, 'setUserName', 1, jm_fn_4)
+  java_overload(FileAuthenticationTag, 'setUserName', 1, jm_fn_4, 'ClassOrInterfaceType:String')
 FileAuthenticationTag.setPassword = (value) =>
   self.password = value
   return
 do
   jm_fn_5 = (java_a1) ->
     return true and (java_a1 == nil or type(java_a1) == 'string')
-  java_overload(FileAuthenticationTag, 'setPassword', 1, jm_fn_5)
+  java_overload(FileAuthenticationTag, 'setPassword', 1, jm_fn_5, 'ClassOrInterfaceType:String')
 FileAuthenticationTag.setNewPassword = (value) =>
   self.newPassword_f = value
   return
 do
   jm_fn_6 = (java_a1) ->
     return true and (java_a1 == nil or type(java_a1) == 'string')
-  java_overload(FileAuthenticationTag, 'setNewPassword', 1, jm_fn_6)
+  java_overload(FileAuthenticationTag, 'setNewPassword', 1, jm_fn_6, 'ClassOrInterfaceType:String')
 FileAuthenticationTag.setRoles = (values) =>
   self.roles = values
   return
 do
   jm_fn_7 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'BasicArrayList'))
-  java_overload(FileAuthenticationTag, 'setRoles', 1, jm_fn_7)
+  java_overload(FileAuthenticationTag, 'setRoles', 1, jm_fn_7, 'ClassOrInterfaceType:BasicArrayList')
 FileAuthenticationTag.makeSessionValid = (storedRole, userName) =>
   self.weblisketSession\setAuthenticated()
   self.weblisketSession\setRole(storedRole)
@@ -249,7 +344,7 @@ FileAuthenticationTag.makeSessionValid = (storedRole, userName) =>
 do
   jm_fn_8 = (java_a1, java_a2) ->
     return true and (java_a1 == nil or java_is(java_a1, 'BasicUserRole')) and (java_a2 == nil or type(java_a2) == 'string')
-  java_overload(FileAuthenticationTag, 'makeSessionValid', 2, jm_fn_8)
+  java_overload(FileAuthenticationTag, 'makeSessionValid', 2, jm_fn_8, 'ClassOrInterfaceType:BasicUserRole,ClassOrInterfaceType:String')
 FileAuthenticationTag.getFormData = =>
   self.authenticated = self.weblisketSession\getAuthentication()
   self.sessionUserName = self.weblisketSession\getUserName()
@@ -257,14 +352,14 @@ FileAuthenticationTag.getFormData = =>
   self.attemptsInteger = self.weblisketSession\getAttempts()
   self.timeout = self.weblisketSession\getTimeout()
   return
-java_overload(FileAuthenticationTag, 'getFormData', 0)
+java_overload(FileAuthenticationTag, 'getFormData', 0, nil, '')
 FileAuthenticationTag.nextAttempt = =>
   if (not rawequal(self.attemptsInteger, nil)) and require('allbinary_java').number_value(self.attemptsInteger, 'intValue') > 0
-    self.weblisketSession\setAttempts(require('allbinary_java').number_value(self.attemptsInteger, 'intValue') + 1)
+    self.weblisketSession\setAttempts((((require('allbinary_java').number_value(self.attemptsInteger, 'intValue') + 1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
   else
     self.weblisketSession\setAttempts(1)
   return
-java_overload(FileAuthenticationTag, 'nextAttempt', 0)
+java_overload(FileAuthenticationTag, 'nextAttempt', 0, nil, '')
 FileAuthenticationTag.changePassword = =>
   jm_fn_9 = ->
     userName = self.request\getParameter(WeblisketSessionData.REMOVABLEUSERNAME)
@@ -287,14 +382,23 @@ FileAuthenticationTag.changePassword = =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_9)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    error(e, 0)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'LicensingException')
+      try_ok = true
+      e = try_error
+      error(e, 0)
+    elseif require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)
+        self.logUtil\put(self.commonStrings.EXCEPTION, self, 'invalidateSession()', e)
+      return false
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-java_overload(FileAuthenticationTag, 'changePassword', 0)
+java_overload(FileAuthenticationTag, 'changePassword', 0, nil, '')
 FileAuthenticationTag.invalidateSession = =>
   jm_fn_10 = ->
     self.weblisketSession\clear()
@@ -303,16 +407,19 @@ FileAuthenticationTag.invalidateSession = =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_10)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)
-      self.logUtil\put(self.commonStrings.EXCEPTION, self, 'invalidateSession()', e)
-    return TagSupport.SKIP_BODY
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)
+        self.logUtil\put(self.commonStrings.EXCEPTION, self, 'invalidateSession()', e)
+      return TagSupport.SKIP_BODY
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-java_overload(FileAuthenticationTag, 'invalidateSession', 0)
+java_overload(FileAuthenticationTag, 'invalidateSession', 0, nil, '')
 FileAuthenticationTag.isSessionOld = =>
   jm_fn_11 = ->
     if not rawequal(self.role, nil)
@@ -329,7 +436,7 @@ FileAuthenticationTag.isSessionOld = =>
           stringBuffer\appendlong(timeFirst)
           stringBuffer\append(' > ')
           stringBuffer\appendlong(timeCreated)
-          self.logUtil\putF(tostring(stringBuffer), self, 'isSessionOld()')
+          self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, 'isSessionOld()')
         do
           return '__jreturn', true
     else
@@ -340,16 +447,19 @@ FileAuthenticationTag.isSessionOld = =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_11)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)
-      self.logUtil\put(self.commonStrings.EXCEPTION, self, 'isSessionOld()', e)
-    return false
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)
+        self.logUtil\put(self.commonStrings.EXCEPTION, self, 'isSessionOld()', e)
+      return false
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-java_overload(FileAuthenticationTag, 'isSessionOld', 0)
+java_overload(FileAuthenticationTag, 'isSessionOld', 0, nil, '')
 FileAuthenticationTag.isRarelyUsedSession = =>
   if not rawequal(self.role, nil)
     timeCreated = self.weblisketSession\getCreationTime()
@@ -365,12 +475,12 @@ FileAuthenticationTag.isRarelyUsedSession = =>
       stringBuffer\appendlong(timeFirst)
       stringBuffer\append(' > ')
       stringBuffer\appendlong(timePassed)
-      self.logUtil\putF(tostring(stringBuffer), self, 'isRarelyUsedSession()')
+      self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, 'isRarelyUsedSession()')
   else
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().AUTHENTICATION)
       self.logUtil\putF('Role Is Not In Session', self, 'isRarelyUsedSession()')
   return false
-java_overload(FileAuthenticationTag, 'isRarelyUsedSession', 0)
+java_overload(FileAuthenticationTag, 'isRarelyUsedSession', 0, nil, '')
 FileAuthenticationTag.isRoleValid = =>
   jm_fn_12 = ->
     self\makeSessionValid(BasicUserRoleFactory.getInstance().INSTALLER, self.userName)
@@ -379,36 +489,42 @@ FileAuthenticationTag.isRoleValid = =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_12)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)
-      self.logUtil\put(self.commonStrings.EXCEPTION, self, 'isRoleValid()', e)
-    return false
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)
+        self.logUtil\put(self.commonStrings.EXCEPTION, self, 'isRoleValid()', e)
+      return false
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-java_overload(FileAuthenticationTag, 'isRoleValid', 0)
+java_overload(FileAuthenticationTag, 'isRoleValid', 0, nil, '')
 FileAuthenticationTag.validRole = =>
   jm_fn_13 = ->
     stringBuffer = StringMaker.new()
     stringBuffer\append('Trying New login<p>')
     do
-      return '__jreturn', tostring(stringBuffer)
+      return '__jreturn', require('allbinary_java').to_string(stringBuffer)
     return
   try_ok, try_error, try_value = pcall(jm_fn_13)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    error = 'Failed to set valid role'
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)
-      self.logUtil\put(self.commonStrings.EXCEPTION, self, 'validRole()', e)
-    return error
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      error = 'Failed to set valid role'
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)
+        self.logUtil\put(self.commonStrings.EXCEPTION, self, 'validRole()', e)
+      return error
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-java_overload(FileAuthenticationTag, 'validRole', 0)
+java_overload(FileAuthenticationTag, 'validRole', 0, nil, '')
 FileAuthenticationTag.invalidRole = =>
   jm_fn_14 = ->
     self.weblisketSession\setAuthenticated(false)
@@ -416,21 +532,24 @@ FileAuthenticationTag.invalidRole = =>
     stringBuffer\append('Sorry your username and password is invalid on this page.')
     stringBuffer\append('Trying New login<p>')
     do
-      return '__jreturn', tostring(stringBuffer)
+      return '__jreturn', require('allbinary_java').to_string(stringBuffer)
     return
   try_ok, try_error, try_value = pcall(jm_fn_14)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    error = 'Failed to set role invalid'
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)
-      self.logUtil\put(self.commonStrings.EXCEPTION, self, 'invalidRole()', e)
-    return error
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      error = 'Failed to set role invalid'
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)
+        self.logUtil\put(self.commonStrings.EXCEPTION, self, 'invalidRole()', e)
+      return error
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-java_overload(FileAuthenticationTag, 'invalidRole', 0)
+java_overload(FileAuthenticationTag, 'invalidRole', 0, nil, '')
 FileAuthenticationTag.isAuthenticationSessionValid = =>
   jm_fn_15 = ->
     if BooleanUtil.getInstance()\getFromString(self.authenticated)
@@ -447,20 +566,23 @@ FileAuthenticationTag.isAuthenticationSessionValid = =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_15)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)
-      self.logUtil\put(self.commonStrings.EXCEPTION, self, 'isAuthenticationSessionValid()', e)
-    return false
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)
+        self.logUtil\put(self.commonStrings.EXCEPTION, self, 'isAuthenticationSessionValid()', e)
+      return false
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-java_overload(FileAuthenticationTag, 'isAuthenticationSessionValid', 0)
+java_overload(FileAuthenticationTag, 'isAuthenticationSessionValid', 0, nil, '')
 FileAuthenticationTag.processIfNewLogin = =>
   jm_fn_16 = ->
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)
-      self.logUtil\putF(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('Starting for User: ') .. require('allbinary_java').to_string(self.userName)) .. require('allbinary_java').to_string(' Attempt: ')) .. require('allbinary_java').to_string(self.weblisketSession\getAttempts()), self, 'processIfNewLogin()')
+      self.logUtil\putF('Starting for User: ' .. require('allbinary_java').to_string(self.userName) .. ' Attempt: ' .. require('allbinary_java').to_string(self.weblisketSession\getAttempts()), self, 'processIfNewLogin()')
     if (not rawequal(self.userName, nil)) and (not rawequal(((self.userName < StringUtil.getInstance().EMPTY_STRING and (-1)) or (self.userName > StringUtil.getInstance().EMPTY_STRING and 1) or 0), 0)) and (not rawequal(self.password, nil)) and (not rawequal(((self.password < StringUtil.getInstance().EMPTY_STRING and (-1)) or (self.password > StringUtil.getInstance().EMPTY_STRING and 1) or 0), 0))
       login = nil
       installerInfo = InstallerInfo.new()
@@ -481,16 +603,19 @@ FileAuthenticationTag.processIfNewLogin = =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_16)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)
-      self.logUtil\put(self.commonStrings.EXCEPTION, self, 'processIfNewLogin()', e)
-    return false
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)
+        self.logUtil\put(self.commonStrings.EXCEPTION, self, 'processIfNewLogin()', e)
+      return false
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-java_overload(FileAuthenticationTag, 'processIfNewLogin', 0)
+java_overload(FileAuthenticationTag, 'processIfNewLogin', 0, nil, '')
 FileAuthenticationTag.processInvalidation = =>
   jm_fn_17 = ->
     if BooleanUtil.getInstance()\getFromString(self.timeout)
@@ -504,16 +629,19 @@ FileAuthenticationTag.processInvalidation = =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_17)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)
-      self.logUtil\put(self.commonStrings.EXCEPTION, self, 'isSetToInvalidate()', e)
-    return false
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)
+        self.logUtil\put(self.commonStrings.EXCEPTION, self, 'isSetToInvalidate()', e)
+      return false
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-java_overload(FileAuthenticationTag, 'processInvalidation', 0)
+java_overload(FileAuthenticationTag, 'processInvalidation', 0, nil, '')
 FileAuthenticationTag.doStartTag = =>
   jm_fn_18 = ->
     stringUtil = StringUtil.getInstance()
@@ -605,7 +733,7 @@ FileAuthenticationTag.doStartTag = =>
           stringBuffer\append(self.password)
           stringBuffer\append(' Command: ')
           stringBuffer\append(self.command)
-          self.logUtil\putF(tostring(stringBuffer), self, self.tagStrings.DO_START_TAG)
+          self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, self.tagStrings.DO_START_TAG)
         if rawequal(((self.command < GLOBALS2.PROCESSBODYIFAUTHENTICATED and (-1)) or (self.command > GLOBALS2.PROCESSBODYIFAUTHENTICATED and 1) or 0), 0)
           do
             return '__jreturn', TagSupport.SKIP_BODY
@@ -617,14 +745,22 @@ FileAuthenticationTag.doStartTag = =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_18)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-    return self.SKIP_BODY
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'LicensingException')
+      try_ok = true
+      e = try_error
+      AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
+      return self.SKIP_BODY
+    elseif require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
+      return self.SKIP_BODY
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-java_overload(FileAuthenticationTag, 'doStartTag', 0)
+java_overload(FileAuthenticationTag, 'doStartTag', 0, nil, '')
 return FileAuthenticationTag
 

@@ -17,10 +17,13 @@ package.loaded['org.allbinary.game.terrain.TerrainEventHandler'] = TerrainEventH
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -98,6 +101,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -109,25 +115,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -138,45 +165,130 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_super_found = setmetatable({}, {__mode: 'k'})
 local java_super
 java_super = (class_jm, name, count) ->
+  byName = java_super_found[class_jm]
+  byCount = byName and byName[name]
+  found = byCount and byCount[count]
+  if found != nil
+    return found
   mangled = name .. '_j' .. count
   current = class_jm
   while type(current) == 'table'
     method = rawget(current, mangled)
+    if method == nil
+      method = rawget(current, name)
+      if method != nil and method == rawget(current, name .. '__jdispatcher')
+        method = nil
     if method != nil
-      return method
-    method = rawget(current, name)
-    if method != nil and method != rawget(current, name .. '__jdispatcher')
-      return method
+      found = method
+      break
     parent = getmetatable(current)
     index = parent and parent.__index
     if index == current
       index = nil
     current = index
-  return class_jm[name]
+  if found == nil
+    return class_jm[name]
+  if byName == nil
+    byName = {}
+    java_super_found[class_jm] = byName
+  if byCount == nil
+    byCount = {}
+    byName[name] = byCount
+  byCount[count] = found
+  return found
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 TerrainEventHandler.__index = TerrainEventHandler
 TerrainEventHandler.className = 'TerrainEventHandler'
 TerrainEventHandler.javaClassName = 'org.allbinary.game.terrain.TerrainEventHandler'
 setmetatable(TerrainEventHandler, {__index: BasicEventHandler})
 TerrainEventHandler._init_fields = =>
-  self.list = BasicArrayListD.new()
+  self.list_pTerrainEventHandler = BasicArrayListD.new()
   return
 TerrainEventHandler.init = ->
   TerrainEventHandler.hashtable = StdUtil.getInstance()\createHashtable()
@@ -196,49 +308,53 @@ TerrainEventHandler.new = (...) ->
   TerrainEventHandler._jinit(self, ...)
   return self
 TerrainEventHandler.addListener = (terrainEventListener) =>
-  if not (self.list\contains(terrainEventListener))
-    self.list\add(terrainEventListener)
+  if not (self.list_pTerrainEventHandler\contains(terrainEventListener))
+    self.list_pTerrainEventHandler\add(terrainEventListener)
   return
 do
   jm_fn_3 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'TerrainEventListener'))
-  java_overload(TerrainEventHandler, 'addListener', 1, jm_fn_3)
+  java_overload(TerrainEventHandler, 'addListener', 1, jm_fn_3, 'ClassOrInterfaceType:TerrainEventListener')
 TerrainEventHandler.removeAllListeners = =>
-  self.list\clear()
+  self.list_pTerrainEventHandler\clear()
   java_super(BasicEventHandler, 'removeAllListeners', 0)(self)
   return
-java_overload(TerrainEventHandler, 'removeAllListeners', 0)
+java_overload(TerrainEventHandler, 'removeAllListeners', 0, nil, '')
 TerrainEventHandler.removeListener = (eventListenerInterface) =>
-  self.list\remove(eventListenerInterface)
+  self.list_pTerrainEventHandler\remove(eventListenerInterface)
   java_super(BasicEventHandler, 'removeListener', 1)(self, eventListenerInterface)
   return
 do
   jm_fn_4 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'EventListenerInterface'))
-  java_overload(TerrainEventHandler, 'removeListener', 1, jm_fn_4)
+  java_overload(TerrainEventHandler, 'removeListener', 1, jm_fn_4, 'ClassOrInterfaceType:EventListenerInterface')
 TerrainEventHandler.fireEvent = (eventObject) =>
   do
-    index = self.list\size()
+    index = self.list_pTerrainEventHandler\size()
     jm_fn_5 = ->
-      index = index - 1
-      return index
+      java_v = (((index - (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+      index = java_v
+      return java_v
     while (jm_fn_5)() >= 0
       jm_fn_6 = ->
-        terrainEventListener = self.list\get(index)
+        terrainEventListener = self.list_pTerrainEventHandler\get(index)
         terrainEventListener\onTerrainEvent(eventObject)
         return
       try_ok, try_error, try_value = pcall(jm_fn_6)
       if not try_ok
-        e = try_error
-        if type(e) != 'table'
-          e = require('java.lang.RuntimeException').new(tostring(e))
-        self.logUtil\put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
+        try_error = require('allbinary_java').throwable(try_error)
+        if require('allbinary_java').catches(try_error, 'Exception')
+          try_ok = true
+          e = try_error
+          self.logUtil\put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
+      if not try_ok
+        error(try_error, 0)
   java_super(BasicEventHandler, 'fireEvent', 1)(self, eventObject)
   return
 do
   jm_fn_7 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject'))
-  java_overload(TerrainEventHandler, 'fireEvent', 1, jm_fn_7)
+  java_overload(TerrainEventHandler, 'fireEvent', 1, jm_fn_7, 'ClassOrInterfaceType:AllBinaryEventObject')
 TerrainEventHandler.process = (eventObject, eventListenerInterface) =>
   terrainEventListenerInterface = eventListenerInterface
   terrainEventListenerInterface\onTerrainEvent(eventObject)
@@ -246,7 +362,7 @@ TerrainEventHandler.process = (eventObject, eventListenerInterface) =>
 do
   jm_fn_8 = (java_a1, java_a2) ->
     return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryEventObject')) and (java_a2 == nil or java_is(java_a2, 'EventListenerInterface'))
-  java_overload(TerrainEventHandler, 'process', 2, jm_fn_8)
+  java_overload(TerrainEventHandler, 'process', 2, jm_fn_8, 'ClassOrInterfaceType:AllBinaryEventObject,ClassOrInterfaceType:EventListenerInterface')
 TerrainEventHandler.hashtable = StdUtil.getInstance().NULL_TABLE
 return TerrainEventHandler
 

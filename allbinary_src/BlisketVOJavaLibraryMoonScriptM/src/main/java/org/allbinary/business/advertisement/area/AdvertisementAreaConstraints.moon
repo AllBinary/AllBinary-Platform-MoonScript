@@ -17,10 +17,13 @@ package.loaded['org.allbinary.business.advertisement.area.AdvertisementAreaConst
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -94,22 +97,90 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 AdvertisementAreaConstraints.__index = AdvertisementAreaConstraints
 AdvertisementAreaConstraints.className = 'AdvertisementAreaConstraints'
 AdvertisementAreaConstraints.javaClassName = 'org.allbinary.business.advertisement.area.AdvertisementAreaConstraints'
@@ -117,31 +188,31 @@ AdvertisementAreaConstraints.java_implements = ' AdvertisementAreaConstraintsInt
 AdvertisementAreaConstraints.java_interfaces = ->
   return {AdvertisementAreaConstraintsInterface}
 AdvertisementAreaConstraints._init_fields = =>
-  if self.displayInBrowserContraintsInterface == nil
-    self.displayInBrowserContraintsInterface = nil
-  if self.twoDimensionConstraintsInterface == nil
-    self.twoDimensionConstraintsInterface = nil
+  if self.displayInBrowserContraintsInterface_pAdvertisementAreaConstraints == nil
+    self.displayInBrowserContraintsInterface_pAdvertisementAreaConstraints = nil
+  if self.twoDimensionConstraintsInterface_pAdvertisementAreaConstraints == nil
+    self.twoDimensionConstraintsInterface_pAdvertisementAreaConstraints = nil
   return
 AdvertisementAreaConstraints._jinit = (self, document) ->
   AdvertisementAreaConstraints._init_fields(self)
   node = DomSearchHelper.getNode(AdvertisementAreaData.getInstance().NAME, document\getChildNodes())
-  self.displayInBrowserContraintsInterface = DisplayInBrowserContraints.new(node)
-  self.twoDimensionConstraintsInterface = TwoDimensionalConstraint.new(node)
+  self.displayInBrowserContraintsInterface_pAdvertisementAreaConstraints = DisplayInBrowserContraints.new(node)
+  self.twoDimensionConstraintsInterface_pAdvertisementAreaConstraints = TwoDimensionalConstraint.new(node)
   return self
 AdvertisementAreaConstraints.new = (...) ->
   self = setmetatable({}, AdvertisementAreaConstraints)
   AdvertisementAreaConstraints._jinit(self, ...)
   return self
 AdvertisementAreaConstraints.setDisplayInBrowserContraints = (displayInBrowserContraintsInterface) =>
-  self.displayInBrowserContraintsInterface = displayInBrowserContraintsInterface
+  self.displayInBrowserContraintsInterface_pAdvertisementAreaConstraints = displayInBrowserContraintsInterface
   return
 AdvertisementAreaConstraints.getTwoDimensionContraints_j1 = (twoDimensionConstraintsInterface) =>
-  self.twoDimensionConstraintsInterface = twoDimensionConstraintsInterface
+  self.twoDimensionConstraintsInterface_pAdvertisementAreaConstraints = twoDimensionConstraintsInterface
   return
 AdvertisementAreaConstraints.getDisplayInBrowserContraints = =>
-  return self.displayInBrowserContraintsInterface
+  return self.displayInBrowserContraintsInterface_pAdvertisementAreaConstraints
 AdvertisementAreaConstraints.getTwoDimensionContraints_j0 = =>
-  return self.twoDimensionConstraintsInterface
+  return self.twoDimensionConstraintsInterface_pAdvertisementAreaConstraints
 AdvertisementAreaConstraints.getTwoDimensionContraints = (...) =>
   count = select('#', ...)
   if count == 1

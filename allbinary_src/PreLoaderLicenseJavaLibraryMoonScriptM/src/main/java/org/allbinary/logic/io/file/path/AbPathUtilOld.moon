@@ -17,10 +17,13 @@ package.loaded['org.allbinary.logic.io.file.path.AbPathUtilOld'] = AbPathUtilOld
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -112,29 +115,97 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 AbPathUtilOld.__index = AbPathUtilOld
 AbPathUtilOld.className = 'AbPathUtilOld'
 AbPathUtilOld.javaClassName = 'org.allbinary.logic.io.file.path.AbPathUtilOld'
 AbPathUtilOld._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.abPathData = AbPathData.getInstance()
-  self.filePathData = FilePathData.getInstance()
+  self.abPathData_pAbPathUtilOld = AbPathData.getInstance()
+  self.filePathData_pAbPathUtilOld = FilePathData.getInstance()
   return
 AbPathUtilOld.getInstance = ->
   return AbPathUtilOld.instance_f
@@ -146,16 +217,16 @@ AbPathUtilOld.new = (...) ->
   AbPathUtilOld._jinit(self, ...)
   return self
 AbPathUtilOld.getExtension_j1_1 = (abFilePath) =>
-  return self\getExtension(tostring(abFilePath))
+  return self\getExtension(require('allbinary_java').to_string(abFilePath))
 AbPathUtilOld.getExtension_j1_2 = (abPath) =>
-  return self\getExtension(tostring(abPath))
+  return self\getExtension(require('allbinary_java').to_string(abPath))
 AbPathUtilOld.getExtension_j1_3 = (filePath) =>
   if (#filePath) < AbPathUtilOld.MIN
     error(require('java.lang.Exception').new('Could not be a file path since its less that 4 characters'), 0)
-  beginIndex = (#filePath) - AbPathUtilOld.MIN
-  extension = string.sub(filePath, (beginIndex + 1) + 1)
+  beginIndex = ((((#filePath) - AbPathUtilOld.MIN) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+  extension = string.sub(filePath, ((((beginIndex + 1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + 1)
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-    self.logUtil\putF(require('allbinary_java').to_string('FileExtension: ') .. require('allbinary_java').to_string(extension), self, 'getExtension()')
+    self.logUtil\putF('FileExtension: ' .. require('allbinary_java').to_string(extension), self, 'getExtension()')
   return extension
 AbPathUtilOld.getExtension = (...) =>
   count = select('#', ...)
@@ -172,16 +243,16 @@ AbPathUtilOld.getExtension_j1 = (...) =>
     return AbPathUtilOld.getExtension_j1_2(self, ...)
   return AbPathUtilOld.getExtension_j1_3(self, ...)
 AbPathUtilOld.getWithoutExtension_j1_1 = (abFilePath) =>
-  return self\getWithoutExtension(tostring(abFilePath))
+  return self\getWithoutExtension(require('allbinary_java').to_string(abFilePath))
 AbPathUtilOld.getWithoutExtension_j1_2 = (abPath) =>
-  return self\getWithoutExtension(tostring(abPath))
+  return self\getWithoutExtension(require('allbinary_java').to_string(abPath))
 AbPathUtilOld.getWithoutExtension_j1_3 = (filePath) =>
   if (#filePath) < AbPathUtilOld.MIN
     error(require('java.lang.Exception').new('Could not be a file path since its less that 4 characters'), 0)
-  endIndex = (#filePath) - AbPathUtilOld.MIN
+  endIndex = ((((#filePath) - AbPathUtilOld.MIN) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
   pathWithoutExtension = string.sub(filePath, (0) + 1, endIndex)
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-    self.logUtil\putF(require('allbinary_java').to_string('FileWithoutExtension: ') .. require('allbinary_java').to_string(pathWithoutExtension), self, 'getWithoutExtension()')
+    self.logUtil\putF('FileWithoutExtension: ' .. require('allbinary_java').to_string(pathWithoutExtension), self, 'getWithoutExtension()')
   return pathWithoutExtension
 AbPathUtilOld.getWithoutExtension = (...) =>
   count = select('#', ...)
@@ -203,7 +274,7 @@ AbPathUtilOld.isValid = (path) =>
       return true
   return false
 AbPathUtilOld.isValidStart = (path) =>
-  if rawequal(string.sub(path, (0) + 1, (0) + 1), self.abPathData.SEPARATORCHAR)
+  if rawequal(string.sub(path, (0) + 1, (0) + 1), self.abPathData_pAbPathUtilOld.SEPARATORCHAR)
     return true
   else
     return false
@@ -211,46 +282,48 @@ AbPathUtilOld.isValidStart = (path) =>
 AbPathUtilOld.isValidEnd = (path) =>
   if StringValidationUtil.getInstance()\isEmpty(path)
     return false
-  if rawequal(string.sub(path, ((#path) - 1) + 1, ((#path) - 1) + 1), self.abPathData.SEPARATORCHAR)
+  jm_fn_4 = (java_s, java_c) ->
+    return string.sub(java_s, java_c + 1, java_c + 1)
+  if rawequal((jm_fn_4)(path, (#path) - 1), self.abPathData_pAbPathUtilOld.SEPARATORCHAR)
     return true
   else
     return false
   return
 AbPathUtilOld.adjustStart = (path) =>
   if not (self\isValidStart(path))
-    path = require('allbinary_java').to_string(self.abPathData.SEPARATOR) .. require('allbinary_java').to_string(path)
+    path = require('allbinary_java').to_string(self.abPathData_pAbPathUtilOld.SEPARATOR) .. require('allbinary_java').to_string(path)
   return path
 AbPathUtilOld.adjustEnd = (path) =>
   if not (self\isValidEnd(path))
-    path = require('allbinary_java').to_string(path) .. require('allbinary_java').to_string(self.abPathData.SEPARATOR)
+    path = require('allbinary_java').to_string(path) .. require('allbinary_java').to_string(self.abPathData_pAbPathUtilOld.SEPARATOR)
   return path
 AbPathUtilOld.adjust = (path) =>
   if StringValidationUtil.getInstance()\isEmpty(path)
-    return self.abPathData.SEPARATOR
+    return self.abPathData_pAbPathUtilOld.SEPARATOR
   if ((string.find(path, '\\', 1, true) or 0) - 1) >= 0
-    path = path\replace('\\', self.abPathData.SEPARATORCHAR)
+    path = path\replace('\\', self.abPathData_pAbPathUtilOld.SEPARATORCHAR)
   return path
 AbPathUtilOld.getNameFromPath = (categoryPath) =>
-  endIndex = categoryPath\lastIndexOf(self.abPathData.SEPARATOR)
+  endIndex = categoryPath\lastIndexOf(self.abPathData_pAbPathUtilOld.SEPARATOR)
   if endIndex < 0
-    endIndex = categoryPath\lastIndexOf(self.filePathData.SEPARATORCHAR)
+    endIndex = categoryPath\lastIndexOf(self.filePathData_pAbPathUtilOld.SEPARATORCHAR)
   if endIndex < 0
     return categoryPath
-  if rawequal(#categoryPath, endIndex + 1)
+  if rawequal(#categoryPath, (((endIndex + 1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
     categoryName = string.sub(categoryPath, (0) + 1, endIndex)
     return self\getNameFromPath(categoryName)
   else
-    categoryName = string.sub(categoryPath, (endIndex + 1) + 1)
+    categoryName = string.sub(categoryPath, ((((endIndex + 1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + 1)
     return categoryName
   return
 AbPathUtilOld.removeNameFromPath = (categoryPath) =>
-  endIndex = categoryPath\lastIndexOf(self.abPathData.SEPARATOR)
+  endIndex = categoryPath\lastIndexOf(self.abPathData_pAbPathUtilOld.SEPARATOR)
   if endIndex < 0
-    endIndex = categoryPath\lastIndexOf(self.filePathData.SEPARATORCHAR)
+    endIndex = categoryPath\lastIndexOf(self.filePathData_pAbPathUtilOld.SEPARATORCHAR)
   if endIndex < 0
     return AbPath.createAbPath()
-  if rawequal(#categoryPath, endIndex + 1)
-    return self\removeNameFromPath(string.sub(categoryPath, (0) + 1, endIndex - 1))
+  if rawequal(#categoryPath, (((endIndex + 1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
+    return self\removeNameFromPath(string.sub(categoryPath, (0) + 1, (((endIndex - 1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))
   else
     categoryName = string.sub(categoryPath, (0) + 1, endIndex)
     return AbPath.new(categoryName, StringUtil.getInstance().EMPTY_STRING)

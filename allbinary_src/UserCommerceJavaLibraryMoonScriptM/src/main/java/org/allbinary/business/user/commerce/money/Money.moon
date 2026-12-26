@@ -17,10 +17,13 @@ package.loaded['org.allbinary.business.user.commerce.money.Money'] = Money
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -90,29 +93,97 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 Money.__index = Money
 Money.className = 'Money'
 Money.javaClassName = 'org.allbinary.business.user.commerce.money.Money'
 Money._init_fields = =>
-  if self.units == nil
-    self.units = nil
-  self.DEFAULT_CURRENCY = 'USD'
+  if self.units_pMoney == nil
+    self.units_pMoney = nil
+  self.DEFAULT_CURRENCY_pMoney = 'USD'
   return
 Money._jinit = (self, ...) ->
   count = select('#', ...)
@@ -135,32 +206,32 @@ Money._new1 = (self, ...) ->
   return Money._new1_3(self, ...)
 Money._new1_1 = (self, money) ->
   Money._init_fields(self)
-  self.units = money\getUnits()
+  self.units_pMoney = money\getUnits()
   return self
 Money._new0 = (self) ->
   Money._init_fields(self)
-  self.units = 0
+  self.units_pMoney = 0
   return self
 Money._new1_2 = (self, usDollarStr) ->
   Money._init_fields(self)
   if (not rawequal(usDollarStr, nil)) and StringValidationUtil.getInstance()\isNumber(usDollarStr)
-    self.units = self\convertUsdToUnits(usDollarStr)
+    self.units_pMoney = self\convertUsdToUnits(usDollarStr)
   return self
 Money._new1_3 = (self, units) ->
   Money._init_fields(self)
-  self.units = units
+  self.units_pMoney = units
   return self
 Money.isValid = =>
-  if (not rawequal(self.units, nil)) and require('allbinary_java').number_value(self.units, 'longValue') > 0 and require('allbinary_java').number_value(self.units, 'longValue') < require('java.lang.Long').MAX_VALUE
+  if (not rawequal(self.units_pMoney, nil)) and require('allbinary_java').number_value(self.units_pMoney, 'longValue') > 0 and require('allbinary_java').number_value(self.units_pMoney, 'longValue') < require('java.lang.Long').MAX_VALUE
     return true
   else
     return false
   return
 Money.add_j1_1 = (moreMoney) =>
-  self\add(tostring(moreMoney))
+  self\add(require('allbinary_java').to_string(moreMoney))
   return
 Money.add_j1_2 = (usDollarStr) =>
-  self.units = require('allbinary_java').number_value(self.units, 'longValue') + self\convertUsdToUnits(usDollarStr)
+  self.units_pMoney = require('allbinary_java').number_value(self.units_pMoney, 'longValue') + self\convertUsdToUnits(usDollarStr)
   return
 Money.add = (...) =>
   count = select('#', ...)
@@ -175,13 +246,13 @@ Money.add_j1 = (...) =>
     return Money.add_j1_1(self, ...)
   return Money.add_j1_2(self, ...)
 Money.subtract = (usDollarStr) =>
-  self.units = require('allbinary_java').number_value(self.units, 'longValue') - self\convertUsdToUnits(usDollarStr)
+  self.units_pMoney = require('allbinary_java').number_value(self.units_pMoney, 'longValue') - self\convertUsdToUnits(usDollarStr)
   return
 Money.multiply_j1_1 = (multiplier) =>
-  self.units = require('allbinary_java').number_value(require('allbinary_java').number_value(self.units, 'longValue') * (multiplier + 0.0), 'longValue')
+  self.units_pMoney = require('allbinary_java').number_value((require('allbinary_java').number_value(self.units_pMoney, 'longValue') + 0.0) * (multiplier + 0.0), 'longValue')
   return
 Money.multiply_j1_2 = (multiplier) =>
-  self.units = require('allbinary_java').number_value(self.units, 'longValue') * multiplier
+  self.units_pMoney = require('allbinary_java').number_value(self.units_pMoney, 'longValue') * multiplier
   return
 Money.multiply = (...) =>
   count = select('#', ...)
@@ -197,15 +268,15 @@ Money.multiply_j1 = (...) =>
   return Money.multiply_j1_2(self, ...)
 Money.convertUnitsTo = (currency) =>
   stringBuffer = StringMaker.new()
-  if rawequal(((currency < self.DEFAULT_CURRENCY and (-1)) or (currency > self.DEFAULT_CURRENCY and 1) or 0), 0)
-    dollar = require('allbinary_java').number_value(self.units, 'longValue') / 100
-    cents = require('allbinary_java').number_value(self.units, 'longValue') - (dollar * 100)
-    stringBuffer\append(tostring(dollar))
+  if rawequal(((currency < self.DEFAULT_CURRENCY_pMoney and (-1)) or (currency > self.DEFAULT_CURRENCY_pMoney and 1) or 0), 0)
+    dollar = java_ldiv(require('allbinary_java').number_value(self.units_pMoney, 'longValue'), 100)
+    cents = require('allbinary_java').number_value(self.units_pMoney, 'longValue') - (dollar * 100)
+    stringBuffer\append(require('allbinary_java').to_string(dollar))
     stringBuffer\append(AbPathData.getInstance().EXTENSION_SEP)
     if cents < 10
       stringBuffer\append(CommonPhoneStrings.getInstance().ZERO)
-    stringBuffer\append(tostring(cents))
-  return tostring(stringBuffer)
+    stringBuffer\append(require('allbinary_java').to_string(cents))
+  return require('allbinary_java').to_string(stringBuffer)
 Money.convertUsdToUnits = (usDollarStr) =>
   localUnit = 0
   index = ((string.find(usDollarStr, AbPathData.getInstance().EXTENSION_SEP, 1, true) or 0) - 1)
@@ -217,16 +288,16 @@ Money.convertUsdToUnits = (usDollarStr) =>
     centsStr = '00'
   else
     dollarStr = tostring(string.sub(usDollarStr, (0) + 1, index))
-    centsStr = tostring(string.sub(usDollarStr, (index + 1) + 1))
+    centsStr = tostring(string.sub(usDollarStr, ((((index + 1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + 1))
   localUnit = require('allbinary_java').number_value(require('allbinary_java').number_value(dollarStr, 'longValue') * 100, 'longValue')
   localUnit = localUnit + (require('allbinary_java').number_value(centsStr, 'longValue'))
   return localUnit
 Money.getUnits = =>
-  return require('allbinary_java').number_value(self.units, 'longValue')
+  return require('allbinary_java').number_value(self.units_pMoney, 'longValue')
 Money.getUnitsLong = =>
-  return self.units
+  return self.units_pMoney
 Money.toString = =>
-  return tostring(self\convertUnitsTo(self.DEFAULT_CURRENCY))
+  return tostring(self\convertUnitsTo(self.DEFAULT_CURRENCY_pMoney))
 Money.__tostring = (self) ->
   return self\toString()
 return Money

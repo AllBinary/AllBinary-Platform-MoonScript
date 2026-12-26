@@ -17,10 +17,13 @@ package.loaded['org.allbinary.business.user.commerce.inventory.order.Order'] = O
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -103,22 +106,90 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 Order.__index = Order
 Order.className = 'Order'
 Order.javaClassName = 'org.allbinary.business.user.commerce.inventory.order.Order'
@@ -126,26 +197,26 @@ Order.java_implements = ' OrderInterface Serializable '
 Order.java_interfaces = ->
   return {OrderInterface, Serializable}
 Order._init_fields = =>
-  if self.basket == nil
-    self.basket = nil
-  if self.paymentMethod == nil
-    self.paymentMethod = nil
-  if self.shippingType == nil
-    self.shippingType = nil
-  if self.storeName == nil
-    self.storeName = nil
-  if self.special == nil
-    self.special = nil
-  if self.id == nil
-    self.id = nil
-  if self.userComment == nil
-    self.userComment = nil
-  if self.userCancelComment == nil
-    self.userCancelComment = nil
-  if self.storeComment == nil
-    self.storeComment = nil
-  if self.storeCancelComment == nil
-    self.storeCancelComment = nil
+  if self.basket_pOrder == nil
+    self.basket_pOrder = nil
+  if self.paymentMethod_pOrder == nil
+    self.paymentMethod_pOrder = nil
+  if self.shippingType_pOrder == nil
+    self.shippingType_pOrder = nil
+  if self.storeName_pOrder == nil
+    self.storeName_pOrder = nil
+  if self.special_pOrder == nil
+    self.special_pOrder = nil
+  if self.id_pOrder == nil
+    self.id_pOrder = nil
+  if self.userComment_pOrder == nil
+    self.userComment_pOrder = nil
+  if self.userCancelComment_pOrder == nil
+    self.userCancelComment_pOrder = nil
+  if self.storeComment_pOrder == nil
+    self.storeComment_pOrder = nil
+  if self.storeCancelComment_pOrder == nil
+    self.storeCancelComment_pOrder = nil
   return
 Order._jinit = (self, ...) ->
   count = select('#', ...)
@@ -161,77 +232,77 @@ Order.new = (...) ->
   return self
 Order._new1 = (self, basket) ->
   Order._init_fields(self)
-  self.basket = basket
-  self.id = nil
-  self.shippingType = StringUtil.getInstance().EMPTY_STRING
+  self.basket_pOrder = basket
+  self.id_pOrder = nil
+  self.shippingType_pOrder = StringUtil.getInstance().EMPTY_STRING
   return self
 Order._new6 = (self, storeName, basket, id, shippingType, special, paymentMethod) ->
   Order._init_fields(self)
-  self.storeName = storeName
-  self.basket = basket
-  self.id = id
-  self.shippingType = shippingType
-  self.special = special
-  self.paymentMethod = paymentMethod
+  self.storeName_pOrder = storeName
+  self.basket_pOrder = basket
+  self.id_pOrder = id
+  self.shippingType_pOrder = shippingType
+  self.special_pOrder = special
+  self.paymentMethod_pOrder = paymentMethod
   return self
 Order.isIdValid = =>
-  if rawequal(self\getId(), nil) or rawequal(self\getId()\compareTo(StringUtil.getInstance().EMPTY_STRING), 0) or self\getId()\length() > OrderHistoryData.MAXIDLEN or (not (StringValidationUtil.getInstance()\isNumber(self\getId())))
+  if rawequal(self\getId(), nil) or rawequal(((self\getId() < StringUtil.getInstance().EMPTY_STRING and (-1)) or (self\getId() > StringUtil.getInstance().EMPTY_STRING and 1) or 0), 0) or (#self\getId()) > OrderHistoryData.MAXIDLEN or (not (StringValidationUtil.getInstance()\isNumber(self\getId())))
     return false
   return true
 Order.isValid = =>
   return true
 Order.getIdValidationInfo = =>
   EMPTY_STRING = StringUtil.getInstance().EMPTY_STRING
-  if rawequal(self\getId(), nil) or rawequal(self\getId()\compareTo(EMPTY_STRING), 0) or self\getId()\length() > OrderHistoryData.MAXIDLEN or (not (StringValidationUtil.getInstance()\isNumber(self\getId())))
-    return require('allbinary_java').to_string(require('allbinary_java').to_string('Please enter a valid order Id < ') .. require('allbinary_java').to_string(OrderHistoryData.MAXIDLEN)) .. require('allbinary_java').to_string(' digits in length.<br>')
+  if rawequal(self\getId(), nil) or rawequal(((self\getId() < EMPTY_STRING and (-1)) or (self\getId() > EMPTY_STRING and 1) or 0), 0) or (#self\getId()) > OrderHistoryData.MAXIDLEN or (not (StringValidationUtil.getInstance()\isNumber(self\getId())))
+    return 'Please enter a valid order Id < ' .. require('allbinary_java').to_string(OrderHistoryData.MAXIDLEN) .. ' digits in length.<br>'
   return EMPTY_STRING
 Order.setShippingMethod = (shippingType) =>
-  self.shippingType = shippingType
+  self.shippingType_pOrder = shippingType
   return
 Order.setPaymentMethod = (value) =>
-  self.paymentMethod = value
+  self.paymentMethod_pOrder = value
   return
 Order.setSpecial = (special) =>
-  self.special = special
+  self.special_pOrder = special
   return
 Order.setId = (value) =>
-  self.id = value
+  self.id_pOrder = value
   return
 Order.setStoreName = (value) =>
-  self.storeName = value
+  self.storeName_pOrder = value
   return
 Order.setUserComments = (value) =>
-  self.userComment = value
+  self.userComment_pOrder = value
   return
 Order.setUserCancelComments = (value) =>
-  self.userCancelComment = value
+  self.userCancelComment_pOrder = value
   return
 Order.setStoreComments = (value) =>
-  self.storeComment = value
+  self.storeComment_pOrder = value
   return
 Order.setStoreCancelComments = (value) =>
-  self.storeCancelComment = value
+  self.storeCancelComment_pOrder = value
   return
 Order.getBasket = =>
-  return self.basket
+  return self.basket_pOrder
 Order.getShippingMethod = =>
-  return self.shippingType
+  return self.shippingType_pOrder
 Order.getPaymentMethod = =>
-  return self.paymentMethod
+  return self.paymentMethod_pOrder
 Order.getSpecial = =>
-  return self.special
+  return self.special_pOrder
 Order.getId = =>
-  return self.id
+  return self.id_pOrder
 Order.getStoreName = =>
-  return self.storeName
+  return self.storeName_pOrder
 Order.getUserComments = =>
-  return self.userComment
+  return self.userComment_pOrder
 Order.getUserCancelComments = =>
-  return self.userCancelComment
+  return self.userCancelComment_pOrder
 Order.getStoreComments = =>
-  return self.storeComment
+  return self.storeComment_pOrder
 Order.getStoreCancelComments = =>
-  return self.storeCancelComment
+  return self.storeCancelComment_pOrder
 Order.reviewOrder = (paymentMethod) =>
   return 'Create your own Order.reviewOrder'
 Order.viewOrder = (paymentMethod) =>
@@ -240,15 +311,15 @@ Order.emailOrder = (userName, paymentMethod, storeFrontInterface) =>
   return 'Create your own Order.emailOrder'
 Order.toHashMapOrder = =>
   hashMap = StdUtil.getInstance()\createHashMap()
-  hashMap\put(PaymentData.METHOD, self.paymentMethod)
-  hashMap\put(ShippingMethodData.NAME, self.shippingType)
-  hashMap\put(StoreFrontData.getInstance().NAME, self.storeName)
-  hashMap\put(EntryData.getInstance().SPECIAL, self.special)
-  hashMap\put(OrderData.ID, self.id)
-  hashMap\put(OrderData.CUSTOMERCOMMENT, self.userComment)
-  hashMap\put(OrderData.CUSTOMERCANCELCOMMENT, self.userCancelComment)
-  hashMap\put(OrderData.STORECOMMENT, self.storeComment)
-  hashMap\put(OrderData.STORECANCELCOMMENT, self.storeCancelComment)
+  hashMap\put(PaymentData.METHOD, self.paymentMethod_pOrder)
+  hashMap\put(ShippingMethodData.NAME, self.shippingType_pOrder)
+  hashMap\put(StoreFrontData.getInstance().NAME, self.storeName_pOrder)
+  hashMap\put(EntryData.getInstance().SPECIAL, self.special_pOrder)
+  hashMap\put(OrderData.ID, self.id_pOrder)
+  hashMap\put(OrderData.CUSTOMERCOMMENT, self.userComment_pOrder)
+  hashMap\put(OrderData.CUSTOMERCANCELCOMMENT, self.userCancelComment_pOrder)
+  hashMap\put(OrderData.STORECOMMENT, self.storeComment_pOrder)
+  hashMap\put(OrderData.STORECANCELCOMMENT, self.storeCancelComment_pOrder)
   return hashMap
 Order.toXmlNode = (document) =>
   hashMap = self\toHashMapOrder()

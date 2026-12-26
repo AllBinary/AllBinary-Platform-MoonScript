@@ -17,10 +17,13 @@ package.loaded['org.allbinary.game.input.form.BuildingRTSFormInput'] = BuildingR
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -140,6 +143,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -151,25 +157,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -180,81 +207,166 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_super_found = setmetatable({}, {__mode: 'k'})
 local java_super
 java_super = (class_jm, name, count) ->
+  byName = java_super_found[class_jm]
+  byCount = byName and byName[name]
+  found = byCount and byCount[count]
+  if found != nil
+    return found
   mangled = name .. '_j' .. count
   current = class_jm
   while type(current) == 'table'
     method = rawget(current, mangled)
+    if method == nil
+      method = rawget(current, name)
+      if method != nil and method == rawget(current, name .. '__jdispatcher')
+        method = nil
     if method != nil
-      return method
-    method = rawget(current, name)
-    if method != nil and method != rawget(current, name .. '__jdispatcher')
-      return method
+      found = method
+      break
     parent = getmetatable(current)
     index = parent and parent.__index
     if index == current
       index = nil
     current = index
-  return class_jm[name]
+  if found == nil
+    return class_jm[name]
+  if byName == nil
+    byName = {}
+    java_super_found[class_jm] = byName
+  if byCount == nil
+    byCount = {}
+    byName[name] = byCount
+  byCount[count] = found
+  return found
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 BuildingRTSFormInput.__index = BuildingRTSFormInput
 BuildingRTSFormInput.className = 'BuildingRTSFormInput'
 BuildingRTSFormInput.javaClassName = 'org.allbinary.game.input.form.BuildingRTSFormInput'
 setmetatable(BuildingRTSFormInput, {__index: RTSFormInput})
 BuildingRTSFormInput._init_fields = =>
-  if self.isUnitProducer == nil
-    self.isUnitProducer = false
-  if self.buildOnPathGameNotificationEvent == nil
-    self.buildOnPathGameNotificationEvent = nil
-  if self.spotTakenGameNotificationEvent == nil
-    self.spotTakenGameNotificationEvent = nil
-  if self.selectBuildSpotGameNotificationEvent == nil
-    self.selectBuildSpotGameNotificationEvent = nil
-  if self.roadCollisionGameNotificationEvent == nil
-    self.roadCollisionGameNotificationEvent = nil
-  if self.noMoneyGameNotificationEvent == nil
-    self.noMoneyGameNotificationEvent = nil
-  if self.buildingCollisionGameNotificationEvent == nil
-    self.buildingCollisionGameNotificationEvent = nil
-  if self.structureToCloseCollisionGameNotificationEvent == nil
-    self.structureToCloseCollisionGameNotificationEvent = nil
-  if self.buildingGameNotificationEvent == nil
-    self.buildingGameNotificationEvent = nil
-  if self.mapEdgeGameNotificationEvent == nil
-    self.mapEdgeGameNotificationEvent = nil
-  self.dropCellPositionHistory = DropCellPositionHistory.getInstance()
+  if self.isUnitProducer_pBuildingRTSFormInput == nil
+    self.isUnitProducer_pBuildingRTSFormInput = false
+  if self.buildOnPathGameNotificationEvent_pBuildingRTSFormInput == nil
+    self.buildOnPathGameNotificationEvent_pBuildingRTSFormInput = nil
+  if self.spotTakenGameNotificationEvent_pBuildingRTSFormInput == nil
+    self.spotTakenGameNotificationEvent_pBuildingRTSFormInput = nil
+  if self.selectBuildSpotGameNotificationEvent_pBuildingRTSFormInput == nil
+    self.selectBuildSpotGameNotificationEvent_pBuildingRTSFormInput = nil
+  if self.roadCollisionGameNotificationEvent_pBuildingRTSFormInput == nil
+    self.roadCollisionGameNotificationEvent_pBuildingRTSFormInput = nil
+  if self.noMoneyGameNotificationEvent_pBuildingRTSFormInput == nil
+    self.noMoneyGameNotificationEvent_pBuildingRTSFormInput = nil
+  if self.buildingCollisionGameNotificationEvent_pBuildingRTSFormInput == nil
+    self.buildingCollisionGameNotificationEvent_pBuildingRTSFormInput = nil
+  if self.structureToCloseCollisionGameNotificationEvent_pBuildingRTSFormInput == nil
+    self.structureToCloseCollisionGameNotificationEvent_pBuildingRTSFormInput = nil
+  if self.buildingGameNotificationEvent_pBuildingRTSFormInput == nil
+    self.buildingGameNotificationEvent_pBuildingRTSFormInput = nil
+  if self.mapEdgeGameNotificationEvent_pBuildingRTSFormInput == nil
+    self.mapEdgeGameNotificationEvent_pBuildingRTSFormInput = nil
+  self.dropCellPositionHistory_pBuildingRTSFormInput = DropCellPositionHistory.getInstance()
   return
 BuildingRTSFormInput._jinit = (self, groupInterface, isUnitProducer) ->
   java_super_init(RTSFormInput, self, groupInterface)
   BuildingRTSFormInput._init_fields(self)
-  self.isUnitProducer = isUnitProducer
+  self.isUnitProducer_pBuildingRTSFormInput = isUnitProducer
   smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
   basicColorFactory = BasicColorFactory.getInstance()
-  self.buildOnPathGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().BUILD_ON_PATH, smallIntegerSingletonFactory\getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-  self.spotTakenGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().SPOT_TAKEN, smallIntegerSingletonFactory\getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-  self.selectBuildSpotGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().SELECT_BUILD_SPOT, smallIntegerSingletonFactory\getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-  self.roadCollisionGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().ROAD_COLLISION, smallIntegerSingletonFactory\getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-  self.noMoneyGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().NO_MONEY, smallIntegerSingletonFactory\getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-  self.buildingCollisionGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().BUILDING_COLLISION, smallIntegerSingletonFactory\getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-  self.structureToCloseCollisionGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().STRUCTURE_TO_CLOSE, smallIntegerSingletonFactory\getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-  self.buildingGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().BUILDING, smallIntegerSingletonFactory\getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-  self.mapEdgeGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().MAP_EDGE, smallIntegerSingletonFactory\getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
+  self.buildOnPathGameNotificationEvent_pBuildingRTSFormInput = GameNotificationEvent.new(self, RTSGameStrings.getInstance().BUILD_ON_PATH, smallIntegerSingletonFactory\getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
+  self.spotTakenGameNotificationEvent_pBuildingRTSFormInput = GameNotificationEvent.new(self, RTSGameStrings.getInstance().SPOT_TAKEN, smallIntegerSingletonFactory\getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
+  self.selectBuildSpotGameNotificationEvent_pBuildingRTSFormInput = GameNotificationEvent.new(self, RTSGameStrings.getInstance().SELECT_BUILD_SPOT, smallIntegerSingletonFactory\getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
+  self.roadCollisionGameNotificationEvent_pBuildingRTSFormInput = GameNotificationEvent.new(self, RTSGameStrings.getInstance().ROAD_COLLISION, smallIntegerSingletonFactory\getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
+  self.noMoneyGameNotificationEvent_pBuildingRTSFormInput = GameNotificationEvent.new(self, RTSGameStrings.getInstance().NO_MONEY, smallIntegerSingletonFactory\getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
+  self.buildingCollisionGameNotificationEvent_pBuildingRTSFormInput = GameNotificationEvent.new(self, RTSGameStrings.getInstance().BUILDING_COLLISION, smallIntegerSingletonFactory\getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
+  self.structureToCloseCollisionGameNotificationEvent_pBuildingRTSFormInput = GameNotificationEvent.new(self, RTSGameStrings.getInstance().STRUCTURE_TO_CLOSE, smallIntegerSingletonFactory\getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
+  self.buildingGameNotificationEvent_pBuildingRTSFormInput = GameNotificationEvent.new(self, RTSGameStrings.getInstance().BUILDING, smallIntegerSingletonFactory\getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
+  self.mapEdgeGameNotificationEvent_pBuildingRTSFormInput = GameNotificationEvent.new(self, RTSGameStrings.getInstance().MAP_EDGE, smallIntegerSingletonFactory\getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
   return self
 BuildingRTSFormInput.new = (...) ->
   self = setmetatable({}, BuildingRTSFormInput)
@@ -264,20 +376,20 @@ BuildingRTSFormInput.setAllBinaryGameLayerManager = (allBinaryGameLayerManager) 
   java_super(RTSFormInput, 'setAllBinaryGameLayerManager', 1)(self, allBinaryGameLayerManager)
   geographicMapCompositeInterface = allBinaryGameLayerManager
   geographicMapInterface = geographicMapCompositeInterface\getGeographicMapInterface()[1]
-  self.buildOnPathGameNotificationEvent\setBasicColorP(geographicMapInterface\getForegroundBasicColor())
-  self.spotTakenGameNotificationEvent\setBasicColorP(geographicMapInterface\getForegroundBasicColor())
-  self.selectBuildSpotGameNotificationEvent\setBasicColorP(geographicMapInterface\getForegroundBasicColor())
-  self.roadCollisionGameNotificationEvent\setBasicColorP(geographicMapInterface\getForegroundBasicColor())
-  self.noMoneyGameNotificationEvent\setBasicColorP(geographicMapInterface\getForegroundBasicColor())
-  self.buildingCollisionGameNotificationEvent\setBasicColorP(geographicMapInterface\getForegroundBasicColor())
-  self.structureToCloseCollisionGameNotificationEvent\setBasicColorP(geographicMapInterface\getForegroundBasicColor())
-  self.buildingGameNotificationEvent\setBasicColorP(geographicMapInterface\getForegroundBasicColor())
-  self.mapEdgeGameNotificationEvent\setBasicColorP(geographicMapInterface\getForegroundBasicColor())
+  self.buildOnPathGameNotificationEvent_pBuildingRTSFormInput\setBasicColorP(geographicMapInterface\getForegroundBasicColor())
+  self.spotTakenGameNotificationEvent_pBuildingRTSFormInput\setBasicColorP(geographicMapInterface\getForegroundBasicColor())
+  self.selectBuildSpotGameNotificationEvent_pBuildingRTSFormInput\setBasicColorP(geographicMapInterface\getForegroundBasicColor())
+  self.roadCollisionGameNotificationEvent_pBuildingRTSFormInput\setBasicColorP(geographicMapInterface\getForegroundBasicColor())
+  self.noMoneyGameNotificationEvent_pBuildingRTSFormInput\setBasicColorP(geographicMapInterface\getForegroundBasicColor())
+  self.buildingCollisionGameNotificationEvent_pBuildingRTSFormInput\setBasicColorP(geographicMapInterface\getForegroundBasicColor())
+  self.structureToCloseCollisionGameNotificationEvent_pBuildingRTSFormInput\setBasicColorP(geographicMapInterface\getForegroundBasicColor())
+  self.buildingGameNotificationEvent_pBuildingRTSFormInput\setBasicColorP(geographicMapInterface\getForegroundBasicColor())
+  self.mapEdgeGameNotificationEvent_pBuildingRTSFormInput\setBasicColorP(geographicMapInterface\getForegroundBasicColor())
   return
 do
   jm_fn_4 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'AllBinaryGameLayerManager'))
-  java_overload(BuildingRTSFormInput, 'setAllBinaryGameLayerManager', 1, jm_fn_4)
+  java_overload(BuildingRTSFormInput, 'setAllBinaryGameLayerManager', 1, jm_fn_4, 'ClassOrInterfaceType:AllBinaryGameLayerManager')
 BuildingRTSFormInput.processGameSpecific = (associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, itemIndex) =>
   java_super(RTSFormInput, 'process', 1)(self, layerManager)
   self\buildFromMotionInput(rtsPlayerLayerInterface, layerManager, item, itemIndex)
@@ -285,10 +397,10 @@ BuildingRTSFormInput.processGameSpecific = (associatedRtsLayer, rtsPlayerLayerIn
 do
   jm_fn_5 = (java_a1, java_a2, java_a3, java_a4, java_a5) ->
     return true and (java_a1 == nil or java_is(java_a1, 'CollidableDestroyableDamageableLayer')) and (java_a2 == nil or java_is(java_a2, 'RTSPlayerLayerInterface')) and (java_a3 == nil or java_is(java_a3, 'AllBinaryLayerManager')) and (java_a4 == nil or java_is(java_a4, 'ABCustomItem')) and type(java_a5) == 'number'
-  java_overload(BuildingRTSFormInput, 'processGameSpecific', 5, jm_fn_5)
+  java_overload(BuildingRTSFormInput, 'processGameSpecific', 5, jm_fn_5, 'ClassOrInterfaceType:CollidableDestroyableDamageableLayer,ClassOrInterfaceType:RTSPlayerLayerInterface,ClassOrInterfaceType:AllBinaryLayerManager,ClassOrInterfaceType:ABCustomItem,INT:')
 BuildingRTSFormInput.isPositionBlocked = =>
-  return self.dropCellPositionHistory\isCellPositionWithDrop(self\getSelectedGeographicCellPosition())
-java_overload(BuildingRTSFormInput, 'isPositionBlocked', 0)
+  return self.dropCellPositionHistory_pBuildingRTSFormInput\isCellPositionWithDrop(self\getSelectedGeographicCellPosition())
+java_overload(BuildingRTSFormInput, 'isPositionBlocked', 0, nil, '')
 BuildingRTSFormInput.isDemoLocked = (item) =>
   factoryItem = item
   layerInterfaceFactoryInterface = factoryItem\getLayerInterfaceFactoryInterface()
@@ -300,7 +412,7 @@ BuildingRTSFormInput.isDemoLocked = (item) =>
 do
   jm_fn_6 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'ABCustomItem'))
-  java_overload(BuildingRTSFormInput, 'isDemoLocked', 1, jm_fn_6)
+  java_overload(BuildingRTSFormInput, 'isDemoLocked', 1, jm_fn_6, 'ClassOrInterfaceType:ABCustomItem')
 BuildingRTSFormInput.buildFromMotionInput = (rtsPlayerLayerInterface, layerManager, item, itemIndex) =>
   commonStrings = CommonStrings.getInstance()
   self.logUtil\putF(commonStrings.START, self, 'buildFromMotionInput')
@@ -330,22 +442,22 @@ BuildingRTSFormInput.buildFromMotionInput = (rtsPlayerLayerInterface, layerManag
       else
         rtsPlayerLayerInterface\add(ErrorSound.getInstance())
         if not (rtsPlayerLayerInterface\implmentsArtificialIntelligenceCompositeInterface())
-          GameNotificationEventHandler.getInstance()\fireEvent(self.buildOnPathGameNotificationEvent)
+          GameNotificationEventHandler.getInstance()\fireEvent(self.buildOnPathGameNotificationEvent_pBuildingRTSFormInput)
     else
       rtsPlayerLayerInterface\add(ErrorSound.getInstance())
       if not (rtsPlayerLayerInterface\implmentsArtificialIntelligenceCompositeInterface())
-        GameNotificationEventHandler.getInstance()\fireEvent(self.spotTakenGameNotificationEvent)
+        GameNotificationEventHandler.getInstance()\fireEvent(self.spotTakenGameNotificationEvent_pBuildingRTSFormInput)
   else
     rtsPlayerLayerInterface\add(ErrorSound.getInstance())
     if not (rtsPlayerLayerInterface\implmentsArtificialIntelligenceCompositeInterface())
-      GameNotificationEventHandler.getInstance()\fireEvent(self.selectBuildSpotGameNotificationEvent)
+      GameNotificationEventHandler.getInstance()\fireEvent(self.selectBuildSpotGameNotificationEvent_pBuildingRTSFormInput)
   return
 do
   jm_fn_7 = (java_a1, java_a2, java_a3, java_a4) ->
     return true and (java_a1 == nil or java_is(java_a1, 'RTSPlayerLayerInterface')) and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayerManager')) and (java_a3 == nil or java_is(java_a3, 'ABCustomItem')) and type(java_a4) == 'number'
-  java_overload(BuildingRTSFormInput, 'buildFromMotionInput', 4, jm_fn_7)
+  java_overload(BuildingRTSFormInput, 'buildFromMotionInput', 4, jm_fn_7, 'ClassOrInterfaceType:RTSPlayerLayerInterface,ClassOrInterfaceType:AllBinaryLayerManager,ClassOrInterfaceType:ABCustomItem,INT:')
 BuildingRTSFormInput.attemptBuild = (rtsPlayerLayerInterface, layerManager, layerInterface, itemIndex) =>
-  self.logUtil\putF(tostring(StringMaker.new()\append('Layer: ')\append(StringUtil.getInstance()\toString(layerInterface))), self, 'attemptBuild')
+  self.logUtil\putF(require('allbinary_java').to_string(StringMaker.new()\append('Layer: ')\append(StringUtil.getInstance()\toString(layerInterface))), self, 'attemptBuild')
   geographicMapCellPositionArea = layerInterface.geographicMapCellPositionAreaBase
   occupyList = geographicMapCellPositionArea\getOccupyingGeographicMapCellPositionList()
   if not (self\isBuildAttemptValid(rtsPlayerLayerInterface, layerInterface))
@@ -359,7 +471,7 @@ BuildingRTSFormInput.attemptBuild = (rtsPlayerLayerInterface, layerManager, laye
     if raceTrackGeographicMapCellTypeFactory\isPath(geographicMapCellType)
       rtsPlayerLayerInterface\add(ErrorSound.getInstance())
       if not (rtsPlayerLayerInterface\implmentsArtificialIntelligenceCompositeInterface())
-        GameNotificationEventHandler.getInstance()\fireEvent(self.roadCollisionGameNotificationEvent)
+        GameNotificationEventHandler.getInstance()\fireEvent(self.roadCollisionGameNotificationEvent_pBuildingRTSFormInput)
       return false
   cost = layerInterface\getCost()
   capital = rtsPlayerLayerInterface\getCapital()
@@ -369,8 +481,8 @@ BuildingRTSFormInput.attemptBuild = (rtsPlayerLayerInterface, layerManager, laye
   stringBuffer\append(' for: $')
   stringBuffer\appendint(cost)
   stringBuffer\append(' with ')
-  stringBuffer\appendint(java_int(capital\getTotalMoney()))
-  self.logUtil\putF(tostring(stringBuffer), self, 'attemptBuild')
+  stringBuffer\appendint(capital\getTotalMoney())
+  self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, 'attemptBuild')
   if cost <= capital\getTotalMoney()
     layerInterface\construct(rtsPlayerLayerInterface)
     self.newUnconstructedRTSLayerInterfaceArray[itemIndex + 1] = CollidableDestroyableDamageableLayer.getNullInstance()
@@ -380,52 +492,52 @@ BuildingRTSFormInput.attemptBuild = (rtsPlayerLayerInterface, layerManager, laye
   else
     rtsPlayerLayerInterface\add(ErrorSound.getInstance())
     if not (rtsPlayerLayerInterface\implmentsArtificialIntelligenceCompositeInterface())
-      GameNotificationEventHandler.getInstance()\fireEvent(self.noMoneyGameNotificationEvent)
+      GameNotificationEventHandler.getInstance()\fireEvent(self.noMoneyGameNotificationEvent_pBuildingRTSFormInput)
     return false
   return
 do
   jm_fn_8 = (java_a1, java_a2, java_a3, java_a4) ->
     return true and (java_a1 == nil or java_is(java_a1, 'RTSPlayerLayerInterface')) and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayerManager')) and (java_a3 == nil or java_is(java_a3, 'RTSLayer')) and type(java_a4) == 'number'
-  java_overload(BuildingRTSFormInput, 'attemptBuild', 4, jm_fn_8)
+  java_overload(BuildingRTSFormInput, 'attemptBuild', 4, jm_fn_8, 'ClassOrInterfaceType:RTSPlayerLayerInterface,ClassOrInterfaceType:AllBinaryLayerManager,ClassOrInterfaceType:RTSLayer,INT:')
 BuildingRTSFormInput.isBuildAttemptValid = (rtsPlayerLayerInterface, layerInterface) =>
   geographicMapCellPositionArea = layerInterface.geographicMapCellPositionAreaBase
   occupyList = geographicMapCellPositionArea\getOccupyingGeographicMapCellPositionList()
-  if self.dropCellPositionHistory\anyCellPositionWithDrop(occupyList)
+  if self.dropCellPositionHistory_pBuildingRTSFormInput\anyCellPositionWithDrop(occupyList)
     rtsPlayerLayerInterface\add(ErrorSound.getInstance())
     if not (rtsPlayerLayerInterface\implmentsArtificialIntelligenceCompositeInterface())
-      GameNotificationEventHandler.getInstance()\fireEvent(self.buildingCollisionGameNotificationEvent)
+      GameNotificationEventHandler.getInstance()\fireEvent(self.buildingCollisionGameNotificationEvent_pBuildingRTSFormInput)
     return false
-  if self.isUnitProducer and self.dropCellPositionHistory\anyCellPositionWithDrop(geographicMapCellPositionArea\getSurroundingGeographicMapCellPositionList())
+  if self.isUnitProducer_pBuildingRTSFormInput and self.dropCellPositionHistory_pBuildingRTSFormInput\anyCellPositionWithDrop(geographicMapCellPositionArea\getSurroundingGeographicMapCellPositionList())
     rtsPlayerLayerInterface\add(ErrorSound.getInstance())
     if not (rtsPlayerLayerInterface\implmentsArtificialIntelligenceCompositeInterface())
-      GameNotificationEventHandler.getInstance()\fireEvent(self.structureToCloseCollisionGameNotificationEvent)
+      GameNotificationEventHandler.getInstance()\fireEvent(self.structureToCloseCollisionGameNotificationEvent_pBuildingRTSFormInput)
     return false
   else
     if self\isSurroundingCellsOffMap(layerInterface)
       rtsPlayerLayerInterface\add(ErrorSound.getInstance())
       if not (rtsPlayerLayerInterface\implmentsArtificialIntelligenceCompositeInterface())
-        GameNotificationEventHandler.getInstance()\fireEvent(self.mapEdgeGameNotificationEvent)
+        GameNotificationEventHandler.getInstance()\fireEvent(self.mapEdgeGameNotificationEvent_pBuildingRTSFormInput)
       return false
   return true
 do
   jm_fn_9 = (java_a1, java_a2) ->
     return true and (java_a1 == nil or java_is(java_a1, 'RTSPlayerLayerInterface')) and (java_a2 == nil or java_is(java_a2, 'RTSLayer'))
-  java_overload(BuildingRTSFormInput, 'isBuildAttemptValid', 2, jm_fn_9)
+  java_overload(BuildingRTSFormInput, 'isBuildAttemptValid', 2, jm_fn_9, 'ClassOrInterfaceType:RTSPlayerLayerInterface,ClassOrInterfaceType:RTSLayer')
 BuildingRTSFormInput.add = (rtsPlayerLayerInterface, layerManager, layerInterface) =>
   geographicMapCellPositionArea = layerInterface.geographicMapCellPositionAreaBase
   occupyList = geographicMapCellPositionArea\getOccupyingGeographicMapCellPositionList()
-  self.dropCellPositionHistory\addAll(occupyList, layerInterface)
+  self.dropCellPositionHistory_pBuildingRTSFormInput\addAll(occupyList, layerInterface)
   rtsPlayerGameInput = rtsPlayerLayerInterface\getPlayerGameInput()
   rtsPlayerGameInput\setSelectedRTSLayer(layerInterface, self\getSelectedGeographicCellPosition())
   layerManager\append(layerInterface)
   rtsPlayerLayerInterface\add(BuildingSound.getInstance())
   if not (rtsPlayerLayerInterface\implmentsArtificialIntelligenceCompositeInterface())
-    GameNotificationEventHandler.getInstance()\fireEvent(self.buildingGameNotificationEvent)
+    GameNotificationEventHandler.getInstance()\fireEvent(self.buildingGameNotificationEvent_pBuildingRTSFormInput)
   return
 do
   jm_fn_10 = (java_a1, java_a2, java_a3) ->
     return true and (java_a1 == nil or java_is(java_a1, 'RTSPlayerLayerInterface')) and (java_a2 == nil or java_is(java_a2, 'AllBinaryLayerManager')) and (java_a3 == nil or java_is(java_a3, 'RTSLayer'))
-  java_overload(BuildingRTSFormInput, 'add', 3, jm_fn_10)
+  java_overload(BuildingRTSFormInput, 'add', 3, jm_fn_10, 'ClassOrInterfaceType:RTSPlayerLayerInterface,ClassOrInterfaceType:AllBinaryLayerManager,ClassOrInterfaceType:RTSLayer')
 BuildingRTSFormInput.isSurroundingCellsOffMap = (layerInterface) =>
   geographicMapCellPositionArea = layerInterface.geographicMapCellPositionAreaBase
   occupyList = geographicMapCellPositionArea\getOccupyingGeographicMapCellPositionList()
@@ -439,7 +551,7 @@ BuildingRTSFormInput.isSurroundingCellsOffMap = (layerInterface) =>
   stringBuffer\appendint(surroundSize)
   stringBuffer\append(' surroundList: ')
   stringBuffer\append(StringUtil.getInstance()\toString(surroundList))
-  self.logUtil\putF(tostring(stringBuffer), self, 'isSurroundingCellsOffMap')
+  self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, 'isSurroundingCellsOffMap')
   isSurroundOffMap = false
   if rawequal(occupySize, 1) and (not rawequal(surroundSize, 8))
     isSurroundOffMap = true
@@ -453,6 +565,6 @@ BuildingRTSFormInput.isSurroundingCellsOffMap = (layerInterface) =>
 do
   jm_fn_11 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'RTSLayer'))
-  java_overload(BuildingRTSFormInput, 'isSurroundingCellsOffMap', 1, jm_fn_11)
+  java_overload(BuildingRTSFormInput, 'isSurroundingCellsOffMap', 1, jm_fn_11, 'ClassOrInterfaceType:RTSLayer')
 return BuildingRTSFormInput
 

@@ -17,10 +17,13 @@ package.loaded['org.allbinary.game.displayable.canvas.FormInputProcessor'] = For
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -105,6 +108,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -116,25 +122,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -145,22 +172,90 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 FormInputProcessor.__index = FormInputProcessor
 FormInputProcessor.className = 'FormInputProcessor'
 FormInputProcessor.javaClassName = 'org.allbinary.game.displayable.canvas.FormInputProcessor'
@@ -168,18 +263,18 @@ setmetatable(FormInputProcessor, {__index: InputProcessor})
 FormInputProcessor._init_fields = =>
   self.logUtil = LogUtil.getInstance()
   self.commonStrings = CommonStrings.getInstance()
-  self.gameKeyEventFactory = GameKeyEventFactory.getInstance()
-  self.downKeyEventHandler = DownKeyEventHandler.getInstance()
-  self.upGameKeyEventHandler = UpGameKeyEventHandler.getInstance()
-  self.inputFactory = InputFactory.getInstance()
-  self.platformKeyFactory = PlatformKeyFactory.getInstance()
-  if self.allBinaryGameCanvas == nil
-    self.allBinaryGameCanvas = nil
+  self.gameKeyEventFactory_pFormInputProcessor = GameKeyEventFactory.getInstance()
+  self.downKeyEventHandler_pFormInputProcessor = DownKeyEventHandler.getInstance()
+  self.upGameKeyEventHandler_pFormInputProcessor = UpGameKeyEventHandler.getInstance()
+  self.inputFactory_pFormInputProcessor = InputFactory.getInstance()
+  self.platformKeyFactory_pFormInputProcessor = PlatformKeyFactory.getInstance()
+  if self.allBinaryGameCanvas_pFormInputProcessor == nil
+    self.allBinaryGameCanvas_pFormInputProcessor = nil
   return
 FormInputProcessor._jinit = (self, allBinaryGameCanvas) ->
   java_super_init(InputProcessor, self)
   FormInputProcessor._init_fields(self)
-  self.allBinaryGameCanvas = allBinaryGameCanvas
+  self.allBinaryGameCanvas_pFormInputProcessor = allBinaryGameCanvas
   return self
 FormInputProcessor.new = (...) ->
   self = setmetatable({}, FormInputProcessor)
@@ -187,43 +282,49 @@ FormInputProcessor.new = (...) ->
   return self
 FormInputProcessor.keyPressedByDevice = (keyCode, deviceId) =>
   jm_fn_3 = ->
-    PreLogUtil.put(tostring(StringMaker.new()\append(self.inputFactory.KEY_CODE_LABEL)\appendint(keyCode)\append(CommonSeps.getInstance().SPACE)\append(self.inputFactory.DEVICE_ID_LABEL)\appendint(deviceId)), self, self.gameInputStrings.KEY_PRESSED)
-    input = self.inputFactory\getInstanceById(keyCode)
-    gameKeyEvent = self.gameKeyEventFactory\getInstanceForInput(self.allBinaryGameCanvas, input)
-    self.downKeyEventHandler\fireEventForGameKeyEvent(gameKeyEvent)
+    PreLogUtil.put(require('allbinary_java').to_string(StringMaker.new()\append(self.inputFactory_pFormInputProcessor.KEY_CODE_LABEL)\appendint(keyCode)\append(CommonSeps.getInstance().SPACE)\append(self.inputFactory_pFormInputProcessor.DEVICE_ID_LABEL)\appendint(deviceId)), self, self.gameInputStrings.KEY_PRESSED)
+    input = self.inputFactory_pFormInputProcessor\getInstanceById(keyCode)
+    gameKeyEvent = self.gameKeyEventFactory_pFormInputProcessor\getInstanceForInput(self.allBinaryGameCanvas_pFormInputProcessor, input)
+    self.downKeyEventHandler_pFormInputProcessor\fireEventForGameKeyEvent(gameKeyEvent)
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.ADD_KEY_EVENT, e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.ADD_KEY_EVENT, e)
+  if not try_ok
+    error(try_error, 0)
   return
 do
   jm_fn_4 = (java_a1, java_a2) ->
     return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-  java_overload(FormInputProcessor, 'keyPressedByDevice', 2, jm_fn_4)
+  java_overload(FormInputProcessor, 'keyPressedByDevice', 2, jm_fn_4, 'INT:,INT:')
 FormInputProcessor.keyReleasedByDevice = (canvas, keyCode, deviceId) =>
   jm_fn_5 = ->
-    input = self.inputFactory\getInstanceById(keyCode)
-    if self.platformKeyFactory\isEnter(input)
-      PreLogUtil.put(tostring(StringMaker.new()\append(self.inputFactory.KEY_CODE_LABEL)\appendint(keyCode)\append(CommonSeps.getInstance().SPACE)\append(self.inputFactory.DEVICE_ID_LABEL)\appendint(deviceId)), self, self.gameInputStrings.KEY_RELEASED)
+    input = self.inputFactory_pFormInputProcessor\getInstanceById(keyCode)
+    if self.platformKeyFactory_pFormInputProcessor\isEnter(input)
+      PreLogUtil.put(require('allbinary_java').to_string(StringMaker.new()\append(self.inputFactory_pFormInputProcessor.KEY_CODE_LABEL)\appendint(keyCode)\append(CommonSeps.getInstance().SPACE)\append(self.inputFactory_pFormInputProcessor.DEVICE_ID_LABEL)\appendint(deviceId)), self, self.gameInputStrings.KEY_RELEASED)
       gameKey = GameKeyFactory.getInstance().KEY_NUM0
       gameKeyEventSourceInterface = canvas
-      gameKeyEvent = self.gameKeyEventFactory\getInstanceForInput(gameKeyEventSourceInterface, gameKey)
-      self.upGameKeyEventHandler\fireEvent(gameKeyEvent)
-      self.upGameKeyEventHandler\getInstanceForDevice(deviceId)\fireEvent(gameKeyEvent)
+      gameKeyEvent = self.gameKeyEventFactory_pFormInputProcessor\getInstanceForInput(gameKeyEventSourceInterface, gameKey)
+      self.upGameKeyEventHandler_pFormInputProcessor\fireEvent(gameKeyEvent)
+      self.upGameKeyEventHandler_pFormInputProcessor\getInstanceForDevice(deviceId)\fireEvent(gameKeyEvent)
     return
   try_ok, try_error, try_value = pcall(jm_fn_5)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.ADD_KEY_EVENT, e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.ADD_KEY_EVENT, e)
+  if not try_ok
+    error(try_error, 0)
   return
 do
   jm_fn_6 = (java_a1, java_a2, java_a3) ->
     return true and (java_a1 == nil or java_is(java_a1, 'Canvas')) and type(java_a2) == 'number' and type(java_a3) == 'number'
-  java_overload(FormInputProcessor, 'keyReleasedByDevice', 3, jm_fn_6)
+  java_overload(FormInputProcessor, 'keyReleasedByDevice', 3, jm_fn_6, 'ClassOrInterfaceType:Canvas,INT:,INT:')
 return FormInputProcessor
 

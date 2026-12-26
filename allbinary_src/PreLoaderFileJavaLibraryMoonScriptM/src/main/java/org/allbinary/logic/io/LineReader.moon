@@ -17,10 +17,13 @@ package.loaded['org.allbinary.logic.io.LineReader'] = LineReader
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -55,70 +58,142 @@ java_exception = (className, message, cause) ->
 local java_new_array
 java_new_array = (default, size, ...) ->
   array = {n: size}
-  for index = 1, size
-    if select('#', ...) > 0
+  if select('#', ...) > 0
+    for index = 1, size
       array[index] = java_new_array(default, ...)
-    else
+  else
+    for index = 1, size
       array[index] = default
   return array
 local java_typed_array
 java_typed_array = (code, array) ->
   array.jt = code
   return array
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 LineReader.__index = LineReader
 LineReader.className = 'LineReader'
 LineReader.javaClassName = 'org.allbinary.logic.io.LineReader'
 LineReader._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.commonStrings = CommonStrings.getInstance()
-  if self.fileName == nil
-    self.fileName = nil
-  if self.string_ == nil
-    self.string_ = nil
-  self.index = 0
-  if self.idFile == nil
-    self.idFile = nil
-  if self.idData == nil
-    self.idData = nil
+  self.commonStrings_pLineReader = CommonStrings.getInstance()
+  if self.fileName_pLineReader == nil
+    self.fileName_pLineReader = nil
+  if self.string__pLineReader == nil
+    self.string__pLineReader = nil
+  self.index_pLineReader = 0
+  if self.idFile_pLineReader == nil
+    self.idFile_pLineReader = nil
+  if self.idData_pLineReader == nil
+    self.idData_pLineReader = nil
   return
 LineReader._jinit = (self, fileName) ->
   LineReader._init_fields(self)
   jm_fn_4 = ->
     bytes = java_typed_array('B', java_new_array(0, 100000))
-    self.fileName = fileName
-    self.idFile = AbFileInputStream.new(fileName)
-    self.idFile\read(bytes)
+    self.fileName_pLineReader = fileName
+    self.idFile_pLineReader = AbFileInputStream.new(fileName)
+    self.idFile_pLineReader\read(bytes)
     jm_fn_5 = (value) ->
       parts = {}
       for index = 1, value.n or (#value)
         parts[index] = string.char(value[index] & 0xFF)
       return table.concat(parts)
-    self.string_ = (jm_fn_5)(bytes)
+    self.string__pLineReader = (jm_fn_5)(bytes)
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(require('allbinary_java').to_string('File: ') .. require('allbinary_java').to_string(fileName), self, 'LineReader', e)
-    do
-      nil
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put('File: ' .. require('allbinary_java').to_string(fileName), self, 'LineReader', e)
+      do
+        nil
+  if not try_ok
+    error(try_error, 0)
   return self
 LineReader.new = (...) ->
   self = setmetatable({}, LineReader)
@@ -126,8 +201,8 @@ LineReader.new = (...) ->
   return self
 LineReader.hasNext = =>
   jm_fn_6 = ->
-    nextIndex = ((string.find(self.string_, CommonSeps.getInstance().NEW_LINE, (self.index) + 1, true) or 0) - 1)
-    if rawequal(nextIndex, -1)
+    nextIndex = ((string.find(self.string__pLineReader, CommonSeps.getInstance().NEW_LINE, (self.index_pLineReader) + 1, true) or 0) - 1)
+    if rawequal(nextIndex, -(1))
       do
         return '__jreturn', false
     do
@@ -135,35 +210,41 @@ LineReader.hasNext = =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_6)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, 'hasNext', e)
-    do
-      nil
-    return false
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings_pLineReader.EXCEPTION, self, 'hasNext', e)
+      do
+        nil
+      return false
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
 LineReader.next = =>
   jm_fn_7 = ->
-    nextIndex = ((string.find(self.string_, CommonSeps.getInstance().NEW_LINE, (self.index) + 1, true) or 0) - 1)
-    if rawequal(nextIndex, -1)
+    nextIndex = ((string.find(self.string__pLineReader, CommonSeps.getInstance().NEW_LINE, (self.index_pLineReader) + 1, true) or 0) - 1)
+    if rawequal(nextIndex, -(1))
       error(require('java.lang.Exception').new('next() should have been called first'), 0)
-    temp = string.sub(self.string_, (self.index) + 1, nextIndex)
-    self.index = nextIndex + 1
+    temp = string.sub(self.string__pLineReader, (self.index_pLineReader) + 1, nextIndex)
+    self.index_pLineReader = (((nextIndex + 1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
     do
       return '__jreturn', temp
     return
   try_ok, try_error, try_value = pcall(jm_fn_7)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, 'next', e)
-    do
-      nil
-    error(e, 0)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings_pLineReader.EXCEPTION, self, 'next', e)
+      do
+        nil
+      error(e, 0)
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return

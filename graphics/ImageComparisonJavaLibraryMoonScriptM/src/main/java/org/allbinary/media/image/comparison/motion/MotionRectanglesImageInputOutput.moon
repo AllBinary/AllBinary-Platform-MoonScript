@@ -17,10 +17,13 @@ package.loaded['org.allbinary.media.image.comparison.motion.MotionRectanglesImag
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -59,10 +62,11 @@ MotionRectanglesResultsFrameCacheable = java_lazy('org.allbinary.media.image.com
 local java_new_array
 java_new_array = (default, size, ...) ->
   array = {n: size}
-  for index = 1, size
-    if select('#', ...) > 0
+  if select('#', ...) > 0
+    for index = 1, size
       array[index] = java_new_array(default, ...)
-    else
+  else
+    for index = 1, size
       array[index] = default
   return array
 local java_typed_array
@@ -125,22 +129,90 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 MotionRectanglesImageInputOutput.__index = MotionRectanglesImageInputOutput
 MotionRectanglesImageInputOutput.className = 'MotionRectanglesImageInputOutput'
 MotionRectanglesImageInputOutput.javaClassName = 'org.allbinary.media.image.comparison.motion.MotionRectanglesImageInputOutput'
@@ -149,7 +221,7 @@ MotionRectanglesImageInputOutput.java_interfaces = ->
   return {ImageIOInterface}
 MotionRectanglesImageInputOutput._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.NUMBER_OF_IMAGES = 1
+  self.NUMBER_OF_IMAGES_pMotionRectanglesImageInputOutput = 1
   return
 MotionRectanglesImageInputOutput._jinit = (self) ->
   MotionRectanglesImageInputOutput._init_fields(self)
@@ -171,57 +243,57 @@ MotionRectanglesImageInputOutput.save_j1 = (frame) =>
     motionRectangles = motionRectanglesResultsFrameCacheable\getMotionRectangles()
     self\save(motionRectangles, frame)
   else
-    self.logUtil\putF(require('allbinary_java').to_string('No Motion Rectangle Results for Frame: ') .. require('allbinary_java').to_string(frame), self, commonStrings.SAVE)
+    self.logUtil\putF('No Motion Rectangle Results for Frame: ' .. require('allbinary_java').to_string(frame), self, commonStrings.SAVE)
   return
 MotionRectanglesImageInputOutput.save_j2 = (motionRectangles, frame) =>
   commonStrings = CommonStrings.getInstance()
   filePathStringBuffer = StringMaker.new()
   filePathStringBuffer\append(ImageOutputData.SAVE_PATH)
-  filePathStringBuffer\append(LongUtil.fillIn(tostring(frame)))
+  filePathStringBuffer\append(LongUtil.fillIn(require('allbinary_java').to_string(frame)))
   filePathStringBuffer\append('_')
   filePathStringBuffer\append(motionRectangles\getName())
   filePathStringBuffer1 = StringMaker.new()
-  filePathStringBuffer1\append(tostring(filePathStringBuffer))
+  filePathStringBuffer1\append(require('allbinary_java').to_string(filePathStringBuffer))
   filePathStringBuffer1\append('_1')
   filePathStringBuffer1\append(MediaDataFactory.getInstance().JPG\getExtension())
   filePathStringBuffer2 = StringMaker.new()
-  filePathStringBuffer2\append(tostring(filePathStringBuffer))
+  filePathStringBuffer2\append(require('allbinary_java').to_string(filePathStringBuffer))
   filePathStringBuffer2\append('_2')
   filePathStringBuffer2\append(MediaDataFactory.getInstance().JPG\getExtension())
   filePathStringBuffer3 = StringMaker.new()
-  filePathStringBuffer3\append(tostring(filePathStringBuffer))
+  filePathStringBuffer3\append(require('allbinary_java').to_string(filePathStringBuffer))
   filePathStringBuffer3\append(MediaDataFactory.getInstance().JPG\getExtension())
-  self.logUtil\putF(require('allbinary_java').to_string('Motion Image File Path 1: ') .. require('allbinary_java').to_string(tostring(filePathStringBuffer1)), self, commonStrings.SAVE)
-  self.logUtil\putF(require('allbinary_java').to_string('Motion Image File Path 2: ') .. require('allbinary_java').to_string(tostring(filePathStringBuffer2)), self, commonStrings.SAVE)
-  self.logUtil\putF(require('allbinary_java').to_string('Motion Image File Path 2: ') .. require('allbinary_java').to_string(tostring(filePathStringBuffer3)), self, commonStrings.SAVE)
-  bufferedImageCacheables = java_new_array(nil, self.NUMBER_OF_IMAGES)
+  self.logUtil\putF('Motion Image File Path 1: ' .. require('allbinary_java').to_string(require('allbinary_java').to_string(filePathStringBuffer1)), self, commonStrings.SAVE)
+  self.logUtil\putF('Motion Image File Path 2: ' .. require('allbinary_java').to_string(require('allbinary_java').to_string(filePathStringBuffer2)), self, commonStrings.SAVE)
+  self.logUtil\putF('Motion Image File Path 2: ' .. require('allbinary_java').to_string(require('allbinary_java').to_string(filePathStringBuffer3)), self, commonStrings.SAVE)
+  bufferedImageCacheables = java_new_array(nil, self.NUMBER_OF_IMAGES_pMotionRectanglesImageInputOutput)
   imageComparisonInfo = motionRectangles\getImageComparisonResult()
   originalBufferedImage = imageComparisonInfo\getBufferedImages()[1]
   bufferedImageInfo = BufferedImageInfoFactory.getInstance(imageComparisonInfo.imageWidth, imageComparisonInfo.imageHeight, originalBufferedImage\getType())
   poolInterface = BufferedImagePoolSingleton.getInstance()
-  for index = 0, self.NUMBER_OF_IMAGES - 1
+  for index = 0, self.NUMBER_OF_IMAGES_pMotionRectanglesImageInputOutput - 1
     bufferedImageCacheables[index + 1] = poolInterface\remove(bufferedImageInfo)
   bufferedImageCacheables[1]\getBufferedImage()\setData(imageComparisonInfo\getBufferedImages()[2]\getData())
-  if self.NUMBER_OF_IMAGES > 1
+  if self.NUMBER_OF_IMAGES_pMotionRectanglesImageInputOutput > 1
     bufferedImageCacheables[2]\getBufferedImage()\setData(imageComparisonInfo\getBufferedImages()[2]\getData())
   bufferedImageGraphicsArray = nil
-  bufferedImageGraphicsArray = java_new_array(nil, self.NUMBER_OF_IMAGES)
-  for index = 0, self.NUMBER_OF_IMAGES - 1
+  bufferedImageGraphicsArray = java_new_array(nil, self.NUMBER_OF_IMAGES_pMotionRectanglesImageInputOutput)
+  for index = 0, self.NUMBER_OF_IMAGES_pMotionRectanglesImageInputOutput - 1
     bufferedImageGraphicsArray[index + 1] = bufferedImageCacheables[index + 1]\getBufferedImage()\getGraphics()
   rectangelList = motionRectangles\getVector()
   size = rectangelList\size()
   for index2 = 0, size - 1
     motionRectangle = rectangelList\get(index2)
     rectangle = motionRectangle\getRectangle()
-    for index = 0, self.NUMBER_OF_IMAGES - 1
+    for index = 0, self.NUMBER_OF_IMAGES_pMotionRectanglesImageInputOutput - 1
       bufferedImageGraphicsArray[index + 1]\setColor(Color.ORANGE)
       bufferedImageGraphicsArray[index + 1]\drawRect(rectangle.x, rectangle.y, rectangle.width, rectangle.height)
   imagePersistanceUtil = ImagePersistanceUtil.getInstance()
-  if self.NUMBER_OF_IMAGES > 1
-    imagePersistanceUtil\saveWithImageIO(tostring(filePathStringBuffer1), bufferedImageCacheables[2]\getBufferedImage())
-  imagePersistanceUtil\saveWithImageIO(tostring(filePathStringBuffer2), bufferedImageCacheables[1]\getBufferedImage())
-  if self.NUMBER_OF_IMAGES > 2
-    imagePersistanceUtil\saveWithImageIO(tostring(filePathStringBuffer3), bufferedImageCacheables[3]\getBufferedImage())
+  if self.NUMBER_OF_IMAGES_pMotionRectanglesImageInputOutput > 1
+    imagePersistanceUtil\saveWithImageIO(require('allbinary_java').to_string(filePathStringBuffer1), bufferedImageCacheables[2]\getBufferedImage())
+  imagePersistanceUtil\saveWithImageIO(require('allbinary_java').to_string(filePathStringBuffer2), bufferedImageCacheables[1]\getBufferedImage())
+  if self.NUMBER_OF_IMAGES_pMotionRectanglesImageInputOutput > 2
+    imagePersistanceUtil\saveWithImageIO(require('allbinary_java').to_string(filePathStringBuffer3), bufferedImageCacheables[3]\getBufferedImage())
   return
 MotionRectanglesImageInputOutput.save = (...) =>
   count = select('#', ...)

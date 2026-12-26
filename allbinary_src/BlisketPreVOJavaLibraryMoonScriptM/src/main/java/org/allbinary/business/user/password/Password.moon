@@ -17,10 +17,13 @@ package.loaded['org.allbinary.business.user.password.Password'] = Password
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -43,50 +46,118 @@ StringValidationUtil = java_lazy('org.allbinary.logic.string.StringValidationUti
 CommonStrings = java_lazy('org.allbinary.string.CommonStrings')
 LogConfigTypeFactory = java_lazy('org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory')
 LogConfigTypes = java_lazy('org.allbinary.logic.communication.log.config.type.LogConfigTypes')
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 Password.__index = Password
 Password.className = 'Password'
 Password.javaClassName = 'org.allbinary.business.user.password.Password'
 Password._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  if self.password == nil
-    self.password = nil
+  if self.password_pPassword == nil
+    self.password_pPassword = nil
   return
 Password._jinit = (self, password) ->
   Password._init_fields(self)
-  self.password = password
+  self.password_pPassword = password
   return self
 Password.new = (...) ->
   self = setmetatable({}, Password)
   Password._jinit(self, ...)
   return self
 Password.set = (value) =>
-  self.password = value
+  self.password_pPassword = value
   return
 Password.get = =>
-  return self.password
+  return self.password_pPassword
 Password.isValid = =>
   commonStrings = CommonStrings.getInstance()
   jm_fn_3 = ->
     valid = true
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VALIDATION)
-      self.logUtil\putF(require('allbinary_java').to_string('Password: ') .. require('allbinary_java').to_string(self.password), self, commonStrings.IS_VALID)
-    if not (StringValidationUtil.getInstance()\isValidRequired(self.password, 6, UserData.MAXLEN))
+      self.logUtil\putF('Password: ' .. require('allbinary_java').to_string(self.password_pPassword), self, commonStrings.IS_VALID)
+    if not (StringValidationUtil.getInstance()\isValidRequired(self.password_pPassword, 6, UserData.MAXLEN))
       if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VALIDATION)
         self.logUtil\putF('Password is invalid', self, commonStrings.IS_VALID)
       valid = false
@@ -95,35 +166,38 @@ Password.isValid = =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VALIDATIONERROR)
-      self.logUtil\put('Failed to validate form', 'Password', commonStrings.IS_VALID, e)
-    return false
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VALIDATIONERROR)
+        self.logUtil\put('Failed to validate form', 'Password', commonStrings.IS_VALID, e)
+      return false
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
 Password.getValidationInfo = =>
-  if not (StringValidationUtil.getInstance()\isValidRequired(self.password, 6, UserData.MAXLEN))
+  if not (StringValidationUtil.getInstance()\isValidRequired(self.password_pPassword, 6, UserData.MAXLEN))
     return 'Please enter a Password with more than 6 characters.<br />'
   stringUtil = StringUtil.getInstance()
   return stringUtil.EMPTY_STRING
 Password.toVector = (secret) =>
-  self.password = StringUtil.getInstance()\getNonNull(self.password)
+  self.password_pPassword = StringUtil.getInstance()\getNonNull(self.password_pPassword)
   random = Random.new()\nextInt(SuperCrypt.KEYMAX)
   vector = BasicArrayListD.new()
-  vector\add(tostring(random))
+  vector\add(require('allbinary_java').to_string(random))
   vector\add(secret)
-  vector\add(SuperCrypt.new(random)\encrypt(self.password))
+  vector\add(SuperCrypt.new(random)\encrypt(self.password_pPassword))
   return vector
 Password.toHashMap = (secret) =>
-  self.password = StringUtil.getInstance()\getNonNull(self.password)
+  self.password_pPassword = StringUtil.getInstance()\getNonNull(self.password_pPassword)
   values = StdUtil.getInstance()\createHashMap()
   random = Random.new()\nextInt(SuperCrypt.KEYMAX)
-  values\put(EntryData.getInstance().ENCRYPTION, tostring(random))
+  values\put(EntryData.getInstance().ENCRYPTION, require('allbinary_java').to_string(random))
   values\put(UserData.SECRET, secret)
-  values\put(UserData.PASSWORD, SuperCrypt.new(random)\encrypt(self.password))
+  values\put(UserData.PASSWORD, SuperCrypt.new(random)\encrypt(self.password_pPassword))
   return values
 return Password
 

@@ -17,10 +17,13 @@ package.loaded['org.allbinary.animation.SVGAsJSONSimpleLoader'] = SVGAsJSONSimpl
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -62,16 +65,30 @@ java_exception = (className, message, cause) ->
 local java_new_array
 java_new_array = (default, size, ...) ->
   array = {n: size}
-  for index = 1, size
-    if select('#', ...) > 0
+  if select('#', ...) > 0
+    for index = 1, size
       array[index] = java_new_array(default, ...)
-    else
+  else
+    for index = 1, size
       array[index] = default
   return array
 local java_typed_array
 java_typed_array = (code, array) ->
   array.jt = code
   return array
+local java_instanceof_interface
+java_instanceof_interface = (interface, wanted, depth) ->
+  interface = java_real(interface)
+  if interface == wanted
+    return true
+  if type(interface) != 'table' or depth > 32
+    return false
+  interfaces = rawget(interface, 'java_interfaces')
+  if interfaces != nil
+    for _, each in pairs(interfaces())
+      if java_instanceof_interface(each, wanted, depth + 1)
+        return true
+  return false
 local java_instanceof
 java_instanceof = (object, class_jm) ->
   class_jm = java_real(class_jm)
@@ -79,8 +96,13 @@ java_instanceof = (object, class_jm) ->
   while metatable
     if metatable == class_jm
       return true
+    interfaces = rawget(metatable, 'java_interfaces')
+    if interfaces != nil
+      for _, each in pairs(interfaces())
+        if java_instanceof_interface(each, class_jm, 0)
+          return true
     parent = getmetatable(metatable)
-    metatable = parent and parent.__index
+    metatable = parent and java_real(parent.__index)
   return false
 local java_is_interface
 java_is_interface = (interface, name, depth) ->
@@ -138,45 +160,133 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_round_i
+java_round_i = (value) ->
+  value = value + 0.5
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
+  return (value // 1) | 0
+local java_round_l
+java_round_l = (value) ->
+  value = value + 0.5
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  return (value // 1) | 0
 SVGAsJSONSimpleLoader.__index = SVGAsJSONSimpleLoader
 SVGAsJSONSimpleLoader.className = 'SVGAsJSONSimpleLoader'
 SVGAsJSONSimpleLoader.javaClassName = 'org.allbinary.animation.SVGAsJSONSimpleLoader'
 SVGAsJSONSimpleLoader._init_fields = =>
-  self.graphicsStrings = GraphicsStrings.getInstance()
-  self.shapeTypeFactory = ShapeTypeFactory.getInstance()
-  self.KEY_SVG = 'svg'
-  self.KEY_X1 = 'x1'
-  self.KEY_Y1 = 'y1'
-  self.KEY_X2 = 'x2'
-  self.KEY_Y2 = 'y2'
-  self.KEY_CX = 'cx'
-  self.KEY_CY = 'cy'
-  self.KEY_R = 'r'
-  self.KEY_X = PositionStrings.getInstance().X
-  self.KEY_Y = PositionStrings.getInstance().Y
-  self.ERROR_PARSE_SVG_JSON = 'Unable to parse SVG JSON'
-  self.ERROR_MISSING_KEY_PREFIX = 'Missing key: '
-  self.ERROR_INVALID_NUMBER_PREFIX = 'Invalid number for key: '
-  self.ERROR_EXPECTED_OBJECT_PREFIX = 'Expected object for: '
-  self.EMPTY_POINTS = PrimitiveIntUtil.getTwoDimensionalArrayInstance()
-  self.SHAPE_SEPARATOR = {jt: 'I', 1000, 1000}
-  self.CIRCLE_SEGMENTS = 16
+  self.graphicsStrings_pSVGAsJSONSimpleLoader = GraphicsStrings.getInstance()
+  self.shapeTypeFactory_pSVGAsJSONSimpleLoader = ShapeTypeFactory.getInstance()
+  self.KEY_SVG_pSVGAsJSONSimpleLoader = 'svg'
+  self.KEY_X1_pSVGAsJSONSimpleLoader = 'x1'
+  self.KEY_Y1_pSVGAsJSONSimpleLoader = 'y1'
+  self.KEY_X2_pSVGAsJSONSimpleLoader = 'x2'
+  self.KEY_Y2_pSVGAsJSONSimpleLoader = 'y2'
+  self.KEY_CX_pSVGAsJSONSimpleLoader = 'cx'
+  self.KEY_CY_pSVGAsJSONSimpleLoader = 'cy'
+  self.KEY_R_pSVGAsJSONSimpleLoader = 'r'
+  self.KEY_X_pSVGAsJSONSimpleLoader = PositionStrings.getInstance().X
+  self.KEY_Y_pSVGAsJSONSimpleLoader = PositionStrings.getInstance().Y
+  self.ERROR_PARSE_SVG_JSON_pSVGAsJSONSimpleLoader = 'Unable to parse SVG JSON'
+  self.ERROR_MISSING_KEY_PREFIX_pSVGAsJSONSimpleLoader = 'Missing key: '
+  self.ERROR_INVALID_NUMBER_PREFIX_pSVGAsJSONSimpleLoader = 'Invalid number for key: '
+  self.ERROR_EXPECTED_OBJECT_PREFIX_pSVGAsJSONSimpleLoader = 'Expected object for: '
+  self.EMPTY_POINTS_pSVGAsJSONSimpleLoader = PrimitiveIntUtil.getTwoDimensionalArrayInstance()
+  self.SHAPE_SEPARATOR_pSVGAsJSONSimpleLoader = {jt: 'I', 1000, 1000}
+  self.CIRCLE_SEGMENTS_pSVGAsJSONSimpleLoader = 16
   return
 SVGAsJSONSimpleLoader._jinit = (self) ->
   SVGAsJSONSimpleLoader._init_fields(self)
@@ -187,15 +297,15 @@ SVGAsJSONSimpleLoader.getInstance = ->
   return SVGAsJSONSimpleLoader.instance_f
 SVGAsJSONSimpleLoader.load = (svgAsJson) =>
   if rawequal(svgAsJson, nil)
-    return self.EMPTY_POINTS
+    return self.EMPTY_POINTS_pSVGAsJSONSimpleLoader
   jm_fn_4 = ->
     root = JSONObject.new(svgAsJson)
-    svgValue = root\opt(self.KEY_SVG)
+    svgValue = root\opt(self.KEY_SVG_pSVGAsJSONSimpleLoader)
     jm_fn_5 = ->
       if rawequal(svgValue, nil)
         return root
       else
-        return self\asObject(svgValue, self.KEY_SVG)
+        return self\asObject(svgValue, self.KEY_SVG_pSVGAsJSONSimpleLoader)
       return
     svg = (jm_fn_5)()
     pointVector = BasicArrayListD.new()
@@ -204,21 +314,24 @@ SVGAsJSONSimpleLoader.load = (svgAsJson) =>
     for index = 0, size - 1
       key = objectArray[index + 1]
       value = svg\opt(key)
-      if require('allbinary_java').equals(self.shapeTypeFactory.KEY_LINE, key)
-        self\addShapes(pointVector, value, self.shapeTypeFactory.LINE)
-      elseif require('allbinary_java').equals(self.shapeTypeFactory, key)
-        self\addShapes(pointVector, value, self.shapeTypeFactory.CIRCLE)
-      elseif require('allbinary_java').equals(self.shapeTypeFactory.KEY_RECT, key) or require('allbinary_java').equals(self.shapeTypeFactory.KEY_RECTANGLE, key)
-        self\addShapes(pointVector, value, self.shapeTypeFactory.RECTANGLE)
+      if (self.shapeTypeFactory_pSVGAsJSONSimpleLoader.KEY_LINE == key)
+        self\addShapes(pointVector, value, self.shapeTypeFactory_pSVGAsJSONSimpleLoader.LINE)
+      elseif require('allbinary_java').equals(self.shapeTypeFactory_pSVGAsJSONSimpleLoader, key)
+        self\addShapes(pointVector, value, self.shapeTypeFactory_pSVGAsJSONSimpleLoader.CIRCLE)
+      elseif (self.shapeTypeFactory_pSVGAsJSONSimpleLoader.KEY_RECT == key) or (self.shapeTypeFactory_pSVGAsJSONSimpleLoader.KEY_RECTANGLE == key)
+        self\addShapes(pointVector, value, self.shapeTypeFactory_pSVGAsJSONSimpleLoader.RECTANGLE)
     do
       return '__jreturn', self\toPoints(pointVector)
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    error(require('java.lang.IllegalArgumentException').new(self.ERROR_PARSE_SVG_JSON, e), 0)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'JSONException')
+      try_ok = true
+      e = try_error
+      error(require('java.lang.IllegalArgumentException').new(self.ERROR_PARSE_SVG_JSON_pSVGAsJSONSimpleLoader, e), 0)
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
@@ -233,38 +346,38 @@ SVGAsJSONSimpleLoader.addShapes = (pointVector, value, shapeType) =>
   return
 SVGAsJSONSimpleLoader.addShape = (pointVector, value, shapeType) =>
   shape = self\asObject(value, shapeType\getName())
-  if rawequal(shapeType, self.shapeTypeFactory.LINE)
+  if rawequal(shapeType, self.shapeTypeFactory_pSVGAsJSONSimpleLoader.LINE)
     self\addLine(pointVector, shape)
-  elseif rawequal(shapeType, self.shapeTypeFactory.CIRCLE)
+  elseif rawequal(shapeType, self.shapeTypeFactory_pSVGAsJSONSimpleLoader.CIRCLE)
     self\addCircle(pointVector, shape)
   else
     self\addRectangle(pointVector, shape)
   return
 SVGAsJSONSimpleLoader.addLine = (pointVector, line) =>
-  self\addPoint(pointVector, self\readInt(line, self.KEY_X1), self\readInt(line, self.KEY_Y1))
-  self\addPoint(pointVector, self\readInt(line, self.KEY_X2), self\readInt(line, self.KEY_Y2))
+  self\addPoint(pointVector, self\readInt(line, self.KEY_X1_pSVGAsJSONSimpleLoader), self\readInt(line, self.KEY_Y1_pSVGAsJSONSimpleLoader))
+  self\addPoint(pointVector, self\readInt(line, self.KEY_X2_pSVGAsJSONSimpleLoader), self\readInt(line, self.KEY_Y2_pSVGAsJSONSimpleLoader))
   self\addSeparator(pointVector)
   return
 SVGAsJSONSimpleLoader.addCircle = (pointVector, circle) =>
-  cx = self\readInt(circle, self.KEY_CX)
-  cy = self\readInt(circle, self.KEY_CY)
-  radius = self\readInt(circle, self.KEY_R)
-  for index = 0, self.CIRCLE_SEGMENTS
-    angle = (require('java.lang.Math').PI * 2.0 * index) / self.CIRCLE_SEGMENTS
-    x = java_int(math.floor(cx + (math.cos(angle) * radius) + 0.5))
-    y = java_int(math.floor(cy + (math.sin(angle) * radius) + 0.5))
+  cx = self\readInt(circle, self.KEY_CX_pSVGAsJSONSimpleLoader)
+  cy = self\readInt(circle, self.KEY_CY_pSVGAsJSONSimpleLoader)
+  radius = self\readInt(circle, self.KEY_R_pSVGAsJSONSimpleLoader)
+  for index = 0, self.CIRCLE_SEGMENTS_pSVGAsJSONSimpleLoader
+    angle = (java_div((require('java.lang.Math').PI * 2.0 * index), self.CIRCLE_SEGMENTS_pSVGAsJSONSimpleLoader) + 0.0)
+    x = (((java_round_l((cx + 0.0) + (math.cos(angle) * (radius + 0.0)))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+    y = (((java_round_l((cy + 0.0) + (math.sin(angle) * (radius + 0.0)))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
     self\addPoint(pointVector, x, y)
   self\addSeparator(pointVector)
   return
 SVGAsJSONSimpleLoader.addRectangle = (pointVector, rectangle) =>
-  x = self\readInt(rectangle, self.KEY_X, 0)
-  y = self\readInt(rectangle, self.KEY_Y, 0)
-  width = self\readInt(rectangle, self.graphicsStrings.WIDTH)
-  height = self\readInt(rectangle, self.graphicsStrings.HEIGHT)
+  x = self\readInt(rectangle, self.KEY_X_pSVGAsJSONSimpleLoader, 0)
+  y = self\readInt(rectangle, self.KEY_Y_pSVGAsJSONSimpleLoader, 0)
+  width = self\readInt(rectangle, self.graphicsStrings_pSVGAsJSONSimpleLoader.WIDTH)
+  height = self\readInt(rectangle, self.graphicsStrings_pSVGAsJSONSimpleLoader.HEIGHT)
   self\addPoint(pointVector, x, y)
-  self\addPoint(pointVector, x + width, y)
-  self\addPoint(pointVector, x + width, y + height)
-  self\addPoint(pointVector, x, y + height)
+  self\addPoint(pointVector, (((x + width) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), y)
+  self\addPoint(pointVector, (((x + width) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), (((y + height) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
+  self\addPoint(pointVector, x, (((y + height) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
   self\addPoint(pointVector, x, y)
   self\addSeparator(pointVector)
   return
@@ -272,12 +385,12 @@ SVGAsJSONSimpleLoader.addPoint = (pointVector, x, y) =>
   pointVector\add({jt: 'I', x, y})
   return
 SVGAsJSONSimpleLoader.addSeparator = (pointVector) =>
-  pointVector\add({jt: 'I', self.SHAPE_SEPARATOR[1], self.SHAPE_SEPARATOR[2]})
+  pointVector\add({jt: 'I', self.SHAPE_SEPARATOR_pSVGAsJSONSimpleLoader[1], self.SHAPE_SEPARATOR_pSVGAsJSONSimpleLoader[2]})
   return
 SVGAsJSONSimpleLoader.readInt_j2 = (anyType, key) =>
   value = anyType\get(key)
   if rawequal(value, nil)
-    error(require('java.lang.IllegalArgumentException').new(require('allbinary_java').to_string(self.ERROR_MISSING_KEY_PREFIX) .. require('allbinary_java').to_string(key)), 0)
+    error(require('java.lang.IllegalArgumentException').new(require('allbinary_java').to_string(self.ERROR_MISSING_KEY_PREFIX_pSVGAsJSONSimpleLoader) .. require('allbinary_java').to_string(key)), 0)
   return self\toInt(value, key)
 SVGAsJSONSimpleLoader.readInt_j3 = (anyType, key, defaultValue) =>
   jm_fn_6 = ->
@@ -288,10 +401,13 @@ SVGAsJSONSimpleLoader.readInt_j3 = (anyType, key, defaultValue) =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_6)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    print(debug.traceback(tostring(e)))
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      print(debug.traceback(tostring(e)))
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return defaultValue
@@ -306,35 +422,35 @@ SVGAsJSONSimpleLoader.readInt = (...) =>
 SVGAsJSONSimpleLoader.readInt__jdispatcher = SVGAsJSONSimpleLoader.readInt
 SVGAsJSONSimpleLoader.toInt = (value, key) =>
   if java_instanceof(value, Number)
-    return java_int(math.floor(((value) + 0.0) + 0.5))
-  if java_instanceof(value, String)
-    return java_int(math.floor(tonumber(value) + 0.5))
-  error(require('java.lang.IllegalArgumentException').new(require('allbinary_java').to_string(self.ERROR_INVALID_NUMBER_PREFIX) .. require('allbinary_java').to_string(key)), 0)
+    return (((java_round_l(((value) + 0.0))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+  if (type(value) == 'string')
+    return (((java_round_l(require('java.lang.Double').parseDouble(value))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+  error(require('java.lang.IllegalArgumentException').new(require('allbinary_java').to_string(self.ERROR_INVALID_NUMBER_PREFIX_pSVGAsJSONSimpleLoader) .. require('allbinary_java').to_string(key)), 0)
   return
 SVGAsJSONSimpleLoader.asObject = (value, name) =>
   if java_instanceof(value, JSONObject)
     return value
-  error(require('java.lang.IllegalArgumentException').new(require('allbinary_java').to_string(self.ERROR_EXPECTED_OBJECT_PREFIX) .. require('allbinary_java').to_string(name)), 0)
+  error(require('java.lang.IllegalArgumentException').new(require('allbinary_java').to_string(self.ERROR_EXPECTED_OBJECT_PREFIX_pSVGAsJSONSimpleLoader) .. require('allbinary_java').to_string(name)), 0)
   return
 SVGAsJSONSimpleLoader.toPoints = (pointVector) =>
   if rawequal(pointVector\size(), 0)
-    return self.EMPTY_POINTS
+    return self.EMPTY_POINTS_pSVGAsJSONSimpleLoader
   points = java_new_array(0, pointVector\size(), 2)
   for index = 0, pointVector\size() - 1
     point = pointVector\get(index)
     points[index + 1] = point
   return points
 SVGAsJSONSimpleLoader.main = (args) ->
-  svgAsJson = require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('{\"svg\": {\n') .. require('allbinary_java').to_string('    \"rect\": {\n')) .. require('allbinary_java').to_string('        \"width\": 20,\n')) .. require('allbinary_java').to_string('        \"fill\": \"#008c00\",\n')) .. require('allbinary_java').to_string('        \"height\": 20\n')) .. require('allbinary_java').to_string('    },\n')) .. require('allbinary_java').to_string('    \"xmlns\": \"http://www.w3.org/2000/svg\",\n')) .. require('allbinary_java').to_string('    \"width\": 20,\n')) .. require('allbinary_java').to_string('    \"height\": 20\n')) .. require('allbinary_java').to_string('}}\n')
+  svgAsJson = '{\"svg\": {\n' .. '    \"rect\": {\n' .. '        \"width\": 20,\n' .. '        \"fill\": \"#008c00\",\n' .. '        \"height\": 20\n' .. '    },\n' .. '    \"xmlns\": \"http://www.w3.org/2000/svg\",\n' .. '    \"width\": 20,\n' .. '    \"height\": 20\n' .. '}}\n'
   points = SVGAsJSONSimpleLoader.getInstance()\load(svgAsJson)
   stringBuilder = StringMaker.new()
   size = (points.n or (#points))
   for index = 0, size - 1
     size2 = (points[index + 1].n or (#points[index + 1]))
     for index2 = 0, size2 - 1
-      stringBuilder\appendint(java_int(points[index + 1][index2 + 1]))
+      stringBuilder\appendint(points[index + 1][index2 + 1])
       stringBuilder\append(CommonSeps.getInstance().COMMA)
-  print(tostring(stringBuilder))
+  print(require('allbinary_java').to_string(stringBuilder))
   return
 SVGAsJSONSimpleLoader.instance_f = SVGAsJSONSimpleLoader.new()
 return SVGAsJSONSimpleLoader

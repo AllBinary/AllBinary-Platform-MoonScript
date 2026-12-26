@@ -17,10 +17,13 @@ package.loaded['org.allbinary.logic.visual.transform.info.objectConfig.Transform
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -110,22 +113,90 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 TransformInfoObjectConfig.__index = TransformInfoObjectConfig
 TransformInfoObjectConfig.className = 'TransformInfoObjectConfig'
 TransformInfoObjectConfig.javaClassName = 'org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig'
@@ -134,13 +205,13 @@ TransformInfoObjectConfig.java_interfaces = ->
   return {TransformInfoObjectConfigInterface}
 TransformInfoObjectConfig._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.commonStrings = CommonStrings.getInstance()
-  if self.ownerTransformInfoInterface == nil
-    self.ownerTransformInfoInterface = nil
-  if self.document == nil
-    self.document = nil
-  if self.outputTypeName == nil
-    self.outputTypeName = nil
+  self.commonStrings_pTransformInfoObjectConfig = CommonStrings.getInstance()
+  if self.ownerTransformInfoInterface_pTransformInfoObjectConfig == nil
+    self.ownerTransformInfoInterface_pTransformInfoObjectConfig = nil
+  if self.document_pTransformInfoObjectConfig == nil
+    self.document_pTransformInfoObjectConfig = nil
+  if self.outputTypeName_pTransformInfoObjectConfig == nil
+    self.outputTypeName_pTransformInfoObjectConfig = nil
   return
 TransformInfoObjectConfig._jinit = (self, ...) ->
   count = select('#', ...)
@@ -158,81 +229,81 @@ TransformInfoObjectConfig.new = (...) ->
   return self
 TransformInfoObjectConfig._new1 = (self, transformInfoInterface) ->
   TransformInfoObjectConfig._init_fields(self)
-  self.ownerTransformInfoInterface = transformInfoInterface
+  self.ownerTransformInfoInterface_pTransformInfoObjectConfig = transformInfoInterface
   self\createDocument()
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
     stringBuffer = StringMaker.new()
     stringBuffer\append('TransformInfo: ')
-    if not rawequal(self.ownerTransformInfoInterface, nil)
-      stringBuffer\append(self.ownerTransformInfoInterface\getName())
+    if not rawequal(self.ownerTransformInfoInterface_pTransformInfoObjectConfig, nil)
+      stringBuffer\append(self.ownerTransformInfoInterface_pTransformInfoObjectConfig\getName())
     else
       stringBuffer\append('No Owner!?#@')
     stringBuffer\append('\nConstructed with document: ')
-    stringBuffer\append(tostring(self))
-    self.logUtil\putF(tostring(stringBuffer), self, 'Constructor(TransformInfoInterface)')
+    stringBuffer\append(require('allbinary_java').to_string(self))
+    self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, 'Constructor(TransformInfoInterface)')
   return self
 TransformInfoObjectConfig._new2 = (self, transformInfoInterface, document) ->
   TransformInfoObjectConfig._init_fields(self)
-  self.ownerTransformInfoInterface = transformInfoInterface
-  self.document = document
+  self.ownerTransformInfoInterface_pTransformInfoObjectConfig = transformInfoInterface
+  self.document_pTransformInfoObjectConfig = document
   node = DomSearchHelper.getNodeNoThrow(OutputTypeData.getInstance().NAME, self\getRootNode()\getChildNodes())
   if not rawequal(node, nil)
     self\setOutputTypeName(DomNodeHelper.getTextNodeValue(node))
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
     stringBuffer = StringMaker.new()
     stringBuffer\append('TransformInfo: ')
-    if not rawequal(self.ownerTransformInfoInterface, nil)
-      stringBuffer\append(self.ownerTransformInfoInterface\getName())
+    if not rawequal(self.ownerTransformInfoInterface_pTransformInfoObjectConfig, nil)
+      stringBuffer\append(self.ownerTransformInfoInterface_pTransformInfoObjectConfig\getName())
     else
       stringBuffer\append('No Owner!?#@')
     stringBuffer\append('\nConstructed with document: ')
-    stringBuffer\append(tostring(self))
-    self.logUtil\putF(tostring(stringBuffer), self, 'Constructor(TransformInfoInterface, Document)')
+    stringBuffer\append(require('allbinary_java').to_string(self))
+    self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, 'Constructor(TransformInfoInterface, Document)')
   return self
 TransformInfoObjectConfig._new3 = (self, transformInfoInterface, name, type) ->
   TransformInfoObjectConfig._init_fields(self)
-  self.ownerTransformInfoInterface = transformInfoInterface
+  self.ownerTransformInfoInterface_pTransformInfoObjectConfig = transformInfoInterface
   self\createDocument()
-  configNameAttr = self.document\createAttribute(TransformInfoObjectConfigData.getInstance().NAME)
+  configNameAttr = self.document_pTransformInfoObjectConfig\createAttribute(TransformInfoObjectConfigData.getInstance().NAME)
   configNameAttr\setValue(name)
-  objectConfigNode = self.document\getElementsByTagName(TransformInfoObjectConfigData.getInstance().NAME)\item(0)
+  objectConfigNode = self.document_pTransformInfoObjectConfig\getElementsByTagName(TransformInfoObjectConfigData.getInstance().NAME)\item(0)
   objectConfigNode\appendChild(configNameAttr)
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
     stringBuffer = StringMaker.new()
     stringBuffer\append('TransformInfo: ')
-    if not rawequal(self.ownerTransformInfoInterface, nil)
-      stringBuffer\append(self.ownerTransformInfoInterface\getName())
+    if not rawequal(self.ownerTransformInfoInterface_pTransformInfoObjectConfig, nil)
+      stringBuffer\append(self.ownerTransformInfoInterface_pTransformInfoObjectConfig\getName())
     else
       stringBuffer\append('No Owner!?#@')
     stringBuffer\append('\nConstructed with document: ')
-    stringBuffer\append(tostring(self))
-    self.logUtil\putF(tostring(stringBuffer), self, 'Constructor(TransformInfoInterface, name, type)')
+    stringBuffer\append(require('allbinary_java').to_string(self))
+    self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, 'Constructor(TransformInfoInterface, name, type)')
   return self
 TransformInfoObjectConfig.createDocument = =>
-  self.document = DomDocumentHelper.create()
-  objectConfigNode = self.document\createElement(TransformInfoObjectConfigData.getInstance().NAME)
-  self.document\appendChild(objectConfigNode)
+  self.document_pTransformInfoObjectConfig = DomDocumentHelper.create()
+  objectConfigNode = self.document_pTransformInfoObjectConfig\createElement(TransformInfoObjectConfigData.getInstance().NAME)
+  self.document_pTransformInfoObjectConfig\appendChild(objectConfigNode)
   return
 TransformInfoObjectConfig.getTransformInfoInterface = =>
-  return self.ownerTransformInfoInterface
+  return self.ownerTransformInfoInterface_pTransformInfoObjectConfig
 TransformInfoObjectConfig.toXmlDoc = =>
-  return self.document
+  return self.document_pTransformInfoObjectConfig
 TransformInfoObjectConfig.setDocument = (document) =>
-  self.document = document
+  self.document_pTransformInfoObjectConfig = document
   return
 TransformInfoObjectConfig.containsView = (transformInfoInterface) =>
-  objectConfigNode = self.document\getElementsByTagName(TransformInfoObjectConfigData.getInstance().NAME)\item(0)
+  objectConfigNode = self.document_pTransformInfoObjectConfig\getElementsByTagName(TransformInfoObjectConfigData.getInstance().NAME)\item(0)
   viewNodeList = objectConfigNode\getChildNodes()
   numberOfViews = viewNodeList\getLength()
   for index = 0, numberOfViews - 1
     viewNode = viewNodeList\item(index)
     viewAttributes = viewNode\getAttributes()
     attrNode = viewAttributes\getNamedItem(TransformInfoData.getInstance().NAME)
-    if rawequal(transformInfoInterface\getName()\compareTo(attrNode\getValue()), 0)
+    if rawequal(((transformInfoInterface\getName() < attrNode\getValue() and (-1)) or (transformInfoInterface\getName() > attrNode\getValue() and 1) or 0), 0)
       return true
   return false
 TransformInfoObjectConfig.getTemplateAttributes = =>
-  componentNode = self.document\getElementsByTagName(TransformInfoObjectConfigData.getInstance().NAME)\item(0)
+  componentNode = self.document_pTransformInfoObjectConfig\getElementsByTagName(TransformInfoObjectConfigData.getInstance().NAME)\item(0)
   return componentNode\getAttributes()
 TransformInfoObjectConfig.getName = =>
   attrNode = self\getTemplateAttributes()\getNamedItem(TransformInfoObjectConfigData.getInstance().NAME)
@@ -242,7 +313,7 @@ TransformInfoObjectConfig.setName = (name) =>
   attrNode\setValue(name)
   return
 TransformInfoObjectConfig.getNodeVector = (nodeName) =>
-  componentsNodeList = self.document\getElementsByTagName(nodeName)
+  componentsNodeList = self.document_pTransformInfoObjectConfig\getElementsByTagName(nodeName)
   if (not rawequal(componentsNodeList, nil)) and componentsNodeList\getLength() > 0
     viewNodeVector = DomSearchHelper.getAllNodes(TransformInfoData.getInstance().NAME, componentsNodeList\item(0)\getChildNodes())
     numberOfViews = viewNodeVector\size()
@@ -252,7 +323,7 @@ TransformInfoObjectConfig.getNodeVector = (nodeName) =>
       stringBuffer\append(nodeName)
       stringBuffer\append(' Nodes: ')
       stringBuffer\appendint(numberOfViews)
-      self.logUtil\putF(tostring(stringBuffer), self, 'getNodeVector(nodename)')
+      self.logUtil\putF(require('allbinary_java').to_string(stringBuffer), self, 'getNodeVector(nodename)')
     return viewNodeVector
   return BasicArrayListD.new()
 TransformInfoObjectConfig.getTransformDomNodes_j1 = (nodeName) =>
@@ -273,10 +344,10 @@ TransformInfoObjectConfig.getTransforms_j1 = (nodeName) =>
   return viewVector
 TransformInfoObjectConfig.getTransformsGroup = (group) =>
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-    self.logUtil\putF(require('allbinary_java').to_string('Started: ') .. require('allbinary_java').to_string(group), self, 'getTransformsGroup()')
+    self.logUtil\putF('Started: ' .. require('allbinary_java').to_string(group), self, 'getTransformsGroup()')
   viewVector = BasicArrayListD.new()
   GROUP = TransformInfosData.getInstance().GROUP
-  componentsNodeList = self.document\getElementsByTagName(GROUP)
+  componentsNodeList = self.document_pTransformInfoObjectConfig\getElementsByTagName(GROUP)
   if (not rawequal(componentsNodeList, nil)) and componentsNodeList\getLength() > 0
     componentsNode = componentsNodeList\item(0)
     length = componentsNodeList\getLength()
@@ -291,7 +362,7 @@ TransformInfoObjectConfig.getTransformsGroup = (group) =>
     viewNodeVector = DomSearchHelper.getAllNodes(TransformInfoData.getInstance().NAME, componentsNode\getChildNodes())
     numberOfViews = viewNodeVector\size()
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEW)
-      self.logUtil\putF(require('allbinary_java').to_string('Number Of Nodes: ') .. require('allbinary_java').to_string(numberOfViews), self, 'getTransformsGroup()')
+      self.logUtil\putF('Number Of Nodes: ' .. require('allbinary_java').to_string(numberOfViews), self, 'getTransformsGroup()')
     size = viewNodeVector\size()
     for index = 0, size - 1
       viewNode = viewNodeVector\get(index)
@@ -330,12 +401,12 @@ TransformInfoObjectConfig.getGroupTransforms = =>
 TransformInfoObjectConfig.getParentTransforms = =>
   return self\getTransforms(TransformInfoData.getInstance().PARENT)
 TransformInfoObjectConfig.getRootNode = =>
-  return self.document\getElementsByTagName(TransformInfoObjectConfigData.getInstance().NAME)\item(0)
+  return self.document_pTransformInfoObjectConfig\getElementsByTagName(TransformInfoObjectConfigData.getInstance().NAME)\item(0)
 TransformInfoObjectConfig.setOutputTypeName = (outputTypeName) =>
-  self.outputTypeName = outputTypeName
+  self.outputTypeName_pTransformInfoObjectConfig = outputTypeName
   return
 TransformInfoObjectConfig.getOutputTypeName = =>
-  return self.outputTypeName
+  return self.outputTypeName_pTransformInfoObjectConfig
 TransformInfoObjectConfig.getInputOutputTypeName = =>
   node = DomSearchHelper.getNode(InputOutputTypeData.getInstance().NAME, self\getRootNode()\getChildNodes())
   return DomNodeHelper.getTextNodeValue(node)
@@ -347,21 +418,24 @@ TransformInfoObjectConfig.getImportUriPath = =>
   return DomNodeHelper.getTextNodeValue(node)
 TransformInfoObjectConfig.toString = =>
   jm_fn_3 = ->
-    if not rawequal(self.document, nil)
+    if not rawequal(self.document_pTransformInfoObjectConfig, nil)
       do
-        return '__jreturn', XmlDocumentHelper.toString(self.document)
+        return '__jreturn', XmlDocumentHelper.toString(self.document_pTransformInfoObjectConfig)
     else
       do
         return '__jreturn', nil
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEWERROR)
-      self.logUtil\putF('DOM Document error', self, self.commonStrings.TOSTRING)
-    return nil
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().VIEWERROR)
+        self.logUtil\putF('DOM Document error', self, self.commonStrings_pTransformInfoObjectConfig.TOSTRING)
+      return nil
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return

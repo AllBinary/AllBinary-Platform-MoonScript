@@ -17,10 +17,13 @@ package.loaded['org.allbinary.logic.system.hardware.windows.WindowsHardware'] = 
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -67,22 +70,90 @@ java_exception = (className, message, cause) ->
       return tostring(self.message)
     return self.className
   return setmetatable(exception, {__tostring: jm_fn_3})
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 WindowsHardware.__index = WindowsHardware
 WindowsHardware.className = 'WindowsHardware'
 WindowsHardware.javaClassName = 'org.allbinary.logic.system.hardware.windows.WindowsHardware'
@@ -90,113 +161,116 @@ WindowsHardware.java_implements = ' HardwareInterface '
 WindowsHardware.java_interfaces = ->
   return {HardwareInterface}
 WindowsHardware._init_fields = =>
-  if self.componentInterfaceVector == nil
-    self.componentInterfaceVector = nil
-  if self.videoInterfaceVector == nil
-    self.videoInterfaceVector = nil
-  if self.hardDriveControllerInterfaceVector == nil
-    self.hardDriveControllerInterfaceVector = nil
-  if self.cpuInterfaceVector == nil
-    self.cpuInterfaceVector = nil
-  if self.usbInterfaceVector == nil
-    self.usbInterfaceVector = nil
-  if self.ethernetInterfaceVector == nil
-    self.ethernetInterfaceVector = nil
-  if self.multimediaInterfaceVector == nil
-    self.multimediaInterfaceVector = nil
-  if self.fireWireInterfaceVector == nil
-    self.fireWireInterfaceVector = nil
-  if self.bridgeInterfaceVector == nil
-    self.bridgeInterfaceVector = nil
-  if self.hardDriveInterfaceVector == nil
-    self.hardDriveInterfaceVector = nil
-  if self.macInterfaceVector == nil
-    self.macInterfaceVector = nil
-  if self.monitorInterfaceVector == nil
-    self.monitorInterfaceVector = nil
-  self.NAME = 'Windows Hardware Profile'
-  self.MINHARDWARE = 0
-  self.componentFactory = ComponentFactory.getInstance()
+  if self.componentInterfaceVector_pWindowsHardware == nil
+    self.componentInterfaceVector_pWindowsHardware = nil
+  if self.videoInterfaceVector_pWindowsHardware == nil
+    self.videoInterfaceVector_pWindowsHardware = nil
+  if self.hardDriveControllerInterfaceVector_pWindowsHardware == nil
+    self.hardDriveControllerInterfaceVector_pWindowsHardware = nil
+  if self.cpuInterfaceVector_pWindowsHardware == nil
+    self.cpuInterfaceVector_pWindowsHardware = nil
+  if self.usbInterfaceVector_pWindowsHardware == nil
+    self.usbInterfaceVector_pWindowsHardware = nil
+  if self.ethernetInterfaceVector_pWindowsHardware == nil
+    self.ethernetInterfaceVector_pWindowsHardware = nil
+  if self.multimediaInterfaceVector_pWindowsHardware == nil
+    self.multimediaInterfaceVector_pWindowsHardware = nil
+  if self.fireWireInterfaceVector_pWindowsHardware == nil
+    self.fireWireInterfaceVector_pWindowsHardware = nil
+  if self.bridgeInterfaceVector_pWindowsHardware == nil
+    self.bridgeInterfaceVector_pWindowsHardware = nil
+  if self.hardDriveInterfaceVector_pWindowsHardware == nil
+    self.hardDriveInterfaceVector_pWindowsHardware = nil
+  if self.macInterfaceVector_pWindowsHardware == nil
+    self.macInterfaceVector_pWindowsHardware = nil
+  if self.monitorInterfaceVector_pWindowsHardware == nil
+    self.monitorInterfaceVector_pWindowsHardware = nil
+  self.NAME_pWindowsHardware = 'Windows Hardware Profile'
+  self.MINHARDWARE_pWindowsHardware = 0
+  self.componentFactory_pWindowsHardware = ComponentFactory.getInstance()
   return
 WindowsHardware._jinit = (self) ->
   WindowsHardware._init_fields(self)
   jm_fn_4 = ->
-    self.componentInterfaceVector = BasicArrayListD.new()
-    self.videoInterfaceVector = BasicArrayListD.new()
-    self.hardDriveControllerInterfaceVector = BasicArrayListD.new()
-    self.cpuInterfaceVector = BasicArrayListD.new()
-    self.usbInterfaceVector = BasicArrayListD.new()
-    self.ethernetInterfaceVector = BasicArrayListD.new()
-    self.multimediaInterfaceVector = BasicArrayListD.new()
-    self.fireWireInterfaceVector = BasicArrayListD.new()
-    self.bridgeInterfaceVector = BasicArrayListD.new()
-    self.hardDriveInterfaceVector = BasicArrayListD.new()
-    self.macInterfaceVector = BasicArrayListD.new()
-    self.monitorInterfaceVector = BasicArrayListD.new()
-    if self.componentInterfaceVector\size() < self.MINHARDWARE
+    self.componentInterfaceVector_pWindowsHardware = BasicArrayListD.new()
+    self.videoInterfaceVector_pWindowsHardware = BasicArrayListD.new()
+    self.hardDriveControllerInterfaceVector_pWindowsHardware = BasicArrayListD.new()
+    self.cpuInterfaceVector_pWindowsHardware = BasicArrayListD.new()
+    self.usbInterfaceVector_pWindowsHardware = BasicArrayListD.new()
+    self.ethernetInterfaceVector_pWindowsHardware = BasicArrayListD.new()
+    self.multimediaInterfaceVector_pWindowsHardware = BasicArrayListD.new()
+    self.fireWireInterfaceVector_pWindowsHardware = BasicArrayListD.new()
+    self.bridgeInterfaceVector_pWindowsHardware = BasicArrayListD.new()
+    self.hardDriveInterfaceVector_pWindowsHardware = BasicArrayListD.new()
+    self.macInterfaceVector_pWindowsHardware = BasicArrayListD.new()
+    self.monitorInterfaceVector_pWindowsHardware = BasicArrayListD.new()
+    if self.componentInterfaceVector_pWindowsHardware\size() < self.MINHARDWARE_pWindowsHardware
       error(require('java.lang.Exception').new('Not Enough Data For A Valid License On Windows'), 0)
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    error(e, 0)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      error(e, 0)
+  if not try_ok
+    error(try_error, 0)
   return self
 WindowsHardware.new = (...) ->
   self = setmetatable({}, WindowsHardware)
   WindowsHardware._jinit(self, ...)
   return self
 WindowsHardware.getComponentType = (component) =>
-  if ((string.find(component, tostring(self.componentFactory.ETHERNET), 1, true) or 0) - 1) >= 0
-    return tostring(self.componentFactory.ETHERNET)
-  elseif ((string.find(component, tostring(self.componentFactory.BRIDGE), 1, true) or 0) - 1) >= 0
-    return tostring(self.componentFactory.BRIDGE)
-  elseif ((string.find(component, tostring(self.componentFactory.IDE), 1, true) or 0) - 1) >= 0
-    return tostring(self.componentFactory.IDE)
-  elseif ((string.find(component, tostring(self.componentFactory.MULTIMEDIA), 1, true) or 0) - 1) >= 0
-    return tostring(self.componentFactory.MULTIMEDIA)
-  elseif ((string.find(component, tostring(self.componentFactory.SCSI), 1, true) or 0) - 1) >= 0
-    return tostring(self.componentFactory.SCSI)
-  elseif ((string.find(component, tostring(self.componentFactory.USB), 1, true) or 0) - 1) >= 0
-    return tostring(self.componentFactory.USB)
-  elseif ((string.find(component, tostring(self.componentFactory.VGA), 1, true) or 0) - 1) >= 0
-    return tostring(self.componentFactory.VGA)
+  if ((string.find(component, require('allbinary_java').to_string(self.componentFactory_pWindowsHardware.ETHERNET), 1, true) or 0) - 1) >= 0
+    return require('allbinary_java').to_string(self.componentFactory_pWindowsHardware.ETHERNET)
+  elseif ((string.find(component, require('allbinary_java').to_string(self.componentFactory_pWindowsHardware.BRIDGE), 1, true) or 0) - 1) >= 0
+    return require('allbinary_java').to_string(self.componentFactory_pWindowsHardware.BRIDGE)
+  elseif ((string.find(component, require('allbinary_java').to_string(self.componentFactory_pWindowsHardware.IDE), 1, true) or 0) - 1) >= 0
+    return require('allbinary_java').to_string(self.componentFactory_pWindowsHardware.IDE)
+  elseif ((string.find(component, require('allbinary_java').to_string(self.componentFactory_pWindowsHardware.MULTIMEDIA), 1, true) or 0) - 1) >= 0
+    return require('allbinary_java').to_string(self.componentFactory_pWindowsHardware.MULTIMEDIA)
+  elseif ((string.find(component, require('allbinary_java').to_string(self.componentFactory_pWindowsHardware.SCSI), 1, true) or 0) - 1) >= 0
+    return require('allbinary_java').to_string(self.componentFactory_pWindowsHardware.SCSI)
+  elseif ((string.find(component, require('allbinary_java').to_string(self.componentFactory_pWindowsHardware.USB), 1, true) or 0) - 1) >= 0
+    return require('allbinary_java').to_string(self.componentFactory_pWindowsHardware.USB)
+  elseif ((string.find(component, require('allbinary_java').to_string(self.componentFactory_pWindowsHardware.VGA), 1, true) or 0) - 1) >= 0
+    return require('allbinary_java').to_string(self.componentFactory_pWindowsHardware.VGA)
   else
     return nil
   return
 WindowsHardware.getMultimedia = (index) =>
-  return self.multimediaInterfaceVector\get(index)
+  return self.multimediaInterfaceVector_pWindowsHardware\get(index)
 WindowsHardware.getBridge = (index) =>
-  return self.bridgeInterfaceVector\get(index)
+  return self.bridgeInterfaceVector_pWindowsHardware\get(index)
 WindowsHardware.getCpu = (index) =>
-  return self.cpuInterfaceVector\get(index)
+  return self.cpuInterfaceVector_pWindowsHardware\get(index)
 WindowsHardware.getEthernet = (index) =>
-  return self.ethernetInterfaceVector\get(index)
+  return self.ethernetInterfaceVector_pWindowsHardware\get(index)
 WindowsHardware.getFireWire = (index) =>
-  return self.fireWireInterfaceVector\get(index)
+  return self.fireWireInterfaceVector_pWindowsHardware\get(index)
 WindowsHardware.getHardDriveController = (index) =>
-  return self.hardDriveControllerInterfaceVector\get(index)
+  return self.hardDriveControllerInterfaceVector_pWindowsHardware\get(index)
 WindowsHardware.getHardDrive = (index) =>
-  return self.hardDriveInterfaceVector\get(index)
+  return self.hardDriveInterfaceVector_pWindowsHardware\get(index)
 WindowsHardware.getMachineAccessControlAddress = (index) =>
-  return self.macInterfaceVector\get(index)
+  return self.macInterfaceVector_pWindowsHardware\get(index)
 WindowsHardware.getMonitor = (index) =>
-  return self.monitorInterfaceVector\get(index)
+  return self.monitorInterfaceVector_pWindowsHardware\get(index)
 WindowsHardware.getUsb = (index) =>
-  return self.usbInterfaceVector\get(index)
+  return self.usbInterfaceVector_pWindowsHardware\get(index)
 WindowsHardware.getVideo = (index) =>
-  return self.videoInterfaceVector\get(index)
+  return self.videoInterfaceVector_pWindowsHardware\get(index)
 WindowsHardware.getComponent = (index) =>
-  return self.componentInterfaceVector\get(index)
+  return self.componentInterfaceVector_pWindowsHardware\get(index)
 WindowsHardware.toString = =>
   hardwareBuffer = StringMaker.new()
-  size = self.componentInterfaceVector\size()
+  size = self.componentInterfaceVector_pWindowsHardware\size()
   for index = 0, size - 1
-    componentInterface = self.componentInterfaceVector\get(index)
-    hardwareBuffer\append(tostring(componentInterface))
+    componentInterface = self.componentInterfaceVector_pWindowsHardware\get(index)
+    hardwareBuffer\append(require('allbinary_java').to_string(componentInterface))
     hardwareBuffer\append(CommonSeps.getInstance().NEW_LINE)
-  return tostring(hardwareBuffer)
+  return require('allbinary_java').to_string(hardwareBuffer)
 WindowsHardware.__tostring = (self) ->
   return self\toString()
 WindowsHardware.compareTo = (hardwareInterface) =>

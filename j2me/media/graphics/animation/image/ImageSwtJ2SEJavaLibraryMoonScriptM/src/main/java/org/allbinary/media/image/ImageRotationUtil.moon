@@ -17,10 +17,13 @@ package.loaded['org.allbinary.media.image.ImageRotationUtil'] = ImageRotationUti
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -39,28 +42,96 @@ SwtImmutableImage = java_lazy('org.microemu.device.swt.SwtImmutableImage')
 SwtMutableImage = java_lazy('org.microemu.device.swt.SwtMutableImage')
 ImageSwtRotationUtil = java_lazy('org.allbinary.media.image.ImageSwtRotationUtil')
 SwtOpenGLESImageBridge = java_lazy('org.allbinary.media.image.SwtOpenGLESImageBridge')
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 ImageRotationUtil.__index = ImageRotationUtil
 ImageRotationUtil.className = 'ImageRotationUtil'
 ImageRotationUtil.javaClassName = 'org.allbinary.media.image.ImageRotationUtil'
 ImageRotationUtil._init_fields = =>
-  self.imageSwtRotationUtil = ImageSwtRotationUtil.getInstance()
-  self.features = Features.getInstance()
+  self.imageSwtRotationUtil_pImageRotationUtil = ImageSwtRotationUtil.getInstance()
+  self.features_pImageRotationUtil = Features.getInstance()
   return
 ImageRotationUtil.getInstance = ->
   return ImageRotationUtil.instance_f
@@ -73,13 +144,13 @@ ImageRotationUtil.new = (...) ->
   return self
 ImageRotationUtil.rotateImage = (originalImage, image, totalAngle) =>
   originalImage2 = originalImage
-  if self.features\isFeature(OpenGLFeatureFactory.getInstance().OPENGL)
+  if self.features_pImageRotationUtil\isFeature(OpenGLFeatureFactory.getInstance().OPENGL)
     if image\getType() >= OpenGLESImage.TYPE
       openGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image)
       openGLESImage.openGLESImageProperties.angle = totalAngle
       return
     else
-      PreLogUtil.put(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('OpenGL but image is: ') .. require('allbinary_java').to_string(image)) .. require('allbinary_java').to_string(' type: ')) .. require('allbinary_java').to_string(image\getType()), self, 'rotateImage')
+      PreLogUtil.put('OpenGL but image is: ' .. require('allbinary_java').to_string(image) .. ' type: ' .. require('allbinary_java').to_string(image\getType()), self, 'rotateImage')
   originalSwtImage = (originalImage2\getImage())
   gc = nil
   copySwtImage = nil
@@ -87,9 +158,9 @@ ImageRotationUtil.rotateImage = (originalImage, image, totalAngle) =>
     swtImage = image
     copySwtImage = swtImage\getImage()
     gc = swtImage\getGc()
-    self.imageSwtRotationUtil\rotateImage(originalSwtImage, copySwtImage, gc, totalAngle)
+    self.imageSwtRotationUtil_pImageRotationUtil\rotateImage(originalSwtImage, copySwtImage, gc, totalAngle)
   else
-    PreLogUtil.put(require('allbinary_java').to_string('No rotation for: ') .. require('allbinary_java').to_string(tostring(image)), self, 'rotateImage')
+    PreLogUtil.put('No rotation for: ' .. require('allbinary_java').to_string(require('allbinary_java').to_string(image)), self, 'rotateImage')
   return
 ImageRotationUtil.createRotatedImage = (originalImage, rotationInDegrees) =>
   return originalImage

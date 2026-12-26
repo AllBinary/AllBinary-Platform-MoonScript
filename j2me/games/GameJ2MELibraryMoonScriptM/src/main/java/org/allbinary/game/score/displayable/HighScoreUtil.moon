@@ -17,10 +17,13 @@ package.loaded['org.allbinary.game.score.displayable.HighScoreUtil'] = HighScore
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -44,22 +47,90 @@ StringMaker = java_lazy('org.allbinary.logic.string.StringMaker')
 StringUtil = java_lazy('org.allbinary.logic.string.StringUtil')
 AbeClientInformationInterface = java_lazy('org.allbinary.logic.system.security.licensing.AbeClientInformationInterface')
 CommonStrings = java_lazy('org.allbinary.string.CommonStrings')
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 HighScoreUtil.__index = HighScoreUtil
 HighScoreUtil.className = 'HighScoreUtil'
 HighScoreUtil.javaClassName = 'org.allbinary.game.score.displayable.HighScoreUtil'
@@ -68,58 +139,58 @@ HighScoreUtil.java_interfaces = ->
   return {HighScoresResultsListener}
 HighScoreUtil._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.commonStrings = CommonStrings.getInstance()
-  if self.highScoresFactoryInterface == nil
-    self.highScoresFactoryInterface = nil
-  if self.highScoresArray == nil
-    self.highScoresArray = nil
-  if self.highScore == nil
-    self.highScore = nil
-  if self.abeClientInformation == nil
-    self.abeClientInformation = nil
-  if self.gameInfo == nil
-    self.gameInfo = nil
-  if self.highScoresHelper == nil
-    self.highScoresHelper = nil
-  self.firstTime = true
+  self.commonStrings_pHighScoreUtil = CommonStrings.getInstance()
+  if self.highScoresFactoryInterface_pHighScoreUtil == nil
+    self.highScoresFactoryInterface_pHighScoreUtil = nil
+  if self.highScoresArray_pHighScoreUtil == nil
+    self.highScoresArray_pHighScoreUtil = nil
+  if self.highScore_pHighScoreUtil == nil
+    self.highScore_pHighScoreUtil = nil
+  if self.abeClientInformation_pHighScoreUtil == nil
+    self.abeClientInformation_pHighScoreUtil = nil
+  if self.gameInfo_pHighScoreUtil == nil
+    self.gameInfo_pHighScoreUtil = nil
+  if self.highScoresHelper_pHighScoreUtil == nil
+    self.highScoresHelper_pHighScoreUtil = nil
+  self.firstTime_pHighScoreUtil = true
   return
 HighScoreUtil._jinit = (self, highScoresFactoryInterface, highScoresHelper, abeClientInformation, gameInfo, cmdListener, name, highScore) ->
   HighScoreUtil._init_fields(self)
-  self.highScoresFactoryInterface = highScoresFactoryInterface
-  self.highScoresHelper = highScoresHelper
-  self.highScoresArray = self.highScoresHelper\getHighScoresArray()
-  self.highScore = highScore
-  self.abeClientInformation = abeClientInformation
-  self.gameInfo = gameInfo
+  self.highScoresFactoryInterface_pHighScoreUtil = highScoresFactoryInterface
+  self.highScoresHelper_pHighScoreUtil = highScoresHelper
+  self.highScoresArray_pHighScoreUtil = self.highScoresHelper_pHighScoreUtil\getHighScoresArray()
+  self.highScore_pHighScoreUtil = highScore
+  self.abeClientInformation_pHighScoreUtil = abeClientInformation
+  self.gameInfo_pHighScoreUtil = gameInfo
   return self
 HighScoreUtil.new = (...) ->
   self = setmetatable({}, HighScoreUtil)
   HighScoreUtil._jinit(self, ...)
   return self
 HighScoreUtil.setHighScoresArray = (highScoresArray) =>
-  self.highScoresArray = highScoresArray
-  self.firstTime = false
+  self.highScoresArray_pHighScoreUtil = highScoresArray
+  self.firstTime_pHighScoreUtil = false
   self\saveHighScore()
   return
 HighScoreUtil.update = (name) =>
-  HighScoreNamePersistanceSingleton.getInstance()\save(self.abeClientInformation, self.gameInfo, name)
-  self.highScore\setName(name)
+  HighScoreNamePersistanceSingleton.getInstance()\save(self.abeClientInformation_pHighScoreUtil, self.gameInfo_pHighScoreUtil, name)
+  self.highScore_pHighScoreUtil\setName(name)
   return
 HighScoreUtil.saveHighScore = =>
-  self.logUtil\putF(tostring(StringMaker.new()\append(self.commonStrings.START)\append(StringUtil.getInstance()\toString(self.highScore))), self, 'saveHighScore')
-  size = (self.highScoresArray.n or (#self.highScoresArray))
-  if self.firstTime and rawequal(size, 0)
+  self.logUtil\putF(require('allbinary_java').to_string(StringMaker.new()\append(self.commonStrings_pHighScoreUtil.START)\append(StringUtil.getInstance()\toString(self.highScore_pHighScoreUtil))), self, 'saveHighScore')
+  size = (self.highScoresArray_pHighScoreUtil.n or (#self.highScoresArray_pHighScoreUtil))
+  if self.firstTime_pHighScoreUtil and rawequal(size, 0)
     self.logUtil\putF('Games canvas did not give us any HighScores', self, 'saveHighScore')
-    self.highScoresFactoryInterface\fetchHighScores(self.gameInfo, self)
+    self.highScoresFactoryInterface_pHighScoreUtil\fetchHighScores(self.gameInfo_pHighScoreUtil, self)
     return
   highScores = nil
   highScoresAsString = nil
   for index = 0, size - 1
-    highScores = self.highScoresArray[index + 1]
-    highScores\addHighScore(self.highScore)
-    highScoresAsString = tostring(highScores)
-    self.logUtil\putF(tostring(StringMaker.new()\append('Added/Adding Score: ')\append(highScoresAsString)), self, 'saveHighScore')
-  self.highScoresHelper\setHighScoresArray(self.highScoresArray)
+    highScores = self.highScoresArray_pHighScoreUtil[index + 1]
+    highScores\addHighScore(self.highScore_pHighScoreUtil)
+    highScoresAsString = require('allbinary_java').to_string(highScores)
+    self.logUtil\putF(require('allbinary_java').to_string(StringMaker.new()\append('Added/Adding Score: ')\append(highScoresAsString)), self, 'saveHighScore')
+  self.highScoresHelper_pHighScoreUtil\setHighScoresArray(self.highScoresArray_pHighScoreUtil)
   return
 HighScoreUtil.submit = (myCanvas) =>
   commandListener = myCanvas\getCustomCommandListener()

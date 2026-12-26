@@ -17,10 +17,13 @@ package.loaded['org.allbinary.graphics.canvas.transition.progress.AndroidTitlePr
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -94,6 +97,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -105,25 +111,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -134,39 +161,124 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_super_found = setmetatable({}, {__mode: 'k'})
 local java_super
 java_super = (class_jm, name, count) ->
+  byName = java_super_found[class_jm]
+  byCount = byName and byName[name]
+  found = byCount and byCount[count]
+  if found != nil
+    return found
   mangled = name .. '_j' .. count
   current = class_jm
   while type(current) == 'table'
     method = rawget(current, mangled)
+    if method == nil
+      method = rawget(current, name)
+      if method != nil and method == rawget(current, name .. '__jdispatcher')
+        method = nil
     if method != nil
-      return method
-    method = rawget(current, name)
-    if method != nil and method != rawget(current, name .. '__jdispatcher')
-      return method
+      found = method
+      break
     parent = getmetatable(current)
     index = parent and parent.__index
     if index == current
       index = nil
     current = index
-  return class_jm[name]
+  if found == nil
+    return class_jm[name]
+  if byName == nil
+    byName = {}
+    java_super_found[class_jm] = byName
+  if byCount == nil
+    byCount = {}
+    byName[name] = byCount
+  byCount[count] = found
+  return found
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 AndroidTitleProgressBar.__index = AndroidTitleProgressBar
 AndroidTitleProgressBar.className = 'AndroidTitleProgressBar'
 AndroidTitleProgressBar.javaClassName = 'org.allbinary.graphics.canvas.transition.progress.AndroidTitleProgressBar'
@@ -180,12 +292,12 @@ TitleProgressBarSetProgressRunnable.java_interfaces = ->
   return {Runnable}
 AndroidTitleProgressBar.TitleProgressBarSetProgressRunnable = TitleProgressBarSetProgressRunnable
 TitleProgressBarSetProgressRunnable._init_fields = =>
-  if self.androidTitleProgressBar == nil
-    self.androidTitleProgressBar = nil
+  if self.androidTitleProgressBar_pTitleProgressBarSetProgressRunnable == nil
+    self.androidTitleProgressBar_pTitleProgressBarSetProgressRunnable = nil
   return
 TitleProgressBarSetProgressRunnable._jinit = (self, androidTitleProgressBar) ->
   TitleProgressBarSetProgressRunnable._init_fields(self)
-  self.androidTitleProgressBar = androidTitleProgressBar
+  self.androidTitleProgressBar_pTitleProgressBarSetProgressRunnable = androidTitleProgressBar
   return self
 TitleProgressBarSetProgressRunnable.new = (...) ->
   self = setmetatable({}, TitleProgressBarSetProgressRunnable)
@@ -199,15 +311,18 @@ TitleProgressBarSetProgressRunnable.run = =>
   logUtil = LogUtil.getInstance()
   commonStrings = CommonStrings.getInstance()
   jm_fn_3 = ->
-    value = java_int(self.androidTitleProgressBar\getValue())
-    self.androidTitleProgressBar.progressActivity\onTitleProgressBarSetProgress(value)
+    value = java_int(self.androidTitleProgressBar_pTitleProgressBarSetProgressRunnable\getValue())
+    self.androidTitleProgressBar_pTitleProgressBarSetProgressRunnable.progressActivity_pAndroidTitleProgressBar\onTitleProgressBarSetProgress(value)
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    logUtil\put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      logUtil\put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
+  if not try_ok
+    error(try_error, 0)
   return
 TitleProgressBarPortionSetProgressRunnable = {}
 TitleProgressBarPortionSetProgressRunnable.__index = TitleProgressBarPortionSetProgressRunnable
@@ -218,12 +333,12 @@ TitleProgressBarPortionSetProgressRunnable.java_interfaces = ->
   return {Runnable}
 AndroidTitleProgressBar.TitleProgressBarPortionSetProgressRunnable = TitleProgressBarPortionSetProgressRunnable
 TitleProgressBarPortionSetProgressRunnable._init_fields = =>
-  if self.androidTitleProgressBar == nil
-    self.androidTitleProgressBar = nil
+  if self.androidTitleProgressBar_pTitleProgressBarPortionSetProgressRunnable == nil
+    self.androidTitleProgressBar_pTitleProgressBarPortionSetProgressRunnable = nil
   return
 TitleProgressBarPortionSetProgressRunnable._jinit = (self, androidTitleProgressBar) ->
   TitleProgressBarPortionSetProgressRunnable._init_fields(self)
-  self.androidTitleProgressBar = androidTitleProgressBar
+  self.androidTitleProgressBar_pTitleProgressBarPortionSetProgressRunnable = androidTitleProgressBar
   return self
 TitleProgressBarPortionSetProgressRunnable.new = (...) ->
   self = setmetatable({}, TitleProgressBarPortionSetProgressRunnable)
@@ -237,15 +352,18 @@ TitleProgressBarPortionSetProgressRunnable.run = =>
   logUtil = LogUtil.getInstance()
   commonStrings = CommonStrings.getInstance()
   jm_fn_4 = ->
-    value = java_int((self.androidTitleProgressBar\getValue() + self.androidTitleProgressBar\getMaxValue() / self.androidTitleProgressBar.portion))
-    self.androidTitleProgressBar.progressActivity\onTitleProgressBarSetProgress(value)
+    value = java_int((self.androidTitleProgressBar_pTitleProgressBarPortionSetProgressRunnable\getValue() + self.androidTitleProgressBar_pTitleProgressBarPortionSetProgressRunnable\getMaxValue() / (self.androidTitleProgressBar_pTitleProgressBarPortionSetProgressRunnable.portion_pAndroidTitleProgressBar + 0.0)))
+    self.androidTitleProgressBar_pTitleProgressBarPortionSetProgressRunnable.progressActivity_pAndroidTitleProgressBar\onTitleProgressBarSetProgress(value)
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    logUtil\put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      logUtil\put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
+  if not try_ok
+    error(try_error, 0)
   return
 ShowTitleProgressBarRunnable = {}
 ShowTitleProgressBarRunnable.__index = ShowTitleProgressBarRunnable
@@ -256,12 +374,12 @@ ShowTitleProgressBarRunnable.java_interfaces = ->
   return {Runnable}
 AndroidTitleProgressBar.ShowTitleProgressBarRunnable = ShowTitleProgressBarRunnable
 ShowTitleProgressBarRunnable._init_fields = =>
-  if self.androidTitleProgressBar == nil
-    self.androidTitleProgressBar = nil
+  if self.androidTitleProgressBar_pShowTitleProgressBarRunnable == nil
+    self.androidTitleProgressBar_pShowTitleProgressBarRunnable = nil
   return
 ShowTitleProgressBarRunnable._jinit = (self, androidTitleProgressBar) ->
   ShowTitleProgressBarRunnable._init_fields(self)
-  self.androidTitleProgressBar = androidTitleProgressBar
+  self.androidTitleProgressBar_pShowTitleProgressBarRunnable = androidTitleProgressBar
   return self
 ShowTitleProgressBarRunnable.new = (...) ->
   self = setmetatable({}, ShowTitleProgressBarRunnable)
@@ -275,15 +393,18 @@ ShowTitleProgressBarRunnable.run = =>
   logUtil = LogUtil.getInstance()
   commonStrings = CommonStrings.getInstance()
   jm_fn_5 = ->
-    maxValue = java_int(self.androidTitleProgressBar\getMaxValue())
-    self.androidTitleProgressBar.progressActivity\onShowTitleProgressBar(maxValue, false)
+    maxValue = java_int(self.androidTitleProgressBar_pShowTitleProgressBarRunnable\getMaxValue())
+    self.androidTitleProgressBar_pShowTitleProgressBarRunnable.progressActivity_pAndroidTitleProgressBar\onShowTitleProgressBar(maxValue, false)
     return
   try_ok, try_error, try_value = pcall(jm_fn_5)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    logUtil\put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      logUtil\put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
+  if not try_ok
+    error(try_error, 0)
   return
 DismissTitleProgressBarRunnable = {}
 DismissTitleProgressBarRunnable.__index = DismissTitleProgressBarRunnable
@@ -294,12 +415,12 @@ DismissTitleProgressBarRunnable.java_interfaces = ->
   return {Runnable}
 AndroidTitleProgressBar.DismissTitleProgressBarRunnable = DismissTitleProgressBarRunnable
 DismissTitleProgressBarRunnable._init_fields = =>
-  if self.androidTitleProgressBar == nil
-    self.androidTitleProgressBar = nil
+  if self.androidTitleProgressBar_pDismissTitleProgressBarRunnable == nil
+    self.androidTitleProgressBar_pDismissTitleProgressBarRunnable = nil
   return
 DismissTitleProgressBarRunnable._jinit = (self, androidTitleProgressBar) ->
   DismissTitleProgressBarRunnable._init_fields(self)
-  self.androidTitleProgressBar = androidTitleProgressBar
+  self.androidTitleProgressBar_pDismissTitleProgressBarRunnable = androidTitleProgressBar
   return self
 DismissTitleProgressBarRunnable.new = (...) ->
   self = setmetatable({}, DismissTitleProgressBarRunnable)
@@ -313,22 +434,25 @@ DismissTitleProgressBarRunnable.run = =>
   logUtil = LogUtil.getInstance()
   commonStrings = CommonStrings.getInstance()
   jm_fn_6 = ->
-    self.androidTitleProgressBar.progressActivity\onDismissTitleProgressBar()
+    self.androidTitleProgressBar_pDismissTitleProgressBarRunnable.progressActivity_pAndroidTitleProgressBar\onDismissTitleProgressBar()
     return
   try_ok, try_error, try_value = pcall(jm_fn_6)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    logUtil\put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      logUtil\put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
+  if not try_ok
+    error(try_error, 0)
   return
 AndroidTitleProgressBar._init_fields = =>
-  self.showTitleProgressBarRunnable = ShowTitleProgressBarRunnable.newEnclosed(self, self)
-  self.dismissTitleProgressBarRunnable = DismissTitleProgressBarRunnable.newEnclosed(self, self)
-  self.progressDialogPortionSetProgressRunnable = TitleProgressBarPortionSetProgressRunnable.newEnclosed(self, self)
-  self.progressDialogSetProgressRunnable = TitleProgressBarSetProgressRunnable.newEnclosed(self, self)
-  self.progressActivity = NullProgressActivity.NULL_PROGRESS_ACTIVITY
-  self.portion = 0
+  self.showTitleProgressBarRunnable_pAndroidTitleProgressBar = ShowTitleProgressBarRunnable.newEnclosed(self, self)
+  self.dismissTitleProgressBarRunnable_pAndroidTitleProgressBar = DismissTitleProgressBarRunnable.newEnclosed(self, self)
+  self.progressDialogPortionSetProgressRunnable_pAndroidTitleProgressBar = TitleProgressBarPortionSetProgressRunnable.newEnclosed(self, self)
+  self.progressDialogSetProgressRunnable_pAndroidTitleProgressBar = TitleProgressBarSetProgressRunnable.newEnclosed(self, self)
+  self.progressActivity_pAndroidTitleProgressBar = NullProgressActivity.NULL_PROGRESS_ACTIVITY
+  self.portion_pAndroidTitleProgressBar = 0
   return
 AndroidTitleProgressBar._jinit = (self, title, backgroundBasicColor, foregroundBasicColor) ->
   java_super_init(ProgressCanvas, self, title, backgroundBasicColor, foregroundBasicColor)
@@ -339,105 +463,120 @@ AndroidTitleProgressBar.new = (...) ->
   AndroidTitleProgressBar._jinit(self, ...)
   return self
 AndroidTitleProgressBar.init = (activity) =>
-  self.progressActivity = activity
+  self.progressActivity_pAndroidTitleProgressBar = activity
   return
 do
   jm_fn_7 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'ProgressActivityInterface'))
-  java_overload(AndroidTitleProgressBar, 'init', 1, jm_fn_7)
+  java_overload(AndroidTitleProgressBar, 'init', 1, jm_fn_7, 'ClassOrInterfaceType:ProgressActivityInterface')
 AndroidTitleProgressBar.isInitialized = =>
-  if not rawequal(self.progressActivity, NullProgressActivity.NULL_PROGRESS_ACTIVITY)
+  if not rawequal(self.progressActivity_pAndroidTitleProgressBar, NullProgressActivity.NULL_PROGRESS_ACTIVITY)
     return true
   else
     return false
   return
-java_overload(AndroidTitleProgressBar, 'isInitialized', 0)
+java_overload(AndroidTitleProgressBar, 'isInitialized', 0, nil, '')
 AndroidTitleProgressBar.start = =>
   jm_fn_8 = ->
     self.logUtil\putF(self.commonStrings.START, self, self.commonStrings.START_METHOD_NAME)
     java_super(ProgressCanvas, 'start', 0)(self)
-    self.progressActivity\runOnUiThread(self.showTitleProgressBarRunnable)
+    self.progressActivity_pAndroidTitleProgressBar\runOnUiThread(self.showTitleProgressBarRunnable_pAndroidTitleProgressBar)
     return
   try_ok, try_error, try_value = pcall(jm_fn_8)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, self.commonStrings.START_METHOD_NAME, e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings.EXCEPTION, self, self.commonStrings.START_METHOD_NAME, e)
+  if not try_ok
+    error(try_error, 0)
   return
-java_overload(AndroidTitleProgressBar, 'start', 0)
+java_overload(AndroidTitleProgressBar, 'start', 0, nil, '')
 AndroidTitleProgressBar.end_ = =>
   jm_fn_9 = ->
     self.logUtil\putF(self.commonStrings.START, self, self.commonStrings.END_METHOD_NAME)
-    self.progressActivity\runOnUiThread(self.dismissTitleProgressBarRunnable)
+    self.progressActivity_pAndroidTitleProgressBar\runOnUiThread(self.dismissTitleProgressBarRunnable_pAndroidTitleProgressBar)
     java_super(ProgressCanvas, 'end_', 0)(self)
     return
   try_ok, try_error, try_value = pcall(jm_fn_9)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, self.commonStrings.END_METHOD_NAME, e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings.EXCEPTION, self, self.commonStrings.END_METHOD_NAME, e)
+  if not try_ok
+    error(try_error, 0)
   return
-java_overload(AndroidTitleProgressBar, 'end_', 0)
+java_overload(AndroidTitleProgressBar, 'end_', 0, nil, '')
 AndroidTitleProgressBar.addPortion = (value, text, index) =>
   jm_fn_10 = ->
     java_super(ProgressCanvas, 'addPortion', 3)(self, value, text, index)
-    self.portion = value
-    self.progressActivity\runOnUiThread(self.progressDialogPortionSetProgressRunnable)
+    self.portion_pAndroidTitleProgressBar = value
+    self.progressActivity_pAndroidTitleProgressBar\runOnUiThread(self.progressDialogPortionSetProgressRunnable_pAndroidTitleProgressBar)
     return
   try_ok, try_error, try_value = pcall(jm_fn_10)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, self.ADD_PORTION, e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings.EXCEPTION, self, self.ADD_PORTION, e)
+  if not try_ok
+    error(try_error, 0)
   return
 do
   jm_fn_11 = (java_a1, java_a2, java_a3) ->
     return true and type(java_a1) == 'number' and (java_a2 == nil or type(java_a2) == 'string') and type(java_a3) == 'number'
-  java_overload(AndroidTitleProgressBar, 'addPortion', 3, jm_fn_11)
+  java_overload(AndroidTitleProgressBar, 'addPortion', 3, jm_fn_11, 'INT:,ClassOrInterfaceType:String,INT:')
 AndroidTitleProgressBar.addNormalPortion = (value, text) =>
   jm_fn_12 = ->
     java_super(ProgressCanvas, 'addNormalPortion', 2)(self, value, text)
-    self.portion = value
-    self.progressActivity\runOnUiThread(self.progressDialogPortionSetProgressRunnable)
+    self.portion_pAndroidTitleProgressBar = value
+    self.progressActivity_pAndroidTitleProgressBar\runOnUiThread(self.progressDialogPortionSetProgressRunnable_pAndroidTitleProgressBar)
     return
   try_ok, try_error, try_value = pcall(jm_fn_12)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, self.ADD_PORTION, e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings.EXCEPTION, self, self.ADD_PORTION, e)
+  if not try_ok
+    error(try_error, 0)
   return
 do
   jm_fn_13 = (java_a1, java_a2) ->
     return true and type(java_a1) == 'number' and (java_a2 == nil or type(java_a2) == 'string')
-  java_overload(AndroidTitleProgressBar, 'addNormalPortion', 2, jm_fn_13)
+  java_overload(AndroidTitleProgressBar, 'addNormalPortion', 2, jm_fn_13, 'INT:,ClassOrInterfaceType:String')
 AndroidTitleProgressBar.setValue = (value) =>
   jm_fn_14 = ->
     java_super(ProgressCanvas, 'setValue', 1)(self, value)
-    self.progressActivity\runOnUiThread(self.progressDialogSetProgressRunnable)
+    self.progressActivity_pAndroidTitleProgressBar\runOnUiThread(self.progressDialogSetProgressRunnable_pAndroidTitleProgressBar)
     return
   try_ok, try_error, try_value = pcall(jm_fn_14)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, 'setValue', e)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings.EXCEPTION, self, 'setValue', e)
+  if not try_ok
+    error(try_error, 0)
   return
 do
   jm_fn_15 = (java_a1) ->
     return true and type(java_a1) == 'number'
-  java_overload(AndroidTitleProgressBar, 'setValue', 1, jm_fn_15)
+  java_overload(AndroidTitleProgressBar, 'setValue', 1, jm_fn_15, 'INT:')
 AndroidTitleProgressBar.waitUntilDisplayed = =>
   return
-java_overload(AndroidTitleProgressBar, 'waitUntilDisplayed', 0)
+java_overload(AndroidTitleProgressBar, 'waitUntilDisplayed', 0, nil, '')
 AndroidTitleProgressBar.paint = (graphics) =>
   return
 do
   jm_fn_16 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'Graphics'))
-  java_overload(AndroidTitleProgressBar, 'paint', 1, jm_fn_16)
+  java_overload(AndroidTitleProgressBar, 'paint', 1, jm_fn_16, 'ClassOrInterfaceType:Graphics')
 return AndroidTitleProgressBar
 

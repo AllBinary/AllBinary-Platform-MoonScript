@@ -17,10 +17,13 @@ package.loaded['org.allbinary.input.automation.module.generic.configuration.prof
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -73,10 +76,11 @@ java_exception = (className, message, cause) ->
 local java_new_array
 java_new_array = (default, size, ...) ->
   array = {n: size}
-  for index = 1, size
-    if select('#', ...) > 0
+  if select('#', ...) > 0
+    for index = 1, size
       array[index] = java_new_array(default, ...)
-    else
+  else
+    for index = 1, size
       array[index] = default
   return array
 local java_typed_array
@@ -139,22 +143,90 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 GenericProfileActions.__index = GenericProfileActions
 GenericProfileActions.className = 'GenericProfileActions'
 GenericProfileActions.javaClassName = 'org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActions'
@@ -163,15 +235,15 @@ GenericProfileActions.java_interfaces = ->
   return {DomNodeInterface, DomDocumentMappingInterface}
 GenericProfileActions._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.commonFileStrings = CommonDataFileStrings.getInstance()
-  if self.name_f == nil
-    self.name_f = nil
-  if self.genericProfileActionsJPanel == nil
-    self.genericProfileActionsJPanel = nil
-  if self.actionsDefaultListModelHelper == nil
-    self.actionsDefaultListModelHelper = nil
-  if self.hashMap == nil
-    self.hashMap = nil
+  self.commonFileStrings_pGenericProfileActions = CommonDataFileStrings.getInstance()
+  if self.name_f_pGenericProfileActions == nil
+    self.name_f_pGenericProfileActions = nil
+  if self.genericProfileActionsJPanel_pGenericProfileActions == nil
+    self.genericProfileActionsJPanel_pGenericProfileActions = nil
+  if self.actionsDefaultListModelHelper_pGenericProfileActions == nil
+    self.actionsDefaultListModelHelper_pGenericProfileActions = nil
+  if self.hashMap_pGenericProfileActions == nil
+    self.hashMap_pGenericProfileActions = nil
   return
 GenericProfileActions._jinit = (self, ...) ->
   count = select('#', ...)
@@ -210,16 +282,16 @@ GenericProfileActions._new3_2 = (self, genericProfileActionsJPanel, fileInputStr
   return self
 GenericProfileActions.init = (genericProfileActionsJPanel) =>
   self\setGenericProfileActionsJPanel(genericProfileActionsJPanel)
-  self.actionsDefaultListModelHelper = DefaultListModelHelper.new()
+  self.actionsDefaultListModelHelper_pGenericProfileActions = DefaultListModelHelper.new()
   self\setHashMap(HashMap.new())
   return
 GenericProfileActions.save = =>
-  idFile = FileOutputStream.new(require('allbinary_java').to_string(require('allbinary_java').to_string(GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH) .. require('allbinary_java').to_string(self\getName())) .. require('allbinary_java').to_string(self.commonFileStrings._XML))
+  idFile = FileOutputStream.new(require('allbinary_java').to_string(GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH) .. require('allbinary_java').to_string(self\getName()) .. require('allbinary_java').to_string(self.commonFileStrings_pGenericProfileActions._XML))
   idOutData = DataOutputStream.new(idFile)
   idOutData\writeBytes(XmlDocumentHelper.toString(self\toXmlDoc()))
   return
 GenericProfileActions.getFile = (name) =>
-  fileName = require('allbinary_java').to_string(require('allbinary_java').to_string(GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH) .. require('allbinary_java').to_string(name)) .. require('allbinary_java').to_string(self.commonFileStrings._XML)
+  fileName = require('allbinary_java').to_string(GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH) .. require('allbinary_java').to_string(name) .. require('allbinary_java').to_string(self.commonFileStrings_pGenericProfileActions._XML)
   return File.new(fileName)
 GenericProfileActions.load = =>
   file = self\getFile(self\getName())
@@ -227,7 +299,7 @@ GenericProfileActions.load = =>
     idFile = FileInputStream.new(file)
     self\fileInit(idFile)
   else
-    self.logUtil\putF(require('allbinary_java').to_string('No Profile: ') .. require('allbinary_java').to_string(file\getAbsolutePath()), self, 'Contructor')
+    self.logUtil\putF('No Profile: ' .. require('allbinary_java').to_string(file\getAbsolutePath()), self, 'Contructor')
   return
 GenericProfileActions.fileInit = (fileInputStream) =>
   bytes = java_typed_array('B', java_new_array(0, 100000))
@@ -239,31 +311,34 @@ GenericProfileActions.fileInit = (fileInputStream) =>
     return table.concat(parts)
   data = (jm_fn_4)(bytes)
   endIndex = data\lastIndexOf('>')
-  document = DomDocumentHelper.create(string.sub(data, (0) + 1, endIndex + 1))
+  document = DomDocumentHelper.create(string.sub(data, (0) + 1, (((endIndex + 1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))
   nameNodeList = document\getElementsByTagName(GenericProfileActionsData.NAME)
-  self.logUtil\putF(require('allbinary_java').to_string('Number Of Profiles Specified: ') .. require('allbinary_java').to_string(nameNodeList\getLength()), self, 'Contructor')
+  self.logUtil\putF('Number Of Profiles Specified: ' .. require('allbinary_java').to_string(nameNodeList\getLength()), self, 'Contructor')
   for index = 0, nameNodeList\getLength() - 1
     node = nameNodeList\item(index)
     nodeList = node\getChildNodes()
     if not rawequal(nodeList, nil)
       self\initActions(nodeList)
     else
-      error(require('java.lang.Exception').new(require('allbinary_java').to_string(GenericProfileActionData.NAME) .. require('allbinary_java').to_string(' Name Node Node Children')), 0)
-  self.logUtil\putF(require('allbinary_java').to_string(require('allbinary_java').to_string('Loaded: ') .. require('allbinary_java').to_string(self\getHashMap()\size())) .. require('allbinary_java').to_string(' Configuration Profile Action(s)'), self, 'Contructor')
+      error(require('java.lang.Exception').new(require('allbinary_java').to_string(GenericProfileActionData.NAME) .. ' Name Node Node Children'), 0)
+  self.logUtil\putF('Loaded: ' .. require('allbinary_java').to_string(self\getHashMap()\size()) .. ' Configuration Profile Action(s)', self, 'Contructor')
   self\getDefaultListModelHelper()\initDefaultModelList()
   return
 GenericProfileActions.initActions = (nodeList) =>
-  for index = 0, nodeList\getLength() - 1
-    actionNode = nodeList\item(index)
-    if not rawequal(actionNode, nil)
-      genericConfigurationProfileAction = GenericProfileAction.new(self\getGenericProfileActionsJPanel()\getGenericProfileActionJPanel(), actionNode)
-      self\getHashMap()\put(genericConfigurationProfileAction\getName(), genericConfigurationProfileAction)
-      self\getDefaultListModelHelper()\add(genericConfigurationProfileAction\getName())
-    else
-      error(require('java.lang.Exception').new(require('allbinary_java').to_string(GenericProfileActionData.NAME) .. require('allbinary_java').to_string(' Node Null')), 0)
+  do
+    index = 0
+    while index < nodeList\getLength()
+      actionNode = nodeList\item(index)
+      if not rawequal(actionNode, nil)
+        genericConfigurationProfileAction = GenericProfileAction.new(self\getGenericProfileActionsJPanel()\getGenericProfileActionJPanel(), actionNode)
+        self\getHashMap()\put(genericConfigurationProfileAction\getName(), genericConfigurationProfileAction)
+        self\getDefaultListModelHelper()\add(genericConfigurationProfileAction\getName())
+      else
+        error(require('java.lang.Exception').new(require('allbinary_java').to_string(GenericProfileActionData.NAME) .. ' Node Null'), 0)
+      index = (((index + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
   return
 GenericProfileActions.getDefaultListModelHelper = =>
-  return self.actionsDefaultListModelHelper
+  return self.actionsDefaultListModelHelper_pGenericProfileActions
 GenericProfileActions.getAction = (string_) =>
   return self\getHashMap()\get(string_)
 GenericProfileActions.add = (name) =>
@@ -281,7 +356,7 @@ GenericProfileActions.remove = (name) =>
   return
 GenericProfileActions.toHashMap = =>
   hashMap = StdUtil.getInstance()\createHashMap()
-  self.logUtil\putF(require('allbinary_java').to_string('HashMap: ') .. require('allbinary_java').to_string(tostring(hashMap)), self, 'toHashMap()')
+  self.logUtil\putF('HashMap: ' .. require('allbinary_java').to_string(require('allbinary_java').to_string(hashMap)), self, 'toHashMap()')
   return hashMap
 GenericProfileActions.toXmlNode = (document) =>
   node = document\createElement(GenericProfileActionsData.NAME)
@@ -299,20 +374,20 @@ GenericProfileActions.toXmlDoc = =>
   document\appendChild(node)
   return document
 GenericProfileActions.getGenericProfileActionsJPanel = =>
-  return self.genericProfileActionsJPanel
+  return self.genericProfileActionsJPanel_pGenericProfileActions
 GenericProfileActions.setGenericProfileActionsJPanel = (genericProfileActionsJPanel) =>
-  self.genericProfileActionsJPanel = genericProfileActionsJPanel
+  self.genericProfileActionsJPanel_pGenericProfileActions = genericProfileActionsJPanel
   return
 GenericProfileActions.getHashMap = =>
-  return self.hashMap
+  return self.hashMap_pGenericProfileActions
 GenericProfileActions.setHashMap = (hashMap) =>
-  self.hashMap = hashMap
+  self.hashMap_pGenericProfileActions = hashMap
   return
 GenericProfileActions.getName = =>
-  return self.name_f
+  return self.name_f_pGenericProfileActions
 GenericProfileActions.setName = (name) =>
-  self.name_f = name
+  self.name_f_pGenericProfileActions = name
   return
-GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH = require('allbinary_java').to_string(GenericProfiles.DEFAULT_PROFILES_PATH) .. require('allbinary_java').to_string('actions/')
+GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH = require('allbinary_java').to_string(GenericProfiles.DEFAULT_PROFILES_PATH) .. 'actions/'
 return GenericProfileActions
 

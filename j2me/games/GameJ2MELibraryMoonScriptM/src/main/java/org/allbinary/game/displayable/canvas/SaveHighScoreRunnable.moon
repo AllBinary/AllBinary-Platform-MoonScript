@@ -17,10 +17,13 @@ package.loaded['org.allbinary.game.displayable.canvas.SaveHighScoreRunnable'] = 
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -35,22 +38,90 @@ ProgressCanvasFactory = java_lazy('org.allbinary.graphics.canvas.transition.prog
 LogUtil = java_lazy('org.allbinary.logic.communication.log.LogUtil')
 CommonStrings = java_lazy('org.allbinary.string.CommonStrings')
 Runnable = require('java.lang.Runnable')
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 SaveHighScoreRunnable.__index = SaveHighScoreRunnable
 SaveHighScoreRunnable.className = 'SaveHighScoreRunnable'
 SaveHighScoreRunnable.javaClassName = 'org.allbinary.game.displayable.canvas.SaveHighScoreRunnable'
@@ -58,16 +129,16 @@ SaveHighScoreRunnable.java_implements = ' Runnable '
 SaveHighScoreRunnable.java_interfaces = ->
   return {Runnable}
 SaveHighScoreRunnable._init_fields = =>
-  self.progressCanvas = ProgressCanvasFactory.getInstance()
-  if self.isLast == nil
-    self.isLast = false
-  if self.textBox == nil
-    self.textBox = nil
+  self.progressCanvas_pSaveHighScoreRunnable = ProgressCanvasFactory.getInstance()
+  if self.isLast_pSaveHighScoreRunnable == nil
+    self.isLast_pSaveHighScoreRunnable = false
+  if self.textBox_pSaveHighScoreRunnable == nil
+    self.textBox_pSaveHighScoreRunnable = nil
   return
 SaveHighScoreRunnable._jinit = (self, isLast, textBox) ->
   SaveHighScoreRunnable._init_fields(self)
-  self.isLast = isLast
-  self.textBox = textBox
+  self.isLast_pSaveHighScoreRunnable = isLast
+  self.textBox_pSaveHighScoreRunnable = textBox
   return self
 SaveHighScoreRunnable.new = (...) ->
   self = setmetatable({}, SaveHighScoreRunnable)
@@ -76,19 +147,22 @@ SaveHighScoreRunnable.new = (...) ->
 SaveHighScoreRunnable.run = =>
   logUtil = LogUtil.getInstance()
   jm_fn_3 = ->
-    if self.isLast
-      self.textBox\submit()
+    if self.isLast_pSaveHighScoreRunnable
+      self.textBox_pSaveHighScoreRunnable\submit()
     else
-      self.textBox\saveHighScore()
+      self.textBox_pSaveHighScoreRunnable\saveHighScore()
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    commonStrings = CommonStrings.getInstance()
-    logUtil\put(commonStrings.EXCEPTION, self, 'run', e)
-    self.progressCanvas\end_()
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      commonStrings = CommonStrings.getInstance()
+      logUtil\put(commonStrings.EXCEPTION, self, 'run', e)
+      self.progressCanvas_pSaveHighScoreRunnable\end_()
+  if not try_ok
+    error(try_error, 0)
   return
 return SaveHighScoreRunnable
 

@@ -17,10 +17,13 @@ package.loaded['org.allbinary.business.user.commerce.money.payment.gateway.Payme
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -98,22 +101,90 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 PaymentGateway.__index = PaymentGateway
 PaymentGateway.className = 'PaymentGateway'
 PaymentGateway.javaClassName = 'org.allbinary.business.user.commerce.money.payment.gateway.PaymentGateway'
@@ -121,74 +192,74 @@ PaymentGateway.java_implements = ' PaymentGatewayInterface '
 PaymentGateway.java_interfaces = ->
   return {PaymentGatewayInterface}
 PaymentGateway._init_fields = =>
-  if self.storeName == nil
-    self.storeName = nil
-  if self.name_f == nil
-    self.name_f = nil
-  if self.enable_f == nil
-    self.enable_f = nil
-  if self.paymentMethod == nil
-    self.paymentMethod = nil
-  if self.mode == nil
-    self.mode = nil
-  if self.testProtocol == nil
-    self.testProtocol = nil
-  if self.testServer == nil
-    self.testServer = nil
-  if self.testPort == nil
-    self.testPort = nil
-  if self.testPath == nil
-    self.testPath = nil
-  if self.serverProtocol == nil
-    self.serverProtocol = nil
-  if self.server == nil
-    self.server = nil
-  if self.serverPort == nil
-    self.serverPort = nil
-  if self.serverPath == nil
-    self.serverPath = nil
-  if self.timeout == nil
-    self.timeout = nil
-  if self.userName == nil
-    self.userName = nil
-  if self.password == nil
-    self.password = nil
-  if self.proxyProtocol == nil
-    self.proxyProtocol = nil
-  if self.proxyServer == nil
-    self.proxyServer = nil
-  if self.proxyPort == nil
-    self.proxyPort = nil
-  if self.proxyPath == nil
-    self.proxyPath = nil
-  if self.proxyUserName == nil
-    self.proxyUserName = nil
-  if self.proxyPassword == nil
-    self.proxyPassword = nil
-  if self.proxyTimeout == nil
-    self.proxyTimeout = nil
-  if self.special1 == nil
-    self.special1 = nil
-  if self.special2 == nil
-    self.special2 = nil
-  if self.special3 == nil
-    self.special3 = nil
-  if self.special4 == nil
-    self.special4 = nil
-  if self.special5 == nil
-    self.special5 = nil
-  if self.special6 == nil
-    self.special6 = nil
-  if self.special7 == nil
-    self.special7 = nil
-  if self.special8 == nil
-    self.special8 = nil
-  if self.special9 == nil
-    self.special9 = nil
-  if self.lastModified == nil
-    self.lastModified = nil
-  if self.timeEntered == nil
-    self.timeEntered = nil
+  if self.storeName_pPaymentGateway == nil
+    self.storeName_pPaymentGateway = nil
+  if self.name_f_pPaymentGateway == nil
+    self.name_f_pPaymentGateway = nil
+  if self.enable_f_pPaymentGateway == nil
+    self.enable_f_pPaymentGateway = nil
+  if self.paymentMethod_pPaymentGateway == nil
+    self.paymentMethod_pPaymentGateway = nil
+  if self.mode_pPaymentGateway == nil
+    self.mode_pPaymentGateway = nil
+  if self.testProtocol_pPaymentGateway == nil
+    self.testProtocol_pPaymentGateway = nil
+  if self.testServer_pPaymentGateway == nil
+    self.testServer_pPaymentGateway = nil
+  if self.testPort_pPaymentGateway == nil
+    self.testPort_pPaymentGateway = nil
+  if self.testPath_pPaymentGateway == nil
+    self.testPath_pPaymentGateway = nil
+  if self.serverProtocol_pPaymentGateway == nil
+    self.serverProtocol_pPaymentGateway = nil
+  if self.server_pPaymentGateway == nil
+    self.server_pPaymentGateway = nil
+  if self.serverPort_pPaymentGateway == nil
+    self.serverPort_pPaymentGateway = nil
+  if self.serverPath_pPaymentGateway == nil
+    self.serverPath_pPaymentGateway = nil
+  if self.timeout_pPaymentGateway == nil
+    self.timeout_pPaymentGateway = nil
+  if self.userName_pPaymentGateway == nil
+    self.userName_pPaymentGateway = nil
+  if self.password_pPaymentGateway == nil
+    self.password_pPaymentGateway = nil
+  if self.proxyProtocol_pPaymentGateway == nil
+    self.proxyProtocol_pPaymentGateway = nil
+  if self.proxyServer_pPaymentGateway == nil
+    self.proxyServer_pPaymentGateway = nil
+  if self.proxyPort_pPaymentGateway == nil
+    self.proxyPort_pPaymentGateway = nil
+  if self.proxyPath_pPaymentGateway == nil
+    self.proxyPath_pPaymentGateway = nil
+  if self.proxyUserName_pPaymentGateway == nil
+    self.proxyUserName_pPaymentGateway = nil
+  if self.proxyPassword_pPaymentGateway == nil
+    self.proxyPassword_pPaymentGateway = nil
+  if self.proxyTimeout_pPaymentGateway == nil
+    self.proxyTimeout_pPaymentGateway = nil
+  if self.special1_pPaymentGateway == nil
+    self.special1_pPaymentGateway = nil
+  if self.special2_pPaymentGateway == nil
+    self.special2_pPaymentGateway = nil
+  if self.special3_pPaymentGateway == nil
+    self.special3_pPaymentGateway = nil
+  if self.special4_pPaymentGateway == nil
+    self.special4_pPaymentGateway = nil
+  if self.special5_pPaymentGateway == nil
+    self.special5_pPaymentGateway = nil
+  if self.special6_pPaymentGateway == nil
+    self.special6_pPaymentGateway = nil
+  if self.special7_pPaymentGateway == nil
+    self.special7_pPaymentGateway = nil
+  if self.special8_pPaymentGateway == nil
+    self.special8_pPaymentGateway = nil
+  if self.special9_pPaymentGateway == nil
+    self.special9_pPaymentGateway = nil
+  if self.lastModified_pPaymentGateway == nil
+    self.lastModified_pPaymentGateway = nil
+  if self.timeEntered_pPaymentGateway == nil
+    self.timeEntered_pPaymentGateway = nil
   return
 PaymentGateway._jinit = (self, hashMap) ->
   PaymentGateway._init_fields(self)
@@ -201,316 +272,316 @@ PaymentGateway.new = (...) ->
 PaymentGateway.getFormData = (hashMap) =>
   stringUtil = StringUtil.getInstance()
   empty = stringUtil.EMPTY_STRING
-  self.storeName = hashMap\get(tostring(StoreFrontData.getInstance().NAME))
-  self.name_f = hashMap\get(tostring(PaymentGatewayData.NAME))
-  self.enable_f = stringUtil\getNonNull(hashMap\get(tostring(EntryData.getInstance().ENABLE)))
-  self.paymentMethod = stringUtil\getNonNull(hashMap\get(tostring(PaymentData.METHOD)))
-  self.mode = stringUtil\getNonNull(hashMap\get(tostring(PaymentGatewayData.MODE)))
-  self.testProtocol = stringUtil\getNonNull(hashMap\get(tostring(PaymentGatewayData.TESTPROTOCOL)))
-  self.testServer = stringUtil\getNonNull(hashMap\get(tostring(PaymentGatewayData.TESTSERVER)))
-  self.testPort = stringUtil\getNonNull(hashMap\get(tostring(PaymentGatewayData.TESTPORT)))
-  self.testPath = hashMap\get(tostring(PaymentGatewayData.TESTPATH))
-  if rawequal(self.testPath, nil)
-    self.testPath = empty
-  self.serverProtocol = hashMap\get(tostring(PaymentGatewayData.SERVERPROTOCOL))
-  if rawequal(self.serverProtocol, nil)
-    self.serverProtocol = empty
-  self.server = hashMap\get(tostring(PaymentGatewayData.SERVER))
-  if rawequal(self.server, nil)
-    self.server = empty
-  self.serverPort = hashMap\get(tostring(PaymentGatewayData.SERVERPORT))
-  if rawequal(self.serverPort, nil)
-    self.serverPort = empty
-  self.serverPath = hashMap\get(tostring(PaymentGatewayData.SERVERPATH))
-  if rawequal(self.serverPath, nil)
-    self.serverPath = empty
-  self.userName = hashMap\get(tostring(UserData.USERNAME))
-  if rawequal(self.userName, nil)
-    self.userName = empty
-  self.password = hashMap\get(tostring(UserData.PASSWORD))
-  if rawequal(self.password, nil)
-    self.password = empty
-  self.timeout = hashMap\get(tostring(PaymentGatewayData.TIMEOUT))
-  if rawequal(self.timeout, nil)
-    self.timeout = empty
-  self.proxyProtocol = hashMap\get(tostring(PaymentGatewayData.PROXYPROTOCOL))
-  if rawequal(self.proxyProtocol, nil)
-    self.proxyProtocol = empty
-  self.proxyServer = hashMap\get(tostring(PaymentGatewayData.PROXYSERVER))
-  if rawequal(self.proxyServer, nil)
-    self.proxyServer = empty
-  self.proxyPort = hashMap\get(tostring(PaymentGatewayData.PROXYPORT))
-  if rawequal(self.proxyPort, nil)
-    self.proxyPort = empty
-  self.proxyPath = hashMap\get(tostring(PaymentGatewayData.PROXYPATH))
-  if rawequal(self.proxyPath, nil)
-    self.proxyPath = empty
-  self.proxyUserName = hashMap\get(tostring(PaymentGatewayData.PROXYUSERNAME))
-  if rawequal(self.proxyUserName, nil)
-    self.proxyUserName = empty
-  self.proxyPassword = hashMap\get(tostring(PaymentGatewayData.PROXYPASSWORD))
-  if rawequal(self.proxyPassword, nil)
-    self.proxyPassword = empty
-  self.proxyTimeout = hashMap\get(tostring(PaymentGatewayData.PROXYTIMEOUT))
-  if rawequal(self.proxyTimeout, nil)
-    self.proxyTimeout = empty
-  self.special1 = hashMap\get(tostring(PaymentGatewayData.SPECIAL1))
-  if rawequal(self.special1, nil)
-    self.special1 = empty
-  self.special2 = hashMap\get(tostring(PaymentGatewayData.SPECIAL2))
-  if rawequal(self.special2, nil)
-    self.special2 = empty
-  self.special3 = hashMap\get(tostring(PaymentGatewayData.SPECIAL3))
-  if rawequal(self.special3, nil)
-    self.special3 = empty
-  self.special4 = hashMap\get(tostring(PaymentGatewayData.SPECIAL4))
-  if rawequal(self.special4, nil)
-    self.special4 = empty
-  self.special5 = hashMap\get(tostring(PaymentGatewayData.SPECIAL5))
-  if rawequal(self.special5, nil)
-    self.special5 = empty
-  self.special6 = hashMap\get(tostring(PaymentGatewayData.SPECIAL6))
-  if rawequal(self.special6, nil)
-    self.special6 = empty
-  self.special7 = hashMap\get(tostring(PaymentGatewayData.SPECIAL7))
-  if rawequal(self.special7, nil)
-    self.special7 = empty
-  self.special8 = hashMap\get(tostring(PaymentGatewayData.SPECIAL8))
-  if rawequal(self.special8, nil)
-    self.special8 = empty
-  self.special9 = hashMap\get(tostring(PaymentGatewayData.SPECIAL9))
-  if rawequal(self.special9, nil)
-    self.special9 = empty
-  self.lastModified = hashMap\get(tostring(EntryData.getInstance().LASTMODIFIED))
-  if rawequal(self.lastModified, nil)
-    self.lastModified = empty
-  self.timeEntered = hashMap\get(tostring(EntryData.getInstance().TIMECREATED))
-  if rawequal(self.timeEntered, nil)
-    self.timeEntered = empty
+  self.storeName_pPaymentGateway = hashMap\get(StoreFrontData.getInstance().NAME)
+  self.name_f_pPaymentGateway = hashMap\get(require('allbinary_java').to_string(PaymentGatewayData.NAME))
+  self.enable_f_pPaymentGateway = stringUtil\getNonNull(hashMap\get(EntryData.getInstance().ENABLE))
+  self.paymentMethod_pPaymentGateway = stringUtil\getNonNull(hashMap\get(PaymentData.METHOD))
+  self.mode_pPaymentGateway = stringUtil\getNonNull(hashMap\get(require('allbinary_java').to_string(PaymentGatewayData.MODE)))
+  self.testProtocol_pPaymentGateway = stringUtil\getNonNull(hashMap\get(require('allbinary_java').to_string(PaymentGatewayData.TESTPROTOCOL)))
+  self.testServer_pPaymentGateway = stringUtil\getNonNull(hashMap\get(require('allbinary_java').to_string(PaymentGatewayData.TESTSERVER)))
+  self.testPort_pPaymentGateway = stringUtil\getNonNull(hashMap\get(require('allbinary_java').to_string(PaymentGatewayData.TESTPORT)))
+  self.testPath_pPaymentGateway = hashMap\get(require('allbinary_java').to_string(PaymentGatewayData.TESTPATH))
+  if rawequal(self.testPath_pPaymentGateway, nil)
+    self.testPath_pPaymentGateway = empty
+  self.serverProtocol_pPaymentGateway = hashMap\get(require('allbinary_java').to_string(PaymentGatewayData.SERVERPROTOCOL))
+  if rawequal(self.serverProtocol_pPaymentGateway, nil)
+    self.serverProtocol_pPaymentGateway = empty
+  self.server_pPaymentGateway = hashMap\get(require('allbinary_java').to_string(PaymentGatewayData.SERVER))
+  if rawequal(self.server_pPaymentGateway, nil)
+    self.server_pPaymentGateway = empty
+  self.serverPort_pPaymentGateway = hashMap\get(require('allbinary_java').to_string(PaymentGatewayData.SERVERPORT))
+  if rawequal(self.serverPort_pPaymentGateway, nil)
+    self.serverPort_pPaymentGateway = empty
+  self.serverPath_pPaymentGateway = hashMap\get(require('allbinary_java').to_string(PaymentGatewayData.SERVERPATH))
+  if rawequal(self.serverPath_pPaymentGateway, nil)
+    self.serverPath_pPaymentGateway = empty
+  self.userName_pPaymentGateway = hashMap\get(UserData.USERNAME)
+  if rawequal(self.userName_pPaymentGateway, nil)
+    self.userName_pPaymentGateway = empty
+  self.password_pPaymentGateway = hashMap\get(UserData.PASSWORD)
+  if rawequal(self.password_pPaymentGateway, nil)
+    self.password_pPaymentGateway = empty
+  self.timeout_pPaymentGateway = hashMap\get(require('allbinary_java').to_string(PaymentGatewayData.TIMEOUT))
+  if rawequal(self.timeout_pPaymentGateway, nil)
+    self.timeout_pPaymentGateway = empty
+  self.proxyProtocol_pPaymentGateway = hashMap\get(require('allbinary_java').to_string(PaymentGatewayData.PROXYPROTOCOL))
+  if rawequal(self.proxyProtocol_pPaymentGateway, nil)
+    self.proxyProtocol_pPaymentGateway = empty
+  self.proxyServer_pPaymentGateway = hashMap\get(require('allbinary_java').to_string(PaymentGatewayData.PROXYSERVER))
+  if rawequal(self.proxyServer_pPaymentGateway, nil)
+    self.proxyServer_pPaymentGateway = empty
+  self.proxyPort_pPaymentGateway = hashMap\get(require('allbinary_java').to_string(PaymentGatewayData.PROXYPORT))
+  if rawequal(self.proxyPort_pPaymentGateway, nil)
+    self.proxyPort_pPaymentGateway = empty
+  self.proxyPath_pPaymentGateway = hashMap\get(require('allbinary_java').to_string(PaymentGatewayData.PROXYPATH))
+  if rawequal(self.proxyPath_pPaymentGateway, nil)
+    self.proxyPath_pPaymentGateway = empty
+  self.proxyUserName_pPaymentGateway = hashMap\get(require('allbinary_java').to_string(PaymentGatewayData.PROXYUSERNAME))
+  if rawequal(self.proxyUserName_pPaymentGateway, nil)
+    self.proxyUserName_pPaymentGateway = empty
+  self.proxyPassword_pPaymentGateway = hashMap\get(require('allbinary_java').to_string(PaymentGatewayData.PROXYPASSWORD))
+  if rawequal(self.proxyPassword_pPaymentGateway, nil)
+    self.proxyPassword_pPaymentGateway = empty
+  self.proxyTimeout_pPaymentGateway = hashMap\get(require('allbinary_java').to_string(PaymentGatewayData.PROXYTIMEOUT))
+  if rawequal(self.proxyTimeout_pPaymentGateway, nil)
+    self.proxyTimeout_pPaymentGateway = empty
+  self.special1_pPaymentGateway = hashMap\get(require('allbinary_java').to_string(PaymentGatewayData.SPECIAL1))
+  if rawequal(self.special1_pPaymentGateway, nil)
+    self.special1_pPaymentGateway = empty
+  self.special2_pPaymentGateway = hashMap\get(require('allbinary_java').to_string(PaymentGatewayData.SPECIAL2))
+  if rawequal(self.special2_pPaymentGateway, nil)
+    self.special2_pPaymentGateway = empty
+  self.special3_pPaymentGateway = hashMap\get(require('allbinary_java').to_string(PaymentGatewayData.SPECIAL3))
+  if rawequal(self.special3_pPaymentGateway, nil)
+    self.special3_pPaymentGateway = empty
+  self.special4_pPaymentGateway = hashMap\get(require('allbinary_java').to_string(PaymentGatewayData.SPECIAL4))
+  if rawequal(self.special4_pPaymentGateway, nil)
+    self.special4_pPaymentGateway = empty
+  self.special5_pPaymentGateway = hashMap\get(require('allbinary_java').to_string(PaymentGatewayData.SPECIAL5))
+  if rawequal(self.special5_pPaymentGateway, nil)
+    self.special5_pPaymentGateway = empty
+  self.special6_pPaymentGateway = hashMap\get(require('allbinary_java').to_string(PaymentGatewayData.SPECIAL6))
+  if rawequal(self.special6_pPaymentGateway, nil)
+    self.special6_pPaymentGateway = empty
+  self.special7_pPaymentGateway = hashMap\get(require('allbinary_java').to_string(PaymentGatewayData.SPECIAL7))
+  if rawequal(self.special7_pPaymentGateway, nil)
+    self.special7_pPaymentGateway = empty
+  self.special8_pPaymentGateway = hashMap\get(require('allbinary_java').to_string(PaymentGatewayData.SPECIAL8))
+  if rawequal(self.special8_pPaymentGateway, nil)
+    self.special8_pPaymentGateway = empty
+  self.special9_pPaymentGateway = hashMap\get(require('allbinary_java').to_string(PaymentGatewayData.SPECIAL9))
+  if rawequal(self.special9_pPaymentGateway, nil)
+    self.special9_pPaymentGateway = empty
+  self.lastModified_pPaymentGateway = hashMap\get(EntryData.getInstance().LASTMODIFIED)
+  if rawequal(self.lastModified_pPaymentGateway, nil)
+    self.lastModified_pPaymentGateway = empty
+  self.timeEntered_pPaymentGateway = hashMap\get(EntryData.getInstance().TIMECREATED)
+  if rawequal(self.timeEntered_pPaymentGateway, nil)
+    self.timeEntered_pPaymentGateway = empty
   return
 PaymentGateway.getStoreName = =>
-  return self.storeName
+  return self.storeName_pPaymentGateway
 PaymentGateway.getName = =>
-  return self.name_f
+  return self.name_f_pPaymentGateway
 PaymentGateway.getEnable = =>
-  return self.enable_f
+  return self.enable_f_pPaymentGateway
 PaymentGateway.getPaymentMethod = =>
-  return self.paymentMethod
+  return self.paymentMethod_pPaymentGateway
 PaymentGateway.getMode = =>
-  return self.mode
+  return self.mode_pPaymentGateway
 PaymentGateway.getTestProtocol = =>
-  return self.testProtocol
+  return self.testProtocol_pPaymentGateway
 PaymentGateway.getTestServer = =>
-  return self.testServer
+  return self.testServer_pPaymentGateway
 PaymentGateway.getTestPort = =>
-  return self.testPort
+  return self.testPort_pPaymentGateway
 PaymentGateway.getTestPath = =>
-  return self.testPath
+  return self.testPath_pPaymentGateway
 PaymentGateway.getServerProtocol = =>
-  return self.serverProtocol
+  return self.serverProtocol_pPaymentGateway
 PaymentGateway.getServer = =>
-  return self.server
+  return self.server_pPaymentGateway
 PaymentGateway.getServerPort = =>
-  return self.serverPort
+  return self.serverPort_pPaymentGateway
 PaymentGateway.getServerPath = =>
-  return self.serverPath
+  return self.serverPath_pPaymentGateway
 PaymentGateway.getUserName = =>
-  return self.userName
+  return self.userName_pPaymentGateway
 PaymentGateway.getPassword = =>
-  return self.password
+  return self.password_pPaymentGateway
 PaymentGateway.getProxyProtocol = =>
-  return self.proxyProtocol
+  return self.proxyProtocol_pPaymentGateway
 PaymentGateway.getProxyServer = =>
-  return self.proxyServer
+  return self.proxyServer_pPaymentGateway
 PaymentGateway.getProxyPath = =>
-  return self.proxyPath
+  return self.proxyPath_pPaymentGateway
 PaymentGateway.getProxyPort = =>
-  return self.proxyPort
+  return self.proxyPort_pPaymentGateway
 PaymentGateway.getProxyUserName = =>
-  return self.proxyUserName
+  return self.proxyUserName_pPaymentGateway
 PaymentGateway.getProxyPassword = =>
-  return self.proxyPassword
+  return self.proxyPassword_pPaymentGateway
 PaymentGateway.getTimeout = =>
-  return self.timeout
+  return self.timeout_pPaymentGateway
 PaymentGateway.getProxyTimeout = =>
-  return self.proxyTimeout
+  return self.proxyTimeout_pPaymentGateway
 PaymentGateway.getSpecial1 = =>
-  return self.special1
+  return self.special1_pPaymentGateway
 PaymentGateway.getSpecial2 = =>
-  return self.special2
+  return self.special2_pPaymentGateway
 PaymentGateway.getSpecial3 = =>
-  return self.special3
+  return self.special3_pPaymentGateway
 PaymentGateway.getSpecial4 = =>
-  return self.special4
+  return self.special4_pPaymentGateway
 PaymentGateway.getSpecial5 = =>
-  return self.special5
+  return self.special5_pPaymentGateway
 PaymentGateway.getSpecial6 = =>
-  return self.special6
+  return self.special6_pPaymentGateway
 PaymentGateway.getSpecial7 = =>
-  return self.special7
+  return self.special7_pPaymentGateway
 PaymentGateway.getSpecial8 = =>
-  return self.special8
+  return self.special8_pPaymentGateway
 PaymentGateway.getSpecial9 = =>
-  return self.special9
+  return self.special9_pPaymentGateway
 PaymentGateway.getLastModified = =>
-  return self.lastModified
+  return self.lastModified_pPaymentGateway
 PaymentGateway.getTimeEntered = =>
-  return self.timeEntered
+  return self.timeEntered_pPaymentGateway
 PaymentGateway.setEnable = (value) =>
-  self.enable_f = value
+  self.enable_f_pPaymentGateway = value
   return
 PaymentGateway.setStoreName = (value) =>
-  self.storeName = value
+  self.storeName_pPaymentGateway = value
   return
 PaymentGateway.setName = (value) =>
-  self.name_f = value
+  self.name_f_pPaymentGateway = value
   return
 PaymentGateway.setPaymentMethod = (value) =>
-  self.paymentMethod = value
+  self.paymentMethod_pPaymentGateway = value
   return
 PaymentGateway.setMode = (value) =>
-  self.mode = value
+  self.mode_pPaymentGateway = value
   return
 PaymentGateway.setTestProtocol = (value) =>
-  self.testProtocol = value
+  self.testProtocol_pPaymentGateway = value
   return
 PaymentGateway.setTestServer = (value) =>
-  self.testServer = value
+  self.testServer_pPaymentGateway = value
   return
 PaymentGateway.setTestPort = (value) =>
-  self.testPort = value
+  self.testPort_pPaymentGateway = value
   return
 PaymentGateway.setTestPath = (value) =>
-  self.testPath = value
+  self.testPath_pPaymentGateway = value
   return
 PaymentGateway.setServerProtocol = (value) =>
-  self.serverProtocol = value
+  self.serverProtocol_pPaymentGateway = value
   return
 PaymentGateway.setServer = (value) =>
-  self.server = value
+  self.server_pPaymentGateway = value
   return
 PaymentGateway.setServerPort = (value) =>
-  self.serverPort = value
+  self.serverPort_pPaymentGateway = value
   return
 PaymentGateway.setServerPath = (value) =>
-  self.serverPath = value
+  self.serverPath_pPaymentGateway = value
   return
 PaymentGateway.setTimeout = (value) =>
-  self.timeout = value
+  self.timeout_pPaymentGateway = value
   return
 PaymentGateway.setUserName = (value) =>
-  self.userName = value
+  self.userName_pPaymentGateway = value
   return
 PaymentGateway.setPassword = (value) =>
-  self.password = value
+  self.password_pPaymentGateway = value
   return
 PaymentGateway.setProxyProtocol = (value) =>
-  self.proxyProtocol = value
+  self.proxyProtocol_pPaymentGateway = value
   return
 PaymentGateway.setProxyServer = (value) =>
-  self.proxyServer = value
+  self.proxyServer_pPaymentGateway = value
   return
 PaymentGateway.setProxyPort = (value) =>
-  self.proxyPort = value
+  self.proxyPort_pPaymentGateway = value
   return
 PaymentGateway.setProxyPath = (value) =>
-  self.proxyPath = value
+  self.proxyPath_pPaymentGateway = value
   return
 PaymentGateway.setProxyUserName = (value) =>
-  self.proxyUserName = value
+  self.proxyUserName_pPaymentGateway = value
   return
 PaymentGateway.setProxyPassword = (value) =>
-  self.proxyPassword = value
+  self.proxyPassword_pPaymentGateway = value
   return
 PaymentGateway.setProxyTimeout = (value) =>
-  self.proxyTimeout = value
+  self.proxyTimeout_pPaymentGateway = value
   return
 PaymentGateway.setSpecial1 = (value) =>
-  self.special1 = value
+  self.special1_pPaymentGateway = value
   return
 PaymentGateway.setSpecial2 = (value) =>
-  self.special2 = value
+  self.special2_pPaymentGateway = value
   return
 PaymentGateway.setSpecial3 = (value) =>
-  self.special3 = value
+  self.special3_pPaymentGateway = value
   return
 PaymentGateway.setSpecial4 = (value) =>
-  self.special4 = value
+  self.special4_pPaymentGateway = value
   return
 PaymentGateway.setSpecial5 = (value) =>
-  self.special5 = value
+  self.special5_pPaymentGateway = value
   return
 PaymentGateway.setSpecial6 = (value) =>
-  self.special6 = value
+  self.special6_pPaymentGateway = value
   return
 PaymentGateway.setSpecial7 = (value) =>
-  self.special7 = value
+  self.special7_pPaymentGateway = value
   return
 PaymentGateway.setSpecial8 = (value) =>
-  self.special8 = value
+  self.special8_pPaymentGateway = value
   return
 PaymentGateway.setSpecial9 = (value) =>
-  self.special9 = value
+  self.special9_pPaymentGateway = value
   return
 PaymentGateway.setLastModified = (value) =>
-  self.lastModified = value
+  self.lastModified_pPaymentGateway = value
   return
 PaymentGateway.setTimeEntered = (value) =>
-  self.timeEntered = value
+  self.timeEntered_pPaymentGateway = value
   return
 PaymentGateway.toHashMap_j0 = =>
   return self\toHashMap(true)
 PaymentGateway.toHashMap_j1 = (isEncrypted) =>
   paymentGatewayHashMap = StdUtil.getInstance()\createHashMap()
-  paymentGatewayHashMap\put(EntryData.getInstance().ENABLE, self.enable_f)
-  paymentGatewayHashMap\put(tostring(StoreFrontData.getInstance().NAME), self.storeName)
-  paymentGatewayHashMap\put(tostring(PaymentGatewayData.NAME), self\getName())
-  paymentGatewayHashMap\put(tostring(PaymentData.METHOD), self.paymentMethod)
-  paymentGatewayHashMap\put(tostring(PaymentGatewayData.MODE), self.mode)
-  paymentGatewayHashMap\put(tostring(PaymentGatewayData.TESTPROTOCOL), self.testProtocol)
-  paymentGatewayHashMap\put(tostring(PaymentGatewayData.TESTSERVER), self.testServer)
-  paymentGatewayHashMap\put(tostring(PaymentGatewayData.TESTPORT), self.testPort)
-  paymentGatewayHashMap\put(tostring(PaymentGatewayData.TESTPATH), self.testPath)
-  paymentGatewayHashMap\put(tostring(PaymentGatewayData.SERVERPROTOCOL), self.serverProtocol)
-  paymentGatewayHashMap\put(tostring(PaymentGatewayData.SERVER), self.server)
-  paymentGatewayHashMap\put(tostring(PaymentGatewayData.SERVERPORT), self.serverPort)
-  paymentGatewayHashMap\put(tostring(PaymentGatewayData.SERVERPATH), self.serverPath)
+  paymentGatewayHashMap\put(EntryData.getInstance().ENABLE, self.enable_f_pPaymentGateway)
+  paymentGatewayHashMap\put(StoreFrontData.getInstance().NAME, self.storeName_pPaymentGateway)
+  paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.NAME), self\getName())
+  paymentGatewayHashMap\put(PaymentData.METHOD, self.paymentMethod_pPaymentGateway)
+  paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.MODE), self.mode_pPaymentGateway)
+  paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.TESTPROTOCOL), self.testProtocol_pPaymentGateway)
+  paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.TESTSERVER), self.testServer_pPaymentGateway)
+  paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.TESTPORT), self.testPort_pPaymentGateway)
+  paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.TESTPATH), self.testPath_pPaymentGateway)
+  paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.SERVERPROTOCOL), self.serverProtocol_pPaymentGateway)
+  paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.SERVER), self.server_pPaymentGateway)
+  paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.SERVERPORT), self.serverPort_pPaymentGateway)
+  paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.SERVERPATH), self.serverPath_pPaymentGateway)
   if isEncrypted
     superCrypt = SuperCrypt.new(PaymentGatewayData.CRYPTNUM)
-    paymentGatewayHashMap\put(tostring(UserData.USERNAME), superCrypt\encrypt(self.userName))
-    paymentGatewayHashMap\put(tostring(UserData.PASSWORD), superCrypt\encrypt(self.password))
+    paymentGatewayHashMap\put(UserData.USERNAME, superCrypt\encrypt(self.userName_pPaymentGateway))
+    paymentGatewayHashMap\put(UserData.PASSWORD, superCrypt\encrypt(self.password_pPaymentGateway))
   else
-    paymentGatewayHashMap\put(tostring(UserData.USERNAME), self.userName)
-    paymentGatewayHashMap\put(tostring(UserData.PASSWORD), self.password)
-  paymentGatewayHashMap\put(tostring(PaymentGatewayData.TIMEOUT), self.timeout)
-  paymentGatewayHashMap\put(tostring(PaymentGatewayData.PROXYPROTOCOL), self.proxyProtocol)
-  paymentGatewayHashMap\put(tostring(PaymentGatewayData.PROXYSERVER), self.proxyServer)
-  paymentGatewayHashMap\put(tostring(PaymentGatewayData.PROXYPORT), self.proxyPort)
-  paymentGatewayHashMap\put(tostring(PaymentGatewayData.PROXYPATH), self.proxyPath)
-  paymentGatewayHashMap\put(tostring(PaymentGatewayData.PROXYUSERNAME), self.proxyUserName)
-  paymentGatewayHashMap\put(tostring(PaymentGatewayData.PROXYPASSWORD), self.proxyPassword)
-  paymentGatewayHashMap\put(tostring(PaymentGatewayData.PROXYTIMEOUT), self.proxyTimeout)
+    paymentGatewayHashMap\put(UserData.USERNAME, self.userName_pPaymentGateway)
+    paymentGatewayHashMap\put(UserData.PASSWORD, self.password_pPaymentGateway)
+  paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.TIMEOUT), self.timeout_pPaymentGateway)
+  paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.PROXYPROTOCOL), self.proxyProtocol_pPaymentGateway)
+  paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.PROXYSERVER), self.proxyServer_pPaymentGateway)
+  paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.PROXYPORT), self.proxyPort_pPaymentGateway)
+  paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.PROXYPATH), self.proxyPath_pPaymentGateway)
+  paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.PROXYUSERNAME), self.proxyUserName_pPaymentGateway)
+  paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.PROXYPASSWORD), self.proxyPassword_pPaymentGateway)
+  paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.PROXYTIMEOUT), self.proxyTimeout_pPaymentGateway)
   if isEncrypted
     superCrypt = SuperCrypt.new(PaymentGatewayData.CRYPTNUM)
-    paymentGatewayHashMap\put(tostring(PaymentGatewayData.SPECIAL1), superCrypt\encrypt(self.special1))
-    paymentGatewayHashMap\put(tostring(PaymentGatewayData.SPECIAL2), superCrypt\encrypt(self.special2))
-    paymentGatewayHashMap\put(tostring(PaymentGatewayData.SPECIAL3), superCrypt\encrypt(self.special3))
-    paymentGatewayHashMap\put(tostring(PaymentGatewayData.SPECIAL4), superCrypt\encrypt(self.special4))
-    paymentGatewayHashMap\put(tostring(PaymentGatewayData.SPECIAL5), superCrypt\encrypt(self.special5))
-    paymentGatewayHashMap\put(tostring(PaymentGatewayData.SPECIAL6), superCrypt\encrypt(self.special6))
-    paymentGatewayHashMap\put(tostring(PaymentGatewayData.SPECIAL7), superCrypt\encrypt(self.special7))
-    paymentGatewayHashMap\put(tostring(PaymentGatewayData.SPECIAL8), superCrypt\encrypt(self.special8))
+    paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.SPECIAL1), superCrypt\encrypt(self.special1_pPaymentGateway))
+    paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.SPECIAL2), superCrypt\encrypt(self.special2_pPaymentGateway))
+    paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.SPECIAL3), superCrypt\encrypt(self.special3_pPaymentGateway))
+    paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.SPECIAL4), superCrypt\encrypt(self.special4_pPaymentGateway))
+    paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.SPECIAL5), superCrypt\encrypt(self.special5_pPaymentGateway))
+    paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.SPECIAL6), superCrypt\encrypt(self.special6_pPaymentGateway))
+    paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.SPECIAL7), superCrypt\encrypt(self.special7_pPaymentGateway))
+    paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.SPECIAL8), superCrypt\encrypt(self.special8_pPaymentGateway))
   else
-    paymentGatewayHashMap\put(tostring(PaymentGatewayData.SPECIAL1), self.special1)
-    paymentGatewayHashMap\put(tostring(PaymentGatewayData.SPECIAL2), self.special2)
-    paymentGatewayHashMap\put(tostring(PaymentGatewayData.SPECIAL3), self.special3)
-    paymentGatewayHashMap\put(tostring(PaymentGatewayData.SPECIAL4), self.special4)
-    paymentGatewayHashMap\put(tostring(PaymentGatewayData.SPECIAL5), self.special5)
-    paymentGatewayHashMap\put(tostring(PaymentGatewayData.SPECIAL6), self.special6)
-    paymentGatewayHashMap\put(tostring(PaymentGatewayData.SPECIAL7), self.special7)
-    paymentGatewayHashMap\put(tostring(PaymentGatewayData.SPECIAL8), self.special8)
-    paymentGatewayHashMap\put(tostring(PaymentGatewayData.SPECIAL9), self.special9)
-  paymentGatewayHashMap\put(tostring(EntryData.getInstance().LASTMODIFIED), self.lastModified)
+    paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.SPECIAL1), self.special1_pPaymentGateway)
+    paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.SPECIAL2), self.special2_pPaymentGateway)
+    paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.SPECIAL3), self.special3_pPaymentGateway)
+    paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.SPECIAL4), self.special4_pPaymentGateway)
+    paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.SPECIAL5), self.special5_pPaymentGateway)
+    paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.SPECIAL6), self.special6_pPaymentGateway)
+    paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.SPECIAL7), self.special7_pPaymentGateway)
+    paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.SPECIAL8), self.special8_pPaymentGateway)
+    paymentGatewayHashMap\put(require('allbinary_java').to_string(PaymentGatewayData.SPECIAL9), self.special9_pPaymentGateway)
+  paymentGatewayHashMap\put(EntryData.getInstance().LASTMODIFIED, self.lastModified_pPaymentGateway)
   return paymentGatewayHashMap
 PaymentGateway.toHashMap = (...) =>
   count = select('#', ...)
@@ -525,55 +596,55 @@ PaymentGateway.toVector_j0 = =>
   return self\toVector(true)
 PaymentGateway.toVector_j1 = (isEncrypted) =>
   updateVector = BasicArrayListD.new()
-  updateVector\add(self.enable_f)
-  updateVector\add(self.storeName)
+  updateVector\add(self.enable_f_pPaymentGateway)
+  updateVector\add(self.storeName_pPaymentGateway)
   updateVector\add(self\getName())
-  updateVector\add(self.paymentMethod)
-  updateVector\add(self.mode)
-  updateVector\add(self.testProtocol)
-  updateVector\add(self.testServer)
-  updateVector\add(self.testPort)
-  updateVector\add(self.testPath)
-  updateVector\add(self.serverProtocol)
-  updateVector\add(self.server)
-  updateVector\add(self.serverPort)
-  updateVector\add(self.serverPath)
+  updateVector\add(self.paymentMethod_pPaymentGateway)
+  updateVector\add(self.mode_pPaymentGateway)
+  updateVector\add(self.testProtocol_pPaymentGateway)
+  updateVector\add(self.testServer_pPaymentGateway)
+  updateVector\add(self.testPort_pPaymentGateway)
+  updateVector\add(self.testPath_pPaymentGateway)
+  updateVector\add(self.serverProtocol_pPaymentGateway)
+  updateVector\add(self.server_pPaymentGateway)
+  updateVector\add(self.serverPort_pPaymentGateway)
+  updateVector\add(self.serverPath_pPaymentGateway)
   if isEncrypted
     superCrypt = SuperCrypt.new(PaymentGatewayData.CRYPTNUM)
-    updateVector\add(superCrypt\encrypt(self.userName))
-    updateVector\add(superCrypt\encrypt(self.password))
+    updateVector\add(superCrypt\encrypt(self.userName_pPaymentGateway))
+    updateVector\add(superCrypt\encrypt(self.password_pPaymentGateway))
   else
-    updateVector\add(self.userName)
-    updateVector\add(self.password)
-  updateVector\add(self.timeout)
-  updateVector\add(self.proxyProtocol)
-  updateVector\add(self.proxyServer)
-  updateVector\add(self.proxyPort)
-  updateVector\add(self.proxyPath)
-  updateVector\add(self.proxyUserName)
-  updateVector\add(self.proxyPassword)
-  updateVector\add(self.proxyTimeout)
+    updateVector\add(self.userName_pPaymentGateway)
+    updateVector\add(self.password_pPaymentGateway)
+  updateVector\add(self.timeout_pPaymentGateway)
+  updateVector\add(self.proxyProtocol_pPaymentGateway)
+  updateVector\add(self.proxyServer_pPaymentGateway)
+  updateVector\add(self.proxyPort_pPaymentGateway)
+  updateVector\add(self.proxyPath_pPaymentGateway)
+  updateVector\add(self.proxyUserName_pPaymentGateway)
+  updateVector\add(self.proxyPassword_pPaymentGateway)
+  updateVector\add(self.proxyTimeout_pPaymentGateway)
   if isEncrypted
     superCrypt = SuperCrypt.new(PaymentGatewayData.CRYPTNUM)
-    updateVector\add(superCrypt\encrypt(self.special1))
-    updateVector\add(superCrypt\encrypt(self.special2))
-    updateVector\add(superCrypt\encrypt(self.special3))
-    updateVector\add(superCrypt\encrypt(self.special4))
-    updateVector\add(superCrypt\encrypt(self.special5))
-    updateVector\add(superCrypt\encrypt(self.special6))
-    updateVector\add(superCrypt\encrypt(self.special7))
-    updateVector\add(superCrypt\encrypt(self.special8))
-    updateVector\add(superCrypt\encrypt(self.special9))
+    updateVector\add(superCrypt\encrypt(self.special1_pPaymentGateway))
+    updateVector\add(superCrypt\encrypt(self.special2_pPaymentGateway))
+    updateVector\add(superCrypt\encrypt(self.special3_pPaymentGateway))
+    updateVector\add(superCrypt\encrypt(self.special4_pPaymentGateway))
+    updateVector\add(superCrypt\encrypt(self.special5_pPaymentGateway))
+    updateVector\add(superCrypt\encrypt(self.special6_pPaymentGateway))
+    updateVector\add(superCrypt\encrypt(self.special7_pPaymentGateway))
+    updateVector\add(superCrypt\encrypt(self.special8_pPaymentGateway))
+    updateVector\add(superCrypt\encrypt(self.special9_pPaymentGateway))
   else
-    updateVector\add(self.special1)
-    updateVector\add(self.special2)
-    updateVector\add(self.special3)
-    updateVector\add(self.special4)
-    updateVector\add(self.special5)
-    updateVector\add(self.special6)
-    updateVector\add(self.special7)
-    updateVector\add(self.special8)
-    updateVector\add(self.special9)
+    updateVector\add(self.special1_pPaymentGateway)
+    updateVector\add(self.special2_pPaymentGateway)
+    updateVector\add(self.special3_pPaymentGateway)
+    updateVector\add(self.special4_pPaymentGateway)
+    updateVector\add(self.special5_pPaymentGateway)
+    updateVector\add(self.special6_pPaymentGateway)
+    updateVector\add(self.special7_pPaymentGateway)
+    updateVector\add(self.special8_pPaymentGateway)
+    updateVector\add(self.special9_pPaymentGateway)
   return updateVector
 PaymentGateway.toVector = (...) =>
   count = select('#', ...)

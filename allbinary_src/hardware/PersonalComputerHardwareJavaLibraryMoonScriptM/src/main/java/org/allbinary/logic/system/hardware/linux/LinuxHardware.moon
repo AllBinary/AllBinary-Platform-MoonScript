@@ -17,10 +17,13 @@ package.loaded['org.allbinary.logic.system.hardware.linux.LinuxHardware'] = Linu
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -133,22 +136,90 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 LinuxHardware.__index = LinuxHardware
 LinuxHardware.className = 'LinuxHardware'
 LinuxHardware.javaClassName = 'org.allbinary.logic.system.hardware.linux.LinuxHardware'
@@ -158,32 +229,32 @@ LinuxHardware.java_interfaces = ->
 LinuxHardware._init_fields = =>
   self.logUtil = LogUtil.getInstance()
   self.commonStrings = CommonStrings.getInstance()
-  if self.componentInterfaceVector == nil
-    self.componentInterfaceVector = nil
-  if self.videoInterfaceVector == nil
-    self.videoInterfaceVector = nil
-  if self.hardDriveControllerInterfaceVector == nil
-    self.hardDriveControllerInterfaceVector = nil
-  if self.cpuInterfaceVector == nil
-    self.cpuInterfaceVector = nil
-  if self.usbInterfaceVector == nil
-    self.usbInterfaceVector = nil
-  if self.ethernetInterfaceVector == nil
-    self.ethernetInterfaceVector = nil
-  if self.multimediaInterfaceVector == nil
-    self.multimediaInterfaceVector = nil
-  if self.fireWireInterfaceVector == nil
-    self.fireWireInterfaceVector = nil
-  if self.bridgeInterfaceVector == nil
-    self.bridgeInterfaceVector = nil
-  if self.hardDriveInterfaceVector == nil
-    self.hardDriveInterfaceVector = nil
-  if self.macInterfaceVector == nil
-    self.macInterfaceVector = nil
-  if self.monitorInterfaceVector == nil
-    self.monitorInterfaceVector = nil
-  self.NAME = 'Linux Hardware Profile'
-  self.MINHARDWARE = 5
+  if self.componentInterfaceVector_pLinuxHardware == nil
+    self.componentInterfaceVector_pLinuxHardware = nil
+  if self.videoInterfaceVector_pLinuxHardware == nil
+    self.videoInterfaceVector_pLinuxHardware = nil
+  if self.hardDriveControllerInterfaceVector_pLinuxHardware == nil
+    self.hardDriveControllerInterfaceVector_pLinuxHardware = nil
+  if self.cpuInterfaceVector_pLinuxHardware == nil
+    self.cpuInterfaceVector_pLinuxHardware = nil
+  if self.usbInterfaceVector_pLinuxHardware == nil
+    self.usbInterfaceVector_pLinuxHardware = nil
+  if self.ethernetInterfaceVector_pLinuxHardware == nil
+    self.ethernetInterfaceVector_pLinuxHardware = nil
+  if self.multimediaInterfaceVector_pLinuxHardware == nil
+    self.multimediaInterfaceVector_pLinuxHardware = nil
+  if self.fireWireInterfaceVector_pLinuxHardware == nil
+    self.fireWireInterfaceVector_pLinuxHardware = nil
+  if self.bridgeInterfaceVector_pLinuxHardware == nil
+    self.bridgeInterfaceVector_pLinuxHardware = nil
+  if self.hardDriveInterfaceVector_pLinuxHardware == nil
+    self.hardDriveInterfaceVector_pLinuxHardware = nil
+  if self.macInterfaceVector_pLinuxHardware == nil
+    self.macInterfaceVector_pLinuxHardware = nil
+  if self.monitorInterfaceVector_pLinuxHardware == nil
+    self.monitorInterfaceVector_pLinuxHardware = nil
+  self.NAME_pLinuxHardware = 'Linux Hardware Profile'
+  self.MINHARDWARE_pLinuxHardware = 5
   return
 LinuxHardware._jinit = (self, ...) ->
   count = select('#', ...)
@@ -204,14 +275,14 @@ LinuxHardware._new1 = (self, path) ->
 LinuxHardware._new0 = (self) ->
   LinuxHardware._init_fields(self)
   self\init(LinuxHardware.PCIFILE)
-  if self.componentInterfaceVector\size() < self.MINHARDWARE
+  if self.componentInterfaceVector_pLinuxHardware\size() < self.MINHARDWARE_pLinuxHardware
     error(require('java.lang.Exception').new('Not Enough Data For A Valid License On Linux'), 0)
   cpu = Cpu.new()
   if not rawequal(cpu, nil)
-    self.cpuInterfaceVector\add(cpu)
-    self.componentInterfaceVector\add(cpu)
+    self.cpuInterfaceVector_pLinuxHardware\add(cpu)
+    self.componentInterfaceVector_pLinuxHardware\add(cpu)
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().OS)
-    self.logUtil\putF(require('allbinary_java').to_string('Hardware Data: ') .. require('allbinary_java').to_string(tostring(self)), self, self.commonStrings.CONSTRUCTOR)
+    self.logUtil\putF('Hardware Data: ' .. require('allbinary_java').to_string(require('allbinary_java').to_string(self)), self, self.commonStrings.CONSTRUCTOR)
   return self
 LinuxHardware.init_j1 = (filePath) =>
   lineNumberReader = nil
@@ -220,27 +291,30 @@ LinuxHardware.init_j1 = (filePath) =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().OS)
-      self.logUtil\put(require('allbinary_java').to_string('Hardware Data: ') .. require('allbinary_java').to_string(tostring(self)), self, self.commonStrings.CONSTRUCTOR, e)
-    error(e, 0)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().OS)
+        self.logUtil\put('Hardware Data: ' .. require('allbinary_java').to_string(require('allbinary_java').to_string(self)), self, self.commonStrings.CONSTRUCTOR, e)
+      error(e, 0)
+  if not try_ok
+    error(try_error, 0)
   return
 LinuxHardware.init_j2 = (lineNumberReader, filePath) =>
   jm_fn_5 = ->
-    self.componentInterfaceVector = BasicArrayListD.new()
-    self.videoInterfaceVector = BasicArrayListD.new()
-    self.hardDriveControllerInterfaceVector = BasicArrayListD.new()
-    self.cpuInterfaceVector = BasicArrayListD.new()
-    self.usbInterfaceVector = BasicArrayListD.new()
-    self.ethernetInterfaceVector = BasicArrayListD.new()
-    self.multimediaInterfaceVector = BasicArrayListD.new()
-    self.fireWireInterfaceVector = BasicArrayListD.new()
-    self.bridgeInterfaceVector = BasicArrayListD.new()
-    self.hardDriveInterfaceVector = BasicArrayListD.new()
-    self.macInterfaceVector = BasicArrayListD.new()
-    self.monitorInterfaceVector = BasicArrayListD.new()
+    self.componentInterfaceVector_pLinuxHardware = BasicArrayListD.new()
+    self.videoInterfaceVector_pLinuxHardware = BasicArrayListD.new()
+    self.hardDriveControllerInterfaceVector_pLinuxHardware = BasicArrayListD.new()
+    self.cpuInterfaceVector_pLinuxHardware = BasicArrayListD.new()
+    self.usbInterfaceVector_pLinuxHardware = BasicArrayListD.new()
+    self.ethernetInterfaceVector_pLinuxHardware = BasicArrayListD.new()
+    self.multimediaInterfaceVector_pLinuxHardware = BasicArrayListD.new()
+    self.fireWireInterfaceVector_pLinuxHardware = BasicArrayListD.new()
+    self.bridgeInterfaceVector_pLinuxHardware = BasicArrayListD.new()
+    self.hardDriveInterfaceVector_pLinuxHardware = BasicArrayListD.new()
+    self.macInterfaceVector_pLinuxHardware = BasicArrayListD.new()
+    self.monitorInterfaceVector_pLinuxHardware = BasicArrayListD.new()
     pciFile = FileReader.new(filePath)
     lineNumberReader = LineNumberReader.new(pciFile)
     if rawequal(lineNumberReader, nil)
@@ -261,7 +335,7 @@ LinuxHardware.init_j2 = (lineNumberReader, filePath) =>
       while self\isNextHardware(nextLine)
         componentData = StringMaker.new()
         if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().OS)
-          self.logUtil\putF(require('allbinary_java').to_string('Found Hardware Device: ') .. require('allbinary_java').to_string(self.componentInterfaceVector\size()), self, self.commonStrings.CONSTRUCTOR)
+          self.logUtil\putF('Found Hardware Device: ' .. require('allbinary_java').to_string(self.componentInterfaceVector_pLinuxHardware\size()), self, self.commonStrings.CONSTRUCTOR)
         componentData\append(nextLine)
         componentData\append(CommonSeps.getInstance().NEW_LINE)
         nextLine = lineNumberReader\readLine()
@@ -272,9 +346,9 @@ LinuxHardware.init_j2 = (lineNumberReader, filePath) =>
           nextLine = lineNumberReader\readLine()
           if rawequal(nextLine, nil) or self\isNextHardware(nextLine)
             break
-        componentInterface = PCComponentFactory.getInstance()\getInstance(componentType, tostring(componentData))
+        componentInterface = PCComponentFactory.getInstance()\getInstance(componentType, require('allbinary_java').to_string(componentData))
         if not rawequal(componentInterface, nil)
-          self.componentInterfaceVector\add(componentInterface)
+          self.componentInterfaceVector_pLinuxHardware\add(componentInterface)
     else
       if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().OS)
         self.logUtil\putF('Could not load PCI File', self, self.commonStrings.CONSTRUCTOR)
@@ -297,40 +371,40 @@ LinuxHardware.init = (...) =>
   return
 LinuxHardware.init__jdispatcher = LinuxHardware.init
 LinuxHardware.getMultimedia = (index) =>
-  return self.multimediaInterfaceVector\get(index)
+  return self.multimediaInterfaceVector_pLinuxHardware\get(index)
 LinuxHardware.getBridge = (index) =>
-  return self.bridgeInterfaceVector\get(index)
+  return self.bridgeInterfaceVector_pLinuxHardware\get(index)
 LinuxHardware.getCpu = (index) =>
-  return self.cpuInterfaceVector\get(index)
+  return self.cpuInterfaceVector_pLinuxHardware\get(index)
 LinuxHardware.getEthernet = (index) =>
-  return self.ethernetInterfaceVector\get(index)
+  return self.ethernetInterfaceVector_pLinuxHardware\get(index)
 LinuxHardware.getFireWire = (index) =>
-  return self.fireWireInterfaceVector\get(index)
+  return self.fireWireInterfaceVector_pLinuxHardware\get(index)
 LinuxHardware.getHardDriveController = (index) =>
-  return self.hardDriveControllerInterfaceVector\get(index)
+  return self.hardDriveControllerInterfaceVector_pLinuxHardware\get(index)
 LinuxHardware.getHardDrive = (index) =>
-  return self.hardDriveInterfaceVector\get(index)
+  return self.hardDriveInterfaceVector_pLinuxHardware\get(index)
 LinuxHardware.getMachineAccessControlAddress = (index) =>
-  return self.macInterfaceVector\get(index)
+  return self.macInterfaceVector_pLinuxHardware\get(index)
 LinuxHardware.getMonitor = (index) =>
-  return self.monitorInterfaceVector\get(index)
+  return self.monitorInterfaceVector_pLinuxHardware\get(index)
 LinuxHardware.getUsb = (index) =>
-  return self.usbInterfaceVector\get(index)
+  return self.usbInterfaceVector_pLinuxHardware\get(index)
 LinuxHardware.getVideo = (index) =>
-  return self.videoInterfaceVector\get(index)
+  return self.videoInterfaceVector_pLinuxHardware\get(index)
 LinuxHardware.getComponent = (index) =>
-  return self.componentInterfaceVector\get(index)
+  return self.componentInterfaceVector_pLinuxHardware\get(index)
 LinuxHardware.toString = =>
   hardwareBuffer = StringMaker.new()
-  size = self.componentInterfaceVector\size()
+  size = self.componentInterfaceVector_pLinuxHardware\size()
   for index = 0, size - 1
-    componentInterface = self.componentInterfaceVector\get(index)
+    componentInterface = self.componentInterfaceVector_pLinuxHardware\get(index)
     hardwareBuffer\append('Component ')
     hardwareBuffer\appendint(index)
     hardwareBuffer\append(': \n')
-    hardwareBuffer\append(tostring(componentInterface))
+    hardwareBuffer\append(require('allbinary_java').to_string(componentInterface))
     hardwareBuffer\append(CommonSeps.getInstance().NEW_LINE)
-  return tostring(hardwareBuffer)
+  return require('allbinary_java').to_string(hardwareBuffer)
 LinuxHardware.__tostring = (self) ->
   return self\toString()
 LinuxHardware.compareTo = (hardwareInterface) =>

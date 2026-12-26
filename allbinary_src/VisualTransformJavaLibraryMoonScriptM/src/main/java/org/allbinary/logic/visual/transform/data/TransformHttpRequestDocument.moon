@@ -17,10 +17,13 @@ package.loaded['org.allbinary.logic.visual.transform.data.TransformHttpRequestDo
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -100,22 +103,90 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 TransformHttpRequestDocument.__index = TransformHttpRequestDocument
 TransformHttpRequestDocument.className = 'TransformHttpRequestDocument'
 TransformHttpRequestDocument.javaClassName = 'org.allbinary.logic.visual.transform.data.TransformHttpRequestDocument'
@@ -125,10 +196,10 @@ TransformHttpRequestDocument.java_interfaces = ->
 TransformHttpRequestDocument._init_fields = =>
   self.logUtil = LogUtil.getInstance()
   self.commonStrings = CommonStrings.getInstance()
-  if self.baseNode == nil
-    self.baseNode = nil
-  if self.document == nil
-    self.document = nil
+  if self.baseNode_pTransformHttpRequestDocument == nil
+    self.baseNode_pTransformHttpRequestDocument = nil
+  if self.document_pTransformHttpRequestDocument == nil
+    self.document_pTransformHttpRequestDocument = nil
   return
 TransformHttpRequestDocument._jinit = (self, ...) ->
   count = select('#', ...)
@@ -146,62 +217,68 @@ TransformHttpRequestDocument._new2 = (self, pageContext, weblisketSession) ->
   TransformHttpRequestDocument._init_fields(self)
   jm_fn_3 = ->
     contentType = AcceptableResponseGenerator.getInstance()\get(pageContext\getRequest())
-    self.document = DomDocumentHelper.create()
-    contentTypeNode = self.document\createElement(contentType)
-    languageTypeNode = self.document\createElement(TransformHttpRequestDocument.language)
-    localTypeNode = self.document\createElement(TransformHttpRequestDocument.local_)
-    self.baseNode = localTypeNode
+    self.document_pTransformHttpRequestDocument = DomDocumentHelper.create()
+    contentTypeNode = self.document_pTransformHttpRequestDocument\createElement(contentType)
+    languageTypeNode = self.document_pTransformHttpRequestDocument\createElement(TransformHttpRequestDocument.language)
+    localTypeNode = self.document_pTransformHttpRequestDocument\createElement(TransformHttpRequestDocument.local_)
+    self.baseNode_pTransformHttpRequestDocument = localTypeNode
     languageTypeNode\appendChild(localTypeNode)
     contentTypeNode\appendChild(languageTypeNode)
-    self.document\appendChild(contentTypeNode)
+    self.document_pTransformHttpRequestDocument\appendChild(contentTypeNode)
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
       self.logUtil\putF(self\log(), self, self.commonStrings.CONSTRUCTOR)
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
-      self.logUtil\put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
-    error(e, 0)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
+        self.logUtil\put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
+      error(e, 0)
+  if not try_ok
+    error(try_error, 0)
   return self
 TransformHttpRequestDocument._new1 = (self, searchRequest) ->
   TransformHttpRequestDocument._init_fields(self)
   jm_fn_4 = ->
     contentType = searchRequest\getContentType()
-    self.document = DomDocumentHelper.create()
-    contentTypeNode = self.document\createElement(contentType)
-    languageTypeNode = self.document\createElement(TransformHttpRequestDocument.language)
-    localTypeNode = self.document\createElement(TransformHttpRequestDocument.local_)
-    self.baseNode = localTypeNode
+    self.document_pTransformHttpRequestDocument = DomDocumentHelper.create()
+    contentTypeNode = self.document_pTransformHttpRequestDocument\createElement(contentType)
+    languageTypeNode = self.document_pTransformHttpRequestDocument\createElement(TransformHttpRequestDocument.language)
+    localTypeNode = self.document_pTransformHttpRequestDocument\createElement(TransformHttpRequestDocument.local_)
+    self.baseNode_pTransformHttpRequestDocument = localTypeNode
     languageTypeNode\appendChild(localTypeNode)
     contentTypeNode\appendChild(languageTypeNode)
-    self.document\appendChild(contentTypeNode)
+    self.document_pTransformHttpRequestDocument\appendChild(contentTypeNode)
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
-      self.logUtil\put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
-    error(e, 0)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
+        self.logUtil\put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
+      error(e, 0)
+  if not try_ok
+    error(try_error, 0)
   return self
 TransformHttpRequestDocument.getBaseNode = =>
-  return self.baseNode
+  return self.baseNode_pTransformHttpRequestDocument
 TransformHttpRequestDocument.getDoc = =>
-  return self.document
+  return self.document_pTransformHttpRequestDocument
 TransformHttpRequestDocument.log = =>
   stringBuffer = StringMaker.new()
-  if not rawequal(self.baseNode, nil)
+  if not rawequal(self.baseNode_pTransformHttpRequestDocument, nil)
     stringBuffer\append('BaseNode: ')
-    stringBuffer\append(self.baseNode\getNodeName())
+    stringBuffer\append(self.baseNode_pTransformHttpRequestDocument\getNodeName())
   else
     stringBuffer\append('Log-Error: BaseNode is Null')
   stringBuffer\append('\nDocument: ')
-  stringBuffer\append(XmlDocumentHelper.toString(self.document))
-  return tostring(stringBuffer)
+  stringBuffer\append(XmlDocumentHelper.toString(self.document_pTransformHttpRequestDocument))
+  return require('allbinary_java').to_string(stringBuffer)
 TransformHttpRequestDocument.language = 'en'
 TransformHttpRequestDocument.local_ = 'US'
 return TransformHttpRequestDocument

@@ -17,10 +17,13 @@ package.loaded['org.allbinary.logic.visual.transform.template.customizer.include
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -68,10 +71,11 @@ java_exception = (className, message, cause) ->
 local java_new_array
 java_new_array = (default, size, ...) ->
   array = {n: size}
-  for index = 1, size
-    if select('#', ...) > 0
+  if select('#', ...) > 0
+    for index = 1, size
       array[index] = java_new_array(default, ...)
-    else
+  else
+    for index = 1, size
       array[index] = default
   return array
 local java_typed_array
@@ -136,6 +140,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -147,25 +154,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -176,22 +204,90 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 MetasValidation.__index = MetasValidation
 MetasValidation.className = 'MetasValidation'
 MetasValidation.javaClassName = 'org.allbinary.logic.visual.transform.template.customizer.includes.meta.MetasValidation'
@@ -201,10 +297,10 @@ MetasValidation.java_interfaces = ->
   return {DomNodeInterface}
 MetasValidation._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  if self.storeFrontInterface == nil
-    self.storeFrontInterface = nil
-  if self.metaValidationVector == nil
-    self.metaValidationVector = nil
+  if self.storeFrontInterface_pMetasValidation == nil
+    self.storeFrontInterface_pMetasValidation = nil
+  if self.metaValidationVector_pMetasValidation == nil
+    self.metaValidationVector_pMetasValidation = nil
   return
 MetasValidation._jinit = (self, ...) ->
   count = select('#', ...)
@@ -224,15 +320,15 @@ MetasValidation._new1 = (self, ...) ->
 MetasValidation._new1_1 = (self, storeName) ->
   java_super_init(Validation, self)
   MetasValidation._init_fields(self)
-  self.storeFrontInterface = StoreFrontFactory.getInstance(storeName)
-  self.metaValidationVector = BasicArrayListD.new()
-  contentValue = require('allbinary_java').to_string(self.storeFrontInterface\getName()) .. require('allbinary_java').to_string(' E-Commerce Site')
+  self.storeFrontInterface_pMetasValidation = StoreFrontFactory.getInstance(storeName)
+  self.metaValidationVector_pMetasValidation = BasicArrayListD.new()
+  contentValue = require('allbinary_java').to_string(self.storeFrontInterface_pMetasValidation\getName()) .. ' E-Commerce Site'
   keywordsMetaValidation = MetaValidation.new(HtmlMetaAttributeDataFactory.getInstance().NAME, 'Keywords', HtmlMetaAttributeValuesData.getInstance().KEYWORDS, contentValue)
   abstractMetaValidation = MetaValidation.new(HtmlMetaAttributeDataFactory.getInstance().NAME, 'Abstract', HtmlMetaAttributeValuesData.getInstance().ABSTRACT, contentValue)
   descriptionMetaValidation = MetaValidation.new(HtmlMetaAttributeDataFactory.getInstance().NAME, 'Description', HtmlMetaAttributeValuesData.getInstance().DESCRIPTION, contentValue)
-  self.metaValidationVector\add(keywordsMetaValidation)
-  self.metaValidationVector\add(abstractMetaValidation)
-  self.metaValidationVector\add(descriptionMetaValidation)
+  self.metaValidationVector_pMetasValidation\add(keywordsMetaValidation)
+  self.metaValidationVector_pMetasValidation\add(abstractMetaValidation)
+  self.metaValidationVector_pMetasValidation\add(descriptionMetaValidation)
   return self
 MetasValidation._new1_2 = (self, document) ->
   java_super_init(Validation, self)
@@ -247,46 +343,52 @@ MetasValidation.isValid = =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
-      self.logUtil\put('Failed to validate form', self, self.commonStrings.IS_VALID, e)
-    return false
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
+        self.logUtil\put('Failed to validate form', self, self.commonStrings.IS_VALID, e)
+      return false
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-java_overload(MetasValidation, 'isValid', 0)
+java_overload(MetasValidation, 'isValid', 0, nil, '')
 MetasValidation.validationInfo = =>
   jm_fn_5 = ->
     stringBuffer = StringMaker.new()
     do
-      return '__jreturn', tostring(stringBuffer)
+      return '__jreturn', require('allbinary_java').to_string(stringBuffer)
     return
   try_ok, try_error, try_value = pcall(jm_fn_5)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
-      self.logUtil\put('Failed to generate validation error info', self, 'validationInfo()', e)
-    return 'Error Validating Form'
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)
+        self.logUtil\put('Failed to generate validation error info', self, 'validationInfo()', e)
+      return 'Error Validating Form'
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
-java_overload(MetasValidation, 'validationInfo', 0)
+java_overload(MetasValidation, 'validationInfo', 0, nil, '')
 MetasValidation.toValidationInfoDoc = =>
   return nil
-java_overload(MetasValidation, 'toValidationInfoDoc', 0)
+java_overload(MetasValidation, 'toValidationInfoDoc', 0, nil, '')
 MetasValidation.toValidationInfoNode = (document) =>
   return nil
 do
   jm_fn_6 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-  java_overload(MetasValidation, 'toValidationInfoNode', 1, jm_fn_6)
+  java_overload(MetasValidation, 'toValidationInfoNode', 1, jm_fn_6, 'ClassOrInterfaceType:Document')
 MetasValidation.toXmlNode = (document) =>
   node = document\createElement(HtmlMetasData.getInstance().NAME)
-  metaArray = self.metaValidationVector\toArrayType(java_new_array(nil, self.metaValidationVector\size()))
+  metaArray = self.metaValidationVector_pMetasValidation\toArrayType(java_new_array(nil, self.metaValidationVector_pMetasValidation\size()))
   size = (metaArray.n or (#metaArray))
   for i = 0, size - 1
     metaValidation = metaArray[i + 1]
@@ -295,6 +397,6 @@ MetasValidation.toXmlNode = (document) =>
 do
   jm_fn_7 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'Document'))
-  java_overload(MetasValidation, 'toXmlNode', 1, jm_fn_7)
+  java_overload(MetasValidation, 'toXmlNode', 1, jm_fn_7, 'ClassOrInterfaceType:Document')
 return MetasValidation
 

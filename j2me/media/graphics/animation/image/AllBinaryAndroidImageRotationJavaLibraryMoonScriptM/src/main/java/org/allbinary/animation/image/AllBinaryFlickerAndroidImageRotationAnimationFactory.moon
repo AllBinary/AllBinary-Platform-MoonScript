@@ -17,10 +17,13 @@ package.loaded['org.allbinary.animation.image.AllBinaryFlickerAndroidImageRotati
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -40,22 +43,90 @@ AngleFactory = java_lazy('org.allbinary.math.AngleFactory')
 AngleInfo = java_lazy('org.allbinary.math.AngleInfo')
 ScaleProperties = java_lazy('org.allbinary.media.ScaleProperties')
 AllBinaryFlickerAndroidImageRotationAnimation = java_lazy('org.allbinary.animation.image.AllBinaryFlickerAndroidImageRotationAnimation')
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 AllBinaryFlickerAndroidImageRotationAnimationFactory.__index = AllBinaryFlickerAndroidImageRotationAnimationFactory
 AllBinaryFlickerAndroidImageRotationAnimationFactory.className = 'AllBinaryFlickerAndroidImageRotationAnimationFactory'
 AllBinaryFlickerAndroidImageRotationAnimationFactory.javaClassName = 'org.allbinary.animation.image.AllBinaryFlickerAndroidImageRotationAnimationFactory'
@@ -63,16 +134,16 @@ AllBinaryFlickerAndroidImageRotationAnimationFactory.java_implements = ' Animati
 AllBinaryFlickerAndroidImageRotationAnimationFactory.java_interfaces = ->
   return {AnimationInterfaceFactoryInterface}
 AllBinaryFlickerAndroidImageRotationAnimationFactory._init_fields = =>
-  self.image = NullImage.NULL_IMAGE
-  if self.angleIncrement == nil
-    self.angleIncrement = 0
+  self.image_pAllBinaryFlickerAndroidImageRotationAnimationFactory = NullImage.NULL_IMAGE
+  if self.angleIncrement_pAllBinaryFlickerAndroidImageRotationAnimationFactory == nil
+    self.angleIncrement_pAllBinaryFlickerAndroidImageRotationAnimationFactory = 0
   if self.animationBehaviorFactory == nil
     self.animationBehaviorFactory = nil
   return
 AllBinaryFlickerAndroidImageRotationAnimationFactory._jinit = (self, image, width, height, angleIncrement, animationBehaviorFactory) ->
   AllBinaryFlickerAndroidImageRotationAnimationFactory._init_fields(self)
   self\setImage(image)
-  self.angleIncrement = angleIncrement
+  self.angleIncrement_pAllBinaryFlickerAndroidImageRotationAnimationFactory = angleIncrement
   self.animationBehaviorFactory = animationBehaviorFactory
   return self
 AllBinaryFlickerAndroidImageRotationAnimationFactory.new = (...) ->
@@ -81,14 +152,14 @@ AllBinaryFlickerAndroidImageRotationAnimationFactory.new = (...) ->
   return self
 AllBinaryFlickerAndroidImageRotationAnimationFactory.getInstance = (instanceId) =>
   image = ImageCopyUtil.getInstance()\createImage(self\getImage())
-  return AllBinaryFlickerAndroidImageRotationAnimation.new(self\getImage(), image, AngleInfo.getInstance(self.angleIncrement), AngleFactory.getInstance().TOTAL_ANGLE, self.animationBehaviorFactory\getOrCreateInstance())
+  return AllBinaryFlickerAndroidImageRotationAnimation.new(self\getImage(), image, AngleInfo.getInstance(self.angleIncrement_pAllBinaryFlickerAndroidImageRotationAnimationFactory), AngleFactory.getInstance().TOTAL_ANGLE, self.animationBehaviorFactory\getOrCreateInstance())
 AllBinaryFlickerAndroidImageRotationAnimationFactory.getAngleIncrement = =>
-  return self.angleIncrement
+  return self.angleIncrement_pAllBinaryFlickerAndroidImageRotationAnimationFactory
 AllBinaryFlickerAndroidImageRotationAnimationFactory.setImage = (image) =>
-  self.image = image
+  self.image_pAllBinaryFlickerAndroidImageRotationAnimationFactory = image
   return
 AllBinaryFlickerAndroidImageRotationAnimationFactory.getImage = =>
-  return self.image
+  return self.image_pAllBinaryFlickerAndroidImageRotationAnimationFactory
 AllBinaryFlickerAndroidImageRotationAnimationFactory.setInitialScale = (scaleProperties) =>
   return
 return AllBinaryFlickerAndroidImageRotationAnimationFactory

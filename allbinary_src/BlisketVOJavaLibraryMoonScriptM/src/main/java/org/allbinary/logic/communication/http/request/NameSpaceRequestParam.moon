@@ -17,10 +17,13 @@ package.loaded['org.allbinary.logic.communication.http.request.NameSpaceRequestP
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -58,47 +61,115 @@ java_exception = (className, message, cause) ->
       return tostring(self.message)
     return self.className
   return setmetatable(exception, {__tostring: jm_fn_3})
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 NameSpaceRequestParam.__index = NameSpaceRequestParam
 NameSpaceRequestParam.className = 'NameSpaceRequestParam'
 NameSpaceRequestParam.javaClassName = 'org.allbinary.logic.communication.http.request.NameSpaceRequestParam'
 NameSpaceRequestParam._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  if self.nameSpaceVector == nil
-    self.nameSpaceVector = nil
-  if self.nameSpacePropertiesHashMap == nil
-    self.nameSpacePropertiesHashMap = nil
-  if self.value == nil
-    self.value = nil
+  if self.nameSpaceVector_pNameSpaceRequestParam == nil
+    self.nameSpaceVector_pNameSpaceRequestParam = nil
+  if self.nameSpacePropertiesHashMap_pNameSpaceRequestParam == nil
+    self.nameSpacePropertiesHashMap_pNameSpaceRequestParam = nil
+  if self.value_pNameSpaceRequestParam == nil
+    self.value_pNameSpaceRequestParam = nil
   return
 NameSpaceRequestParam._jinit = (self, nameSpace, value) ->
   NameSpaceRequestParam._init_fields(self)
-  self.nameSpaceVector = BasicArrayListD.new()
-  self.nameSpacePropertiesHashMap = StdUtil.getInstance()\createHashMap()
-  self.value = value
+  self.nameSpaceVector_pNameSpaceRequestParam = BasicArrayListD.new()
+  self.nameSpacePropertiesHashMap_pNameSpaceRequestParam = StdUtil.getInstance()\createHashMap()
+  self.value_pNameSpaceRequestParam = value
   beginIndex = ((string.find(nameSpace, NameSpaceRequestParamData.NAME, 1, true) or 0) - 1)
   if beginIndex < 0
     error(require('java.lang.Exception').new('Not a NameSpaceRequest'), 0)
-  packages = string.sub(nameSpace, (beginIndex + NameSpaceRequestParamData.NAME\length() + NameSpaceRequestParamData.SEP\length()) + 1)
+  packages = string.sub(nameSpace, ((((beginIndex + (#NameSpaceRequestParamData.NAME) + (#NameSpaceRequestParamData.SEP)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + 1)
   sepTokenizer = Tokenizer.new(NameSpaceRequestParamData.SEP)
   nameSpaceWithPropertiesVector = sepTokenizer\getTokensFromString(packages, BasicArrayListD.new())
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
-    self.logUtil\putF(require('allbinary_java').to_string('\nSep Tokens: ') .. require('allbinary_java').to_string(tostring(nameSpaceWithPropertiesVector)), self, 'NameSpaceRequestParam()')
+    self.logUtil\putF('\nSep Tokens: ' .. require('allbinary_java').to_string(require('allbinary_java').to_string(nameSpaceWithPropertiesVector)), self, 'NameSpaceRequestParam()')
   nameSpaceAndPropertiesTokenizer = Tokenizer.new(NameSpaceRequestParamData.PROPERTIES)
   packageIndex = 0
   list = BasicArrayListD.new()
@@ -106,26 +177,26 @@ NameSpaceRequestParam._jinit = (self, nameSpace, value) ->
   size = nameSpaceWithPropertiesVector\size()
   while index < size
     jm_fn_4 = ->
-      value_jm5 = index
-      index = value_jm5 + 1
-      return value_jm5
+      java_v = index
+      index = (((java_v + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+      return java_v
     nameSpaceWithProperties = nameSpaceWithPropertiesVector\get((jm_fn_4)())
     list\clear()
     nameSpaceAndPropertiesVector = nameSpaceAndPropertiesTokenizer\getTokensFromString(nameSpaceWithProperties, list)
     if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
-      self.logUtil\putF(require('allbinary_java').to_string('\nPackageName and PackageName Properties Tokens: ') .. require('allbinary_java').to_string(tostring(nameSpaceAndPropertiesVector)), self, 'NameSpaceRequestParam()')
+      self.logUtil\putF('\nPackageName and PackageName Properties Tokens: ' .. require('allbinary_java').to_string(require('allbinary_java').to_string(nameSpaceAndPropertiesVector)), self, 'NameSpaceRequestParam()')
     if nameSpaceAndPropertiesVector\size() > 0
       packageName = nameSpaceAndPropertiesVector\get(0)
       if rawequal(packageName, nil)
         error(require('java.lang.Exception').new('Package Name Is Null'), 0)
-      self.nameSpaceVector\add(packageName)
+      self.nameSpaceVector_pNameSpaceRequestParam\add(packageName)
       if nameSpaceAndPropertiesVector\size() > 1
         properties = nameSpaceAndPropertiesVector\get(1)
         packagePropertiesHashMap = self\generatePackagePropertiesHashMap(properties)
-        self.nameSpacePropertiesHashMap\put(tostring(packageIndex), packagePropertiesHashMap)
-      packageIndex = packageIndex + 1
+        self.nameSpacePropertiesHashMap_pNameSpaceRequestParam\put(require('java.lang.Integer').toString(packageIndex), packagePropertiesHashMap)
+      packageIndex = (((packageIndex + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
-    self.logUtil\putF(require('allbinary_java').to_string('NameSpace: ') .. require('allbinary_java').to_string(tostring(self.nameSpaceVector)), self, 'NameSpaceRequestParam()')
+    self.logUtil\putF('NameSpace: ' .. require('allbinary_java').to_string(require('allbinary_java').to_string(self.nameSpaceVector_pNameSpaceRequestParam)), self, 'NameSpaceRequestParam()')
   return self
 NameSpaceRequestParam.new = (...) ->
   self = setmetatable({}, NameSpaceRequestParam)
@@ -133,19 +204,19 @@ NameSpaceRequestParam.new = (...) ->
   return self
 NameSpaceRequestParam.getPackages = =>
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
-    self.logUtil\putF(require('allbinary_java').to_string('NameSpace: ') .. require('allbinary_java').to_string(tostring(self.nameSpaceVector)), self, 'getPackages()')
-  return self.nameSpaceVector
+    self.logUtil\putF('NameSpace: ' .. require('allbinary_java').to_string(require('allbinary_java').to_string(self.nameSpaceVector_pNameSpaceRequestParam)), self, 'getPackages()')
+  return self.nameSpaceVector_pNameSpaceRequestParam
 NameSpaceRequestParam.getPackageProperties = (packageIndex) =>
-  packagePropertiesHashMap = self.nameSpacePropertiesHashMap\get(tostring(packageIndex))
+  packagePropertiesHashMap = self.nameSpacePropertiesHashMap_pNameSpaceRequestParam\get(require('java.lang.Integer').toString(packageIndex))
   if rawequal(packagePropertiesHashMap, nil)
     packagePropertiesHashMap = StdUtil.getInstance()\createHashMap()
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
-    self.logUtil\putF(require('allbinary_java').to_string('Package Properties: ') .. require('allbinary_java').to_string(tostring(packagePropertiesHashMap)), self, 'getPackagesProperties()')
+    self.logUtil\putF('Package Properties: ' .. require('allbinary_java').to_string(require('allbinary_java').to_string(packagePropertiesHashMap)), self, 'getPackagesProperties()')
   return packagePropertiesHashMap
 NameSpaceRequestParam.getValue = =>
   if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
-    self.logUtil\putF(require('allbinary_java').to_string('\nValue: ') .. require('allbinary_java').to_string(self.value), self, 'getValue()')
-  return self.value
+    self.logUtil\putF('\nValue: ' .. require('allbinary_java').to_string(self.value_pNameSpaceRequestParam), self, 'getValue()')
+  return self.value_pNameSpaceRequestParam
 NameSpaceRequestParam.generatePackagePropertiesHashMap = (properties) =>
   propertiesTokenizer = Tokenizer.new(NameSpaceRequestParamData.PROPERTIESSEPARATOR)
   packagePropertiesHashMap = StdUtil.getInstance()\createHashMap()
@@ -160,19 +231,19 @@ NameSpaceRequestParam.generatePackagePropertiesHashMap = (properties) =>
     propertyNameValueVector = propertyTokenizer\getTokensFromString(property, list)
     index2 = 0
     while index2 < propertyNameValueVector\size()
-      jm_fn_6 = ->
-        value = index2
-        index2 = value + 1
-        return value
-      propertyName = propertyNameValueVector\get((jm_fn_6)())
+      jm_fn_5 = ->
+        java_v = index2
+        index2 = (((java_v + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+        return java_v
+      propertyName = propertyNameValueVector\get((jm_fn_5)())
       if propertyNameValueVector\size() > 1
-        jm_fn_7 = ->
-          value = index2
-          index2 = value + 1
-          return value
-        propertyValue = propertyNameValueVector\get((jm_fn_7)())
+        jm_fn_6 = ->
+          java_v = index2
+          index2 = (((java_v + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+          return java_v
+        propertyValue = propertyNameValueVector\get((jm_fn_6)())
         if LogConfigTypes.LOGGING\contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)
-          self.logUtil\putF(require('allbinary_java').to_string(require('allbinary_java').to_string(require('allbinary_java').to_string('\nProperty Name: ') .. require('allbinary_java').to_string(propertyName)) .. require('allbinary_java').to_string('\nProperty Value: ')) .. require('allbinary_java').to_string(propertyValue), self, 'generatePackagePropertiesHashMap()')
+          self.logUtil\putF('\nProperty Name: ' .. require('allbinary_java').to_string(propertyName) .. '\nProperty Value: ' .. require('allbinary_java').to_string(propertyValue), self, 'generatePackagePropertiesHashMap()')
         packagePropertiesHashMap\put(propertyName, propertyValue)
       else
         packagePropertiesHashMap\put(propertyName, StringUtil.getInstance().EMPTY_STRING)

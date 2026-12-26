@@ -17,10 +17,13 @@ package.loaded['org.allbinary.logic.io.file.AbFile'] = AbFile
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -94,22 +97,90 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 AbFile.__index = AbFile
 AbFile.className = 'AbFile'
 AbFile.javaClassName = 'org.allbinary.logic.io.file.AbFile'
@@ -117,8 +188,8 @@ AbFile.java_implements = ' AbFileInterface '
 AbFile.java_interfaces = ->
   return {AbFileInterface}
 AbFile._init_fields = =>
-  if self.file == nil
-    self.file = nil
+  if self.file_pAbFile == nil
+    self.file_pAbFile = nil
   return
 AbFile.createAbFileWithChild = (file, childPathName) ->
   return AbFile.new(File.new(file\getFile(), childPathName))
@@ -132,81 +203,81 @@ AbFile.createAbFileFromRawPath = (filePath) ->
   return AbFile.new(File.new(filePath))
 AbFile._jinit = (self, file) ->
   AbFile._init_fields(self)
-  self.file = file
+  self.file_pAbFile = file
   return self
 AbFile.new = (...) ->
   self = setmetatable({}, AbFile)
   AbFile._jinit(self, ...)
   return self
 AbFile.getFile = =>
-  return self.file
+  return self.file_pAbFile
 AbFile.getName = =>
-  return self.file\getName()
+  return self.file_pAbFile\getName()
 AbFile.getParent = =>
-  return self.file\getParent()
+  return self.file_pAbFile\getParent()
 AbFile.getParentFile = =>
-  return self.file\getParentFile()
+  return self.file_pAbFile\getParentFile()
 AbFile.getPath = =>
-  return self.file\getPath()
+  return self.file_pAbFile\getPath()
 AbFile.isAbsolute = =>
-  return self.file\isAbsolute()
+  return self.file_pAbFile\isAbsolute()
 AbFile.getAbsolutePath = =>
-  return self.file\getAbsolutePath()
+  return self.file_pAbFile\getAbsolutePath()
 AbFile.getAbsoluteFile = =>
-  return self.file\getAbsoluteFile()
+  return self.file_pAbFile\getAbsoluteFile()
 AbFile.getCanonicalPath = =>
-  return self.file\getCanonicalPath()
+  return self.file_pAbFile\getCanonicalPath()
 AbFile.getCanonicalFile = =>
-  return self.file\getCanonicalFile()
+  return self.file_pAbFile\getCanonicalFile()
 AbFile.toURI = =>
-  return self.file\toURI()
+  return self.file_pAbFile\toURI()
 AbFile.canRead = =>
-  return self.file\canRead()
+  return self.file_pAbFile\canRead()
 AbFile.canWrite = =>
-  return self.file\canWrite()
+  return self.file_pAbFile\canWrite()
 AbFile.exists = =>
-  return self.file\exists()
+  return self.file_pAbFile\exists()
 AbFile.isDirectory = =>
-  return self.file\isDirectory()
+  return self.file_pAbFile\isDirectory()
 AbFile.isFile = =>
-  return self.file\isFile()
+  return self.file_pAbFile\isFile()
 AbFile.isHidden = =>
-  return self.file\isHidden()
+  return self.file_pAbFile\isHidden()
 AbFile.lastModified = =>
-  return self.file\lastModified()
+  return self.file_pAbFile\lastModified()
 AbFile.length = =>
-  return self.file\length()
+  return self.file_pAbFile\length()
 AbFile.createNewFile = =>
-  return self.file\createNewFile()
+  return self.file_pAbFile\createNewFile()
 AbFile.delete = =>
-  return self.file\delete()
+  return self.file_pAbFile\delete()
 AbFile.deleteOnExit = =>
-  self.file\deleteOnExit()
+  self.file_pAbFile\deleteOnExit()
   return
 AbFile.list = =>
-  return self.file\list()
+  return self.file_pAbFile\list()
 AbFile.listWithFilter = (filter) =>
-  return self.file\list(filter)
+  return self.file_pAbFile\list(filter)
 AbFile.listFiles = =>
-  return self.file\listFiles()
+  return self.file_pAbFile\listFiles()
 AbFile.listFilesFileNameFilter = (filter) =>
-  return self.file\listFiles(filter)
+  return self.file_pAbFile\listFiles(filter)
 AbFile.listFilesFileFilter = (filter) =>
-  return self.file\listFiles(filter)
+  return self.file_pAbFile\listFiles(filter)
 AbFile.mkdir = =>
-  return self.file\mkdir()
+  return self.file_pAbFile\mkdir()
 AbFile.mkdirs = =>
-  return self.file\mkdirs()
+  return self.file_pAbFile\mkdirs()
 AbFile.renameTo = (dest) =>
-  return self.file\renameTo(dest\getFile())
+  return self.file_pAbFile\renameTo(dest\getFile())
 AbFile.setLastModified = (time) =>
-  return self.file\setLastModified(time)
+  return self.file_pAbFile\setLastModified(time)
 AbFile.setReadOnly = =>
-  return self.file\setReadOnly()
+  return self.file_pAbFile\setReadOnly()
 AbFile.setWritable_j2 = (writable, ownerOnly) =>
-  return self.file\setExecutable(writable, ownerOnly)
+  return self.file_pAbFile\setExecutable(writable, ownerOnly)
 AbFile.setWritable_j1 = (writable) =>
-  return self.file\setWritable(writable)
+  return self.file_pAbFile\setWritable(writable)
 AbFile.setWritable = (...) =>
   count = select('#', ...)
   if count == 2
@@ -217,9 +288,9 @@ AbFile.setWritable = (...) =>
   return
 AbFile.setWritable__jdispatcher = AbFile.setWritable
 AbFile.setReadable_j2 = (readable, ownerOnly) =>
-  return self.file\setReadable(readable, ownerOnly)
+  return self.file_pAbFile\setReadable(readable, ownerOnly)
 AbFile.setReadable_j1 = (readable) =>
-  return self.file\setReadable(readable)
+  return self.file_pAbFile\setReadable(readable)
 AbFile.setReadable = (...) =>
   count = select('#', ...)
   if count == 2
@@ -230,9 +301,9 @@ AbFile.setReadable = (...) =>
   return
 AbFile.setReadable__jdispatcher = AbFile.setReadable
 AbFile.setExecutable_j2 = (executable, ownerOnly) =>
-  return self.file\setExecutable(executable, ownerOnly)
+  return self.file_pAbFile\setExecutable(executable, ownerOnly)
 AbFile.setExecutable_j1 = (executable) =>
-  return self.file\setExecutable(executable)
+  return self.file_pAbFile\setExecutable(executable)
 AbFile.setExecutable = (...) =>
   count = select('#', ...)
   if count == 2
@@ -243,23 +314,23 @@ AbFile.setExecutable = (...) =>
   return
 AbFile.setExecutable__jdispatcher = AbFile.setExecutable
 AbFile.canExecute = =>
-  return self.file\canExecute()
+  return self.file_pAbFile\canExecute()
 AbFile.getTotalSpace = =>
-  return self.file\getTotalSpace()
+  return self.file_pAbFile\getTotalSpace()
 AbFile.getFreeSpace = =>
-  return self.file\getFreeSpace()
+  return self.file_pAbFile\getFreeSpace()
 AbFile.getUsableSpace = =>
-  return self.file\getUsableSpace()
+  return self.file_pAbFile\getUsableSpace()
 AbFile.compareTo = (pathname) =>
-  return self.file\compareTo(pathname)
+  return self.file_pAbFile\compareTo(pathname)
 AbFile.equals = (obj) =>
-  return TsUtil.getInstance()\equalsNotstring(self.file, obj)
+  return TsUtil.getInstance()\equalsNotstring(self.file_pAbFile, obj)
 AbFile.__eq = (self, other) ->
   return self\equals(other)
 AbFile.hashCode = =>
-  return require('allbinary_java').hash_code(self.file)
+  return require('allbinary_java').hash_code(self.file_pAbFile)
 AbFile.toString = =>
-  return tostring(self.file)
+  return require('allbinary_java').to_string(self.file_pAbFile)
 AbFile.__tostring = (self) ->
   return self\toString()
 AbFile.NULL_FILE = AbFile.createAbFileFromRawPath(StringUtil.getInstance().EMPTY_STRING)

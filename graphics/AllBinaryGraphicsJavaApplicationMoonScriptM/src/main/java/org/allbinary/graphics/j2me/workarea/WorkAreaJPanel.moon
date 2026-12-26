@@ -17,10 +17,13 @@ package.loaded['org.allbinary.graphics.j2me.workarea.WorkAreaJPanel'] = WorkArea
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -119,6 +122,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -130,25 +136,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -159,39 +186,124 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_super_found = setmetatable({}, {__mode: 'k'})
 local java_super
 java_super = (class_jm, name, count) ->
+  byName = java_super_found[class_jm]
+  byCount = byName and byName[name]
+  found = byCount and byCount[count]
+  if found != nil
+    return found
   mangled = name .. '_j' .. count
   current = class_jm
   while type(current) == 'table'
     method = rawget(current, mangled)
+    if method == nil
+      method = rawget(current, name)
+      if method != nil and method == rawget(current, name .. '__jdispatcher')
+        method = nil
     if method != nil
-      return method
-    method = rawget(current, name)
-    if method != nil and method != rawget(current, name .. '__jdispatcher')
-      return method
+      found = method
+      break
     parent = getmetatable(current)
     index = parent and parent.__index
     if index == current
       index = nil
     current = index
-  return class_jm[name]
+  if found == nil
+    return class_jm[name]
+  if byName == nil
+    byName = {}
+    java_super_found[class_jm] = byName
+  if byCount == nil
+    byCount = {}
+    byName[name] = byCount
+  byCount[count] = found
+  return found
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 local java_sleep
 java_sleep = (milliseconds) ->
   finish = os.clock() + milliseconds / 1000
@@ -207,21 +319,21 @@ WorkAreaJPanel.java_interfaces = ->
   return {WorkAreaJPanelInterface, MyCanvasEventListener, EventListener, Runnable}
 WorkAreaJPanel._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  if self.canvasJPanelList == nil
-    self.canvasJPanelList = nil
-  if self.canvasHolderJPanel == nil
-    self.canvasHolderJPanel = nil
-  if self.name_f == nil
-    self.name_f = nil
-  if self.selectedFrame == nil
-    self.selectedFrame = 0
-  if self.propertiesJPanel == nil
-    self.propertiesJPanel = nil
-  if self.workAreaJTreeJPanel == nil
-    self.workAreaJTreeJPanel = nil
-  self.isPlaying_f = false
-  if self.innerJPanel == nil
-    self.innerJPanel = nil
+  if self.canvasJPanelList_pWorkAreaJPanel == nil
+    self.canvasJPanelList_pWorkAreaJPanel = nil
+  if self.canvasHolderJPanel_pWorkAreaJPanel == nil
+    self.canvasHolderJPanel_pWorkAreaJPanel = nil
+  if self.name_f_pWorkAreaJPanel == nil
+    self.name_f_pWorkAreaJPanel = nil
+  if self.selectedFrame_pWorkAreaJPanel == nil
+    self.selectedFrame_pWorkAreaJPanel = 0
+  if self.propertiesJPanel_pWorkAreaJPanel == nil
+    self.propertiesJPanel_pWorkAreaJPanel = nil
+  if self.workAreaJTreeJPanel_pWorkAreaJPanel == nil
+    self.workAreaJTreeJPanel_pWorkAreaJPanel = nil
+  self.isPlaying_f_pWorkAreaJPanel = false
+  if self.innerJPanel_pWorkAreaJPanel == nil
+    self.innerJPanel_pWorkAreaJPanel = nil
   return
 WorkAreaJPanel._jinit = (self, ...) ->
   count = select('#', ...)
@@ -240,58 +352,64 @@ WorkAreaJPanel._new4 = (self, name, dimension, x, y) ->
   WorkAreaJPanel._init_fields(self)
   jm_fn_3 = ->
     self\initComponents()
-    self.name_f = name
+    self.name_f_pWorkAreaJPanel = name
     self\initMyComponents(dimension)
-    self.workAreaJTreeJPanel = WorkAreaJTreeJPanel.new(self.name_f)
-    canvasJPanel = CanvasJPanel.new(self.workAreaJTreeJPanel, self\getSize(), x, y)
-    self.canvasJPanelList\add(canvasJPanel)
-    self.selectedFrame = 0
-    self.propertiesJPanel\set(self.workAreaJTreeJPanel)
-    self.canvasHolderJPanel\add(canvasJPanel)
+    self.workAreaJTreeJPanel_pWorkAreaJPanel = WorkAreaJTreeJPanel.new(self.name_f_pWorkAreaJPanel)
+    canvasJPanel = CanvasJPanel.new(self.workAreaJTreeJPanel_pWorkAreaJPanel, self\getSize(), x, y)
+    self.canvasJPanelList_pWorkAreaJPanel\add(canvasJPanel)
+    self.selectedFrame_pWorkAreaJPanel = 0
+    self.propertiesJPanel_pWorkAreaJPanel\set(self.workAreaJTreeJPanel_pWorkAreaJPanel)
+    self.canvasHolderJPanel_pWorkAreaJPanel\add(canvasJPanel)
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    error(e, 0)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      error(e, 0)
+  if not try_ok
+    error(try_error, 0)
   return self
 WorkAreaJPanel._new2 = (self, workAreaDom, dimension) ->
   java_super_init(JPanel, self)
   WorkAreaJPanel._init_fields(self)
   jm_fn_4 = ->
     self\initComponents()
-    self.name_f = workAreaDom\getName()
+    self.name_f_pWorkAreaJPanel = workAreaDom\getName()
     self\initMyComponents(dimension)
     canvasNodeList = workAreaDom\getCanvasNodes()
     numberOfFrames = canvasNodeList\size()
     for index = 0, numberOfFrames - 1
       node = canvasNodeList\get(index)
-      canvasJPanel = CanvasJPanel.new(self.workAreaJTreeJPanel, self\getSize(), CanvasDom.new(node))
-      self.canvasJPanelList\add(canvasJPanel)
-    self.selectedFrame = 0
-    self.canvasHolderJPanel\add(self\getCurrentFrame())
-    self.propertiesJPanel\set(self.workAreaJTreeJPanel)
+      canvasJPanel = CanvasJPanel.new(self.workAreaJTreeJPanel_pWorkAreaJPanel, self\getSize(), CanvasDom.new(node))
+      self.canvasJPanelList_pWorkAreaJPanel\add(canvasJPanel)
+    self.selectedFrame_pWorkAreaJPanel = 0
+    self.canvasHolderJPanel_pWorkAreaJPanel\add(self\getCurrentFrame())
+    self.propertiesJPanel_pWorkAreaJPanel\set(self.workAreaJTreeJPanel_pWorkAreaJPanel)
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    if LOGGING.contains(LOGGING.LOADINGERROR)
-      self.logUtil\put('Constructor Error', self, 'WorkAreaJPanel', e)
-    error(e, 0)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      if LOGGING.contains(LOGGING.LOADINGERROR)
+        self.logUtil\put('Constructor Error', self, 'WorkAreaJPanel', e)
+      error(e, 0)
+  if not try_ok
+    error(try_error, 0)
   return self
 WorkAreaJPanel.initMyComponents = (dimension) =>
-  self.workAreaJTreeJPanel = WorkAreaJTreeJPanel.new(self.name_f)
-  self.canvasHolderJPanel = JPanel.new()
-  self.canvasHolderJPanel\setSize(dimension)
-  self.canvasHolderJPanel\setLayout(GridLayout.new(1, 1))
+  self.workAreaJTreeJPanel_pWorkAreaJPanel = WorkAreaJTreeJPanel.new(self.name_f_pWorkAreaJPanel)
+  self.canvasHolderJPanel_pWorkAreaJPanel = JPanel.new()
+  self.canvasHolderJPanel_pWorkAreaJPanel\setSize(dimension)
+  self.canvasHolderJPanel_pWorkAreaJPanel\setLayout(GridLayout.new(1, 1))
   self\setSize(dimension)
-  self.canvasJPanelList = LinkedList.new()
+  self.canvasJPanelList_pWorkAreaJPanel = LinkedList.new()
   gridBagLayout = GridBagLayout.new()
   gridBagConstraints = GridBagConstraints.new()
-  self.innerJPanel\setLayout(gridBagLayout)
+  self.innerJPanel_pWorkAreaJPanel\setLayout(gridBagLayout)
   gridBagConstraints.gridx = 0
   gridBagConstraints.gridy = 0
   gridBagConstraints.gridwidth = 1
@@ -300,7 +418,7 @@ WorkAreaJPanel.initMyComponents = (dimension) =>
   gridBagConstraints.weighty = .05
   toolJPanel = ToolJPanel.new()
   gridBagLayout\setConstraints(toolJPanel, gridBagConstraints)
-  self.innerJPanel\add(toolJPanel)
+  self.innerJPanel_pWorkAreaJPanel\add(toolJPanel)
   gridBagConstraints = GridBagConstraints.new()
   gridBagConstraints.gridx = 1
   gridBagConstraints.gridy = 0
@@ -308,8 +426,8 @@ WorkAreaJPanel.initMyComponents = (dimension) =>
   gridBagConstraints.fill = GridBagConstraints.BOTH
   gridBagConstraints.weightx = 1
   gridBagConstraints.weighty = 1
-  gridBagLayout\setConstraints(self.canvasHolderJPanel, gridBagConstraints)
-  self.innerJPanel\add(self.canvasHolderJPanel)
+  gridBagLayout\setConstraints(self.canvasHolderJPanel_pWorkAreaJPanel, gridBagConstraints)
+  self.innerJPanel_pWorkAreaJPanel\add(self.canvasHolderJPanel_pWorkAreaJPanel)
   gridBagConstraints = GridBagConstraints.new()
   gridBagConstraints.gridx = 8
   gridBagConstraints.gridy = 0
@@ -317,90 +435,90 @@ WorkAreaJPanel.initMyComponents = (dimension) =>
   gridBagConstraints.fill = GridBagConstraints.BOTH
   gridBagConstraints.weightx = .1
   gridBagConstraints.weighty = .1
-  self.propertiesJPanel = PropertiesJPanel.new()
-  gridBagLayout\setConstraints(self.propertiesJPanel, gridBagConstraints)
-  self.innerJPanel\add(self.propertiesJPanel)
+  self.propertiesJPanel_pWorkAreaJPanel = PropertiesJPanel.new()
+  gridBagLayout\setConstraints(self.propertiesJPanel_pWorkAreaJPanel, gridBagConstraints)
+  self.innerJPanel_pWorkAreaJPanel\add(self.propertiesJPanel_pWorkAreaJPanel)
   MyCanvasEventService.addListener(self)
   return
 do
   jm_fn_5 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'Dimension'))
-  java_overload(WorkAreaJPanel, 'initMyComponents', 1, jm_fn_5)
+  java_overload(WorkAreaJPanel, 'initMyComponents', 1, jm_fn_5, 'ClassOrInterfaceType:Dimension')
 WorkAreaJPanel.getCanvasHashMap = =>
   canvasJPanelHashMap = StdUtil.getInstance()\createHashMap()
-  size = self.canvasJPanelList\size()
+  size = self.canvasJPanelList_pWorkAreaJPanel\size()
   for index = 0, size - 1
-    canvasJPanel = self.canvasJPanelList\get(index)
+    canvasJPanel = self.canvasJPanelList_pWorkAreaJPanel\get(index)
     canvasJPanelHashMap\put(canvasJPanel\getTreeNode(), index)
   return canvasJPanelHashMap
-java_overload(WorkAreaJPanel, 'getCanvasHashMap', 0)
+java_overload(WorkAreaJPanel, 'getCanvasHashMap', 0, nil, '')
 WorkAreaJPanel.play = =>
-  self.isPlaying_f = true
+  self.isPlaying_f_pWorkAreaJPanel = true
   return
-java_overload(WorkAreaJPanel, 'play', 0)
+java_overload(WorkAreaJPanel, 'play', 0, nil, '')
 WorkAreaJPanel.stop = =>
-  self.isPlaying_f = false
+  self.isPlaying_f_pWorkAreaJPanel = false
   return
-java_overload(WorkAreaJPanel, 'stop', 0)
+java_overload(WorkAreaJPanel, 'stop', 0, nil, '')
 WorkAreaJPanel.isPlaying = =>
-  return self.isPlaying_f
-java_overload(WorkAreaJPanel, 'isPlaying', 0)
+  return self.isPlaying_f_pWorkAreaJPanel
+java_overload(WorkAreaJPanel, 'isPlaying', 0, nil, '')
 WorkAreaJPanel.getName = =>
-  return self.name_f
-java_overload(WorkAreaJPanel, 'getName', 0)
+  return self.name_f_pWorkAreaJPanel
+java_overload(WorkAreaJPanel, 'getName', 0, nil, '')
 WorkAreaJPanel.setName = (value) =>
-  self.name_f = value
+  self.name_f_pWorkAreaJPanel = value
   return
 do
   jm_fn_6 = (java_a1) ->
     return true and (java_a1 == nil or type(java_a1) == 'string')
-  java_overload(WorkAreaJPanel, 'setName', 1, jm_fn_6)
+  java_overload(WorkAreaJPanel, 'setName', 1, jm_fn_6, 'ClassOrInterfaceType:String')
 WorkAreaJPanel.disableCanvas = =>
-  self.canvasHolderJPanel\removeAll()
+  self.canvasHolderJPanel_pWorkAreaJPanel\removeAll()
   return
-java_overload(WorkAreaJPanel, 'disableCanvas', 0)
+java_overload(WorkAreaJPanel, 'disableCanvas', 0, nil, '')
 WorkAreaJPanel.enableCanvas = =>
-  self.canvasHolderJPanel\add(self\getCurrentFrame())
+  self.canvasHolderJPanel_pWorkAreaJPanel\add(self\getCurrentFrame())
   return
-java_overload(WorkAreaJPanel, 'enableCanvas', 0)
+java_overload(WorkAreaJPanel, 'enableCanvas', 0, nil, '')
 WorkAreaJPanel.deselect = =>
   java_super(JPanel, 'setVisible', 1)(self, false)
   return
-java_overload(WorkAreaJPanel, 'deselect', 0)
+java_overload(WorkAreaJPanel, 'deselect', 0, nil, '')
 WorkAreaJPanel.select_j0 = =>
   java_super(JPanel, 'setVisible', 1)(self, true)
-  if rawequal(self.canvasHolderJPanel\getComponentCount(), 1)
-    component = self.canvasHolderJPanel\getComponent(0)
+  if rawequal(self.canvasHolderJPanel_pWorkAreaJPanel\getComponentCount(), 1)
+    component = self.canvasHolderJPanel_pWorkAreaJPanel\getComponent(0)
     if not rawequal(component, nil)
       component\repaint()
   return
 WorkAreaJPanel.changeZoom = (factor) =>
-  size = self.canvasJPanelList\size()
+  size = self.canvasJPanelList_pWorkAreaJPanel\size()
   for index = 0, size - 1
-    canvasJPanel = self.canvasJPanelList\get(index)
-    canvasJPanel\getGrid()\setZoom(canvasJPanel\getGrid()\getZoom() + factor)
+    canvasJPanel = self.canvasJPanelList_pWorkAreaJPanel\get(index)
+    canvasJPanel\getGrid()\setZoom((((canvasJPanel\getGrid()\getZoom() + factor) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
   return
 do
   jm_fn_7 = (java_a1) ->
     return true and type(java_a1) == 'number'
-  java_overload(WorkAreaJPanel, 'changeZoom', 1, jm_fn_7)
+  java_overload(WorkAreaJPanel, 'changeZoom', 1, jm_fn_7, 'INT:')
 WorkAreaJPanel.getCurrentFrame = =>
-  return self.canvasJPanelList\get(self.selectedFrame)
-java_overload(WorkAreaJPanel, 'getCurrentFrame', 0)
+  return self.canvasJPanelList_pWorkAreaJPanel\get(self.selectedFrame_pWorkAreaJPanel)
+java_overload(WorkAreaJPanel, 'getCurrentFrame', 0, nil, '')
 WorkAreaJPanel.initDuplicate = (newCanvasJPanel) =>
   if not rawequal(newCanvasJPanel, nil)
-    self.canvasJPanelList\add(newCanvasJPanel)
-    self\select(self.canvasJPanelList\size() - 1)
+    self.canvasJPanelList_pWorkAreaJPanel\add(newCanvasJPanel)
+    self\select(self.canvasJPanelList_pWorkAreaJPanel\size() - 1)
   return
 do
   jm_fn_8 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'CanvasJPanel'))
-  java_overload(WorkAreaJPanel, 'initDuplicate', 1, jm_fn_8)
+  java_overload(WorkAreaJPanel, 'initDuplicate', 1, jm_fn_8, 'ClassOrInterfaceType:CanvasJPanel')
 WorkAreaJPanel.duplicate_j1_1 = (treeNode) =>
   canvasJPanelHashMap = self\getCanvasHashMap()
   if canvasJPanelHashMap\containsKey(treeNode)
     frameInteger = canvasJPanelHashMap\get(treeNode)
-    canvasJPanel = self.canvasJPanelList\get(require('allbinary_java').number_value(frameInteger, 'intValue'))
+    canvasJPanel = self.canvasJPanelList_pWorkAreaJPanel\get(require('allbinary_java').number_value(frameInteger, 'intValue'))
     self\initDuplicate(canvasJPanel\duplicate())
   return
 WorkAreaJPanel.autoRotate = (increments, totalAngle) =>
@@ -408,18 +526,18 @@ WorkAreaJPanel.autoRotate = (increments, totalAngle) =>
   for index = 1, increments - 1
     canvasJPanel = self\getCurrentFrame()
     newCanvasJPanel = canvasJPanel\duplicate()
-    newCanvasJPanel\setAngle(incrementAngle * index)
+    newCanvasJPanel\setAngle((((incrementAngle * index) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
     self\initDuplicate(newCanvasJPanel)
   return
 do
   jm_fn_9 = (java_a1, java_a2) ->
     return true and type(java_a1) == 'number' and type(java_a2) == 'number'
-  java_overload(WorkAreaJPanel, 'autoRotate', 2, jm_fn_9)
+  java_overload(WorkAreaJPanel, 'autoRotate', 2, jm_fn_9, 'INT:,INT:')
 WorkAreaJPanel.explodeAll = =>
   canvasJPanel = self\getCurrentFrame()
   canvasJPanel\explodeAll()
   return
-java_overload(WorkAreaJPanel, 'explodeAll', 0)
+java_overload(WorkAreaJPanel, 'explodeAll', 0, nil, '')
 WorkAreaJPanel.autoExplode_j2 = (numberOfFrames, explodeType) =>
   for index = 1, numberOfFrames - 1
     canvasJPanel = self\getCurrentFrame()
@@ -433,16 +551,16 @@ WorkAreaJPanel.autoMirror = =>
   newCanvasJPanel\mirror()
   self\initDuplicate(newCanvasJPanel)
   return
-java_overload(WorkAreaJPanel, 'autoMirror', 0)
+java_overload(WorkAreaJPanel, 'autoMirror', 0, nil, '')
 WorkAreaJPanel.select_j1_1 = (index) =>
-  if index < self.canvasJPanelList\size()
-    canvasJPanel = self.canvasJPanelList\get(index)
+  if index < self.canvasJPanelList_pWorkAreaJPanel\size()
+    canvasJPanel = self.canvasJPanelList_pWorkAreaJPanel\get(index)
     if not rawequal(canvasJPanel, nil)
-      self.canvasHolderJPanel\removeAll()
-      self.canvasHolderJPanel\add(canvasJPanel)
-      self.selectedFrame = index
+      self.canvasHolderJPanel_pWorkAreaJPanel\removeAll()
+      self.canvasHolderJPanel_pWorkAreaJPanel\add(canvasJPanel)
+      self.selectedFrame_pWorkAreaJPanel = index
       canvasJPanel\changed()
-      self.canvasHolderJPanel\repaint()
+      self.canvasHolderJPanel_pWorkAreaJPanel\repaint()
       canvasJPanel\repaint()
   return
 WorkAreaJPanel.select_j1_2 = (treeNode) =>
@@ -457,20 +575,20 @@ WorkAreaJPanel.toDocument = =>
   WorkAreaJPanel.document = DomHelper.getInstance()\createDocument()
   workAreaNode = WorkAreaJPanel.document\createElement(WorkAreaDom.WORKAREA)
   nameNode = WorkAreaJPanel.document\createElement(WorkAreaDom.NAME)
-  nameTextNode = WorkAreaJPanel.document\createTextNode(self.name_f)
+  nameTextNode = WorkAreaJPanel.document\createTextNode(self.name_f_pWorkAreaJPanel)
   nameNode\appendChild(nameTextNode)
   framesNode = WorkAreaJPanel.document\createElement(WorkAreaDom.FRAMES)
-  size = self.canvasJPanelList\size()
+  size = self.canvasJPanelList_pWorkAreaJPanel\size()
   for index = 0, size - 1
-    canvasJPanel = self.canvasJPanelList\get(index)
+    canvasJPanel = self.canvasJPanelList_pWorkAreaJPanel\get(index)
     framesNode\appendChild(canvasJPanel\toDom())
   workAreaNode\appendChild(nameNode)
   workAreaNode\appendChild(framesNode)
   WorkAreaJPanel.document\appendChild(workAreaNode)
   return WorkAreaJPanel.document
-java_overload(WorkAreaJPanel, 'toDocument', 0)
+java_overload(WorkAreaJPanel, 'toDocument', 0, nil, '')
 WorkAreaJPanel.initComponents = =>
-  self.innerJPanel = JPanel.new()
+  self.innerJPanel_pWorkAreaJPanel = JPanel.new()
   self\setLayout(GridLayout.new(1, 1))
   jm_fn_10 = ->
     java_outer_self = self
@@ -480,76 +598,76 @@ WorkAreaJPanel.initComponents = =>
       return
     jm_fn_11 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
-    java_overload(o, 'keyTyped', 1, jm_fn_11)
+    java_overload(o, 'keyTyped', 1, jm_fn_11, 'ClassOrInterfaceType:KeyEvent')
     o.keyPressed = (evt) =>
       (self.innerJPanelKeyPressed and self or java_outer_self)\innerJPanelKeyPressed(evt)
       return
     jm_fn_12 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
-    java_overload(o, 'keyPressed', 1, jm_fn_12)
+    java_overload(o, 'keyPressed', 1, jm_fn_12, 'ClassOrInterfaceType:KeyEvent')
     o.keyReleased = (evt) =>
       (self.innerJPanelKeyReleased and self or java_outer_self)\innerJPanelKeyReleased(evt)
       return
     jm_fn_13 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
-    java_overload(o, 'keyReleased', 1, jm_fn_13)
+    java_overload(o, 'keyReleased', 1, jm_fn_13, 'ClassOrInterfaceType:KeyEvent')
     return o
-  self.innerJPanel\addKeyListener((jm_fn_10)())
-  self\add(self.innerJPanel)
+  self.innerJPanel_pWorkAreaJPanel\addKeyListener((jm_fn_10)())
+  self\add(self.innerJPanel_pWorkAreaJPanel)
   return
-java_overload(WorkAreaJPanel, 'initComponents', 0)
+java_overload(WorkAreaJPanel, 'initComponents', 0, nil, '')
 WorkAreaJPanel.innerJPanelKeyReleased = (evt) =>
   StatusFactory.getInstance()\setStatus('Key Pressed1')
   return
 do
   jm_fn_14 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
-  java_overload(WorkAreaJPanel, 'innerJPanelKeyReleased', 1, jm_fn_14)
+  java_overload(WorkAreaJPanel, 'innerJPanelKeyReleased', 1, jm_fn_14, 'ClassOrInterfaceType:KeyEvent')
 WorkAreaJPanel.innerJPanelKeyPressed = (evt) =>
   StatusFactory.getInstance()\setStatus('Key Pressed2')
   return
 do
   jm_fn_15 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
-  java_overload(WorkAreaJPanel, 'innerJPanelKeyPressed', 1, jm_fn_15)
+  java_overload(WorkAreaJPanel, 'innerJPanelKeyPressed', 1, jm_fn_15, 'ClassOrInterfaceType:KeyEvent')
 WorkAreaJPanel.innerJPanelKeyTyped = (evt) =>
   StatusFactory.getInstance()\setStatus('Key Pressed3')
   return
 do
   jm_fn_16 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
-  java_overload(WorkAreaJPanel, 'innerJPanelKeyTyped', 1, jm_fn_16)
+  java_overload(WorkAreaJPanel, 'innerJPanelKeyTyped', 1, jm_fn_16, 'ClassOrInterfaceType:KeyEvent')
 WorkAreaJPanel.keyPressed = (keyEvent) =>
   self\getCurrentFrame()\keyPressed(keyEvent)
   return
 do
   jm_fn_17 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
-  java_overload(WorkAreaJPanel, 'keyPressed', 1, jm_fn_17)
+  java_overload(WorkAreaJPanel, 'keyPressed', 1, jm_fn_17, 'ClassOrInterfaceType:KeyEvent')
 WorkAreaJPanel.keyReleased = (keyEvent) =>
   return
 do
   jm_fn_18 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
-  java_overload(WorkAreaJPanel, 'keyReleased', 1, jm_fn_18)
+  java_overload(WorkAreaJPanel, 'keyReleased', 1, jm_fn_18, 'ClassOrInterfaceType:KeyEvent')
 WorkAreaJPanel.keyTyped = (keyEvent) =>
   return
 do
   jm_fn_19 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'KeyEvent'))
-  java_overload(WorkAreaJPanel, 'keyTyped', 1, jm_fn_19)
+  java_overload(WorkAreaJPanel, 'keyTyped', 1, jm_fn_19, 'ClassOrInterfaceType:KeyEvent')
 WorkAreaJPanel.delete = (evt) =>
   canvasJPanelHashMap = self\getCanvasHashMap()
   if canvasJPanelHashMap\containsKey(evt\getTreeNode())
-    self.canvasHolderJPanel\removeAll()
+    self.canvasHolderJPanel_pWorkAreaJPanel\removeAll()
     frameInt = canvasJPanelHashMap\get(evt\getTreeNode())
-    self.canvasJPanelList\remove(require('allbinary_java').number_value(frameInt, 'intValue'))
+    self.canvasJPanelList_pWorkAreaJPanel\remove(require('allbinary_java').number_value(frameInt, 'intValue'))
     self\select(require('allbinary_java').number_value(frameInt, 'intValue'))
   return
 do
   jm_fn_20 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'MyCanvasEvent'))
-  java_overload(WorkAreaJPanel, 'delete', 1, jm_fn_20)
+  java_overload(WorkAreaJPanel, 'delete', 1, jm_fn_20, 'ClassOrInterfaceType:MyCanvasEvent')
 WorkAreaJPanel.duplicate_j1_2 = (evt) =>
   self\duplicate(evt\getTreeNode())
   return
@@ -595,7 +713,7 @@ WorkAreaJPanel.rotate = (evt) =>
   canvasJPanelHashMap = self\getCanvasHashMap()
   treeNode = evt\getTreeNode()
   frameInt = canvasJPanelHashMap\get(evt\getTreeNode())
-  canvasJPanel = self.canvasJPanelList\get(require('allbinary_java').number_value(frameInt, 'intValue'))
+  canvasJPanel = self.canvasJPanelList_pWorkAreaJPanel\get(require('allbinary_java').number_value(frameInt, 'intValue'))
   if not rawequal(canvasJPanel, nil)
     canvasJPanel\addAngle(evt\getAngle())
     self\select(require('allbinary_java').number_value(frameInt, 'intValue'))
@@ -604,14 +722,14 @@ WorkAreaJPanel.rotate = (evt) =>
 do
   jm_fn_21 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'MyCanvasEvent'))
-  java_overload(WorkAreaJPanel, 'rotate', 1, jm_fn_21)
+  java_overload(WorkAreaJPanel, 'rotate', 1, jm_fn_21, 'ClassOrInterfaceType:MyCanvasEvent')
 WorkAreaJPanel.explode = (evt) =>
   self\explodeAll()
   return
 do
   jm_fn_22 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'MyCanvasEvent'))
-  java_overload(WorkAreaJPanel, 'explode', 1, jm_fn_22)
+  java_overload(WorkAreaJPanel, 'explode', 1, jm_fn_22, 'ClassOrInterfaceType:MyCanvasEvent')
 WorkAreaJPanel.autoExplode_j1 = (evt) =>
   self\autoExplode(10, 0)
   return
@@ -650,7 +768,7 @@ WorkAreaJPanel.run = =>
   jm_fn_23 = ->
     while true
       if self\isPlaying()
-        size = self.canvasJPanelList\size()
+        size = self.canvasJPanelList_pWorkAreaJPanel\size()
         for index = 0, size - 1
           if not (self\isPlaying())
             break
@@ -662,11 +780,14 @@ WorkAreaJPanel.run = =>
     return
   try_ok, try_error, try_value = pcall(jm_fn_23)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+  if not try_ok
+    error(try_error, 0)
   return
-java_overload(WorkAreaJPanel, 'run', 0)
+java_overload(WorkAreaJPanel, 'run', 0, nil, '')
 WorkAreaJPanel.document = nil
 return WorkAreaJPanel
 

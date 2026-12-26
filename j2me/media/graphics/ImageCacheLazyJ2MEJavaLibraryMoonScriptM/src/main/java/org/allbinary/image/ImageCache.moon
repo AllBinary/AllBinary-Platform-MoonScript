@@ -17,10 +17,13 @@ package.loaded['org.allbinary.image.ImageCache'] = ImageCache
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -134,6 +137,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -145,25 +151,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -174,22 +201,90 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 local java_sleep
 java_sleep = (milliseconds) ->
   finish = os.clock() + milliseconds / 1000
@@ -214,9 +309,9 @@ NotHTMLProcessor.new = ->
 NotHTMLProcessor.newEnclosed = (outer) ->
   return NotHTMLProcessor._jinit(setmetatable({__javaOuter: outer}, NotHTMLProcessor))
 NotHTMLProcessor.process = =>
-  self.__javaOuter.concurrentImageLoadingProcessor\runTask()
+  self.__javaOuter.concurrentImageLoadingProcessor_pImageCache\runTask()
   return
-java_overload(NotHTMLProcessor, 'process', 0)
+java_overload(NotHTMLProcessor, 'process', 0, nil, '')
 NotHTMLEndProcessor = {}
 NotHTMLEndProcessor.__index = NotHTMLEndProcessor
 NotHTMLEndProcessor.className = 'NotHTMLEndProcessor'
@@ -234,7 +329,7 @@ NotHTMLEndProcessor.process = =>
   progressCanvas = ProgressCanvasFactory.getInstance()
   progressCanvas\endIfPaintedSinceStart()
   return
-java_overload(NotHTMLEndProcessor, 'process', 0)
+java_overload(NotHTMLEndProcessor, 'process', 0, nil, '')
 HTMLEndProcessor = {}
 HTMLEndProcessor.__index = HTMLEndProcessor
 HTMLEndProcessor.className = 'HTMLEndProcessor'
@@ -249,16 +344,16 @@ HTMLEndProcessor.new = ->
 HTMLEndProcessor.newEnclosed = (outer) ->
   return HTMLEndProcessor._jinit(setmetatable({__javaOuter: outer}, HTMLEndProcessor))
 HTMLEndProcessor.process = =>
-  size = self.__javaOuter.gdResources.currentLayoutRequiredTotal
+  size = self.__javaOuter.gdResources_pImageCache.currentLayoutRequiredTotal
   if rawequal(size, 0)
     progressCanvas = ProgressCanvasFactory.getInstance()
     progressCanvas\endIfPaintedSinceStart()
-  elseif self.__javaOuter.totalLoaded > java_idiv(size, 12)
+  elseif self.__javaOuter.totalLoaded_pImageCache > java_idiv(size, 12)
     progressCanvas = ProgressCanvasFactory.getInstance()
     progressCanvas\endIfPaintedSinceStart()
-    self.__javaOuter.endProcessor = NotHTMLEndProcessor.newEnclosed(self)
+    self.__javaOuter.endProcessor_pImageCache = NotHTMLEndProcessor.newEnclosed(self.__javaOuter)
   return
-java_overload(HTMLEndProcessor, 'process', 0)
+java_overload(HTMLEndProcessor, 'process', 0, nil, '')
 FirstProcessor = {}
 FirstProcessor.__index = FirstProcessor
 FirstProcessor.className = 'FirstProcessor'
@@ -275,27 +370,27 @@ FirstProcessor.newEnclosed = (outer) ->
 FirstProcessor.process = =>
   self.__javaOuter\firstProcess()
   return
-java_overload(FirstProcessor, 'process', 0)
+java_overload(FirstProcessor, 'process', 0, nil, '')
 ImageCache._init_fields = =>
-  self.tsUtil = TsUtil.getInstance()
-  self.concurrentImageLoadingProcessor = ConcurrentImageLoadingProcessor.new(self)
+  self.tsUtil_pImageCache = TsUtil.getInstance()
+  self.concurrentImageLoadingProcessor_pImageCache = ConcurrentImageLoadingProcessor.new(self)
   self.commonStrings = CommonStrings.getInstance()
   self.commonSeps = CommonSeps.getInstance()
   self.resourceUtil = ResourceUtil.getInstance()
-  self.gameGlobalsFactory = GameGlobalsFactory.getInstance()
-  self.gdResources = GDResources.getInstance()
+  self.gameGlobalsFactory_pImageCache = GameGlobalsFactory.getInstance()
+  self.gdResources_pImageCache = GDResources.getInstance()
   self.loadNowList = BasicArrayListD.new()
   self.loadSoonList = BasicArrayListD.new()
   self.loadList = BasicArrayListD.new()
   self.loadAfterList = BasicArrayListD.new()
-  self.lock = SynchObject.new()
-  self.firstTime = true
-  self.totalLoaded = 0
+  self.lock_pImageCache = SynchObject.new()
+  self.firstTime_pImageCache = true
+  self.totalLoaded_pImageCache = 0
   self.progressEnded_f = false
   self.hasAnyLazyAnimationFactories = false
-  self.processor = FirstProcessor.newEnclosed(self)
-  self.endProcessor = Processor.getInstance()
-  self.LOAD_IMAGE_FOR_ANIMATION = 'Load Image Animation'
+  self.processor_pImageCache = FirstProcessor.newEnclosed(self)
+  self.endProcessor_pImageCache = Processor.getInstance()
+  self.LOAD_IMAGE_FOR_ANIMATION_pImageCache = 'Load Image Animation'
   return
 ImageCache._jinit = (self) ->
   java_super_init(ImageCacheBase, self)
@@ -309,44 +404,47 @@ ImageCache.firstProcess = =>
   logUtil = LogUtil.getInstance()
   isHTML = J2MEUtil.isHTML()
   if isHTML
-    self.processor = Processor.getInstance()
-    self.endProcessor = HTMLEndProcessor.newEnclosed(self)
+    self.processor_pImageCache = Processor.getInstance()
+    self.endProcessor_pImageCache = HTMLEndProcessor.newEnclosed(self)
   else
-    self.processor = NotHTMLProcessor.newEnclosed(self)
-    self.endProcessor = NotHTMLEndProcessor.newEnclosed(self)
+    self.processor_pImageCache = NotHTMLProcessor.newEnclosed(self)
+    self.endProcessor_pImageCache = NotHTMLEndProcessor.newEnclosed(self)
     jm_fn_4 = ->
       self\runTask()
       return
     try_ok, try_error, try_value = pcall(jm_fn_4)
     if not try_ok
-      e = try_error
-      if type(e) != 'table'
-        e = require('java.lang.RuntimeException').new(tostring(e))
-      logUtil\putF(self.commonStrings.EXCEPTION, self, self.commonStrings.END_METHOD_NAME)
+      try_error = require('allbinary_java').throwable(try_error)
+      if require('allbinary_java').catches(try_error, 'Exception')
+        try_ok = true
+        e = try_error
+        logUtil\putF(self.commonStrings.EXCEPTION, self, self.commonStrings.END_METHOD_NAME)
+    if not try_ok
+      error(try_error, 0)
   return
-java_overload(ImageCache, 'firstProcess', 0)
+java_overload(ImageCache, 'firstProcess', 0, nil, '')
 ImageCache.addListener = (renderer) =>
   return
-java_overload(ImageCache, 'addListener', 1)
+java_overload(ImageCache, 'addListener', 1, nil, 'ClassOrInterfaceType:Any')
 ImageCache.waitForLoadNow = =>
-  if self.firstTime
+  if self.firstTime_pImageCache
     abToGBUtil = ABToGBUtil.getInstance()
     abCanvas = abToGBUtil.abCanvas
     while self.loadNowList\isEmpty() and ((not (abCanvas\isInitialized())) or (abCanvas\isInitialized() and self.hasAnyLazyAnimationFactories)) and (not (self.progressEnded_f))
       require('java.lang.Thread').sleep(120)
-    self.firstTime = false
+    self.firstTime_pImageCache = false
   return
-java_overload(ImageCache, 'waitForLoadNow', 0)
+java_overload(ImageCache, 'waitForLoadNow', 0, nil, '')
 ImageCache.loadImageForAnimation = =>
   lazyImageRotationAnimation = nil
   do
     if self.loadNowList\isEmpty()
-      self.endProcessor\process()
+      self.endProcessor_pImageCache\process()
       if self.loadSoonList\isEmpty()
         if self.loadAfterList\isEmpty()
-          if self.firstTime
+          if self.firstTime_pImageCache
             nil
-          elseif self.gameGlobalsFactory.newCanvas
+          elseif self.gameGlobalsFactory_pImageCache.newCanvas
             nil
           else
             self\loadNextImage()
@@ -372,24 +470,24 @@ ImageCache.loadImageForAnimation = =>
           self.loadSoonList\addAllList(list)
     progressCanvas = ProgressCanvasFactory.getInstance()
     isHTML = J2MEUtil.isHTML()
-    if self.loadNowList\isEmpty() and ((not (isHTML)) or self.firstTime)
+    if self.loadNowList\isEmpty() and ((not (isHTML)) or self.firstTime_pImageCache)
       progressCanvas\endFromInitialLazyLoadingComplete()
     else
-      if rawequal(math.fmod(self.totalLoaded, 10), 0)
-        progressCanvas\addNormalPortion(1, self.LOAD_IMAGE_FOR_ANIMATION)
+      if rawequal(java_fmod(self.totalLoaded_pImageCache, 10), 0)
+        progressCanvas\addNormalPortion(1, self.LOAD_IMAGE_FOR_ANIMATION_pImageCache)
   return
-java_overload(ImageCache, 'loadImageForAnimation', 0)
+java_overload(ImageCache, 'loadImageForAnimation', 0, nil, '')
 ImageCache.loadImages = =>
   while (not (self.loadList\isEmpty())) or (not (self.loadNowList\isEmpty()))
     self\loadImageForAnimations()
     self\loadNextImage()
   return
-java_overload(ImageCache, 'loadImages', 0)
+java_overload(ImageCache, 'loadImages', 0, nil, '')
 ImageCache.loadImageForAnimations = =>
   while not (self.loadNowList\isEmpty())
     self\loadImageForAnimation()
   return
-java_overload(ImageCache, 'loadImageForAnimations', 0)
+java_overload(ImageCache, 'loadImageForAnimations', 0, nil, '')
 ImageCache.loadRemainingAnimations = =>
   while (not (self.loadAfterList\isEmpty())) or (not (self.loadNowList\isEmpty()))
     while not (self.loadNowList\isEmpty())
@@ -401,7 +499,7 @@ ImageCache.loadRemainingAnimations = =>
     if not rawequal(lazyImageRotationAnimation, nil)
       self\loadImageForLazyAnimation(lazyImageRotationAnimation)
   return
-java_overload(ImageCache, 'loadRemainingAnimations', 0)
+java_overload(ImageCache, 'loadRemainingAnimations', 0, nil, '')
 ImageCache.loadImageForLazyAnimation = (lazyImageRotationAnimation) =>
   image = lazyImageRotationAnimation.animationInterfaceFactoryInterface\getImage()
   if self\loadImage(image)
@@ -411,7 +509,7 @@ ImageCache.loadImageForLazyAnimation = (lazyImageRotationAnimation) =>
 do
   jm_fn_5 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'LazyImageRotationAnimation'))
-  java_overload(ImageCache, 'loadImageForLazyAnimation', 1, jm_fn_5)
+  java_overload(ImageCache, 'loadImageForLazyAnimation', 1, jm_fn_5, 'ClassOrInterfaceType:LazyImageRotationAnimation')
 ImageCache.loadNextImage = =>
   image = nil
   do
@@ -420,7 +518,7 @@ ImageCache.loadNextImage = =>
     image = self.loadList\removeAt(0)
   self\loadImage(image)
   return
-java_overload(ImageCache, 'loadNextImage', 0)
+java_overload(ImageCache, 'loadNextImage', 0, nil, '')
 ImageCache.loadImage = (image) =>
   if image\isReady()
     return true
@@ -428,7 +526,7 @@ ImageCache.loadImage = (image) =>
     if not rawequal(image\getImage(), nil)
       if image\setReady()
         if image\isReady()
-          self.totalLoaded = self.totalLoaded + 1
+          self.totalLoaded_pImageCache = (((self.totalLoaded_pImageCache + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
           return true
     else
       key = image\getName()
@@ -442,14 +540,14 @@ ImageCache.loadImage = (image) =>
 do
   jm_fn_6 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'Image'))
-  java_overload(ImageCache, 'loadImage', 1, jm_fn_6)
+  java_overload(ImageCache, 'loadImage', 1, jm_fn_6, 'ClassOrInterfaceType:Image')
 ImageCache.init = (image, image2) =>
   image\init(image2\getImage())
   return
 do
   jm_fn_7 = (java_a1, java_a2) ->
     return true and (java_a1 == nil or java_is(java_a1, 'Image')) and (java_a2 == nil or java_is(java_a2, 'Image'))
-  java_overload(ImageCache, 'init', 2, jm_fn_7)
+  java_overload(ImageCache, 'init', 2, jm_fn_7, 'ClassOrInterfaceType:Image,ClassOrInterfaceType:Image')
 ImageCache.creatImage = (key) =>
   inputStream = self.resourceUtil\getResourceAsStream(key)
   image = ImageFactory.getInstance()\createImageFromInputStream(inputStream)
@@ -458,28 +556,28 @@ ImageCache.creatImage = (key) =>
 do
   jm_fn_8 = (java_a1) ->
     return true and (java_a1 == nil or type(java_a1) == 'string')
-  java_overload(ImageCache, 'creatImage', 1, jm_fn_8)
+  java_overload(ImageCache, 'creatImage', 1, jm_fn_8, 'ClassOrInterfaceType:String')
 ImageCache.get = (caller, width, height) =>
   foundIndex = self\getIndexWH(width, height)
   image = self\getFromAvailable(foundIndex, width, height)
   if rawequal(image, NullImage.NULL_IMAGE)
-    self.volume = self.volume + (width * height)
+    self.volume = (((self.volume + (width * height)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
     if self.volume > 32000
-      self.tsUtil\gc()
+      self.tsUtil_pImageCache\gc()
       self.volume = 0
     image = self\createImage(caller, width, height)
     if self.nextIndex > (self.widths.n or (#self.widths)) - 1
-      if rawequal(foundIndex, -1)
+      if rawequal(foundIndex, -(1))
         foundIndex = self.nextIndex
         self.widths[self.nextIndex + 1] = width
         self.heights[self.nextIndex + 1] = height
-        self.nextIndex = self.nextIndex + 1
+        self.nextIndex = (((self.nextIndex + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
       self.listOfList[foundIndex + 1]\add(image)
   return image
 do
   jm_fn_9 = (java_a1, java_a2, java_a3) ->
     return true and (java_a1 == nil or type(java_a1) == 'string') and type(java_a2) == 'number' and type(java_a3) == 'number'
-  java_overload(ImageCache, 'get', 3, jm_fn_9)
+  java_overload(ImageCache, 'get', 3, jm_fn_9, 'ClassOrInterfaceType:String,INT:,INT:')
 ImageCache.getWithKey = (key) =>
   image = self\getImage(key)
   if rawequal(image, NullImage.NULL_IMAGE)
@@ -489,19 +587,22 @@ ImageCache.getWithKey = (key) =>
       return
     try_ok, try_error, try_value = pcall(jm_fn_10)
     if not try_ok
-      e = try_error
-      if type(e) != 'table'
-        e = require('java.lang.RuntimeException').new(tostring(e))
-      self.logUtil\put('Exception: Trying Again After GC', self, self.commonStrings.GET, e)
-      self.logUtil\putF(tostring(StringMaker.new()\append('InputStream: ')\append(StringUtil.getInstance()\toString(inputStream))), self, self.commonStrings.GET)
-      self.tsUtil\gc()
-      self.tsUtil\gc()
-      self.logUtil\putF(Memory.getInfo(), self, self.commonStrings.GET)
-      require('java.lang.Thread').sleep(100)
-      image = self\createImageFromInputStream(key, inputStream)
+      try_error = require('allbinary_java').throwable(try_error)
+      if require('allbinary_java').catches(try_error, 'Exception')
+        try_ok = true
+        e = try_error
+        self.logUtil\put('Exception: Trying Again After GC', self, self.commonStrings.GET, e)
+        self.logUtil\putF(require('allbinary_java').to_string(StringMaker.new()\append('InputStream: ')\append(StringUtil.getInstance()\toString(inputStream))), self, self.commonStrings.GET)
+        self.tsUtil_pImageCache\gc()
+        self.tsUtil_pImageCache\gc()
+        self.logUtil\putF(Memory.getInfo(), self, self.commonStrings.GET)
+        require('java.lang.Thread').sleep(100)
+        image = self\createImageFromInputStream(key, inputStream)
+    if not try_ok
+      error(try_error, 0)
     self.hashtable\put(key, image)
   return image
-java_overload(ImageCache, 'getWithKey', 1)
+java_overload(ImageCache, 'getWithKey', 1, nil, 'ClassOrInterfaceType:Any')
 ImageCache.getIndex = (key) =>
   gdResources = GDResources.getInstance()
   resourceStringArray = gdResources.resourceStringArray
@@ -509,10 +610,10 @@ ImageCache.getIndex = (key) =>
   for index = 0, size - 1
     if rawequal(resourceStringArray[index + 1], key)
       return index
-  self.logUtil\putF(tostring(StringMaker.new()\append('unable to find key: ')\append(StringUtil.getInstance()\toString(key))), self, self.commonStrings.RUN)
+  self.logUtil\putF(require('allbinary_java').to_string(StringMaker.new()\append('unable to find key: ')\append(StringUtil.getInstance()\toString(key))), self, self.commonStrings.RUN)
   error(require('java.lang.RuntimeException').new(), 0)
   return
-java_overload(ImageCache, 'getIndex', 1)
+java_overload(ImageCache, 'getIndex', 1, nil, 'ClassOrInterfaceType:Any')
 ImageCache.createImageFromInputStream = (key, inputStream) =>
   gdLazyResources = GDLazyResources.getInstance()
   resourceStringArray = gdLazyResources.requiredResourcesBeforeLoadingArray
@@ -531,13 +632,13 @@ ImageCache.createImageFromInputStream = (key, inputStream) =>
 do
   jm_fn_11 = (java_a1, java_a2) ->
     return true and (java_a2 == nil or java_is(java_a2, 'InputStream'))
-  java_overload(ImageCache, 'createImageFromInputStream', 2, jm_fn_11)
+  java_overload(ImageCache, 'createImageFromInputStream', 2, jm_fn_11, 'ClassOrInterfaceType:Any,ClassOrInterfaceType:InputStream')
 ImageCache.createImageLater = (key, width, height) =>
   return Image.createImageLater(key, width, height)
 do
   jm_fn_12 = (java_a1, java_a2, java_a3) ->
     return true and (java_a1 == nil or type(java_a1) == 'string') and type(java_a2) == 'number' and type(java_a3) == 'number'
-  java_overload(ImageCache, 'createImageLater', 3, jm_fn_12)
+  java_overload(ImageCache, 'createImageLater', 3, jm_fn_12, 'ClassOrInterfaceType:String,INT:,INT:')
 ImageCache.getAssociated = (lazyImageRotationAnimation) =>
   list = BasicArrayListD.new()
   do
@@ -554,7 +655,7 @@ ImageCache.getAssociated = (lazyImageRotationAnimation) =>
 do
   jm_fn_13 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'LazyImageRotationAnimation'))
-  java_overload(ImageCache, 'getAssociated', 1, jm_fn_13)
+  java_overload(ImageCache, 'getAssociated', 1, jm_fn_13, 'ClassOrInterfaceType:LazyImageRotationAnimation')
 ImageCache.add = (lazyImageRotationAnimation) =>
   do
     self.loadAfterList\add(lazyImageRotationAnimation)
@@ -562,7 +663,7 @@ ImageCache.add = (lazyImageRotationAnimation) =>
 do
   jm_fn_14 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'LazyImageRotationAnimation'))
-  java_overload(ImageCache, 'add', 1, jm_fn_14)
+  java_overload(ImageCache, 'add', 1, jm_fn_14, 'ClassOrInterfaceType:LazyImageRotationAnimation')
 ImageCache.insertFirst = (lazyImageRotationAnimation) =>
   if self.loadNowList\contains(lazyImageRotationAnimation)
     nil
@@ -575,23 +676,23 @@ ImageCache.insertFirst = (lazyImageRotationAnimation) =>
 do
   jm_fn_15 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'LazyImageRotationAnimation'))
-  java_overload(ImageCache, 'insertFirst', 1, jm_fn_15)
+  java_overload(ImageCache, 'insertFirst', 1, jm_fn_15, 'ClassOrInterfaceType:LazyImageRotationAnimation')
 ImageCache.progressEnded = =>
   self.progressEnded_f = true
   return
-java_overload(ImageCache, 'progressEnded', 0)
+java_overload(ImageCache, 'progressEnded', 0, nil, '')
 ImageCache.runTask = =>
-  self.processor\process()
+  self.processor_pImageCache\process()
   return
-java_overload(ImageCache, 'runTask', 0)
+java_overload(ImageCache, 'runTask', 0, nil, '')
 ImageCache.initProgress = =>
-  if self.firstTime
-    self.firstTime = false
+  if self.firstTime_pImageCache
+    self.firstTime_pImageCache = false
   return
-java_overload(ImageCache, 'initProgress', 0)
+java_overload(ImageCache, 'initProgress', 0, nil, '')
 ImageCache.isLazy = =>
   return true
-java_overload(ImageCache, 'isLazy', 0)
+java_overload(ImageCache, 'isLazy', 0, nil, '')
 ImageCache.NULL_IMAGE_CACHE = ImageCache.new()
 return ImageCache
 

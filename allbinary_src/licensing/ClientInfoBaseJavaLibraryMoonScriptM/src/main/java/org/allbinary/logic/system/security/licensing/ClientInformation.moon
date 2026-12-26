@@ -17,10 +17,13 @@ package.loaded['org.allbinary.logic.system.security.licensing.ClientInformation'
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -43,22 +46,90 @@ StdUtil = java_lazy('org.allbinary.logic.StdUtil')
 ABHashtable = java_lazy('org.allbinary.util.ABHashtable')
 AbeClientInformationInterface = require('org.allbinary.logic.system.security.licensing.AbeClientInformationInterface')
 AbeClientInformationData = java_lazy('org.allbinary.logic.system.security.licensing.AbeClientInformationData')
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 ClientInformation.__index = ClientInformation
 ClientInformation.className = 'ClientInformation'
 ClientInformation.javaClassName = 'org.allbinary.logic.system.security.licensing.ClientInformation'
@@ -66,26 +137,26 @@ ClientInformation.java_implements = ' AbeClientInformationInterface '
 ClientInformation.java_interfaces = ->
   return {AbeClientInformationInterface}
 ClientInformation._init_fields = =>
-  self.operatingSystemInterface = NoOperatingSystem.NO_OPERATING_SYSTEM
-  self.tsUtil = TsUtil.getInstance()
-  if self.name_f == nil
-    self.name_f = nil
-  if self.shortName == nil
-    self.shortName = nil
-  if self.version == nil
-    self.version = nil
-  if self.specialName == nil
-    self.specialName = nil
-  self.hardSale = true
-  self.licenseId = StringUtil.getInstance().EMPTY_STRING
-  self.licenseServers = BasicArrayListUtil.getInstance()\getImmutableInstance()
+  self.operatingSystemInterface_pClientInformation = NoOperatingSystem.NO_OPERATING_SYSTEM
+  self.tsUtil_pClientInformation = TsUtil.getInstance()
+  if self.name_f_pClientInformation == nil
+    self.name_f_pClientInformation = nil
+  if self.shortName_pClientInformation == nil
+    self.shortName_pClientInformation = nil
+  if self.version_pClientInformation == nil
+    self.version_pClientInformation = nil
+  if self.specialName_pClientInformation == nil
+    self.specialName_pClientInformation = nil
+  self.hardSale_pClientInformation = true
+  self.licenseId_pClientInformation = StringUtil.getInstance().EMPTY_STRING
+  self.licenseServers_pClientInformation = BasicArrayListUtil.getInstance()\getImmutableInstance()
   return
 ClientInformation._jinit = (self, name, version, specialName, shortName) ->
   ClientInformation._init_fields(self)
-  self.name_f = name
-  self.version = version
-  self.specialName = specialName
-  self.shortName = tostring(StringMaker.new()\append(shortName)\append(CommonSeps.getInstance().UNDERSCORE)\append(version))
+  self.name_f_pClientInformation = name
+  self.version_pClientInformation = version
+  self.specialName_pClientInformation = specialName
+  self.shortName_pClientInformation = require('allbinary_java').to_string(StringMaker.new()\append(shortName)\append(CommonSeps.getInstance().UNDERSCORE)\append(version))
   self\init()
   return self
 ClientInformation.new = (...) ->
@@ -95,70 +166,70 @@ ClientInformation.new = (...) ->
 ClientInformation.init = =>
   return
 ClientInformation.getOperatingSystemInterface = =>
-  return self.operatingSystemInterface
+  return self.operatingSystemInterface_pClientInformation
 ClientInformation.getName = =>
-  return self.name_f
+  return self.name_f_pClientInformation
 ClientInformation.getSpecialName = =>
-  return self.specialName
+  return self.specialName_pClientInformation
 ClientInformation.getVersion = =>
-  return self.version
+  return self.version_pClientInformation
 ClientInformation.getLicenseId = =>
-  return self.licenseId
+  return self.licenseId_pClientInformation
 ClientInformation.getLicenseServers = =>
-  return self.licenseServers
+  return self.licenseServers_pClientInformation
 ClientInformation.getLicenseServer = (index) =>
-  return self.licenseServers.objectArray[index + 1]
+  return self.licenseServers_pClientInformation.objectArray[index + 1]
 ClientInformation.getNumberOfLicenseServers = =>
-  return self.licenseServers\size()
+  return self.licenseServers_pClientInformation\size()
 ClientInformation.toHashtable = =>
   abeClientInformationData = AbeClientInformationData.getInstance()
   genericOperatingSystem = self\getOperatingSystemInterface()
   clientInfoHashtable = StdUtil.getInstance()\createHashtable()
-  clientInfoHashtable\put(abeClientInformationData.NAME, self.name_f)
-  clientInfoHashtable\put(abeClientInformationData.VERSION, self.version)
-  clientInfoHashtable\put(abeClientInformationData.SPECIALNAME, self.specialName)
+  clientInfoHashtable\put(abeClientInformationData.NAME, self.name_f_pClientInformation)
+  clientInfoHashtable\put(abeClientInformationData.VERSION, self.version_pClientInformation)
+  clientInfoHashtable\put(abeClientInformationData.SPECIALNAME, self.specialName_pClientInformation)
   clientInfoHashtable\put(abeClientInformationData.LICENSEID, self\getLicenseId())
   clientInfoHashtable\put(abeClientInformationData.OSNAME, genericOperatingSystem\getName())
   clientInfoHashtable\put(abeClientInformationData.OSARCH, genericOperatingSystem\getArch())
   clientInfoHashtable\put(abeClientInformationData.OSVERSION, genericOperatingSystem\getVersion())
-  clientInfoHashtable\put(abeClientInformationData.OS, tostring(genericOperatingSystem))
+  clientInfoHashtable\put(abeClientInformationData.OS, require('allbinary_java').to_string(genericOperatingSystem))
   hardwareInterface = SystemHardwareFactory.getInstance()\getInstance(genericOperatingSystem)
-  hardwareString = tostring(hardwareInterface)
+  hardwareString = require('allbinary_java').to_string(hardwareInterface)
   clientInfoHashtable\put(abeClientInformationData.HARDWARE, hardwareString)
   return clientInfoHashtable
 ClientInformation.isSameId = (alicenseId) =>
-  if rawequal(self.tsUtil\compareTo(self\getLicenseId(), alicenseId), 0)
+  if rawequal(self.tsUtil_pClientInformation\compareTo(self\getLicenseId(), alicenseId), 0)
     return true
   else
     return false
   return
 ClientInformation.isLargerOrDifferentServerList = (list) =>
   size = list\size() - 1
-  currentSize = self.licenseServers\size() - 1
+  currentSize = self.licenseServers_pClientInformation\size() - 1
   if size > currentSize
     return true
   for index = size, 0, -1
     newServerName = list.objectArray[index + 1]
     for index2 = currentSize, 0, -1
-      nextOldServerName = self.licenseServers.objectArray[index + 1]
-      if not rawequal(self.tsUtil\compareTo(newServerName, nextOldServerName), 0)
+      nextOldServerName = self.licenseServers_pClientInformation.objectArray[index + 1]
+      if not rawequal(self.tsUtil_pClientInformation\compareTo(newServerName, nextOldServerName), 0)
         return true
   return false
 ClientInformation.setHardSale = (hardSale) =>
-  self.hardSale = hardSale
+  self.hardSale_pClientInformation = hardSale
   return
 ClientInformation.isHardSale = =>
-  return self.hardSale
+  return self.hardSale_pClientInformation
 ClientInformation.setOperatingSystemInterface = (operatingSystemInterface) =>
-  self.operatingSystemInterface = operatingSystemInterface
+  self.operatingSystemInterface_pClientInformation = operatingSystemInterface
   return
 ClientInformation.setLicenseId = (licenseId) =>
-  self.licenseId = licenseId
+  self.licenseId_pClientInformation = licenseId
   return
 ClientInformation.setLicenseServers = (licenseServers) =>
-  self.licenseServers = licenseServers
+  self.licenseServers_pClientInformation = licenseServers
   return
 ClientInformation.toShortString = =>
-  return self.shortName
+  return self.shortName_pClientInformation
 return ClientInformation
 

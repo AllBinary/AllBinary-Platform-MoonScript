@@ -17,10 +17,13 @@ package.loaded['org.allbinary.image.gui.CreateIconImagesJPanel'] = CreateIconIma
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -51,10 +54,11 @@ JPanel = java_lazy('javax.swing.JPanel')
 local java_new_array
 java_new_array = (default, size, ...) ->
   array = {n: size}
-  for index = 1, size
-    if select('#', ...) > 0
+  if select('#', ...) > 0
+    for index = 1, size
       array[index] = java_new_array(default, ...)
-    else
+  else
+    for index = 1, size
       array[index] = default
   return array
 local java_typed_array
@@ -119,6 +123,9 @@ java_is = (object, name) ->
   return true
 local java_super_init
 java_super_init = (base, self, ...) ->
+  proxy = getmetatable(base)
+  if type(proxy) == 'table' and rawget(proxy, '__jmodule')
+    base = require(proxy.__jmodule)
   init = rawget(base, '_jinit')
   if init != nil
     return init(self, ...)
@@ -130,25 +137,46 @@ java_super_init = (base, self, ...) ->
           self[key] = value
   return
 local java_overload
-java_overload = (class_jm, name, count, test) ->
+java_overload = (class_jm, name, count, test, signature) ->
   parent = getmetatable(class_jm)
   base = parent and parent.__index
   if type(base) != 'table' or base == class_jm
     return
   override = rawget(class_jm, name)
   mangled = name .. '_j' .. count
-  typed = (self, ...) ->
-    if test == nil or test(...)
-      return override(self, ...)
+  signatureKey = mangled .. '__jsignature'
+  resolved = nil
+  local resolve
+  resolve = ->
     inherited = base[mangled]
     if inherited == nil
       plain = base[name]
       if plain != nil and plain != base[name .. '__jdispatcher']
         inherited = plain
     if inherited == nil or inherited == override
+      return false
+    if signature != nil
+      current = base
+      while type(current) == 'table'
+        if rawget(current, mangled) != nil
+          if rawget(current, signatureKey) == signature
+            return false
+          break
+        up = getmetatable(current)
+        up = up and up.__index
+        if up == current
+          up = nil
+        current = up
+    return inherited
+  typed = (self, ...) ->
+    if resolved == nil
+      resolved = resolve()
+    if resolved == false or test == nil or test(...)
       return override(self, ...)
-    return inherited(self, ...)
+    return resolved(self, ...)
   class_jm[mangled] = typed
+  if signature != nil
+    class_jm[signatureKey] = signature
   dispatcher = (self, ...) ->
     if select('#', ...) == count
       return typed(self, ...)
@@ -159,22 +187,90 @@ java_overload = (class_jm, name, count, test) ->
   class_jm[name] = dispatcher
   class_jm[name .. '__jdispatcher'] = dispatcher
   return
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 CreateIconImagesJPanel.__index = CreateIconImagesJPanel
 CreateIconImagesJPanel.className = 'CreateIconImagesJPanel'
 CreateIconImagesJPanel.javaClassName = 'org.allbinary.image.gui.CreateIconImagesJPanel'
@@ -184,22 +280,22 @@ CreateIconImagesJPanel.java_interfaces = ->
   return {ImageProcessorInputCompositeInterface}
 CreateIconImagesJPanel._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.commonStrings = CommonStrings.getInstance()
-  if self.imageProcessorInput == nil
-    self.imageProcessorInput = nil
-  if self.aboveJButton == nil
-    self.aboveJButton = nil
+  self.commonStrings_pCreateIconImagesJPanel = CommonStrings.getInstance()
+  if self.imageProcessorInput_pCreateIconImagesJPanel == nil
+    self.imageProcessorInput_pCreateIconImagesJPanel = nil
+  if self.aboveJButton_pCreateIconImagesJPanel == nil
+    self.aboveJButton_pCreateIconImagesJPanel = nil
   return
 CreateIconImagesJPanel._jinit = (self, imageProcessorInput) ->
   java_super_init(JPanel, self)
   CreateIconImagesJPanel._init_fields(self)
   self\initComponents()
-  self.imageProcessorInput = imageProcessorInput
+  self.imageProcessorInput_pCreateIconImagesJPanel = imageProcessorInput
   numberStringArray = java_new_array(nil, 101)
-  numberStringArray[1] = tostring(-1)
+  numberStringArray[1] = require('java.lang.Integer').toString(-(1))
   for index = 1, 100 - 1
-    numberStringArray[index + 1] = tostring(index)
-  araster = self.imageProcessorInput\getBufferedImageArray()[1]\getAlphaRaster()
+    numberStringArray[index + 1] = require('java.lang.Integer').toString(index)
+  araster = self.imageProcessorInput_pCreateIconImagesJPanel\getBufferedImageArray()[1]\getAlphaRaster()
   if rawequal(araster, nil)
     print('there is no Alpha channel!!!!!!!!!')
   else
@@ -212,7 +308,7 @@ CreateIconImagesJPanel.new = (...) ->
 CreateIconImagesJPanel.process = =>
   jm_fn_3 = ->
     java_outer_self = self
-    o = Thread.new and Thread.new() or setmetatable({}, {__index: Thread})
+    o = require('java.lang.Thread').new and require('java.lang.Thread').new() or setmetatable({}, {__index: require('java.lang.Thread')})
     o.run = =>
       logUtil = LogUtil.getInstance()
       jm_fn_4 = ->
@@ -237,42 +333,45 @@ CreateIconImagesJPanel.process = =>
           for index = 0, (generatedBufferedImageArray.n or (#generatedBufferedImageArray)) - 1
             filePath = files[index + 1]\getAbsolutePath()
             endIndex = filePath\lastIndexOf('\\')
-            path = string.sub(filePath, (0) + 1, endIndex + 1)
+            path = string.sub(filePath, (0) + 1, (((endIndex + 1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
             stringMaker\delete(0, stringMaker\length())
             stringMaker\append(path)\append(ANDROID)\appendint(width)\append(CanvasStrings.getInstance()._PNG)
-            newFilePath = tostring(stringMaker)
+            newFilePath = require('allbinary_java').to_string(stringMaker)
             imagePersistanceUtil\saveWithBatik(AbFile.createAbFile(newFilePath), generatedBufferedImageArray[index + 1])
             stringMaker\delete(0, stringMaker\length())
             stringMaker\append(path)\append(IOS)\appendint(width)\append(CanvasStrings.getInstance()._PNG)
-            newFilePath = tostring(stringMaker)
+            newFilePath = require('allbinary_java').to_string(stringMaker)
             imagePersistanceUtil\saveWithBatik(AbFile.createAbFile(newFilePath), generatedBufferedImageArray[index + 1])
         java_outer_self\getParent()\repaint()
         return
       try_ok, try_error, try_value = pcall(jm_fn_4)
       if not try_ok
-        e = try_error
-        if type(e) != 'table'
-          e = require('java.lang.RuntimeException').new(tostring(e))
-        logUtil\put(java_outer_self.commonStrings.EXCEPTION, self, java_outer_self.commonStrings.RUN, e)
+        try_error = require('allbinary_java').throwable(try_error)
+        if require('allbinary_java').catches(try_error, 'Exception')
+          try_ok = true
+          e = try_error
+          logUtil\put(java_outer_self.commonStrings_pCreateIconImagesJPanel.EXCEPTION, self, java_outer_self.commonStrings_pCreateIconImagesJPanel.RUN, e)
+      if not try_ok
+        error(try_error, 0)
       return
-    java_overload(o, 'run', 0)
+    java_overload(o, 'run', 0, nil, '')
     return o
   (jm_fn_3)()\start()
   return
-java_overload(CreateIconImagesJPanel, 'process', 0)
+java_overload(CreateIconImagesJPanel, 'process', 0, nil, '')
 CreateIconImagesJPanel.getImageProcessorInput = =>
-  return self.imageProcessorInput
-java_overload(CreateIconImagesJPanel, 'getImageProcessorInput', 0)
+  return self.imageProcessorInput_pCreateIconImagesJPanel
+java_overload(CreateIconImagesJPanel, 'getImageProcessorInput', 0, nil, '')
 CreateIconImagesJPanel.setImageProcessorInput = (imageProcessorInput) =>
-  self.imageProcessorInput = imageProcessorInput
+  self.imageProcessorInput_pCreateIconImagesJPanel = imageProcessorInput
   return
 do
   jm_fn_5 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'ImageProcessorInput'))
-  java_overload(CreateIconImagesJPanel, 'setImageProcessorInput', 1, jm_fn_5)
+  java_overload(CreateIconImagesJPanel, 'setImageProcessorInput', 1, jm_fn_5, 'ClassOrInterfaceType:ImageProcessorInput')
 CreateIconImagesJPanel.initComponents = =>
-  self.aboveJButton = JButton.new()
-  self.aboveJButton\setText('Process')
+  self.aboveJButton_pCreateIconImagesJPanel = JButton.new()
+  self.aboveJButton_pCreateIconImagesJPanel\setText('Process')
   jm_fn_6 = ->
     java_outer_self = self
     o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index: ActionListener})
@@ -281,21 +380,21 @@ CreateIconImagesJPanel.initComponents = =>
       return
     jm_fn_7 = (java_a1) ->
       return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-    java_overload(o, 'actionPerformed', 1, jm_fn_7)
+    java_overload(o, 'actionPerformed', 1, jm_fn_7, 'ClassOrInterfaceType:ActionEvent')
     return o
-  self.aboveJButton\addActionListener((jm_fn_6)())
+  self.aboveJButton_pCreateIconImagesJPanel\addActionListener((jm_fn_6)())
   layout = GroupLayout.new(self)
   self\setLayout(layout)
-  layout\setHorizontalGroup(layout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(layout\createSequentialGroup()\addComponent(self.aboveJButton)\addGap(0, 335, require('java.lang.Short').MAX_VALUE)))
-  layout\setVerticalGroup(layout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(layout\createSequentialGroup()\addContainerGap()\addComponent(self.aboveJButton)\addContainerGap(286, require('java.lang.Short').MAX_VALUE)))
+  layout\setHorizontalGroup(layout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(layout\createSequentialGroup()\addComponent(self.aboveJButton_pCreateIconImagesJPanel)\addGap(0, 335, require('java.lang.Short').MAX_VALUE)))
+  layout\setVerticalGroup(layout\createParallelGroup(GroupLayout.Alignment.LEADING)\addGroup(layout\createSequentialGroup()\addContainerGap()\addComponent(self.aboveJButton_pCreateIconImagesJPanel)\addContainerGap(286, require('java.lang.Short').MAX_VALUE)))
   return
-java_overload(CreateIconImagesJPanel, 'initComponents', 0)
+java_overload(CreateIconImagesJPanel, 'initComponents', 0, nil, '')
 CreateIconImagesJPanel.aboveJButtonActionPerformed = (evt) =>
   self\process()
   return
 do
   jm_fn_8 = (java_a1) ->
     return true and (java_a1 == nil or java_is(java_a1, 'ActionEvent'))
-  java_overload(CreateIconImagesJPanel, 'aboveJButtonActionPerformed', 1, jm_fn_8)
+  java_overload(CreateIconImagesJPanel, 'aboveJButtonActionPerformed', 1, jm_fn_8, 'ClassOrInterfaceType:ActionEvent')
 return CreateIconImagesJPanel
 

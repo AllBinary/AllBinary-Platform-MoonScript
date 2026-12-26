@@ -17,10 +17,13 @@ package.loaded['org.allbinary.animation.VectorExplosionGenerator'] = VectorExplo
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -59,10 +62,11 @@ java_exception = (className, message, cause) ->
 local java_new_array
 java_new_array = (default, size, ...) ->
   array = {n: size}
-  for index = 1, size
-    if select('#', ...) > 0
+  if select('#', ...) > 0
+    for index = 1, size
       array[index] = java_new_array(default, ...)
-    else
+  else
+    for index = 1, size
       array[index] = default
   return array
 local java_typed_array
@@ -125,30 +129,98 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 VectorExplosionGenerator.__index = VectorExplosionGenerator
 VectorExplosionGenerator.className = 'VectorExplosionGenerator'
 VectorExplosionGenerator.javaClassName = 'org.allbinary.animation.VectorExplosionGenerator'
 VectorExplosionGenerator._init_fields = =>
   self.RANDOM = VectorExplosionType.new()
   self.ROTATION = VectorExplosionType.new()
-  self.vectorAnimationUtil = VectorAnimationUtil.getInstance()
-  self.randomRotationFactory = RandomRotationFactory.getInstance()
+  self.vectorAnimationUtil_pVectorExplosionGenerator = VectorAnimationUtil.getInstance()
+  self.randomRotationFactory_pVectorExplosionGenerator = RandomRotationFactory.getInstance()
   return
 VectorExplosionGenerator.getInstance = ->
   return VectorExplosionGenerator.instance_f
@@ -172,7 +244,7 @@ VectorExplosionGenerator.createList = (list, howMuch, type) =>
 VectorExplosionGenerator.getInstance = (points, howMuch, type) =>
   pointsBasicArrayList = self\getInstanceStartFrame(points, howMuch, type, true)
   tempBasicArrayList = pointsBasicArrayList.objectArray[1]
-  newPoints = self.vectorAnimationUtil\toAnimationArrayFromListOfPointListWithPointsPerFrame(pointsBasicArrayList, tempBasicArrayList\size())
+  newPoints = self.vectorAnimationUtil_pVectorExplosionGenerator\toAnimationArrayFromListOfPointListWithPointsPerFrame(pointsBasicArrayList, tempBasicArrayList\size())
   return newPoints
 VectorExplosionGenerator.getInstance__instance = VectorExplosionGenerator.getInstance
 VectorExplosionGenerator.getInstance = (...) ->
@@ -190,7 +262,7 @@ VectorExplosionGenerator.getInstanceStartFrame = (points, howMuch, type, startFr
       tempBasicArrayList = pointsBasicArrayList.objectArray[frameIndex + 1]
       pointBasicArrayList = self\createListFromPoints(tempBasicArrayList, points, howMuch, type)
       pointsBasicArrayList\add(pointBasicArrayList)
-      frameIndex = frameIndex + 1
+      frameIndex = (((frameIndex + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
     if not (startFrame)
       pointsBasicArrayList\removeAt(0)
     do
@@ -198,10 +270,13 @@ VectorExplosionGenerator.getInstanceStartFrame = (points, howMuch, type, startFr
     return
   try_ok, try_error, try_value = pcall(jm_fn_4)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    error(e, 0)
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      error(e, 0)
+  if not try_ok
+    error(try_error, 0)
   if try_ok and try_error == '__jreturn'
     return try_value
   return
@@ -213,12 +288,12 @@ VectorExplosionGenerator.createListFromPoints = (tempBasicArrayList, points, how
     sectionBasicArrayList = BasicArrayListD.new()
     while not rawequal(points[index + 1][1], 1000)
       sectionBasicArrayList\add(tempBasicArrayList.objectArray[index + 1])
-      index = index + 1
+      index = (((index + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
       if index >= (points.n or (#points))
         break
     sectionBasicArrayList = RandomTranslation.getInstance(sectionBasicArrayList, howMuch)
     if rawequal(type, self.ROTATION)
-      sectionBasicArrayList = self.randomRotationFactory\getInstanceList(sectionBasicArrayList, howMuch)
+      sectionBasicArrayList = self.randomRotationFactory_pVectorExplosionGenerator\getInstanceList(sectionBasicArrayList, howMuch)
     size = sectionBasicArrayList\size()
     for index2 = 0, size - 1
       pointBasicArrayList\add(sectionBasicArrayList.objectArray[index2 + 1])
@@ -226,7 +301,7 @@ VectorExplosionGenerator.createListFromPoints = (tempBasicArrayList, points, how
       break
     elseif rawequal(points[index + 1][1], 1000)
       pointBasicArrayList\add(tempBasicArrayList.objectArray[index + 1])
-      index = index + 1
+      index = (((index + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
   return pointBasicArrayList
 VectorExplosionGenerator.createPointsBasicArrayList = (points) =>
   if rawequal((points.n or (#points)), 0)

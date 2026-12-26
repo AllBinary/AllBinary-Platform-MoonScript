@@ -17,10 +17,13 @@ package.loaded['org.allbinary.input.automation.robot.InputRobot'] = InputRobot
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -98,22 +101,90 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 InputRobot.__index = InputRobot
 InputRobot.className = 'InputRobot'
 InputRobot.javaClassName = 'org.allbinary.input.automation.robot.InputRobot'
@@ -122,12 +193,12 @@ InputRobot.java_interfaces = ->
   return {InputRobotInterface}
 InputRobot._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  if self.robot == nil
-    self.robot = nil
+  if self.robot_pInputRobot == nil
+    self.robot_pInputRobot = nil
   return
 InputRobot._jinit = (self, graphicsDevice) ->
   InputRobot._init_fields(self)
-  self.robot = Robot.new(graphicsDevice)
+  self.robot_pInputRobot = Robot.new(graphicsDevice)
   return self
 InputRobot.new = (...) ->
   self = setmetatable({}, InputRobot)
@@ -142,16 +213,16 @@ InputRobot.getMousePoint = =>
   return point
 InputRobot.mouseMoveToTarget_j3 = (rectangle, x, y) =>
   point = PointHelper.getCenterPoint(rectangle)
-  self.robot\mouseMove(point.x + x, point.y + y)
-  message = tostring(StringMaker.new()\append('Moved Mouse To: x: ')\appendint(java_int(point.x))\append(' y: ')\appendint(java_int(point.y))\append(' in the middle of: ')\append(StringUtil.getInstance()\toString(rectangle)))
+  self.robot_pInputRobot\mouseMove(point.x + x, point.y + y)
+  message = require('allbinary_java').to_string(StringMaker.new()\append('Moved Mouse To: x: ')\appendint(java_int(point.x))\append(' y: ')\appendint(java_int(point.y))\append(' in the middle of: ')\append(StringUtil.getInstance()\toString(rectangle)))
   self.logUtil\putF(message, self, 'moveMouseToTarget')
   return
 InputRobot.mouseMove_j1 = (point) =>
   self\mouseMove(point.x, point.y)
   return
 InputRobot.mouseMove_j2_1 = (x, y) =>
-  self.robot\mouseMove(x, y)
-  message = tostring(StringMaker.new()\append('Moved Mouse To: x: ')\appendint(x)\append(' y: ')\appendint(y))
+  self.robot_pInputRobot\mouseMove(x, y)
+  message = require('allbinary_java').to_string(StringMaker.new()\append('Moved Mouse To: x: ')\appendint(x)\append(' y: ')\appendint(y))
   self.logUtil\putF(message, self, 'moveMouse')
   return
 InputRobot.mouseMoveToTarget_j1 = (rectangle) =>
@@ -167,24 +238,24 @@ InputRobot.mouseMoveToTarget = (...) =>
   return
 InputRobot.mouseMoveToTarget__jdispatcher = InputRobot.mouseMoveToTarget
 InputRobot.createScreenCapture = (screenRect) =>
-  return self.robot\createScreenCapture(screenRect)
+  return self.robot_pInputRobot\createScreenCapture(screenRect)
 InputRobot.delay = (ms) =>
-  self.robot\delay(ms)
+  self.robot_pInputRobot\delay(ms)
   return
 InputRobot.getAutoDelay = =>
-  return self.robot\getAutoDelay()
+  return self.robot_pInputRobot\getAutoDelay()
 InputRobot.getPixelColor = (x, y) =>
-  return self.robot\getPixelColor(x, y)
+  return self.robot_pInputRobot\getPixelColor(x, y)
 InputRobot.isAutoWaitForIdle = =>
-  return self.robot\isAutoWaitForIdle()
+  return self.robot_pInputRobot\isAutoWaitForIdle()
 InputRobot.keyPress = (keycode) =>
-  self.robot\keyPress(keycode)
+  self.robot_pInputRobot\keyPress(keycode)
   return
 InputRobot.keyRelease = (keycode) =>
-  self.robot\keyRelease(keycode)
+  self.robot_pInputRobot\keyRelease(keycode)
   return
 InputRobot.mouseMove_j2_2 = (x, y) =>
-  self.robot\mouseMove(x, y)
+  self.robot_pInputRobot\mouseMove(x, y)
   return
 InputRobot.mouseMove = (...) =>
   count = select('#', ...)
@@ -201,26 +272,26 @@ InputRobot.mouseMove_j2 = (...) =>
     return InputRobot.mouseMove_j2_1(self, ...)
   return InputRobot.mouseMove_j2_2(self, ...)
 InputRobot.mousePress = (buttons) =>
-  self.robot\mousePress(buttons)
+  self.robot_pInputRobot\mousePress(buttons)
   return
 InputRobot.mouseRelease = (buttons) =>
-  self.robot\mouseRelease(buttons)
+  self.robot_pInputRobot\mouseRelease(buttons)
   return
 InputRobot.mouseWheel = (wheelAmt) =>
-  self.robot\mouseWheel(wheelAmt)
+  self.robot_pInputRobot\mouseWheel(wheelAmt)
   return
 InputRobot.setAutoDelay = (ms) =>
-  self.robot\setAutoDelay(ms)
+  self.robot_pInputRobot\setAutoDelay(ms)
   return
 InputRobot.setAutoWaitForIdle = (isOn) =>
-  self.robot\setAutoWaitForIdle(isOn)
+  self.robot_pInputRobot\setAutoWaitForIdle(isOn)
   return
 InputRobot.toString = =>
-  return tostring(self.robot)
+  return require('allbinary_java').to_string(self.robot_pInputRobot)
 InputRobot.__tostring = (self) ->
   return self\toString()
 InputRobot.waitForIdle = =>
-  self.robot\waitForIdle()
+  self.robot_pInputRobot\waitForIdle()
   return
 InputRobot.on = =>
   return

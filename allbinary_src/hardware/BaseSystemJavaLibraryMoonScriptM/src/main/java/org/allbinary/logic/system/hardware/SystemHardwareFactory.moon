@@ -17,10 +17,13 @@ package.loaded['org.allbinary.logic.system.hardware.SystemHardwareFactory'] = Sy
 require('java.lang.String')
 local java_lazy
 java_lazy = (name) ->
+  local module
   jm_fn_1 = (_, key) ->
-    return require(name)[key]
+    module = module or require(name)
+    return module[key]
   jm_fn_2 = (_, key, value) ->
-    require(name)[key] = value
+    module = module or require(name)
+    module[key] = value
     return
   return setmetatable({}, {__jmodule: name, __index: jm_fn_1, __newindex: jm_fn_2})
 local java_real
@@ -93,29 +96,97 @@ java_is = (object, name) ->
     java_type_matches[class_jm] = matches
   matches[name] = true
   return true
+java_fmod = math.fmod
+local java_div_zero
+java_div_zero = ->
+  error(require('java.lang.ArithmeticException').new('/ by zero'), 0)
+  return
 local java_idiv
 java_idiv = (a, b) ->
-  q = a / b
-  if q < 0
-    return math.ceil(q)
-  return math.floor(q)
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  if q == 0x80000000
+    return -0x80000000
+  return q | 0
+local java_ldiv
+java_ldiv = (a, b) ->
+  if b == 0
+    java_div_zero()
+  q = a // b
+  if q < 0 and q * b != a
+    q = q + 1
+  return q | 0
+local java_irem
+java_irem = (a, b) ->
+  if b == 0
+    java_div_zero()
+  return java_fmod(a, b)
+local java_div
+java_div = (a, b) ->
+  if math.type(a) == 'integer' and math.type(b) == 'integer'
+    if b == 0
+      java_div_zero()
+    q = a // b
+    if q < 0 and q * b != a
+      q = q + 1
+    return q
+  return a / b
+local java_rem
+java_rem = (a, b) ->
+  if b == 0 and math.type(a) == 'integer' and math.type(b) == 'integer'
+    java_div_zero()
+  return java_fmod(a, b)
+local java_lsar
+java_lsar = (a, n) ->
+  n = n & 63
+  if n == 63
+    if a < 0
+      return -1
+    return 0
+  return a // (1 << n)
 local java_int
 java_int = (value) ->
+  if math.type(value) == 'integer'
+    return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000
   if type(value) == 'string'
     ok, code = pcall(utf8.codepoint, value)
     if ok and code != nil
       return code
     return string.byte(value) or 0
+  if value != value
+    return 0
+  if value >= 2147483647
+    return 2147483647
+  if value <= (-2147483648)
+    return -2147483648
   if value < 0
-    return math.tointeger(math.ceil(value))
-  return math.tointeger(math.floor(value))
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
+local java_long
+java_long = (value) ->
+  if math.type(value) == 'integer'
+    return value
+  if type(value) == 'string'
+    return java_int(value)
+  if value != value
+    return 0
+  if value >= 9.2233720368547758e18
+    return math.maxinteger
+  if value <= (-9.2233720368547758e18)
+    return math.mininteger
+  if value < 0
+    return (-((-value) // 1)) | 0
+  return (value // 1) | 0
 SystemHardwareFactory.__index = SystemHardwareFactory
 SystemHardwareFactory.className = 'SystemHardwareFactory'
 SystemHardwareFactory.javaClassName = 'org.allbinary.logic.system.hardware.SystemHardwareFactory'
 SystemHardwareFactory._init_fields = =>
   self.logUtil = LogUtil.getInstance()
-  self.commonStrings = CommonStrings.getInstance()
-  self.hardwareInterface = NoHardware.getInstance()
+  self.commonStrings_pSystemHardwareFactory = CommonStrings.getInstance()
+  self.hardwareInterface_pSystemHardwareFactory = NoHardware.getInstance()
   return
 SystemHardwareFactory.getInstance = ->
   return SystemHardwareFactory.instance_f
@@ -129,17 +200,20 @@ SystemHardwareFactory.new = (...) ->
   return self
 SystemHardwareFactory.getInstance = (operatingSystemInterface) =>
   jm_fn_3 = ->
-    if rawequal(self.hardwareInterface, NoHardware.getInstance())
-      self.hardwareInterface = HardwareFactory.getInstance()\getInstance(operatingSystemInterface)
-    self.logUtil\putF('Found Hardware', self, self.commonStrings.CONSTRUCTOR)
+    if rawequal(self.hardwareInterface_pSystemHardwareFactory, NoHardware.getInstance())
+      self.hardwareInterface_pSystemHardwareFactory = HardwareFactory.getInstance()\getInstance(operatingSystemInterface)
+    self.logUtil\putF('Found Hardware', self, self.commonStrings_pSystemHardwareFactory.CONSTRUCTOR)
     return
   try_ok, try_error, try_value = pcall(jm_fn_3)
   if not try_ok
-    e = try_error
-    if type(e) != 'table'
-      e = require('java.lang.RuntimeException').new(tostring(e))
-    self.logUtil\put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
-  return self.hardwareInterface
+    try_error = require('allbinary_java').throwable(try_error)
+    if require('allbinary_java').catches(try_error, 'Exception')
+      try_ok = true
+      e = try_error
+      self.logUtil\put(self.commonStrings_pSystemHardwareFactory.EXCEPTION, self, self.commonStrings_pSystemHardwareFactory.CONSTRUCTOR, e)
+  if not try_ok
+    error(try_error, 0)
+  return self.hardwareInterface_pSystemHardwareFactory
 SystemHardwareFactory.getInstance__instance = SystemHardwareFactory.getInstance
 SystemHardwareFactory.getInstance = (...) ->
   if select('#', ...) == 0
@@ -149,11 +223,11 @@ SystemHardwareFactory.static_toString = ->
   systemHardwareFactory = SystemHardwareFactory.getInstance()
   osBuffer = StringMaker.new()
   osBuffer\append('Hardware Info: \n')
-  if not rawequal(systemHardwareFactory.hardwareInterface, nil)
-    osBuffer\append(tostring(systemHardwareFactory.hardwareInterface))
+  if not rawequal(systemHardwareFactory.hardwareInterface_pSystemHardwareFactory, nil)
+    osBuffer\append(require('allbinary_java').to_string(systemHardwareFactory.hardwareInterface_pSystemHardwareFactory))
   else
     osBuffer\append(StringUtil.getInstance().NULL_STRING)
-  return tostring(osBuffer)
+  return require('allbinary_java').to_string(osBuffer)
 SystemHardwareFactory.instance_f = SystemHardwareFactory.new()
 return SystemHardwareFactory
 
